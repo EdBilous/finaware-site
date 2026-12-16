@@ -1,0 +1,1137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<!--fw:head-->
+<meta name="description" content="Financial literacy course: nine chapters, simulators and your own Money Rulebook.">
+<meta property="og:title" content="Family Budget Planner &amp; Financial Health Tool">
+<meta property="og:description" content="Financial literacy course: nine chapters, simulators and your own Money Rulebook.">
+<meta property="og:image" content="https://edbilous.github.io/finaware-site/assets/img/og-image.png">
+<meta property="og:type" content="website">
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<!--/fw:head--><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Family Budget Planner & Financial Health Tool</title>
+<style>
+  /* ── Reset & Base ── */
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --bg: #f0f4f8;
+    --card: #ffffff;
+    --border: #e2e8f0;
+    --text: #1a202c;
+    --text-muted: #718096;
+    --text-light: #a0aec0;
+    --primary: #3b82f6;
+    --primary-dark: #2563eb;
+    --green: #22c55e;
+    --green-bg: #f0fdf4;
+    --green-border: #bbf7d0;
+    --yellow: #f59e0b;
+    --yellow-bg: #fffbeb;
+    --yellow-border: #fde68a;
+    --orange: #f97316;
+    --orange-bg: #fff7ed;
+    --orange-border: #fed7aa;
+    --red: #ef4444;
+    --red-bg: #fef2f2;
+    --red-border: #fecaca;
+    --blue-bg: #eff6ff;
+    --blue-border: #bfdbfe;
+    --radius: 12px;
+    --radius-sm: 8px;
+    --shadow: 0 1px 3px rgba(0,0,0,.08), 0 4px 16px rgba(0,0,0,.06);
+    --shadow-sm: 0 1px 3px rgba(0,0,0,.06);
+  }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    min-height: 100vh;
+  }
+
+  /* ── Layout ── */
+  .app-header {
+    background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%);
+    color: white;
+    padding: 32px 24px 28px;
+    text-align: center;
+  }
+  .app-header h1 { font-size: clamp(1.3rem, 4vw, 1.8rem); font-weight: 700; margin-bottom: 6px; }
+  .app-header p { opacity: .85; font-size: .95rem; }
+
+  .container { max-width: 860px; margin: 0 auto; padding: 24px 16px 60px; }
+
+  /* ── Cards ── */
+  .card {
+    background: var(--card);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 24px;
+    margin-bottom: 20px;
+    border: 1px solid var(--border);
+  }
+  .card-title {
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 18px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .card-title .icon {
+    width: 32px; height: 32px;
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1rem;
+    flex-shrink: 0;
+  }
+  .icon-blue { background: var(--blue-bg); }
+  .icon-green { background: var(--green-bg); }
+  .icon-yellow { background: var(--yellow-bg); }
+  .icon-red { background: var(--red-bg); }
+  .icon-purple { background: #f5f3ff; }
+
+  /* ── Grid ── */
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+  @media (max-width: 600px) {
+    .grid-2, .grid-3 { grid-template-columns: 1fr; }
+  }
+
+  /* ── Form inputs ── */
+  .field { display: flex; flex-direction: column; gap: 6px; }
+  label { font-size: .85rem; font-weight: 600; color: var(--text-muted); text-transform: uppercase; letter-spacing: .04em; }
+  input[type="number"], select {
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 10px 14px;
+    font-size: 1rem;
+    color: var(--text);
+    background: #f8fafc;
+    transition: border-color .15s, box-shadow .15s;
+    width: 100%;
+    appearance: none;
+  }
+  input[type="number"]:focus, select:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(59,130,246,.15);
+    background: white;
+  }
+  input[type="number"]::placeholder { color: var(--text-light); }
+
+  /* ── Slider ── */
+  .slider-row { display: flex; align-items: center; gap: 14px; }
+  input[type="range"] {
+    flex: 1;
+    -webkit-appearance: none;
+    height: 6px;
+    border-radius: 3px;
+    background: linear-gradient(to right, var(--primary) 0%, var(--primary) var(--pct, 50%), var(--border) var(--pct, 50%));
+    cursor: pointer;
+  }
+  input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 20px; height: 20px;
+    border-radius: 50%;
+    background: var(--primary);
+    border: 2px solid white;
+    box-shadow: 0 1px 4px rgba(0,0,0,.2);
+    cursor: pointer;
+  }
+  .slider-value {
+    min-width: 80px;
+    text-align: center;
+    font-weight: 700;
+    color: var(--primary);
+    font-size: 1rem;
+    background: var(--blue-bg);
+    border-radius: 6px;
+    padding: 4px 8px;
+  }
+
+  /* ── Expandable explanation ── */
+  .expand-btn {
+    width: 100%; text-align: left;
+    background: #f8fafc;
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 10px 14px;
+    font-size: .9rem;
+    font-weight: 600;
+    color: var(--text-muted);
+    cursor: pointer;
+    display: flex; justify-content: space-between; align-items: center;
+    transition: background .15s, border-color .15s;
+    margin-top: 6px;
+  }
+  .expand-btn:hover { background: var(--blue-bg); border-color: var(--primary); color: var(--primary-dark); }
+  .expand-btn .chevron { transition: transform .2s; font-size: .8rem; }
+  .expand-btn.open .chevron { transform: rotate(180deg); }
+  .expand-panel {
+    display: none;
+    background: #f8fafc;
+    border: 1.5px solid var(--border);
+    border-top: none;
+    border-radius: 0 0 var(--radius-sm) var(--radius-sm);
+    padding: 14px 16px;
+    font-size: .88rem;
+    color: var(--text-muted);
+    line-height: 1.7;
+  }
+  .expand-panel.open { display: block; }
+  .expand-panel ul { padding-left: 18px; margin: 6px 0; }
+  .expand-panel li { margin: 2px 0; }
+  .expand-panel .note {
+    margin-top: 10px;
+    background: var(--yellow-bg);
+    border-left: 3px solid var(--yellow);
+    padding: 8px 12px;
+    border-radius: 0 6px 6px 0;
+    color: #78350f;
+    font-size: .85rem;
+  }
+
+  /* ── Output cards (budget results) ── */
+  .result-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 14px; margin-top: 4px; }
+  .result-card {
+    border-radius: var(--radius-sm);
+    padding: 16px;
+    border: 1.5px solid;
+  }
+  .result-card .rc-label { font-size: .78rem; font-weight: 600; text-transform: uppercase; letter-spacing: .05em; margin-bottom: 4px; }
+  .result-card .rc-amount { font-size: 1.3rem; font-weight: 700; margin-bottom: 2px; }
+  .result-card .rc-sub { font-size: .8rem; }
+  .rc-blue { background: var(--blue-bg); border-color: var(--blue-border); color: #1e40af; }
+  .rc-green { background: var(--green-bg); border-color: var(--green-border); color: #166534; }
+  .rc-yellow { background: var(--yellow-bg); border-color: var(--yellow-border); color: #92400e; }
+  .rc-orange { background: var(--orange-bg); border-color: var(--orange-border); color: #9a3412; }
+  .rc-red { background: var(--red-bg); border-color: var(--red-border); color: #991b1b; }
+  .rc-purple { background: #f5f3ff; border-color: #ddd6fe; color: #5b21b6; }
+
+  /* ── Comparison row ── */
+  .compare-row {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: .9rem;
+    gap: 12px;
+  }
+  .compare-row:last-child { border-bottom: none; }
+  .compare-row .cr-label { flex: 1; font-weight: 500; }
+  .compare-row .cr-rec { color: var(--text-muted); font-size: .85rem; min-width: 90px; text-align: right; }
+  .compare-row .cr-actual { font-weight: 700; min-width: 90px; text-align: right; }
+  .compare-row .cr-badge {
+    font-size: .72rem; font-weight: 700; padding: 2px 8px;
+    border-radius: 20px; min-width: 60px; text-align: center;
+  }
+  .badge-ok { background: var(--green-bg); color: #166534; border: 1px solid var(--green-border); }
+  .badge-warn { background: var(--yellow-bg); color: #92400e; border: 1px solid var(--yellow-border); }
+  .badge-bad { background: var(--red-bg); color: #991b1b; border: 1px solid var(--red-border); }
+
+  /* ── Progress bar ── */
+  .progress-wrap { margin: 16px 0 6px; }
+  .progress-labels { display: flex; justify-content: space-between; font-size: .82rem; color: var(--text-muted); margin-bottom: 6px; }
+  .progress-track {
+    height: 12px; border-radius: 6px; background: #e2e8f0;
+    overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%; border-radius: 6px;
+    transition: width .5s ease, background .5s;
+    background: var(--green);
+  }
+  .progress-pct { text-align: right; font-size: .82rem; font-weight: 700; margin-top: 4px; }
+
+  /* ── Fund stats ── */
+  .fund-stats { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 12px; margin: 16px 0; }
+  .fund-stat { background: #f8fafc; border: 1.5px solid var(--border); border-radius: 8px; padding: 12px 14px; }
+  .fund-stat .fs-label { font-size: .75rem; font-weight: 600; text-transform: uppercase; color: var(--text-muted); letter-spacing: .04em; }
+  .fund-stat .fs-value { font-size: 1.1rem; font-weight: 700; margin-top: 2px; }
+
+  /* ── Alert / warning ── */
+  .alert {
+    border-radius: var(--radius-sm);
+    padding: 12px 16px;
+    font-size: .9rem;
+    font-weight: 500;
+    display: flex; gap: 10px; align-items: flex-start;
+    margin-top: 12px;
+  }
+  .alert-icon { font-size: 1.1rem; flex-shrink: 0; margin-top: 1px; }
+  .alert-warn { background: var(--yellow-bg); border: 1.5px solid var(--yellow-border); color: #92400e; }
+  .alert-bad { background: var(--red-bg); border: 1.5px solid var(--red-border); color: #991b1b; }
+  .alert-ok { background: var(--green-bg); border: 1.5px solid var(--green-border); color: #166534; }
+  .alert-info { background: var(--blue-bg); border: 1.5px solid var(--blue-border); color: #1e40af; }
+
+  /* ── Zero income banner ── */
+  #zero-income-banner {
+    display: none;
+    background: var(--blue-bg);
+    border: 1.5px solid var(--blue-border);
+    border-radius: var(--radius-sm);
+    padding: 14px 18px;
+    text-align: center;
+    color: #1e40af;
+    font-weight: 600;
+    margin-bottom: 16px;
+  }
+
+  /* ── Impulse test ── */
+  .test-question {
+    background: #f8fafc;
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 14px 16px;
+    margin-bottom: 12px;
+    transition: border-color .15s;
+  }
+  .test-question.answered { border-color: var(--primary); background: var(--blue-bg); }
+  .q-text { font-size: .92rem; font-weight: 500; margin-bottom: 10px; color: var(--text); }
+  .q-num { display: inline-block; background: var(--primary); color: white; width: 22px; height: 22px; border-radius: 50%; text-align: center; line-height: 22px; font-size: .75rem; font-weight: 700; margin-right: 8px; flex-shrink: 0; }
+  .q-btns { display: flex; gap: 10px; }
+  .q-btn {
+    flex: 1; padding: 8px 12px;
+    border: 1.5px solid var(--border);
+    border-radius: 6px;
+    background: white;
+    font-size: .9rem; font-weight: 600;
+    cursor: pointer;
+    transition: all .15s;
+    color: var(--text-muted);
+  }
+  .q-btn:hover { border-color: var(--primary); color: var(--primary); background: var(--blue-bg); }
+  .q-btn.selected-yes { background: var(--green-bg); border-color: var(--green); color: #166534; }
+  .q-btn.selected-no { background: var(--red-bg); border-color: var(--red); color: #991b1b; }
+  .q-btn.selected-yes.good { background: var(--green-bg); border-color: var(--green); color: #166534; }
+
+  .impulse-result {
+    margin-top: 16px;
+    border-radius: var(--radius-sm);
+    padding: 16px;
+    text-align: center;
+  }
+  .impulse-score-num { font-size: 2.5rem; font-weight: 800; }
+  .impulse-score-label { font-size: 1rem; font-weight: 600; margin-bottom: 8px; }
+  .impulse-score-desc { font-size: .88rem; color: var(--text-muted); }
+
+  /* ── Health scale ── */
+  .health-scale-track {
+    height: 28px;
+    border-radius: 14px;
+    background: linear-gradient(to right, #ef4444, #f97316, #f59e0b, #84cc16, #22c55e);
+    position: relative;
+    margin: 20px 0 8px;
+    box-shadow: inset 0 2px 4px rgba(0,0,0,.1);
+  }
+  .health-marker {
+    position: absolute;
+    top: 50%; transform: translate(-50%, -50%);
+    width: 34px; height: 34px;
+    background: white;
+    border-radius: 50%;
+    border: 3px solid #1a202c;
+    box-shadow: 0 2px 8px rgba(0,0,0,.25);
+    transition: left .6s cubic-bezier(.34,1.56,.64,1);
+    display: flex; align-items: center; justify-content: center;
+    font-size: .65rem; font-weight: 800; color: #1a202c;
+  }
+  .health-scale-labels {
+    display: flex; justify-content: space-between;
+    font-size: .75rem; color: var(--text-muted);
+    margin-bottom: 4px;
+  }
+  .health-zones { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 10px; }
+  .zone-chip {
+    font-size: .72rem; font-weight: 600; padding: 3px 10px;
+    border-radius: 20px; border: 1.5px solid transparent;
+  }
+  .zone-0 { background: #fef2f2; border-color: #fecaca; color: #991b1b; }
+  .zone-40 { background: var(--orange-bg); border-color: var(--orange-border); color: #9a3412; }
+  .zone-60 { background: var(--yellow-bg); border-color: var(--yellow-border); color: #92400e; }
+  .zone-75 { background: #f0fdf4; border-color: #bbf7d0; color: #14532d; }
+  .zone-90 { background: #dcfce7; border-color: #86efac; color: #14532d; }
+  .zone-chip.active { box-shadow: 0 0 0 2px currentColor; transform: scale(1.05); }
+
+  .health-summary {
+    display: flex; align-items: center; gap: 16px;
+    margin: 16px 0;
+    padding: 16px;
+    border-radius: var(--radius-sm);
+    border: 2px solid var(--border);
+    background: white;
+  }
+  .hs-score-big { font-size: 3rem; font-weight: 800; line-height: 1; }
+  .hs-out-of { font-size: .9rem; color: var(--text-muted); }
+  .hs-status { font-size: 1.1rem; font-weight: 700; }
+  .hs-desc { font-size: .85rem; color: var(--text-muted); margin-top: 2px; }
+
+  .score-breakdown { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 10px; margin-top: 14px; }
+  .sb-item { background: #f8fafc; border: 1.5px solid var(--border); border-radius: 8px; padding: 12px; }
+  .sb-item .sb-label { font-size: .75rem; font-weight: 600; text-transform: uppercase; letter-spacing: .03em; color: var(--text-muted); margin-bottom: 4px; }
+  .sb-item .sb-score { font-size: 1.15rem; font-weight: 800; }
+  .sb-item .sb-max { font-size: .75rem; color: var(--text-muted); }
+
+  /* ── Behaviors list (impulse test footer) ── */
+  .behavior-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+  .btag {
+    font-size: .75rem; font-weight: 500; padding: 3px 10px;
+    background: #f8fafc; border: 1.5px solid var(--border);
+    border-radius: 20px; color: var(--text-muted);
+  }
+
+  /* ── Section divider ── */
+  .section-divider {
+    text-align: center; color: var(--text-muted); font-size: .8rem;
+    margin: 8px 0 20px;
+    display: flex; align-items: center; gap: 12px;
+  }
+  .section-divider::before, .section-divider::after {
+    content: ''; flex: 1; height: 1px; background: var(--border);
+  }
+
+  /* ── Responsive tweaks ── */
+  @media (max-width: 480px) {
+    .card { padding: 18px 14px; }
+    .health-summary { flex-direction: column; text-align: center; }
+    .compare-row { flex-wrap: wrap; }
+    .compare-row .cr-rec, .compare-row .cr-actual { min-width: auto; }
+  }
+</style>
+</head>
+<body>
+<!--fw:chrome--><script src="../../assets/js/chrome.js" data-root="../../" data-ctx="{&quot;section&quot;: &quot;literacy&quot;, &quot;crumbs&quot;: [[&quot;Home&quot;, &quot;index.html&quot;], [&quot;Financial Literacy&quot;, &quot;literacy/index.html&quot;], [&quot;Chapter 1: My Foundation&quot;, &quot;literacy/01-foundation/lesson.html&quot;], [&quot;Simulator&quot;, null]], &quot;top&quot;: [[&quot;Back to lesson&quot;, &quot;literacy/01-foundation/lesson.html&quot;], [&quot;Open My Money Rulebook&quot;, &quot;literacy/rulebook.html&quot;]], &quot;bottom&quot;: [[&quot;Next: My Starting Discipline&quot;, &quot;literacy/02-discipline/simulator.html&quot;]], &quot;subnav&quot;: [], &quot;rule&quot;: {&quot;id&quot;: &quot;foundation&quot;, &quot;title&quot;: &quot;My Foundation&quot;}}"></script><!--/fw:chrome-->
+<header class="app-header">
+  <h1>💰 Family Budget Planner</h1>
+  <p>Financial Health Tool — enter your numbers and get a complete picture instantly</p>
+</header>
+
+<div class="container">
+
+  <!-- STEP 1: INCOME & CURRENCY -->
+  <div class="card">
+    <div class="card-title"><span class="icon icon-blue">💵</span> Income & Currency</div>
+    <div class="grid-2">
+      <div class="field">
+        <label>Currency</label>
+        <select id="currency" onchange="calculateBudget()">
+          <option value="$">USD — US Dollar</option>
+          <option value="CA$">CAD — Canadian Dollar</option>
+          <option value="A$">AUD — Australian Dollar</option>
+          <option value="NZ$">NZD — New Zealand Dollar</option>
+          <option value="¥">JPY — Japanese Yen</option>
+          <option value="¥">CNY — Chinese Yuan</option>
+          <option value="£">GBP — British Pound</option>
+          <option value="CHF">CHF — Swiss Franc</option>
+          <option value="€">EUR — Euro</option>
+          <option value="kr">SEK — Swedish Krona</option>
+          <option value="kr">NOK — Norwegian Krone</option>
+          <option value="kr">DKK — Danish Krone</option>
+          <option value="zł">PLN — Polish Złoty</option>
+          <option value="Kč">CZK — Czech Koruna</option>
+          <option value="Ft">HUF — Hungarian Forint</option>
+          <option value="lei">RON — Romanian Leu</option>
+          <option value="лв">BGN — Bulgarian Lev</option>
+          <option value="kn">HRK — Croatian Kuna</option>
+          <option value="din">RSD — Serbian Dinar</option>
+          <option value="₴">UAH — Ukrainian Hryvnia</option>
+          <option value="L">MDL — Moldovan Leu</option>
+          <option value="₾">GEL — Georgian Lari</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>Monthly Family Income (after tax)</label>
+        <input type="number" id="income" min="0" placeholder="e.g. 5000" oninput="calculateBudget()">
+      </div>
+    </div>
+    <div id="zero-income-banner">👆 Please enter your monthly income above to see your budget analysis.</div>
+  </div>
+
+  <!-- STEP 2: EXPENSES -->
+  <div class="card">
+    <div class="card-title"><span class="icon icon-blue">📋</span> Monthly Expenses</div>
+
+    <div class="grid-2" style="margin-bottom:16px;">
+      <!-- Mandatory -->
+      <div>
+        <div class="field">
+          <label>Mandatory Expenses</label>
+          <input type="number" id="mandatory" min="0" placeholder="e.g. 2500" oninput="calculateBudget()">
+        </div>
+        <button class="expand-btn" onclick="toggleExpand('exp-mandatory', this)">
+          What counts as mandatory? <span class="chevron">▼</span>
+        </button>
+        <div class="expand-panel" id="exp-mandatory">
+          <strong>Mandatory (essential) expenses include:</strong>
+          <ul>
+            <li>Rent or mortgage</li>
+            <li>Utilities (electricity, gas, water)</li>
+            <li>Groceries (basic food)</li>
+            <li>Transport (commute, fuel)</li>
+            <li>Phone & internet</li>
+            <li>Basic healthcare</li>
+            <li>Required education</li>
+            <li>Insurance</li>
+            <li>Minimum debt payments</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Lifestyle -->
+      <div>
+        <div class="field">
+          <label>Lifestyle Expenses</label>
+          <input type="number" id="lifestyle" min="0" placeholder="e.g. 1000" oninput="calculateBudget()">
+        </div>
+        <button class="expand-btn" onclick="toggleExpand('exp-lifestyle', this)">
+          What counts as lifestyle? <span class="chevron">▼</span>
+        </button>
+        <div class="expand-panel" id="exp-lifestyle">
+          <strong>Lifestyle (quality of life) expenses include:</strong>
+          <ul>
+            <li>Cafés & restaurants</li>
+            <li>Entertainment & subscriptions</li>
+            <li>Travel & vacations</li>
+            <li>Hobbies & gym</li>
+            <li>Clothing beyond basics</li>
+            <li>Gifts</li>
+            <li>Optional children's activities</li>
+            <li>Non-essential purchases</li>
+          </ul>
+          <div class="note">Lifestyle spending isn't "bad" — but it must be controlled. When this category grows too large, the family loses the ability to save and build financial stability.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="field">
+        <label>Monthly Investment Amount</label>
+        <input type="number" id="investments" min="0" placeholder="e.g. 500" oninput="calculateBudget()">
+      </div>
+    </div>
+
+    <!-- Emergency fund split inputs -->
+    <div style="margin-top:16px; background:#f8fafc; border:1.5px solid var(--border); border-radius:var(--radius-sm); padding:16px;">
+      <div style="font-size:.82rem; font-weight:700; text-transform:uppercase; letter-spacing:.04em; color:var(--text-muted); margin-bottom:12px;">🛡️ Current Emergency Fund</div>
+      <div class="grid-2">
+        <div class="field">
+          <label>Pre-existing Fund (Base)</label>
+          <input type="number" id="fund-base" min="0" placeholder="e.g. 5000" oninput="calculateBudget()">
+          <span style="font-size:.78rem; color:var(--text-muted); margin-top:3px;">Money you already had before tracking</span>
+        </div>
+        <div class="field">
+          <label>Additionally Saved</label>
+          <input type="number" id="fund-additional" min="0" placeholder="e.g. 1200" oninput="calculateBudget()">
+          <span style="font-size:.78rem; color:var(--text-muted); margin-top:3px;">Amount added since you started saving</span>
+        </div>
+      </div>
+      <div style="margin-top:10px; display:flex; align-items:center; gap:8px; font-size:.9rem; color:var(--text-muted);">
+        Total balance:
+        <span id="fund-total-display" style="font-weight:700; color:var(--primary); font-size:1rem;">—</span>
+      </div>
+    </div>
+
+    <!-- Emergency fund slider -->
+    <div style="margin-top:18px;">
+      <label style="display:block; font-size:.85rem; font-weight:600; color:var(--text-muted); text-transform:uppercase; letter-spacing:.04em; margin-bottom:8px;">
+        Emergency Fund Target: <span style="color:var(--primary);" id="slider-label">6 months</span> of mandatory expenses
+      </label>
+      <div class="slider-row">
+        <span style="font-size:.8rem;color:var(--text-muted);">2 mo</span>
+        <input type="range" id="fund-months" min="2" max="6" value="6" oninput="updateSlider(this); calculateBudget()">
+        <span style="font-size:.8rem;color:var(--text-muted);">6 mo</span>
+        <span class="slider-value" id="slider-val">6 months</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- BUDGET RESULTS -->
+  <div id="results-section">
+    <div class="section-divider">Budget Analysis</div>
+    <div id="zero-income-results" style="display:none;">
+      <div class="alert alert-info"><span class="alert-icon">ℹ️</span> Enter your income above to see budget recommendations.</div>
+    </div>
+
+    <div id="main-results">
+      <!-- Recommended allocation -->
+      <div class="card">
+        <div class="card-title"><span class="icon icon-green">🎯</span> Recommended Allocation (50/30/20 Rule)</div>
+        <div class="result-cards">
+          <div class="result-card rc-blue">
+            <div class="rc-label">Mandatory (50%)</div>
+            <div class="rc-amount" id="rec-mandatory">—</div>
+            <div class="rc-sub">Target ceiling</div>
+          </div>
+          <div class="result-card rc-purple">
+            <div class="rc-label">Lifestyle (20%)</div>
+            <div class="rc-amount" id="rec-lifestyle">—</div>
+            <div class="rc-sub">Quality of life budget</div>
+          </div>
+          <div class="result-card rc-yellow">
+            <div class="rc-label">Emergency Fund (15%)</div>
+            <div class="rc-amount" id="rec-fund">—</div>
+            <div class="rc-sub">Monthly contribution</div>
+          </div>
+          <div class="result-card rc-green">
+            <div class="rc-label">Investments (15%)</div>
+            <div class="rc-amount" id="rec-invest">—</div>
+            <div class="rc-sub">Target monthly amount</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Actual vs Recommended -->
+      <div class="card">
+        <div class="card-title"><span class="icon icon-yellow">📊</span> Actual vs Recommended</div>
+        <div id="actual-vs-rec">
+          <div class="compare-row">
+            <span class="cr-label">Mandatory Expenses</span>
+            <span class="cr-rec" id="cmp-rec-mandatory">Rec: —</span>
+            <span class="cr-actual" id="cmp-actual-mandatory">—</span>
+            <span class="cr-badge" id="cmp-badge-mandatory">—</span>
+          </div>
+          <div class="compare-row">
+            <span class="cr-label">Lifestyle Expenses</span>
+            <span class="cr-rec" id="cmp-rec-lifestyle">Rec: —</span>
+            <span class="cr-actual" id="cmp-actual-lifestyle">—</span>
+            <span class="cr-badge" id="cmp-badge-lifestyle">—</span>
+          </div>
+          <div class="compare-row">
+            <span class="cr-label">Investments</span>
+            <span class="cr-rec" id="cmp-rec-invest">Rec: —</span>
+            <span class="cr-actual" id="cmp-actual-invest">—</span>
+            <span class="cr-badge" id="cmp-badge-invest">—</span>
+          </div>
+        </div>
+
+        <!-- Savings capacity -->
+        <div style="margin-top:16px; padding-top:16px; border-top:1px solid var(--border);">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+            <div>
+              <div style="font-size:.82rem; font-weight:600; text-transform:uppercase; color:var(--text-muted); letter-spacing:.04em;">Actual Savings Capacity</div>
+              <div id="savings-capacity" style="font-size:1.4rem; font-weight:800; margin-top:2px;">—</div>
+              <div style="font-size:.8rem; color:var(--text-muted);">Income − Mandatory − Lifestyle − Investments</div>
+            </div>
+            <div id="savings-pct" style="font-size:1rem; font-weight:700; padding:6px 14px; border-radius:8px;"></div>
+          </div>
+          <div id="savings-alert"></div>
+        </div>
+      </div>
+
+      <!-- Emergency Fund Progress -->
+      <div class="card">
+        <div class="card-title"><span class="icon icon-yellow">🛡️</span> Emergency Fund Progress</div>
+        <div class="fund-stats">
+          <div class="fund-stat">
+            <div class="fs-label">Target</div>
+            <div class="fs-value" id="fund-target">—</div>
+          </div>
+          <div class="fund-stat">
+            <div class="fs-label">Current Balance</div>
+            <div class="fs-value" id="fund-balance">—</div>
+          </div>
+          <div class="fund-stat">
+            <div class="fs-label">Still Needed</div>
+            <div class="fs-value" id="fund-needed">—</div>
+          </div>
+          <div class="fund-stat">
+            <div class="fs-label">Months to Cover</div>
+            <div class="fs-value" id="fund-months-label">—</div>
+          </div>
+        </div>
+        <div class="progress-wrap">
+          <div class="progress-labels">
+            <span>Emergency Fund</span>
+            <span id="fund-pct-label">0%</span>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" id="fund-bar" style="width:0%;"></div>
+          </div>
+        </div>
+        <div id="fund-alert"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- IMPULSE PURCHASE TEST -->
+  <div class="section-divider">Impulse Purchase Test</div>
+  <div class="card">
+    <div class="card-title"><span class="icon icon-red">🛒</span> Am I About to Make an Impulsive Purchase?</div>
+    <p style="font-size:.9rem; color:var(--text-muted); margin-bottom:18px;">Think of something you're considering buying right now. Answer 8 quick questions honestly.</p>
+
+    <div id="impulse-questions">
+      <!-- Questions inserted by JS -->
+    </div>
+
+    <div class="impulse-result" id="impulse-result" style="display:none;">
+      <div class="impulse-score-num" id="impulse-score-num">0</div>
+      <div style="font-size:.85rem; color:var(--text-muted); margin-bottom:6px;">out of 16</div>
+      <div class="impulse-score-label" id="impulse-score-label">—</div>
+      <div class="impulse-score-desc" id="impulse-score-desc"></div>
+    </div>
+
+    <div style="margin-top:18px; padding-top:16px; border-top:1px solid var(--border);">
+      <div style="font-size:.82rem; font-weight:600; text-transform:uppercase; color:var(--text-muted); margin-bottom:8px;">This test detects:</div>
+      <div class="behavior-tags">
+        <span class="btag">Scarcity Effect</span>
+        <span class="btag">FOMO</span>
+        <span class="btag">Anchoring Bias</span>
+        <span class="btag">Social Proof</span>
+        <span class="btag">Instant Gratification</span>
+        <span class="btag">Loss Aversion</span>
+        <span class="btag">Emotional Spending</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- FINANCIAL HEALTH SCORE -->
+  <div class="section-divider">Financial Health Score</div>
+  <div class="card">
+    <div class="card-title"><span class="icon icon-green">❤️</span> Family Financial Health Score</div>
+
+    <div class="health-summary" id="health-summary">
+      <div style="text-align:center;">
+        <div class="hs-score-big" id="hs-score">—</div>
+        <div class="hs-out-of">out of 100</div>
+      </div>
+      <div>
+        <div class="hs-status" id="hs-status">Complete the form to see your score</div>
+        <div class="hs-desc" id="hs-desc">Enter income and expenses above</div>
+      </div>
+    </div>
+
+    <!-- Visual scale -->
+    <div style="margin-top:8px;">
+      <div class="health-scale-labels">
+        <span>0</span><span>25</span><span>50</span><span>75</span><span>100</span>
+      </div>
+      <div class="health-scale-track">
+        <div class="health-marker" id="health-marker" style="left:0%;">0</div>
+      </div>
+      <div class="health-zones">
+        <span class="zone-chip zone-0" id="zone-0">0–39 · High Risk</span>
+        <span class="zone-chip zone-40" id="zone-40">40–59 · Unstable</span>
+        <span class="zone-chip zone-60" id="zone-60">60–74 · Fair</span>
+        <span class="zone-chip zone-75" id="zone-75">75–89 · Good</span>
+        <span class="zone-chip zone-90" id="zone-90">90–100 · Excellent</span>
+      </div>
+    </div>
+
+    <!-- Score breakdown -->
+    <div style="margin-top:20px;">
+      <div style="font-size:.82rem; font-weight:600; text-transform:uppercase; color:var(--text-muted); letter-spacing:.04em; margin-bottom:10px;">Score Breakdown</div>
+      <div class="score-breakdown">
+        <div class="sb-item">
+          <div class="sb-label">Emergency Fund</div>
+          <div class="sb-score" id="sb-fund">— <span class="sb-max">/ 40</span></div>
+        </div>
+        <div class="sb-item">
+          <div class="sb-label">Expense Structure</div>
+          <div class="sb-score" id="sb-expenses">— <span class="sb-max">/ 30</span></div>
+        </div>
+        <div class="sb-item">
+          <div class="sb-label">Investments</div>
+          <div class="sb-score" id="sb-invest">— <span class="sb-max">/ 20</span></div>
+        </div>
+        <div class="sb-item">
+          <div class="sb-label">Impulse Control</div>
+          <div class="sb-score" id="sb-impulse">— <span class="sb-max">/ 10</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div><!-- /container -->
+
+<script>
+/* ────────────────────────────────────────────────
+   IMPULSE TEST DATA
+──────────────────────────────────────────────── */
+const QUESTIONS = [
+  { text: "Did you plan this purchase more than 7 days ago?",      yesScore: 0, noScore: 2, yesGood: true  },
+  { text: "Have you seen an ad for this product in the last 72 hours?", yesScore: 2, noScore: 0, yesGood: false },
+  { text: "Were you influenced by social media, influencers, or recommendations?", yesScore: 2, noScore: 0, yesGood: false },
+  { text: "Are you buying mainly because of a discount or sale?",  yesScore: 2, noScore: 0, yesGood: false },
+  { text: "Would you buy this at full price?",                     yesScore: 0, noScore: 2, yesGood: true  },
+  { text: "Do you already own something similar?",                 yesScore: 2, noScore: 0, yesGood: false },
+  { text: "Is the purchase driven by emotion — stress, boredom, fatigue, or excitement?", yesScore: 2, noScore: 0, yesGood: false },
+  { text: "If you wait 48 hours, will you still want to buy it?",  yesScore: 0, noScore: 2, yesGood: true  },
+];
+
+const IMPULSE_LEVELS = [
+  { max: 3,  label: "Rational Purchase 🟢",          color: "#166534", bg: "#f0fdf4", desc: "This looks like a well-considered decision. The signs of impulsive behavior are minimal." },
+  { max: 8,  label: "Some Marketing Influence 🟡",   color: "#92400e", bg: "#fffbeb", desc: "There are mild signs of external influence. Consider whether you truly need this." },
+  { max: 12, label: "High Impulse Risk 🟠",           color: "#9a3412", bg: "#fff7ed", desc: "Strong signs of an impulsive purchase. Apply the 48-hour rule before buying." },
+  { max: 16, label: "Very High Impulse Risk 🔴",      color: "#991b1b", bg: "#fef2f2", desc: "Almost certainly an impulse purchase. Wait at least 48 hours. If you still want it, check your 30% Wants budget." },
+];
+
+/* impulse answers: index → score value or null */
+let impulseAnswers = new Array(QUESTIONS.length).fill(null);
+
+/* ────────────────────────────────────────────────
+   UTILITY HELPERS
+──────────────────────────────────────────────── */
+function getCurrency() {
+  return document.getElementById('currency').value;
+}
+
+function formatMoney(n) {
+  const sym = getCurrency();
+  if (Math.abs(n) >= 1000) {
+    return sym + n.toLocaleString('en-US', { maximumFractionDigits: 0 });
+  }
+  return sym + n.toLocaleString('en-US', { maximumFractionDigits: 2 });
+}
+
+function getVal(id) {
+  const v = parseFloat(document.getElementById(id).value);
+  return (isNaN(v) || v < 0) ? 0 : v;
+}
+
+function setBadge(el, text, type) {
+  el.textContent = text;
+  el.className = 'cr-badge badge-' + type;
+}
+
+function setColor(el, color) {
+  el.style.color = color;
+}
+
+/* ────────────────────────────────────────────────
+   SLIDER
+──────────────────────────────────────────────── */
+function updateSlider(el) {
+  const v = parseInt(el.value);
+  const pct = ((v - 2) / 4) * 100;
+  el.style.setProperty('--pct', pct + '%');
+  document.getElementById('slider-label').textContent = v + ' month' + (v > 1 ? 's' : '');
+  document.getElementById('slider-val').textContent = v + ' months';
+}
+// init slider
+(function() {
+  const sl = document.getElementById('fund-months');
+  updateSlider(sl);
+})();
+
+/* ────────────────────────────────────────────────
+   EXPANDABLE PANELS
+──────────────────────────────────────────────── */
+function toggleExpand(panelId, btn) {
+  const panel = document.getElementById(panelId);
+  const open = panel.classList.toggle('open');
+  btn.classList.toggle('open', open);
+}
+
+/* ────────────────────────────────────────────────
+   EMERGENCY FUND CALCULATION
+──────────────────────────────────────────────── */
+function calculateEmergencyFund(income, mandatory, months) {
+  const target = mandatory * months;
+  const base       = getVal('fund-base');
+  const additional = getVal('fund-additional');
+  const current    = base + additional;
+  const needed = Math.max(0, target - current);
+  const pct = target > 0 ? Math.min(100, Math.round((current / target) * 100)) : 0;
+  return { target, current, base, additional, needed, pct, months };
+}
+
+/* ────────────────────────────────────────────────
+   IMPULSE SCORE
+──────────────────────────────────────────────── */
+function calculateImpulseScore() {
+  let score = 0;
+  let answered = 0;
+  impulseAnswers.forEach((val, i) => {
+    if (val !== null) {
+      score += val;
+      answered++;
+    }
+  });
+  return { score, answered, complete: answered === QUESTIONS.length };
+}
+
+/* ────────────────────────────────────────────────
+   FINANCIAL HEALTH SCORE
+──────────────────────────────────────────────── */
+function calculateFinancialHealth(income, mandatory, lifestyle, investments, fundPct, impulseScore, impulseComplete) {
+  if (income <= 0) return { total: 0, fundScore: 0, expScore: 0, investScore: 0, impulseScore2: 0 };
+
+  // 1. Emergency fund (40 pts)
+  const fundScore = Math.round((fundPct / 100) * 40);
+
+  // 2. Expense structure (30 pts)
+  const mandPct = income > 0 ? (mandatory / income) * 100 : 0;
+  const lifePct  = income > 0 ? (lifestyle / income) * 100 : 0;
+
+  let mandScore = 0;
+  if (mandPct <= 60 && mandPct >= 50) mandScore = 15;
+  else if (mandPct < 50)              mandScore = 15; // under budget is good
+  else if (mandPct <= 70)             mandScore = 8;
+  else if (mandPct <= 80)             mandScore = 4;
+  else                                mandScore = 0;
+
+  let lifeScore = 0;
+  if (lifePct >= 10 && lifePct <= 25) lifeScore = 15;
+  else if (lifePct < 10)              lifeScore = 12; // very low lifestyle still ok
+  else if (lifePct <= 30)             lifeScore = 8;
+  else if (lifePct <= 40)             lifeScore = 4;
+  else                                lifeScore = 0;
+
+  const expScore = mandScore + lifeScore;
+
+  // 3. Investments (20 pts)
+  const invPct = income > 0 ? (investments / income) * 100 : 0;
+  let investScore = 0;
+  if      (invPct >= 15)   investScore = 20;
+  else if (invPct >= 10)   investScore = 15;
+  else if (invPct >= 5)    investScore = 10;
+  else if (invPct >= 1)    investScore = 5;
+
+  // 4. Impulse control (10 pts)
+  let impulseScore2 = 5; // default if test not taken
+  if (impulseComplete) {
+    if      (impulseScore <= 3)  impulseScore2 = 10;
+    else if (impulseScore <= 8)  impulseScore2 = 7;
+    else if (impulseScore <= 12) impulseScore2 = 4;
+    else                         impulseScore2 = 0;
+  }
+
+  const total = fundScore + expScore + investScore + impulseScore2;
+  return { total, fundScore, expScore, investScore, impulseScore2 };
+}
+
+/* ────────────────────────────────────────────────
+   HEALTH SCALE DISPLAY
+──────────────────────────────────────────────── */
+function updateHealthScale(score) {
+  const marker = document.getElementById('health-marker');
+  const pct = Math.max(2, Math.min(97, score));
+  marker.style.left = pct + '%';
+  marker.textContent = score;
+
+  const zones = [
+    { id: 'zone-0',  min: 0,  max: 39  },
+    { id: 'zone-40', min: 40, max: 59  },
+    { id: 'zone-60', min: 60, max: 74  },
+    { id: 'zone-75', min: 75, max: 89  },
+    { id: 'zone-90', min: 90, max: 100 },
+  ];
+  zones.forEach(z => {
+    const el = document.getElementById(z.id);
+    el.classList.toggle('active', score >= z.min && score <= z.max);
+  });
+
+  const STATUS = [
+    { min: 90, status: "Excellent Financial Health ✅", desc: "Your family's finances are in great shape. Keep investing and maintaining discipline.", color: "#166534", bg: "#dcfce7", bdr: "#86efac" },
+    { min: 75, status: "Good Financial Health 🟢",       desc: "Strong foundation. A few tweaks can push you into excellent territory.", color: "#14532d", bg: "#f0fdf4", bdr: "#bbf7d0" },
+    { min: 60, status: "Fair — Room to Improve 🟡",      desc: "You're on the right track but there are clear gaps. Focus on emergency fund and investments.", color: "#92400e", bg: "#fffbeb", bdr: "#fde68a" },
+    { min: 40, status: "Unstable — Action Needed 🟠",    desc: "Your financial structure has weaknesses. Prioritize building your emergency fund first.", color: "#9a3412", bg: "#fff7ed", bdr: "#fed7aa" },
+    { min: 0,  status: "High Financial Risk 🔴",         desc: "Significant gaps in financial security. Start with reducing expenses and building a safety net.", color: "#991b1b", bg: "#fef2f2", bdr: "#fecaca" },
+  ];
+
+  const s = STATUS.find(x => score >= x.min);
+  document.getElementById('hs-status').textContent = s.status;
+  document.getElementById('hs-status').style.color = s.color;
+  document.getElementById('hs-desc').textContent = s.desc;
+  const summary = document.getElementById('health-summary');
+  summary.style.background = s.bg;
+  summary.style.borderColor = s.bdr;
+  document.getElementById('hs-score').style.color = s.color;
+}
+
+/* ────────────────────────────────────────────────
+   MAIN CALCULATION
+──────────────────────────────────────────────── */
+function calculateBudget() {
+  const income      = getVal('income');
+  const mandatory   = getVal('mandatory');
+  const lifestyle   = getVal('lifestyle');
+  const investments = getVal('investments');
+  const months      = parseInt(document.getElementById('fund-months').value);
+  const sym         = getCurrency();
+
+  // Show/hide zero income banner
+  document.getElementById('zero-income-banner').style.display = (income === 0) ? 'block' : 'none';
+
+  // --- Recommended allocation ---
+  document.getElementById('rec-mandatory').textContent = income > 0 ? formatMoney(income * 0.50) : '—';
+  document.getElementById('rec-lifestyle').textContent = income > 0 ? formatMoney(income * 0.20) : '—';
+  document.getElementById('rec-fund').textContent      = income > 0 ? formatMoney(income * 0.15) : '—';
+  document.getElementById('rec-invest').textContent    = income > 0 ? formatMoney(income * 0.15) : '—';
+
+  if (income > 0) {
+    // --- Actual vs Recommended ---
+    const mandPct = (mandatory / income) * 100;
+    const lifePct  = (lifestyle  / income) * 100;
+    const invPct   = (investments / income) * 100;
+
+    document.getElementById('cmp-rec-mandatory').textContent = 'Rec: ' + formatMoney(income * 0.50) + ' (50%)';
+    document.getElementById('cmp-actual-mandatory').textContent = formatMoney(mandatory) + ' (' + mandPct.toFixed(0) + '%)';
+    if      (mandPct <= 50)              setBadge(document.getElementById('cmp-badge-mandatory'), '✓ On Target', 'ok');
+    else if (mandPct <= 60)              setBadge(document.getElementById('cmp-badge-mandatory'), '⚠ Slightly High', 'warn');
+    else                                 setBadge(document.getElementById('cmp-badge-mandatory'), '✗ Over Limit', 'bad');
+
+    document.getElementById('cmp-rec-lifestyle').textContent = 'Rec: ' + formatMoney(income * 0.20) + ' (20%)';
+    document.getElementById('cmp-actual-lifestyle').textContent = formatMoney(lifestyle) + ' (' + lifePct.toFixed(0) + '%)';
+    if      (lifePct <= 20)              setBadge(document.getElementById('cmp-badge-lifestyle'), '✓ On Target', 'ok');
+    else if (lifePct <= 25)              setBadge(document.getElementById('cmp-badge-lifestyle'), '⚠ Watch This', 'warn');
+    else                                 setBadge(document.getElementById('cmp-badge-lifestyle'), '✗ Over Budget', 'bad');
+
+    document.getElementById('cmp-rec-invest').textContent = 'Rec: ' + formatMoney(income * 0.15) + ' (15%)';
+    document.getElementById('cmp-actual-invest').textContent = formatMoney(investments) + ' (' + invPct.toFixed(0) + '%)';
+    if      (invPct >= 15)               setBadge(document.getElementById('cmp-badge-invest'), '✓ Great', 'ok');
+    else if (invPct >= 10)               setBadge(document.getElementById('cmp-badge-invest'), '⚠ Getting There', 'warn');
+    else if (investments > 0)            setBadge(document.getElementById('cmp-badge-invest'), '⚠ Below Target', 'warn');
+    else                                 setBadge(document.getElementById('cmp-badge-invest'), '✗ None Yet', 'bad');
+
+    // --- Savings capacity ---
+    const capacity = income - mandatory - lifestyle - investments;
+    const capEl = document.getElementById('savings-capacity');
+    const pctEl = document.getElementById('savings-pct');
+    const capPct = ((capacity / income) * 100).toFixed(0);
+    capEl.textContent = formatMoney(capacity);
+    const alertEl = document.getElementById('savings-alert');
+
+    if (capacity < 0) {
+      setColor(capEl, '#991b1b');
+      pctEl.textContent = capPct + '%';
+      pctEl.style.cssText = 'background:#fef2f2;color:#991b1b;border-radius:8px;padding:6px 14px;font-size:1rem;font-weight:700;';
+      alertEl.innerHTML = '<div class="alert alert-bad"><span class="alert-icon">⚠️</span>Your expenses exceed your income. Review both mandatory and lifestyle spending.</div>';
+    } else {
+      setColor(capEl, capacity >= income * 0.1 ? '#166534' : '#92400e');
+      pctEl.textContent = capPct + '% remaining';
+      pctEl.style.cssText = 'background:' + (capacity >= 0 ? '#f0fdf4' : '#fef2f2') + ';color:' + (capacity >= 0 ? '#166534' : '#991b1b') + ';border-radius:8px;padding:6px 14px;font-size:1rem;font-weight:700;';
+      alertEl.innerHTML = '';
+    }
+
+    // --- Emergency fund ---
+    const fund = calculateEmergencyFund(income, mandatory, months);
+    // Show running total in the input area
+    document.getElementById('fund-total-display').textContent =
+      (fund.base > 0 || fund.additional > 0)
+        ? formatMoney(fund.current) + (fund.base > 0 && fund.additional > 0
+            ? ' (' + formatMoney(fund.base) + ' base + ' + formatMoney(fund.additional) + ' saved)'
+            : '')
+        : '—';
+
+    document.getElementById('fund-target').textContent = formatMoney(fund.target);
+    document.getElementById('fund-balance').textContent = formatMoney(fund.current)
+      + (fund.base > 0 && fund.additional > 0 ? ' (incl. ' + formatMoney(fund.base) + ' base)' : '');
+    document.getElementById('fund-needed').textContent = fund.needed > 0 ? formatMoney(fund.needed) : '✓ Funded';
+    document.getElementById('fund-needed').style.color = fund.needed <= 0 ? '#166534' : 'inherit';
+    const coveredMonths = mandatory > 0 ? (fund.current / mandatory).toFixed(1) : '—';
+    document.getElementById('fund-months-label').textContent = coveredMonths + ' of ' + months;
+    document.getElementById('fund-pct-label').textContent = fund.pct + '%';
+    const bar = document.getElementById('fund-bar');
+    bar.style.width = fund.pct + '%';
+    bar.style.background = fund.pct >= 100 ? '#22c55e' : fund.pct >= 50 ? '#f59e0b' : '#ef4444';
+
+    const fAlert = document.getElementById('fund-alert');
+    if (fund.pct >= 100) {
+      fAlert.innerHTML = '<div class="alert alert-ok"><span class="alert-icon">✅</span>Emergency fund complete! You can now redirect 100% of your 15% savings toward investments.</div>';
+    } else if (fund.pct >= 50) {
+      fAlert.innerHTML = '<div class="alert alert-warn"><span class="alert-icon">⏳</span>You\'re halfway there. Keep prioritizing the emergency fund before scaling up investments.</div>';
+    } else {
+      fAlert.innerHTML = '<div class="alert alert-bad"><span class="alert-icon">🚨</span>Emergency fund is below 50%. Until it\'s built, direct 100% of your savings here.</div>';
+    }
+
+    // --- Financial health score ---
+    const { score: impScore, complete: impComplete } = calculateImpulseScore();
+    const health = calculateFinancialHealth(income, mandatory, lifestyle, investments, fund.pct, impScore, impComplete);
+    document.getElementById('hs-score').textContent = health.total;
+    document.getElementById('sb-fund').innerHTML    = health.fundScore    + ' <span class="sb-max">/ 40</span>';
+    document.getElementById('sb-expenses').innerHTML= health.expScore     + ' <span class="sb-max">/ 30</span>';
+    document.getElementById('sb-invest').innerHTML  = health.investScore  + ' <span class="sb-max">/ 20</span>';
+    document.getElementById('sb-impulse').innerHTML = health.impulseScore2 + ' <span class="sb-max">/ 10</span>';
+    updateHealthScale(health.total);
+  } else {
+    // Zero income — reset display fields
+    ['rec-mandatory','rec-lifestyle','rec-fund','rec-invest'].forEach(id => document.getElementById(id).textContent = '—');
+    // still show the fund total even when income is 0
+    const _b = getVal('fund-base'), _a = getVal('fund-additional');
+    document.getElementById('fund-total-display').textContent =
+      (_b > 0 || _a > 0) ? formatMoney(_b + _a) : '—';
+    document.getElementById('savings-capacity').textContent = '—';
+    document.getElementById('savings-pct').textContent = '';
+    document.getElementById('savings-alert').innerHTML = '';
+    document.getElementById('fund-alert').innerHTML = '';
+    document.getElementById('hs-score').textContent = '—';
+    document.getElementById('hs-status').textContent = 'Enter income to see your score';
+    document.getElementById('hs-desc').textContent = 'All fields above must be filled in';
+  }
+}
+
+/* ────────────────────────────────────────────────
+   BUILD IMPULSE TEST
+──────────────────────────────────────────────── */
+function buildImpulseTest() {
+  const container = document.getElementById('impulse-questions');
+  QUESTIONS.forEach((q, i) => {
+    const div = document.createElement('div');
+    div.className = 'test-question';
+    div.id = 'q-' + i;
+    div.innerHTML = `
+      <div class="q-text"><span class="q-num">${i + 1}</span>${q.text}</div>
+      <div class="q-btns">
+        <button class="q-btn" onclick="answerQuestion(${i}, ${q.yesScore}, 'yes')">👍 Yes</button>
+        <button class="q-btn" onclick="answerQuestion(${i}, ${q.noScore}, 'no')">👎 No</button>
+      </div>
+    `;
+    container.appendChild(div);
+  });
+}
+
+function answerQuestion(index, score, answer) {
+  impulseAnswers[index] = score;
+
+  const qEl = document.getElementById('q-' + index);
+  qEl.classList.add('answered');
+  const btns = qEl.querySelectorAll('.q-btn');
+  btns.forEach(b => b.classList.remove('selected-yes', 'selected-no'));
+  btns[answer === 'yes' ? 0 : 1].classList.add(answer === 'yes' ? 'selected-yes' : 'selected-no');
+
+  updateImpulseResult();
+  calculateBudget(); // refresh health score
+}
+
+function updateImpulseResult() {
+  const { score, answered, complete } = calculateImpulseScore();
+
+  if (answered === 0) {
+    document.getElementById('impulse-result').style.display = 'none';
+    return;
+  }
+
+  const resultEl = document.getElementById('impulse-result');
+  resultEl.style.display = 'block';
+
+  document.getElementById('impulse-score-num').textContent = score;
+
+  const level = IMPULSE_LEVELS.find(l => score <= l.max);
+  document.getElementById('impulse-score-label').textContent = complete ? level.label : `${answered}/8 answered — ${score} points so far`;
+  document.getElementById('impulse-score-desc').textContent = complete ? level.desc : 'Complete all 8 questions for your full result.';
+  resultEl.style.background = complete ? level.bg : '#f8fafc';
+  document.getElementById('impulse-score-label').style.color = complete ? level.color : 'var(--text-muted)';
+  document.getElementById('impulse-score-num').style.color = complete ? level.color : 'var(--primary)';
+
+  if (complete && score >= 9) {
+    const extra = document.createElement('div');
+    extra.className = 'alert alert-warn';
+    extra.style.marginTop = '12px';
+    extra.innerHTML = '<span class="alert-icon">⏱️</span><strong>Apply the 48-Hour Rule:</strong> Don\'t buy this now. Wait two full days. If the desire is still strong after 48 hours, check whether it fits within your 30% Lifestyle budget.';
+    // avoid duplicates
+    if (!resultEl.nextElementSibling || !resultEl.nextElementSibling.classList.contains('alert')) {
+      resultEl.insertAdjacentElement('afterend', extra);
+    }
+  }
+}
+
+/* ────────────────────────────────────────────────
+   INIT
+──────────────────────────────────────────────── */
+buildImpulseTest();
+calculateBudget();
+</script></body>
+</html>

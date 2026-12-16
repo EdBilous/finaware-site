@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!--fw:head-->
+<meta name="description" content="Learn seven asset classes with lessons and hands-on simulators.">
+<meta property="og:title" content="ETF Portfolio Simulator">
+<meta property="og:description" content="Learn seven asset classes with lessons and hands-on simulators.">
+<meta property="og:image" content="https://edbilous.github.io/finaware-site/assets/img/og-image.png">
+<meta property="og:type" content="website">
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<!--/fw:head--><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ETF Portfolio Simulator</title>
+<style>
+  :root{--accent:#4361a8;--accent-dark:#2f4680;--bg:#f4f6fb;--card:#fff;--ink:#16213e;
+    --muted:#5b6b8a;--line:#e1e6f0;--good:#1b998b;--warn:#e08a00;--bad:#d1495b;}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55}
+  .wrap{max-width:960px;margin:0 auto;padding:24px 16px 64px}
+  header h1{font-size:1.7rem;margin:0 0 4px}
+  header p{color:var(--muted);margin:0 0 18px}
+  .disclaimer{background:#fff8e6;border:1px solid #ffe2a8;color:#7a5b00;padding:10px 14px;border-radius:10px;font-size:.86rem;margin-bottom:22px}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+  @media(max-width:760px){.grid{grid-template-columns:1fr}}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;box-shadow:0 1px 3px rgba(22,33,62,.05)}
+  .card h2{font-size:1.05rem;margin:0 0 14px;color:var(--accent-dark)}
+  label{display:flex;align-items:center;gap:6px;font-size:.85rem;font-weight:600;margin:14px 0 5px}
+  label:first-of-type{margin-top:0}
+  .tip{display:inline-flex;align-items:center;justify-content:center;width:16px;height:16px;border-radius:50%;background:var(--accent);color:#fff;font-size:.66rem;cursor:help;font-weight:700}
+  input[type=number]{width:100%;padding:9px 11px;border:1px solid var(--line);border-radius:8px;font-size:1rem}
+  input[type=range]{width:100%;accent-color:var(--accent)}
+  .rangeRow{display:flex;align-items:center;gap:10px}
+  .rangeRow output{min-width:54px;text-align:right;font-weight:700;color:var(--accent-dark);font-variant-numeric:tabular-nums}
+  .allocTotal{margin-top:14px;font-weight:700;font-size:.92rem}
+  .allocTotal.ok{color:var(--good)} .allocTotal.bad{color:var(--bad)}
+  .btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+  button{cursor:pointer;border:none;border-radius:9px;padding:11px 16px;font-size:.92rem;font-weight:600}
+  .primary{background:var(--accent);color:#fff}.ghost{background:#eef1f8;color:var(--accent-dark)}
+  .resultGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+  @media(max-width:620px){.resultGrid{grid-template-columns:1fr 1fr}}
+  .stat{background:#f7f9fd;border:1px solid var(--line);border-radius:11px;padding:14px}
+  .stat .k{font-size:.75rem;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.03em}
+  .stat .v{font-size:1.28rem;font-weight:700;margin-top:4px;font-variant-numeric:tabular-nums}
+  .pos{color:var(--good)}.neg{color:var(--bad)}
+  .allocBar{display:flex;height:34px;border-radius:8px;overflow:hidden;margin-top:18px;border:1px solid var(--line)}
+  .allocBar div{display:flex;align-items:center;justify-content:center;color:#fff;font-size:.78rem;font-weight:700;transition:width .4s}
+  .seg-broad{background:#4361a8}.seg-sector{background:#e08a00}.seg-bond{background:#1b998b}
+  .legend{display:flex;gap:16px;flex-wrap:wrap;margin-top:10px;font-size:.8rem;color:var(--muted)}
+  .legend span{display:inline-flex;align-items:center;gap:6px}
+  .dot{width:11px;height:11px;border-radius:3px;display:inline-block}
+  .scorebox{margin-top:18px;padding:14px;border-radius:11px;border:1px solid var(--line);background:#f7f9fd}
+  .scorebox .num{font-size:1.6rem;font-weight:700}
+  .riskbox{margin-top:16px;padding:12px 14px;border-radius:10px;font-size:.88rem;display:none}
+  .riskbox.show{display:block}
+  .riskbox.hi{background:#fbeaed;border:1px solid #f3c6cf;color:#8c2230}
+  .riskbox.med{background:#fff8e6;border:1px solid #ffe2a8;color:#7a5b00}
+  details{margin-top:14px;border:1px solid var(--line);border-radius:10px;padding:0 14px;background:var(--card)}
+  details summary{cursor:pointer;font-weight:600;padding:13px 0;color:var(--accent-dark)}
+  details p{margin:0 0 13px;color:var(--muted);font-size:.92rem}
+  .examples{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+  .chip{background:#eef1f8;border:1px solid var(--line);border-radius:20px;padding:6px 13px;font-size:.82rem;cursor:pointer;color:var(--accent-dark);font-weight:600}
+  .chip:hover{background:var(--accent);color:#fff}
+  .foot{margin-top:30px;font-size:.8rem;color:var(--muted);text-align:center}
+  h2.section{font-size:1.15rem;margin:34px 0 8px}
+  .tools{display:flex;flex-direction:column;gap:18px;margin-top:14px}
+  .toolgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px 16px}
+  @media(max-width:620px){.toolgrid{grid-template-columns:1fr}}
+  .verdict{margin-top:14px;padding:12px 14px;border-radius:10px;font-size:.9rem;background:#f7f9fd;border:1px solid var(--line)}
+  .verdict.good{background:#e9f7f4;border-color:#bfe6df;color:#0f5c52}
+  .verdict.warn{background:#fff8e6;border-color:#ffe2a8;color:#7a5b00}
+  .verdict.bad{background:#fbeaed;border-color:#f3c6cf;color:#8c2230}
+</style>
+</head>
+<body>
+<!--fw:chrome--><script src="../../assets/js/chrome.js" data-root="../../" data-ctx="{&quot;section&quot;: &quot;learn&quot;, &quot;crumbs&quot;: [[&quot;Home&quot;, &quot;index.html&quot;], [&quot;Learning Hub&quot;, &quot;learn/index.html&quot;], [&quot;ETFs&quot;, &quot;learn/etfs/index.html&quot;], [&quot;Simulator&quot;, null]], &quot;top&quot;: [[&quot;Back to ETFs lessons&quot;, &quot;learn/etfs/index.html&quot;]], &quot;bottom&quot;: [[&quot;Next asset class: Options&quot;, &quot;learn/options/index.html&quot;]], &quot;subnav&quot;: [], &quot;rule&quot;: null}"></script><!--/fw:chrome--><div class="wrap">
+  <header>
+    <h1>🧺 ETF Portfolio Simulator</h1>
+    <p>See how contributions, fees, diversification, and long-term compounding shape an ETF portfolio.</p>
+  </header>
+  <div class="disclaimer">⚠️ This simulator is for education only. It is not financial advice and does not predict future returns.</div>
+
+  <p style="font-weight:600;margin:0 0 8px">Try an example:</p>
+  <div class="examples">
+    <span class="chip" onclick="loadExample('threefund')">Diversified 3-fund</span>
+    <span class="chip" onclick="loadExample('concentrated')">Concentrated tech tilt</span>
+    <span class="chip" onclick="loadExample('conservative')">Conservative</span>
+  </div>
+
+  <div class="grid">
+    <div class="card">
+      <h2>Your inputs</h2>
+      <label>Initial investment ($)<span class="tip" title="Lump sum you start with.">?</span></label>
+      <input type="number" id="initial" value="10000" min="0" step="500">
+      <label>Monthly contribution ($)<span class="tip" title="Amount added each month.">?</span></label>
+      <input type="number" id="monthly" value="400" min="0" step="50">
+      <label>Expected annual return (%)<span class="tip" title="Assumed yearly return before fees. Just an assumption.">?</span></label>
+      <div class="rangeRow"><input type="range" id="ret" min="0" max="15" value="7" step="0.5"><output id="retOut">7%</output></div>
+      <label>Expense ratio (%)<span class="tip" title="The yearly fee the ETFs charge. Lower is better.">?</span></label>
+      <div class="rangeRow"><input type="range" id="fee" min="0" max="1.5" value="0.1" step="0.01"><output id="feeOut">0.10%</output></div>
+      <label>Investment period (years)<span class="tip" title="How long you stay invested.">?</span></label>
+      <div class="rangeRow"><input type="range" id="years" min="1" max="40" value="25" step="1"><output id="yearsOut">25</output></div>
+
+      <h2 style="margin-top:22px">Allocation (must total 100%)</h2>
+      <label>Broad-market ETFs (%)<span class="tip" title="Wide, diversified funds — your core.">?</span></label>
+      <div class="rangeRow"><input type="range" id="broad" min="0" max="100" value="70" step="5"><output id="broadOut">70%</output></div>
+      <label>Sector / theme ETFs (%)<span class="tip" title="Concentrated single-industry funds — riskier.">?</span></label>
+      <div class="rangeRow"><input type="range" id="sector" min="0" max="100" value="10" step="5"><output id="sectorOut">10%</output></div>
+      <label>Bond ETFs (%)<span class="tip" title="Steadier income funds that cushion declines.">?</span></label>
+      <div class="rangeRow"><input type="range" id="bond" min="0" max="100" value="20" step="5"><output id="bondOut">20%</output></div>
+      <div class="allocTotal" id="allocTotal">Total: 100%</div>
+
+      <label style="margin-top:14px">Number of ETFs held<span class="tip" title="How many distinct ETFs are in the portfolio.">?</span></label>
+      <input type="number" id="numEtfs" value="3" min="1" max="50" step="1">
+
+      <div class="btns">
+        <button class="primary" onclick="run()">Calculate</button>
+        <button class="ghost" onclick="resetAll()">Reset</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Results</h2>
+      <div class="resultGrid">
+        <div class="stat"><div class="k">Net value (after fees)</div><div class="v" id="rNet">—</div></div>
+        <div class="stat"><div class="k">Total invested</div><div class="v" id="rInv">—</div></div>
+        <div class="stat"><div class="k">Net gain</div><div class="v" id="rGain">—</div></div>
+        <div class="stat"><div class="k">Gross (no fees)</div><div class="v" id="rGross">—</div></div>
+        <div class="stat"><div class="k">Fees paid</div><div class="v neg" id="rFees">—</div></div>
+        <div class="stat"><div class="k">Cost of fees</div><div class="v neg" id="rFeeDrag">—</div></div>
+      </div>
+
+      <div class="allocBar" id="allocBar"></div>
+      <div class="legend">
+        <span><span class="dot seg-broad"></span>Broad</span>
+        <span><span class="dot seg-sector"></span>Sector</span>
+        <span><span class="dot seg-bond"></span>Bonds</span>
+      </div>
+
+      <div class="scorebox">
+        <div style="font-size:.78rem;color:var(--muted);font-weight:600;text-transform:uppercase">Diversification score</div>
+        <div class="num" id="divScore">—</div>
+        <div id="divLabel" style="font-size:.9rem;color:var(--muted)"></div>
+      </div>
+      <div class="riskbox" id="riskbox"></div>
+    </div>
+  </div>
+
+  <h2 class="section">Portfolio Kitchen Tools</h2>
+  <p style="color:var(--muted);margin:0 0 14px;font-size:.92rem">Five more checkers from the curriculum — build out your own ETF Portfolio Kitchen.</p>
+
+  <div class="tools">
+
+    <div class="card">
+      <h2>1. Two-Fund Fee-Drag Calculator <span style="font-weight:400;color:var(--muted);font-size:.8rem">(Lesson 5)</span></h2>
+      <div class="toolgrid">
+        <div><label>Amount invested ($)</label><input type="number" id="fdAmount" value="10000" step="500"></div>
+        <div><label>Years</label><input type="number" id="fdYears" value="30" step="1" min="1"></div>
+        <div><label>Expected annual return before fees (%)</label><input type="number" id="fdReturn" value="7" step="0.5"></div>
+        <div></div>
+        <div><label>Fund A expense ratio (%)</label><input type="number" id="fdFeeA" value="0.05" step="0.01"></div>
+        <div><label>Fund B expense ratio (%)</label><input type="number" id="fdFeeB" value="0.80" step="0.01"></div>
+      </div>
+      <div class="btns"><button class="primary" onclick="calcFeeDrag()">Compare</button></div>
+      <div class="resultGrid" style="grid-template-columns:1fr 1fr;margin-top:14px">
+        <div class="stat"><div class="k">Fund A ending value</div><div class="v" id="fdA">—</div></div>
+        <div class="stat"><div class="k">Fund B ending value</div><div class="v" id="fdB">—</div></div>
+      </div>
+      <div id="fdVerdict" class="verdict">Enter numbers and click "Compare".</div>
+    </div>
+
+    <div class="card">
+      <h2>2. NAV vs. Market Price Demo <span style="font-weight:400;color:var(--muted);font-size:.8rem">(Lesson 2)</span></h2>
+      <div class="toolgrid">
+        <div><label>NAV — true value per share ($)</label><input type="number" id="navVal" value="100.00" step="0.01"></div>
+        <div><label>Market price ($)</label><input type="number" id="navMkt" value="100.15" step="0.01"></div>
+      </div>
+      <div class="btns"><button class="primary" onclick="calcNav()">Check the gap</button></div>
+      <div id="navVerdict" class="verdict">Enter numbers and click "Check the gap".</div>
+    </div>
+
+    <div class="card">
+      <h2>3. Overlap Detector <span style="font-weight:400;color:var(--muted);font-size:.8rem">(Lesson 8)</span></h2>
+      <div class="toolgrid">
+        <div><label>Your core ETF's weight in this portfolio (%)</label><input type="number" id="ovCore" value="70" step="5"></div>
+        <div><label>Candidate sector/theme ETF's weight (%)</label><input type="number" id="ovSector" value="15" step="5"></div>
+        <div><label>Estimated overlap with core holdings (%)</label><input type="number" id="ovOverlap" value="60" step="5"></div>
+      </div>
+      <div class="btns"><button class="primary" onclick="calcOverlap()">Test overlap</button></div>
+      <div id="ovVerdict" class="verdict">Enter numbers and click "Test overlap".</div>
+    </div>
+
+    <div class="card">
+      <h2>4. Home-Bias Test <span style="font-weight:400;color:var(--muted);font-size:.8rem">(Lesson 11)</span></h2>
+      <div class="toolgrid">
+        <div><label>Domestic stock ETF allocation (%)</label><input type="number" id="hbDomestic" value="100" step="5"></div>
+        <div><label>International stock ETF allocation (%)</label><input type="number" id="hbIntl" value="0" step="5"></div>
+      </div>
+      <div class="btns"><button class="primary" onclick="calcHomeBias()">Run the test</button></div>
+      <div id="hbVerdict" class="verdict">Enter numbers and click "Run the test".</div>
+    </div>
+
+    <div class="card">
+      <h2>5. Goal-Based ETF Selector <span style="font-weight:400;color:var(--muted);font-size:.8rem">(Lesson 13)</span></h2>
+      <div class="toolgrid">
+        <div>
+          <label>Your goal</label>
+          <select id="goalSelect">
+            <option value="retirement">Retirement (decades away)</option>
+            <option value="emergency">Emergency reserve (needed anytime)</option>
+            <option value="income">Income (needed now)</option>
+            <option value="growth">Long-term growth (10+ years, no set date)</option>
+            <option value="inflation">Inflation protection</option>
+          </select>
+        </div>
+      </div>
+      <div class="btns"><button class="primary" onclick="calcGoal()">Suggest a mix</button></div>
+      <div id="goalVerdict" class="verdict">Pick a goal and click "Suggest a mix".</div>
+    </div>
+
+  </div>
+
+  <h2 class="section">Learn the concepts</h2>
+  <details><summary>What is an ETF?</summary><p>An ETF is a single fund holding a basket of many investments — often hundreds of stocks or bonds — that trades like one stock. One share gives you instant diversification.</p></details>
+  <details><summary>What is an expense ratio?</summary><p>The yearly fee an ETF charges, as a percentage. 0.10% means $10 per year per $10,000. It looks tiny but compounds against you over decades, so lower is meaningfully better.</p></details>
+  <details><summary>What is diversification?</summary><p>Spreading money across many holdings so no single one can sink you. Broad-market and bond ETFs add diversification; concentrating in one sector reduces it.</p></details>
+  <details><summary>Why low costs matter</summary><p>Every dollar paid in fees is also a dollar that never compounds. Over 25–30 years, the gap between a 0.10% and a 1.0% fee can cost a large share of your gains.</p></details>
+  <details><summary>Common ETF mistakes</summary><p>Over-concentrating in trendy sectors, owning many overlapping funds, chasing last year's winner, ignoring fees, and never rebalancing.</p></details>
+
+  <div class="foot">Educational tool • No live data • No trading • This is educational content, not financial advice.</div>
+</div>
+
+<script>
+const $=id=>document.getElementById(id);
+const fmt=n=>n.toLocaleString('en-US',{style:'currency',currency:'USD',maximumFractionDigits:0});
+const sliders=[['ret','retOut','%'],['fee','feeOut','%'],['years','yearsOut',''],['broad','broadOut','%'],['sector','sectorOut','%'],['bond','bondOut','%']];
+sliders.forEach(([id,out,suf])=>$(id).addEventListener('input',()=>{$(out).textContent=(id==='fee'?(+$(id).value).toFixed(2):$(id).value)+suf;run();}));
+['initial','monthly','numEtfs'].forEach(id=>$(id).addEventListener('input',run));
+
+// compound monthly with contributions; returns final value at a given annual rate
+function grow(initial, monthly, annualPct, years){
+  const m=Math.pow(1+annualPct/100,1/12)-1;
+  let v=initial;
+  for(let i=0;i<years*12;i++){ v=v*(1+m)+monthly; }
+  return v;
+}
+
+function run(){
+  const initial=Math.max(0,+$('initial').value||0);
+  const monthly=Math.max(0,+$('monthly').value||0);
+  const ret=+$('ret').value, fee=+$('fee').value, years=+$('years').value;
+  const broad=+$('broad').value, sector=+$('sector').value, bond=+$('bond').value;
+  const numEtfs=Math.max(1,+$('numEtfs').value||1);
+  const total=broad+sector+bond;
+
+  const at=$('allocTotal');
+  at.textContent='Total: '+total+'%'+(total===100?' ✓':' — adjust to 100%');
+  at.className='allocTotal '+(total===100?'ok':'bad');
+
+  const invested=initial+monthly*12*years;
+  const gross=grow(initial,monthly,ret,years);
+  const net=grow(initial,monthly,ret-fee,years);
+  const fees=gross-net;
+
+  $('rNet').textContent=fmt(net);
+  $('rInv').textContent=fmt(invested);
+  const g=net-invested; const ge=$('rGain'); ge.textContent=(g>=0?'+':'')+fmt(g); ge.className='v '+(g>=0?'pos':'neg');
+  $('rGross').textContent=fmt(gross);
+  $('rFees').textContent=fmt(fees);
+  $('rFeeDrag').textContent='-'+fmt(fees);
+
+  // allocation bar
+  const bar=$('allocBar');
+  const denom=total||1;
+  bar.innerHTML=
+    `<div class="seg-broad" style="width:${broad/denom*100}%">${broad>=8?broad+'%':''}</div>`+
+    `<div class="seg-sector" style="width:${sector/denom*100}%">${sector>=8?sector+'%':''}</div>`+
+    `<div class="seg-bond" style="width:${bond/denom*100}%">${bond>=8?bond+'%':''}</div>`;
+
+  // diversification score (0-100): rewards broad+bond, penalizes sector concentration & few funds
+  let score=0;
+  score+=Math.min(broad,70)*0.7;        // up to 49 from broad core
+  score+=Math.min(bond,30)*0.6;         // up to 18 from bonds
+  score+=Math.min(numEtfs,5)*4;         // up to 20 for holding several funds
+  score-=Math.max(0,sector-15)*1.2;     // penalty for heavy sector tilt
+  score=Math.max(0,Math.min(100,Math.round(score+13)));
+  $('divScore').textContent=score+' / 100';
+  let label,riskClass='',riskMsg='';
+  if(score>=75){label='Well diversified — a broad, balanced base.';}
+  else if(score>=50){label='Moderately diversified.';}
+  else {label='Concentrated — vulnerable to one area.';}
+  $('divLabel').textContent=label;
+
+  const rb=$('riskbox');
+  if(sector>=40){riskClass='hi';riskMsg='<strong>Heavy concentration.</strong> '+sector+'% in sector/theme ETFs means a single industry drives much of your outcome. If that sector falls, there is little to cushion it. Consider shifting toward broad-market funds.';}
+  else if(sector>=25||numEtfs<2){riskClass='med';riskMsg='<strong>Watch concentration.</strong> A large sector tilt or holding very few funds reduces diversification. Broad-market and bond ETFs spread the risk.';}
+  rb.className='riskbox'+(riskClass?(' show '+riskClass):''); rb.innerHTML=riskMsg;
+}
+
+const examples={
+  threefund:{initial:10000,monthly:400,ret:7,fee:0.1,years:25,broad:70,sector:10,bond:20,numEtfs:3},
+  concentrated:{initial:8000,monthly:300,ret:9,fee:0.55,years:20,broad:40,sector:55,bond:5,numEtfs:2},
+  conservative:{initial:15000,monthly:500,ret:5,fee:0.08,years:15,broad:45,sector:5,bond:50,numEtfs:3}
+};
+function loadExample(k){const e=examples[k];for(const id in e)$(id).value=e[id];
+  sliders.forEach(([id,out,suf])=>$(out).textContent=(id==='fee'?(+$(id).value).toFixed(2):$(id).value)+suf);run();}
+function resetAll(){loadExample('threefund');}
+sliders.forEach(([id,out,suf])=>$(out).textContent=(id==='fee'?(+$(id).value).toFixed(2):$(id).value)+suf);
+run();
+
+// --- Tool 1: Two-Fund Fee-Drag Calculator ---
+function growSimple(amount,annualPct,years){return amount*Math.pow(1+annualPct/100,years);}
+function calcFeeDrag(){
+  const amount=+$('fdAmount').value||0, years=+$('fdYears').value||0, ret=+$('fdReturn').value||0;
+  const feeA=+$('fdFeeA').value||0, feeB=+$('fdFeeB').value||0;
+  const endA=growSimple(amount,ret-feeA,years);
+  const endB=growSimple(amount,ret-feeB,years);
+  $('fdA').textContent=fmt(endA);
+  $('fdB').textContent=fmt(endB);
+  const gap=endA-endB;
+  const vb=$('fdVerdict');
+  vb.className='verdict '+(Math.abs(gap)>amount*0.05?'warn':'good');
+  vb.innerHTML='<strong>Fee gap over '+years+' years: '+fmt(Math.abs(gap))+'</strong><br>The fund charging '+feeA+'% ends with '+(gap>=0?'more':'less')+' than the fund charging '+feeB+'% — the same starting amount and the same market return, with only the fee different.';
+}
+
+// --- Tool 2: NAV vs Market Price Demo ---
+function calcNav(){
+  const nav=+$('navVal').value||0, mkt=+$('navMkt').value||0;
+  const gap=mkt-nav;
+  const pct=nav>0?(gap/nav*100):0;
+  const vb=$('navVerdict');
+  const label=gap>=0?'premium':'discount';
+  let cls='verdict '+(Math.abs(pct)>=1?'warn':'good');
+  vb.className=cls;
+  vb.innerHTML='<strong>'+(gap>=0?'+':'')+fmt2(gap)+' ('+pct.toFixed(2)+'%) '+label+'</strong><br>'+(Math.abs(pct)>=1?'A gap this size, if it persists, is worth investigating — check the ETF\'s liquidity and trading volume.':'A small, normal gap like this is typically closed quickly by professional trading and is nothing to worry about.');
+}
+function fmt2(n){return n.toLocaleString('en-US',{style:'currency',currency:'USD',maximumFractionDigits:2});}
+
+// --- Tool 3: Overlap Detector ---
+function calcOverlap(){
+  const core=+$('ovCore').value||0, sector=+$('ovSector').value||0, overlap=+$('ovOverlap').value||0;
+  const effectiveNewExposure=sector*(1-overlap/100);
+  const vb=$('ovVerdict');
+  let cls='verdict ',msg;
+  if(overlap>=50){
+    cls+='bad';
+    msg='<strong>High overlap — mostly concentration, not diversification.</strong> About '+overlap+'% of this sector ETF\'s holdings already sit inside your core. Only roughly '+effectiveNewExposure.toFixed(1)+' percentage points of your portfolio is genuinely new exposure; the rest is doubling down on companies you already own.';
+  } else if(overlap>=25){
+    cls+='warn';
+    msg='<strong>Moderate overlap.</strong> About '+effectiveNewExposure.toFixed(1)+' percentage points of real new exposure out of the '+sector+'% allocated. Worth a conscious decision, not an assumption.';
+  } else {
+    cls+='good';
+    msg='<strong>Low overlap — mostly genuine diversification.</strong> Roughly '+effectiveNewExposure.toFixed(1)+' percentage points of real new exposure out of the '+sector+'% allocated.';
+  }
+  vb.className=cls; vb.innerHTML=msg;
+}
+
+// --- Tool 4: Home-Bias Test ---
+function calcHomeBias(){
+  const dom=+$('hbDomestic').value||0, intl=+$('hbIntl').value||0;
+  const vb=$('hbVerdict');
+  let cls='verdict ',msg;
+  if(intl<=5){
+    cls+='bad';
+    msg='<strong>Strong home bias.</strong> Only '+intl+'% international vs. '+dom+'% domestic. Your home country is very unlikely to represent the whole world\'s stock market — consider whether this concentration is a deliberate choice or just a default.';
+  } else if(intl<20){
+    cls+='warn';
+    msg='<strong>Some home bias.</strong> '+intl+'% international is on the lower side. Many educational "total world" allocations run higher — worth a conscious look.';
+  } else {
+    cls+='good';
+    msg='<strong>Reasonably global.</strong> '+intl+'% international alongside '+dom+'% domestic reflects meaningful global diversification.';
+  }
+  vb.className=cls; vb.innerHTML=msg;
+}
+
+// --- Tool 5: Goal-Based ETF Selector ---
+const goalMixes={
+  retirement:{mix:'~85–90% broad-market + international stock ETFs, 10–15% bond ETF',taste:'growth-oriented'},
+  emergency:{mix:'Mostly cash or very short-term bond ETFs — stability is the entire point',taste:'capital preservation'},
+  income:{mix:'Dividend ETFs + bond ETFs, lighter on pure growth stock ETFs',taste:'income-focused'},
+  growth:{mix:'~90%+ broad-market + international stock ETFs, minimal bonds',taste:'growth-oriented, higher volatility tolerated'},
+  inflation:{mix:'Broad-market stock ETFs plus, for some investors, inflation-linked bond ETFs — avoid a pure cash pile',taste:'inflation-aware'}
+};
+function calcGoal(){
+  const g=goalMixes[$('goalSelect').value];
+  const vb=$('goalVerdict');
+  vb.className='verdict good';
+  vb.innerHTML='<strong>Suggested educational mix ('+g.taste+'):</strong><br>'+g.mix;
+}
+
+calcFeeDrag(); calcNav(); calcOverlap(); calcHomeBias(); calcGoal();
+</script></body>
+</html>

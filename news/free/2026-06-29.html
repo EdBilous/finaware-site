@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Daily brief, 29 June 2026 | Finaware</title>
+<meta charset="utf-8">
+<!--fw:head-->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Dow tops 52,000 as tech rallies and Alphabet joins. The Dow topped 52,000 for the first time as tech rebounded. Alphabet joined the Dow, tilting it…">
+<meta property="og:title" content="Daily brief, 29 June 2026 | Finaware">
+<meta property="og:description" content="Dow tops 52,000 as tech rallies and Alphabet joins. The Dow topped 52,000 for the first time as tech rebounded. Alphabet joined the Dow, tilting it…">
+<meta property="og:image" content="https://edbilous.github.io/finaware-site/assets/img/og-image.png">
+<meta property="og:type" content="website">
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<!--/fw:head--><style>
+@page { size: 1280px 720px; margin: 0; }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: "DejaVu Sans", sans-serif; color: #FFFFFF; }
+.slide {
+  width: 1280px; height: 720px;
+  background: #0E1A2B;
+  page-break-after: always;
+  position: relative;
+  padding: 60px 80px;
+  overflow: hidden;
+}
+.slide:last-child { page-break-after: avoid; }
+.footer-l { position: absolute; bottom: 28px; left: 80px; font-size: 14px; color: #5A6B7E; }
+.footer-r { position: absolute; bottom: 28px; right: 80px; font-size: 14px; color: #5A6B7E; }
+.kicker { font-size: 16px; letter-spacing: 4px; color: #F5A623; font-weight: bold; margin-bottom: 16px; }
+.headline { font-size: 40px; font-weight: bold; line-height: 1.15; margin-bottom: 14px; }
+.rule { width: 90px; height: 4px; background: #F5A623; margin-bottom: 26px; }
+.body { font-size: 22px; line-height: 1.55; color: #D7DEE6; max-width: 1040px; }
+.why { margin-top: 30px; border-left: 5px solid #F5A623; background: rgba(245,166,35,0.08); padding: 18px 26px; max-width: 1040px; }
+.why .wlabel { font-size: 14px; letter-spacing: 3px; color: #F5A623; font-weight: bold; margin-bottom: 7px; }
+.why .wtext { font-size: 21px; line-height: 1.4; color: #FFFFFF; }
+.pos { color: #2ECC71; } .neg { color: #E74C3C; }
+.gray { color: #9AA8B8; }
+
+/* Cover */
+.cover { padding-top: 150px; }
+.cover .brand { font-size: 20px; letter-spacing: 6px; color: #F5A623; font-weight: bold; margin-bottom: 26px; }
+.cover h1 { font-size: 78px; font-weight: bold; line-height: 1.05; margin-bottom: 24px; }
+.cover .date { font-size: 26px; color: #9AA8B8; margin-bottom: 44px; }
+.cover .mood { font-size: 30px; color: #FFFFFF; border-left: 6px solid #F5A623; padding-left: 22px; line-height: 1.3; }
+
+/* Dashboard */
+.grid { display: flex; flex-wrap: wrap; gap: 18px; margin-top: 8px; }
+.card { width: 258px; background: #16273C; border-radius: 12px; padding: 20px 22px; }
+.card .aname { font-size: 16px; color: #9AA8B8; margin-bottom: 10px; }
+.card .aval { font-size: 27px; font-weight: bold; margin-bottom: 8px; }
+.card .achg { font-size: 19px; font-weight: bold; }
+.dash-summary { margin-top: 28px; font-size: 23px; color: #FFFFFF; }
+.dash-note { margin-top: 10px; font-size: 15px; color: #5A6B7E; max-width: 1080px; }
+
+/* Number of the day */
+.num-wrap { display: flex; flex-direction: column; align-items: center; justify-content: center; height: 540px; text-align: center; }
+.num-wrap .bignum { font-size: 180px; font-weight: bold; color: #2ECC71; line-height: 1; }
+.num-wrap .numctx { font-size: 28px; color: #D7DEE6; margin-top: 30px; max-width: 900px; line-height: 1.4; }
+
+/* Spotlight */
+.spot-wrap { display: flex; margin-top: 26px; }
+.spot-left { width: 440px; padding-top: 16px; }
+.spot-left .ticker { font-size: 84px; font-weight: bold; line-height: 1; }
+.spot-left .move { font-size: 56px; font-weight: bold; margin-top: 14px; }
+.spot-left .price { font-size: 22px; color: #9AA8B8; margin-top: 12px; }
+.spot-right { flex: 1; padding-left: 50px; padding-top: 10px; }
+
+/* Winners & Losers */
+.wl-wrap { display: flex; gap: 40px; margin-top: 14px; }
+.wl-col { flex: 1; }
+.wl-head { font-size: 18px; letter-spacing: 3px; font-weight: bold; margin-bottom: 16px; }
+.wl-item { background: #16273C; border-radius: 10px; padding: 16px 20px; margin-bottom: 14px; }
+.wl-row { display: flex; justify-content: space-between; align-items: baseline; }
+.wl-tkr { font-size: 24px; font-weight: bold; }
+.wl-pct { font-size: 21px; font-weight: bold; }
+.wl-rsn { font-size: 17px; color: #9AA8B8; margin-top: 5px; }
+
+/* Macro inset */
+.inset { margin-top: 28px; background: #16273C; border-radius: 12px; padding: 22px 28px; max-width: 1040px; }
+.inset .ilabel { font-size: 14px; letter-spacing: 3px; color: #F5A623; font-weight: bold; margin-bottom: 8px; }
+.inset .itext { font-size: 21px; line-height: 1.5; color: #D7DEE6; }
+.macro-callout { margin-top: 24px; font-size: 30px; font-weight: bold; color: #F5A623; }
+
+/* Sector bars */
+.sec-wrap { margin-top: 10px; }
+.sec-take { margin-top: 26px; font-size: 22px; color: #FFFFFF; }
+.sec-note { margin-top: 8px; font-size: 14px; color: #5A6B7E; }
+
+/* Watch list */
+.watch-row { display: flex; align-items: center; margin-top: 22px; }
+.chip { width: 150px; text-align: center; background: rgba(245,166,35,0.15); color: #F5A623; font-weight: bold; font-size: 16px; border-radius: 20px; padding: 9px 0; margin-right: 30px; }
+.watch-text { font-size: 23px; color: #FFFFFF; }
+
+/* Takeaways */
+.take { display: flex; margin-top: 30px; align-items: flex-start; }
+.tnum { font-size: 44px; font-weight: bold; color: #F5A623; width: 80px; }
+.ttext { font-size: 25px; line-height: 1.4; padding-top: 8px; max-width: 950px; }
+.disclaimer { position: absolute; bottom: 62px; left: 80px; font-size: 16px; color: #5A6B7E; }
+</style>
+</head>
+<body>
+<!--fw:chrome--><script src="../../assets/js/chrome.js" data-root="../../" data-ctx="{&quot;section&quot;: &quot;news&quot;, &quot;crumbs&quot;: [[&quot;Home&quot;, &quot;index.html&quot;], [&quot;Financial News&quot;, &quot;news/index.html&quot;], [&quot;Free briefs&quot;, &quot;news/index.html#free&quot;], [&quot;29 June 2026&quot;, null]], &quot;top&quot;: [], &quot;bottom&quot;: [[&quot;Newer&quot;, &quot;news/free/2026-06-30.html&quot;], [&quot;Older&quot;, &quot;news/free/2026-06-28.html&quot;]], &quot;subnav&quot;: [], &quot;rule&quot;: null}"></script><!--/fw:chrome-->
+<!-- SLIDE 1: COVER -->
+<div class="slide cover">
+  <div class="brand">OPTIVUS · DAILY</div>
+  <h1>Daily Market Brief</h1>
+  <div class="date">Monday, June 29, 2026</div>
+  <div class="mood">Dow tops 52,000 as tech<br>rallies and Alphabet joins.</div>
+  <div class="footer-l">Daily Market Brief · June 29, 2026</div>
+  <div class="footer-r">1/15</div>
+</div>
+
+<!-- SLIDE 2: DASHBOARD -->
+<div class="slide">
+  <div class="kicker">MARKET DASHBOARD</div>
+  <div class="headline">The day in numbers</div>
+  <div class="rule"></div>
+  <div class="grid">
+    <div class="card"><div class="aname">Dow Jones</div><div class="aval">52,182.74</div><div class="achg pos">▲ +0.59% · record</div></div>
+    <div class="card"><div class="aname">S&amp;P 500</div><div class="aval">7,440.43</div><div class="achg pos">▲ +1.18%</div></div>
+    <div class="card"><div class="aname">Nasdaq</div><div class="aval">25,820.14</div><div class="achg pos">▲ +2.07%</div></div>
+    <div class="card"><div class="aname">WTI oil</div><div class="aval">~$69</div><div class="achg gray">≈ near lows</div></div>
+    <div class="card"><div class="aname">Gold</div><div class="aval">~$3,990</div><div class="achg gray">≈ below $4,000</div></div>
+    <div class="card"><div class="aname">Bitcoin</div><div class="aval">$59,860</div><div class="achg neg">▼ below $60k</div></div>
+    <div class="card"><div class="aname">10Y Treasury yield</div><div class="aval">~4.5%</div><div class="achg gray">≈ steady</div></div>
+  </div>
+  <div class="dash-summary">Tech roared back to end the quarter, lifting the Dow to a record.</div>
+  <div class="dash-note">Last trading day of Q2. Oil, gold and the 10Y are carried from late last week and approximate.</div>
+  <div class="footer-l">Daily Market Brief · June 29, 2026</div>
+  <div class="footer-r">2/15</div>
+</div>
+
+<!-- SLIDE 3: STORY OF THE DAY -->
+<div class="slide">
+  <div class="kicker">STORY OF THE DAY</div>
+  <div class="headline">A record close to end the quarter</div>
+  <div class="rule"></div>
+  <div class="body">Wall Street ended the quarter with a bang. Tech and chip stocks rebounded from Friday's AI-cost jitters, sending the Nasdaq up 2.1% and the S&amp;P 500 up 1.2%. The Dow rose too, closing above 52,000 for the very first time. After two turbulent weeks of war headlines, a hawkish Fed and chip whiplash, the market found its footing as the second quarter wrapped up.</div>
+  <div class="why"><div class="wlabel">WHY IT MATTERS</div><div class="wtext">New highs show resilience — but remember, single days don't make a trend.</div></div>
+  <div class="footer-l">Daily Market Brief · June 29, 2026</div>
+  <div class="footer-r">3/15</div>
+</div>
+
+<!-- SLIDE 4: NUMBER OF THE DAY -->
+<div class="slide">
+  <div class="kicker">NUMBER OF THE DAY</div>
+  <div class="num-wrap">
+    <div class="bignum">52,000</div>
+    <div class="numctx">The Dow closed above this level for the first time ever (52,182.74), capped by Alphabet's debut in the index and a tech-led rally.</div>
+  </div>
+  <div class="footer-l">Daily Market Brief · June 29, 2026</div>
+  <div class="footer-r">4/15</div>
+</div>
+
+<!-- SLIDE 5: STORY 2 -->
+<div class="slide">
+  <div class="kicker">STORY #2</div>
+  <div class="headline">Google's parent joins the Dow</div>
+  <div class="rule"></div>
+  <div class="body">Alphabet, the company behind Google, was added to the Dow Jones Industrial Average — the elite 30-stock index — replacing Verizon. Its shares rose about 4% on the first day as a member. Because the Dow weights stocks by price, Alphabet's high share price hands it roughly seven times the sway Verizon had, tilting this 130-year-old index further toward AI and cloud computing.</div>
+  <div class="why"><div class="wlabel">WHY IT MATTERS</div><div class="wtext">The Dow now reflects the AI era — and so will the funds that track it.</div></div>
+  <div class="footer-l">Daily Market Brief · June 29, 2026</div>
+  <div class="footer-r">5/15</div>
+</div>
+
+<!-- SLIDE 6: STORY 3 -->
+<div class="slide">
+  <div class="kicker">STORY #3</div>
+  <div class="headline">A win for Fed independence</div>
+  <div class="rule"></div>
+  <div class="body">The Supreme Court ruled that Federal Reserve Governor Lisa Cook can keep her job for now, rejecting an attempt by the Trump administration to remove her. Investors cheered. A central bank that sets interest rates based on the economy — not political pressure — is one investors trust more. The ruling removed a cloud of uncertainty that had been hanging over markets.</div>
+  <div class="why"><div class="wlabel">WHY IT MATTERS</div><div class="wtext">An independent Fed is better trusted to tame inflation — and that steadies markets.</div></div>
+  <div class="footer-l">Daily Market Brief · June 29, 2026</div>
+  <div class="footer-r">6/15</div>
+</div>
+
+<!-- SLIDE 7: SPOTLIGHT -->
+<div class="slide">
+  <div class="kicker">STOCK SPOTLIGHT</div>
+  <div class="headline">Alphabet</div>
+  <div class="rule"></div>
+  <div class="spot-wrap">
+    <div class="spot-left">
+      <div class="ticker">GOOGL</div>
+      <div class="move pos">+3.7%</div>
+      <div class="price">$350.24 · Dow debut</div>
+    </div>
+    <div class="spot-right">
+      <div class="body">Alphabet stole the spotlight on its first day in the Dow, climbing about 4% to $350.24. Replacing Verizon, it instantly became one of the index's most influential members thanks to its high share price. The move caps a remarkable rise for Google's parent and signals how thoroughly AI and cloud computing now dominate the market's most famous benchmark.</div>
+    </div>
+  </div>
+  <div class="footer-l">Daily Market Brief · June 29, 2026</div>
+  <div class="footer-r">7/15</div>
+</div>
+
+<!-- SLIDE 8: WINNERS & LOSERS -->
+<div class="slide">
+  <div class="kicker">WINNERS &amp; LOSERS</div>
+  <div class="headline">Who moved today</div>
+  <div class="rule"></div>
+  <div class="wl-wrap">
+    <div class="wl-col">
+      <div class="wl-head pos">▲ GAINERS</div>
+      <div class="wl-item"><div class="wl-row"><div class="wl-tkr">GOOGL</div><div class="wl-pct pos">+3.7%</div></div><div class="wl-rsn">Joins the Dow</div></div>
+      <div class="wl-item"><div class="wl-row"><div class="wl-tkr">Chips / AI</div><div class="wl-pct pos">Higher</div></div><div class="wl-rsn">Tech rebounds</div></div>
+      <div class="wl-item"><div class="wl-row"><div class="wl-tkr">Nasdaq names</div><div class="wl-pct pos">Higher</div></div><div class="wl-rsn">Broad tech rally</div></div>
+    </div>
+    <div class="wl-col">
+      <div class="wl-head neg">▼ LOSERS</div>
+      <div class="wl-item"><div class="wl-row"><div class="wl-tkr">VZ</div><div class="wl-pct neg">Out</div></div><div class="wl-rsn">Dropped from the Dow</div></div>
+      <div class="wl-item"><div class="wl-row"><div class="wl-tkr">Utilities</div><div class="wl-pct neg">Lower</div></div><div class="wl-rsn">Defensives lag</div></div>
+      <div class="wl-item"><div class="wl-row"><div class="wl-tkr">Gold</div><div class="wl-pct neg">▼</div></div><div class="wl-rsn">Below $4,000</div></div>
+    </div>
+  </div>
+  <div class="sec-note" style="margin-top:18px;">GOOGL and index closes sourced; other moves are directional, not confirmed closes.</div>
+  <div class="footer-l">Daily Market Brief · June 29, 2026</div>
+  <div class="footer-r">8/15</div>
+</div>
+
+<!-- SLIDE 9: MACRO CORNER -->
+<div class="slide">
+  <div class="kicker">MACRO CORNER</div>
+  <div class="headline">Why Fed independence matters</div>
+  <div class="rule"></div>
+  <div class="body">The Federal Reserve sets interest rates that ripple through your mortgage, savings and job market. For that to work, markets must trust the Fed decides based on the economy, not politics.</div>
+  <div class="inset"><div class="ilabel">THINK OF IT THIS WAY</div><div class="itext">Think of the Fed like a referee — the game only feels fair if the ref can't be fired for a call one team dislikes. Today's court ruling kept the referee in place.</div></div>
+  <div class="macro-callout">Supreme Court lets Governor Cook stay</div>
+  <div class="footer-l">Daily Market Brief · June 29, 2026</div>
+  <div class="footer-r">9/15</div>
+</div>
+
+<!-- SLIDE 10: CHART OF THE DAY -->
+<div class="slide">
+  <div class="kicker">CHART OF THE DAY</div>
+  <div class="headline">Tech leads, Alphabet debuts</div>
+  <div class="rule"></div>
+  <svg width="1060" height="400" viewBox="0 0 1060 400">
+    <!-- baseline 0% at y=350; scale 55px per 1% -->
+    <line x1="80" y1="350" x2="1000" y2="350" stroke="#3D5A80" stroke-width="2"/>
+    <text x="68" y="356" fill="#9AA8B8" font-size="15" text-anchor="end">0%</text>
+    <line x1="80" y1="295" x2="1000" y2="295" stroke="#1E2F45" stroke-width="1"/>
+    <text x="68" y="301" fill="#5A6B7E" font-size="13" text-anchor="end">+1%</text>
+    <line x1="80" y1="240" x2="1000" y2="240" stroke="#1E2F45" stroke-width="1"/>
+    <text x="68" y="246" fill="#5A6B7E" font-size="13" text-anchor="end">+2%</text>
+    <line x1="80" y1="185" x2="1000" y2="185" stroke="#1E2F45" stroke-width="1"/>
+    <text x="68" y="191" fill="#5A6B7E" font-size="13" text-anchor="end">+3%</text>
+
+    <!-- GOOGL +3.7 -> h204, top y=146 (amber hero) -->
+    <rect x="150" y="146" width="140" height="204" rx="5" fill="#F5A623"/>
+    <text x="220" y="132" fill="#F5A623" font-size="22" font-weight="bold" text-anchor="middle">+3.7%</text>
+    <text x="220" y="378" fill="#F5A623" font-size="19" font-weight="bold" text-anchor="middle">GOOGL</text>
+    <!-- Nasdaq +2.07 -> h114, top y=236 -->
+    <rect x="360" y="236" width="140" height="114" rx="5" fill="#2ECC71"/>
+    <text x="430" y="222" fill="#2ECC71" font-size="22" font-weight="bold" text-anchor="middle">+2.07%</text>
+    <text x="430" y="378" fill="#D7DEE6" font-size="19" font-weight="bold" text-anchor="middle">Nasdaq</text>
+    <!-- S&P +1.18 -> h65, top y=285 -->
+    <rect x="570" y="285" width="140" height="65" rx="5" fill="#2ECC71"/>
+    <text x="640" y="271" fill="#2ECC71" font-size="22" font-weight="bold" text-anchor="middle">+1.18%</text>
+    <text x="640" y="378" fill="#D7DEE6" font-size="19" font-weight="bold" text-anchor="middle">S&amp;P 500</text>
+    <!-- Dow +0.59 -> h32, top y=318 -->
+    <rect x="780" y="318" width="140" height="32" rx="5" fill="#2ECC71"/>
+    <text x="850" y="304" fill="#2ECC71" font-size="22" font-weight="bold" text-anchor="middle">+0.59%</text>
+    <text x="850" y="378" fill="#D7DEE6" font-size="19" font-weight="bold" text-anchor="middle">Dow</text>
+  </svg>
+  <div class="body" style="margin-top:4px; font-size:21px;">Chips and Alphabet powered a broad rally to close the quarter. <span class="gray">(single-session % move)</span></div>
+  <div class="footer-l">Daily Market Brief · June 29, 2026</div>
+  <div class="footer-r">10/15</div>
+</div>
+
+<!-- SLIDE 11: SECTOR PULSE -->
+<div class="slide">
+  <div class="kicker">SECTOR PULSE</div>
+  <div class="headline">Best and worst sectors</div>
+  <div class="rule"></div>
+  <div class="sec-wrap">
+    <svg width="1060" height="330" viewBox="0 0 1060 330">
+      <line x1="530" y1="14" x2="530" y2="316" stroke="#3D5A80" stroke-width="2"/>
+      <!-- Best (right, green) -->
+      <text x="512" y="44" fill="#D7DEE6" font-size="20" text-anchor="end">Info Technology</text>
+      <rect x="530" y="22" width="160" height="34" rx="6" fill="#2ECC71"/>
+      <text x="702" y="44" fill="#2ECC71" font-size="19" font-weight="bold">Chips up</text>
+      <text x="512" y="94" fill="#D7DEE6" font-size="20" text-anchor="end">Comm. Services</text>
+      <rect x="530" y="72" width="135" height="34" rx="6" fill="#2ECC71"/>
+      <text x="677" y="94" fill="#2ECC71" font-size="19" font-weight="bold">Alphabet</text>
+      <text x="512" y="144" fill="#D7DEE6" font-size="20" text-anchor="end">Consumer Disc.</text>
+      <rect x="530" y="122" width="95" height="34" rx="6" fill="#2ECC71"/>
+      <text x="637" y="144" fill="#2ECC71" font-size="19" font-weight="bold">Higher</text>
+      <!-- Worst (left, red) -->
+      <text x="548" y="194" fill="#D7DEE6" font-size="20">Utilities</text>
+      <rect x="400" y="172" width="130" height="34" rx="6" fill="#E74C3C"/>
+      <text x="388" y="194" fill="#E74C3C" font-size="19" font-weight="bold" text-anchor="end">Lag</text>
+      <text x="548" y="244" fill="#D7DEE6" font-size="20">Consumer Staples</text>
+      <rect x="430" y="222" width="100" height="34" rx="6" fill="#E74C3C"/>
+      <text x="418" y="244" fill="#E74C3C" font-size="19" font-weight="bold" text-anchor="end">Lower</text>
+      <text x="548" y="294" fill="#D7DEE6" font-size="20">Energy</text>
+      <rect x="450" y="272" width="80" height="34" rx="6" fill="#E74C3C"/>
+      <text x="438" y="294" fill="#E74C3C" font-size="19" font-weight="bold" text-anchor="end">Oil low</text>
+    </svg>
+  </div>
+  <div class="sec-take">Money flowed back into growth and tech as nerves settled.</div>
+  <div class="sec-note">Directional estimates, not confirmed closing figures.</div>
+  <div class="footer-l">Daily Market Brief · June 29, 2026</div>
+  <div class="footer-r">11/15</div>
+</div>
+
+<!-- SLIDE 12: GLOBAL SNAPSHOT -->
+<div class="slide">
+  <div class="kicker">GLOBAL SNAPSHOT</div>
+  <div class="headline">A turbulent quarter ends steadier</div>
+  <div class="rule"></div>
+  <div class="body">Step back, and the second quarter was defined by one story: the US–Iran war and its resolution. Oil spiked, then collapsed; inflation jumped, then began to cool. As the quarter closes, oil sits far below its wartime peak near $69 a barrel, and global stocks are steadier than when the conflict began. A dramatic three months ends on calmer ground.</div>
+  <div class="why"><div class="wlabel">WHY IT MATTERS</div><div class="wtext">The war premium that rattled markets worldwide has now largely unwound.</div></div>
+  <div class="footer-l">Daily Market Brief · June 29, 2026</div>
+  <div class="footer-r">12/15</div>
+</div>
+
+<!-- SLIDE 13: CRYPTO & COMMODITIES -->
+<div class="slide">
+  <div class="kicker">CRYPTO &amp; COMMODITIES</div>
+  <div class="headline">Bitcoin slips under $60K</div>
+  <div class="rule"></div>
+  <div class="grid">
+    <div class="card"><div class="aname">Bitcoin</div><div class="aval">$59,860</div><div class="achg neg">▼ below $60k</div></div>
+    <div class="card"><div class="aname">Ethereum</div><div class="aval">~$1,700</div><div class="achg gray">≈ steady</div></div>
+    <div class="card"><div class="aname">WTI oil</div><div class="aval">~$69</div><div class="achg gray">≈ near lows</div></div>
+    <div class="card"><div class="aname">Gold</div><div class="aval">~$3,990</div><div class="achg gray">≈ below $4,000</div></div>
+  </div>
+  <div class="dash-summary">Bitcoin slipped under $60,000 even as stocks rallied, weighed by weeks of fund outflows.</div>
+  <div class="dash-note">Bitcoin sourced today; Ethereum, oil and gold approximate and carried from late last week.</div>
+  <div class="footer-l">Daily Market Brief · June 29, 2026</div>
+  <div class="footer-r">13/15</div>
+</div>
+
+<!-- SLIDE 14: WHAT TO WATCH THIS WEEK -->
+<div class="slide">
+  <div class="kicker">WHAT TO WATCH THIS WEEK</div>
+  <div class="headline">The week ahead</div>
+  <div class="rule"></div>
+  <div class="watch-row"><div class="chip">Tue</div><div class="watch-text">Factory activity and job openings</div></div>
+  <div class="watch-row"><div class="chip">Wed</div><div class="watch-text">Private payrolls (ADP)</div></div>
+  <div class="watch-row"><div class="chip">Thu Jul 2</div><div class="watch-text">June jobs report (forecast ~110K)</div></div>
+  <div class="watch-row"><div class="chip">Fri Jul 3</div><div class="watch-text">US markets CLOSED for July 4th</div></div>
+  <div class="footer-l">Daily Market Brief · June 29, 2026</div>
+  <div class="footer-r">14/15</div>
+</div>
+
+<!-- SLIDE 15: TAKEAWAYS -->
+<div class="slide" style="page-break-after: auto;">
+  <div class="kicker">KEY TAKEAWAYS</div>
+  <div class="headline">Three things to remember</div>
+  <div class="rule"></div>
+  <div class="take"><div class="tnum">01</div><div class="ttext">The Dow topped 52,000 for the first time as tech rebounded.</div></div>
+  <div class="take"><div class="tnum">02</div><div class="ttext">Alphabet joined the Dow, tilting it toward AI and cloud.</div></div>
+  <div class="take"><div class="tnum">03</div><div class="ttext">A court ruling protected Fed independence, calming markets.</div></div>
+  <div class="disclaimer">Not financial advice. For information only.</div>
+  <div class="footer-l">Daily Market Brief · June 29, 2026</div>
+  <div class="footer-r">15/15</div>
+</div></body>
+</html>

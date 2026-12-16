@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Daily brief, 7 July 2026 | Finaware</title>
+<meta charset="utf-8">
+<!--fw:head-->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Record profits, falling chips — AI&#x27;s paradox. Samsung set a profit record but its stock fell 7%. Chips dragged the Nasdaq down as AI doubts crept in.…">
+<meta property="og:title" content="Daily brief, 7 July 2026 | Finaware">
+<meta property="og:description" content="Record profits, falling chips — AI&#x27;s paradox. Samsung set a profit record but its stock fell 7%. Chips dragged the Nasdaq down as AI doubts crept in.…">
+<meta property="og:image" content="https://edbilous.github.io/finaware-site/assets/img/og-image.png">
+<meta property="og:type" content="website">
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<!--/fw:head--><style>
+@page { size: 1280px 720px; margin: 0; }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: "DejaVu Sans", sans-serif; color: #FFFFFF; }
+.slide {
+  width: 1280px; height: 720px;
+  background: #0E1A2B;
+  page-break-after: always;
+  position: relative;
+  padding: 60px 80px;
+  overflow: hidden;
+}
+.slide:last-child { page-break-after: avoid; }
+.footer-l { position: absolute; bottom: 28px; left: 80px; font-size: 14px; color: #5A6B7E; }
+.footer-r { position: absolute; bottom: 28px; right: 80px; font-size: 14px; color: #5A6B7E; }
+.kicker { font-size: 16px; letter-spacing: 4px; color: #F5A623; font-weight: bold; margin-bottom: 16px; }
+.headline { font-size: 40px; font-weight: bold; line-height: 1.15; margin-bottom: 14px; }
+.rule { width: 90px; height: 4px; background: #F5A623; margin-bottom: 26px; }
+.body { font-size: 22px; line-height: 1.55; color: #D7DEE6; max-width: 1040px; }
+.why { margin-top: 30px; border-left: 5px solid #F5A623; background: rgba(245,166,35,0.08); padding: 18px 26px; max-width: 1040px; }
+.why .wlabel { font-size: 14px; letter-spacing: 3px; color: #F5A623; font-weight: bold; margin-bottom: 7px; }
+.why .wtext { font-size: 21px; line-height: 1.4; color: #FFFFFF; }
+.pos { color: #2ECC71; } .neg { color: #E74C3C; }
+.gray { color: #9AA8B8; }
+
+/* Cover */
+.cover { padding-top: 150px; }
+.cover .brand { font-size: 20px; letter-spacing: 6px; color: #F5A623; font-weight: bold; margin-bottom: 26px; }
+.cover h1 { font-size: 78px; font-weight: bold; line-height: 1.05; margin-bottom: 24px; }
+.cover .date { font-size: 26px; color: #9AA8B8; margin-bottom: 44px; }
+.cover .mood { font-size: 30px; color: #FFFFFF; border-left: 6px solid #F5A623; padding-left: 22px; line-height: 1.3; }
+
+/* Dashboard */
+.grid { display: flex; flex-wrap: wrap; gap: 18px; margin-top: 8px; }
+.card { width: 258px; background: #16273C; border-radius: 12px; padding: 20px 22px; }
+.card .aname { font-size: 16px; color: #9AA8B8; margin-bottom: 10px; }
+.card .aval { font-size: 29px; font-weight: bold; margin-bottom: 8px; }
+.card .achg { font-size: 19px; font-weight: bold; }
+.dash-summary { margin-top: 28px; font-size: 23px; color: #FFFFFF; }
+.dash-note { margin-top: 10px; font-size: 15px; color: #5A6B7E; max-width: 1080px; }
+
+/* Number of the day */
+.num-wrap { display: flex; flex-direction: column; align-items: center; justify-content: center; height: 540px; text-align: center; }
+.num-wrap .bignum { font-size: 190px; font-weight: bold; color: #F5A623; line-height: 1; }
+.num-wrap .numctx { font-size: 28px; color: #D7DEE6; margin-top: 30px; max-width: 900px; line-height: 1.4; }
+
+/* Spotlight */
+.spot-wrap { display: flex; margin-top: 26px; }
+.spot-left { width: 440px; padding-top: 16px; }
+.spot-left .ticker { font-size: 84px; font-weight: bold; line-height: 1; }
+.spot-left .move { font-size: 56px; font-weight: bold; margin-top: 14px; }
+.spot-left .price { font-size: 22px; color: #9AA8B8; margin-top: 12px; }
+.spot-right { flex: 1; padding-left: 50px; padding-top: 10px; }
+
+/* Winners & Losers */
+.wl-wrap { display: flex; gap: 40px; margin-top: 14px; }
+.wl-col { flex: 1; }
+.wl-head { font-size: 18px; letter-spacing: 3px; font-weight: bold; margin-bottom: 16px; }
+.wl-item { background: #16273C; border-radius: 10px; padding: 16px 20px; margin-bottom: 14px; }
+.wl-row { display: flex; justify-content: space-between; align-items: baseline; }
+.wl-tkr { font-size: 23px; font-weight: bold; }
+.wl-pct { font-size: 20px; font-weight: bold; }
+.wl-rsn { font-size: 16px; color: #9AA8B8; margin-top: 5px; }
+
+/* Macro inset */
+.inset { margin-top: 28px; background: #16273C; border-radius: 12px; padding: 22px 28px; max-width: 1040px; }
+.inset .ilabel { font-size: 14px; letter-spacing: 3px; color: #F5A623; font-weight: bold; margin-bottom: 8px; }
+.inset .itext { font-size: 21px; line-height: 1.5; color: #D7DEE6; }
+.macro-callout { margin-top: 24px; font-size: 30px; font-weight: bold; color: #F5A623; }
+
+/* Sector bars */
+.sec-wrap { margin-top: 10px; }
+.sec-take { margin-top: 26px; font-size: 22px; color: #FFFFFF; }
+.sec-note { margin-top: 8px; font-size: 14px; color: #5A6B7E; }
+
+/* Watch list */
+.watch-row { display: flex; align-items: center; margin-top: 22px; }
+.chip { width: 150px; text-align: center; background: rgba(245,166,35,0.15); color: #F5A623; font-weight: bold; font-size: 16px; border-radius: 20px; padding: 9px 0; margin-right: 30px; }
+.watch-text { font-size: 23px; color: #FFFFFF; }
+
+/* Takeaways */
+.take { display: flex; margin-top: 30px; align-items: flex-start; }
+.tnum { font-size: 44px; font-weight: bold; color: #F5A623; width: 80px; }
+.ttext { font-size: 25px; line-height: 1.4; padding-top: 8px; max-width: 950px; }
+.disclaimer { position: absolute; bottom: 62px; left: 80px; font-size: 16px; color: #5A6B7E; }
+</style>
+</head>
+<body>
+<!--fw:chrome--><script src="../../assets/js/chrome.js" data-root="../../" data-ctx="{&quot;section&quot;: &quot;news&quot;, &quot;crumbs&quot;: [[&quot;Home&quot;, &quot;index.html&quot;], [&quot;Financial News&quot;, &quot;news/index.html&quot;], [&quot;Free briefs&quot;, &quot;news/index.html#free&quot;], [&quot;7 July 2026&quot;, null]], &quot;top&quot;: [], &quot;bottom&quot;: [[&quot;Newer&quot;, &quot;news/free/2026-07-08.html&quot;], [&quot;Older&quot;, &quot;news/free/2026-07-06.html&quot;]], &quot;subnav&quot;: [], &quot;rule&quot;: null}"></script><!--/fw:chrome-->
+<!-- SLIDE 1: COVER -->
+<div class="slide cover">
+  <div class="brand">OPTIVUS · DAILY</div>
+  <h1>Daily Market Brief</h1>
+  <div class="date">Tuesday, July 7, 2026</div>
+  <div class="mood">Record profits, falling chips —<br>AI's paradox.</div>
+  <div class="footer-l">Daily Market Brief · July 7, 2026</div>
+  <div class="footer-r">1/15</div>
+</div>
+
+<!-- SLIDE 2: DASHBOARD -->
+<div class="slide">
+  <div class="kicker">MARKET DASHBOARD</div>
+  <div class="headline">The day in numbers</div>
+  <div class="rule"></div>
+  <div class="grid">
+    <div class="card"><div class="aname">Dow Jones</div><div class="aval">52,925</div><div class="achg neg">▼ −0.25%</div></div>
+    <div class="card"><div class="aname">S&amp;P 500</div><div class="aval">7,504</div><div class="achg neg">▼ −0.45%</div></div>
+    <div class="card"><div class="aname">Nasdaq</div><div class="aval">25,819</div><div class="achg neg">▼ −1.16%</div></div>
+    <div class="card"><div class="aname">Micron (MU)</div><div class="aval">−4.7%</div><div class="achg neg">▼ chips fall</div></div>
+    <div class="card"><div class="aname">Brent oil</div><div class="aval">~$72</div><div class="achg pos">▲ bounced</div></div>
+    <div class="card"><div class="aname">Gold</div><div class="aval">~$4,150</div><div class="achg gray">≈ steady</div></div>
+    <div class="card"><div class="aname">Bitcoin</div><div class="aval">~$61,649</div><div class="achg pos">▲ +5%</div></div>
+  </div>
+  <div class="dash-summary">Chips sold off despite Samsung's record earnings; bitcoin bucked the trend.</div>
+  <div class="dash-note">A pullback from Monday's record as investors rotated out of AI. Oil bounced; bitcoin rallied. The 10Y is carried and approximate.</div>
+  <div class="footer-l">Daily Market Brief · July 7, 2026</div>
+  <div class="footer-r">2/15</div>
+</div>
+
+<!-- SLIDE 3: STORY OF THE DAY -->
+<div class="slide">
+  <div class="kicker">STORY OF THE DAY</div>
+  <div class="headline">A record like no other — and a selloff anyway</div>
+  <div class="rule"></div>
+  <div class="body">Samsung just posted the biggest quarterly profit in its history — about $58 billion, nearly 19 times more than a year ago, thanks to booming demand for its AI memory chips. A single quarter beat its last three years combined. And yet the stock fell about 7%. Investors worried the AI spending boom may be peaking. The gloom spread across chipmakers, dragging Micron down 4.7% and the Nasdaq down over 1%.</div>
+  <div class="why"><div class="wlabel">WHY IT MATTERS</div><div class="wtext">When even record results spark selling, it's a sign expectations had run very high.</div></div>
+  <div class="footer-l">Daily Market Brief · July 7, 2026</div>
+  <div class="footer-r">3/15</div>
+</div>
+
+<!-- SLIDE 4: NUMBER OF THE DAY -->
+<div class="slide">
+  <div class="kicker">NUMBER OF THE DAY</div>
+  <div class="num-wrap">
+    <div class="bignum">1,800%</div>
+    <div class="numctx">How much Samsung's quarterly profit jumped from a year ago — a record — yet its stock still fell about 7%.</div>
+  </div>
+  <div class="footer-l">Daily Market Brief · July 7, 2026</div>
+  <div class="footer-r">4/15</div>
+</div>
+
+<!-- SLIDE 5: STORY 2 -->
+<div class="slide">
+  <div class="kicker">STORY #2</div>
+  <div class="headline">"Sell the news"</div>
+  <div class="rule"></div>
+  <div class="body">How can great earnings send a stock down? It's an old market saying: "buy the rumor, sell the news." Investors often bet on good results ahead of time, then cash out once they arrive — turning attention to what comes next. Today that meant asking whether the huge sums spent on AI will keep paying off. Money rotated out of pricey chips and into energy and crypto instead.</div>
+  <div class="why"><div class="wlabel">WHY IT MATTERS</div><div class="wtext">Markets trade on the future, so today's good news may already be yesterday's bet.</div></div>
+  <div class="footer-l">Daily Market Brief · July 7, 2026</div>
+  <div class="footer-r">5/15</div>
+</div>
+
+<!-- SLIDE 6: STORY 3 -->
+<div class="slide">
+  <div class="kicker">STORY #3</div>
+  <div class="headline">Bitcoin comes back to life</div>
+  <div class="rule"></div>
+  <div class="body">While chips slumped, crypto climbed. Bitcoin jumped about 5% in a day to nearly $61,650, capping its best week since March. A calmer inflation outlook and fading fears of a Fed rate hike revived appetite for riskier bets. After sitting out the stock market's record-setting run, bitcoin finally joined the party — a reminder that money is always rotating somewhere.</div>
+  <div class="why"><div class="wlabel">WHY IT MATTERS</div><div class="wtext">When one hot trade cools, investors often hunt for the next one.</div></div>
+  <div class="footer-l">Daily Market Brief · July 7, 2026</div>
+  <div class="footer-r">6/15</div>
+</div>
+
+<!-- SLIDE 7: SPOTLIGHT -->
+<div class="slide">
+  <div class="kicker">STOCK SPOTLIGHT</div>
+  <div class="headline">Samsung</div>
+  <div class="rule"></div>
+  <div class="spot-wrap">
+    <div class="spot-left">
+      <div class="ticker">Samsung</div>
+      <div class="move neg">−7%</div>
+      <div class="price">record profit, falling stock (Seoul: 005930)</div>
+    </div>
+    <div class="spot-right">
+      <div class="body">Samsung was the day's fascinating contradiction. South Korea's largest company reported its biggest-ever quarterly profit — roughly $58 billion, up nearly 1,800% from a year ago — as the world scrambles for its AI memory chips. Executives say 2026 profits could top the last 40 years combined. Yet the stock dropped about 7%, as investors feared the AI boom that fueled those profits may be cooling.</div>
+    </div>
+  </div>
+  <div class="footer-l">Daily Market Brief · July 7, 2026</div>
+  <div class="footer-r">7/15</div>
+</div>
+
+<!-- SLIDE 8: WINNERS & LOSERS -->
+<div class="slide">
+  <div class="kicker">WINNERS &amp; LOSERS</div>
+  <div class="headline">Who moved today</div>
+  <div class="rule"></div>
+  <div class="wl-wrap">
+    <div class="wl-col">
+      <div class="wl-head pos">▲ GAINERS</div>
+      <div class="wl-item"><div class="wl-row"><div class="wl-tkr">Bitcoin</div><div class="wl-pct pos">+5%</div></div><div class="wl-rsn">Best week since March</div></div>
+      <div class="wl-item"><div class="wl-row"><div class="wl-tkr">Energy</div><div class="wl-pct pos">Higher</div></div><div class="wl-rsn">Oil bounced</div></div>
+      <div class="wl-item"><div class="wl-row"><div class="wl-tkr">Defensives</div><div class="wl-pct pos">Steady</div></div><div class="wl-rsn">Held up in the pullback</div></div>
+    </div>
+    <div class="wl-col">
+      <div class="wl-head neg">▼ LOSERS</div>
+      <div class="wl-item"><div class="wl-row"><div class="wl-tkr">Samsung</div><div class="wl-pct neg">−7%</div></div><div class="wl-rsn">Record profit, stock falls</div></div>
+      <div class="wl-item"><div class="wl-row"><div class="wl-tkr">Micron</div><div class="wl-pct neg">−4.7%</div></div><div class="wl-rsn">Chip selloff</div></div>
+      <div class="wl-item"><div class="wl-row"><div class="wl-tkr">Semi ETF</div><div class="wl-pct neg">−3%</div></div><div class="wl-rsn">AI names retreat</div></div>
+    </div>
+  </div>
+  <div class="sec-note" style="margin-top:18px;">Samsung, Micron, the semi ETF and bitcoin sourced; energy/defensives directional.</div>
+  <div class="footer-l">Daily Market Brief · July 7, 2026</div>
+  <div class="footer-r">8/15</div>
+</div>
+
+<!-- SLIDE 9: MACRO CORNER -->
+<div class="slide">
+  <div class="kicker">MACRO CORNER</div>
+  <div class="headline">Why good news can hurt</div>
+  <div class="rule"></div>
+  <div class="body">It seems backwards, but stocks often fall on great news. The reason: prices already reflect what everyone expects. When the good news arrives, there's no one left to impress, so investors take profits and look ahead.</div>
+  <div class="inset"><div class="ilabel">THINK OF IT THIS WAY</div><div class="itext">Think of it like a movie everyone's hyped for — by opening night, the excitement is already priced into the ticket. The result has to beat the hype, not just meet it.</div></div>
+  <div class="macro-callout">Samsung profit +1,800%, stock −7%</div>
+  <div class="footer-l">Daily Market Brief · July 7, 2026</div>
+  <div class="footer-r">9/15</div>
+</div>
+
+<!-- SLIDE 10: CHART OF THE DAY -->
+<div class="slide">
+  <div class="kicker">CHART OF THE DAY</div>
+  <div class="headline">Samsung's record quarter</div>
+  <div class="rule"></div>
+  <svg width="1060" height="400" viewBox="0 0 1060 400">
+    <!-- baseline 0 at y=350; scale 5px per $1B -->
+    <line x1="180" y1="350" x2="920" y2="350" stroke="#3D5A80" stroke-width="2"/>
+    <text x="168" y="356" fill="#9AA8B8" font-size="15" text-anchor="end">$0</text>
+    <line x1="180" y1="250" x2="920" y2="250" stroke="#1E2F45" stroke-width="1"/>
+    <text x="168" y="256" fill="#5A6B7E" font-size="13" text-anchor="end">$20B</text>
+    <line x1="180" y1="150" x2="920" y2="150" stroke="#1E2F45" stroke-width="1"/>
+    <text x="168" y="156" fill="#5A6B7E" font-size="13" text-anchor="end">$40B</text>
+
+    <!-- Q2 2025 ~3 -> h15, top y=335 -->
+    <rect x="300" y="335" width="180" height="15" rx="4" fill="#5A6B7E"/>
+    <text x="390" y="321" fill="#D7DEE6" font-size="22" font-weight="bold" text-anchor="middle">~$3B</text>
+    <text x="390" y="378" fill="#9AA8B8" font-size="19" text-anchor="middle">Q2 2025</text>
+    <!-- Q2 2026 ~58 -> h290, top y=60 (amber) -->
+    <rect x="620" y="60" width="180" height="290" rx="5" fill="#F5A623"/>
+    <text x="710" y="46" fill="#F5A623" font-size="22" font-weight="bold" text-anchor="middle">~$58B</text>
+    <text x="710" y="378" fill="#F5A623" font-size="19" font-weight="bold" text-anchor="middle">Q2 2026</text>
+    <!-- 19x annotation -->
+    <text x="930" y="150" fill="#FFFFFF" font-size="26" font-weight="bold">≈19x</text>
+    <text x="930" y="180" fill="#9AA8B8" font-size="17">in one year</text>
+  </svg>
+  <div class="body" style="margin-top:4px; font-size:21px;">A single quarter's profit was nearly 19 times bigger than a year ago. <span class="gray">(operating profit, $B; prior year derived from the reported ~19x jump)</span></div>
+  <div class="footer-l">Daily Market Brief · July 7, 2026</div>
+  <div class="footer-r">10/15</div>
+</div>
+
+<!-- SLIDE 11: SECTOR PULSE -->
+<div class="slide">
+  <div class="kicker">SECTOR PULSE</div>
+  <div class="headline">Best and worst sectors</div>
+  <div class="rule"></div>
+  <div class="sec-wrap">
+    <svg width="1060" height="330" viewBox="0 0 1060 330">
+      <line x1="530" y1="14" x2="530" y2="316" stroke="#3D5A80" stroke-width="2"/>
+      <!-- Best (right, green) -->
+      <text x="512" y="44" fill="#D7DEE6" font-size="20" text-anchor="end">Energy</text>
+      <rect x="530" y="22" width="150" height="34" rx="6" fill="#2ECC71"/>
+      <text x="692" y="44" fill="#2ECC71" font-size="19" font-weight="bold">Oil bounced</text>
+      <text x="512" y="94" fill="#D7DEE6" font-size="20" text-anchor="end">Financials</text>
+      <rect x="530" y="72" width="105" height="34" rx="6" fill="#2ECC71"/>
+      <text x="647" y="94" fill="#2ECC71" font-size="19" font-weight="bold">Steady</text>
+      <text x="512" y="144" fill="#D7DEE6" font-size="20" text-anchor="end">Utilities</text>
+      <rect x="530" y="122" width="85" height="34" rx="6" fill="#2ECC71"/>
+      <text x="627" y="144" fill="#2ECC71" font-size="19" font-weight="bold">Higher</text>
+      <!-- Worst (left, red) -->
+      <text x="548" y="194" fill="#D7DEE6" font-size="20">Semiconductors</text>
+      <rect x="370" y="172" width="160" height="34" rx="6" fill="#E74C3C"/>
+      <text x="358" y="194" fill="#E74C3C" font-size="19" font-weight="bold" text-anchor="end">Chips fell</text>
+      <text x="548" y="244" fill="#D7DEE6" font-size="20">Info Technology</text>
+      <rect x="390" y="222" width="140" height="34" rx="6" fill="#E74C3C"/>
+      <text x="378" y="244" fill="#E74C3C" font-size="19" font-weight="bold" text-anchor="end">AI retreat</text>
+      <text x="548" y="294" fill="#D7DEE6" font-size="20">Comm. Services</text>
+      <rect x="450" y="272" width="80" height="34" rx="6" fill="#E74C3C"/>
+      <text x="438" y="294" fill="#E74C3C" font-size="19" font-weight="bold" text-anchor="end">Lower</text>
+    </svg>
+  </div>
+  <div class="sec-take">Money rotated out of AI chips and into energy and defensives.</div>
+  <div class="sec-note">Directional estimates, not confirmed closing figures.</div>
+  <div class="footer-l">Daily Market Brief · July 7, 2026</div>
+  <div class="footer-r">11/15</div>
+</div>
+
+<!-- SLIDE 12: GLOBAL SNAPSHOT -->
+<div class="slide">
+  <div class="kicker">GLOBAL SNAPSHOT</div>
+  <div class="headline">A global chip paradox</div>
+  <div class="rule"></div>
+  <div class="body">Samsung's story rippled worldwide. The South Korean giant shattered profit records, yet its shares slid about 7%, weighing on Korea's market and chipmakers everywhere. Investors from Seoul to Silicon Valley are wrestling with the same question: has the AI spending boom gone too far, too fast? The answer will shape markets for the rest of the year.</div>
+  <div class="why"><div class="wlabel">WHY IT MATTERS</div><div class="wtext">The AI trade drives global markets — so its doubts travel everywhere too.</div></div>
+  <div class="footer-l">Daily Market Brief · July 7, 2026</div>
+  <div class="footer-r">12/15</div>
+</div>
+
+<!-- SLIDE 13: CRYPTO & COMMODITIES -->
+<div class="slide">
+  <div class="kicker">CRYPTO &amp; COMMODITIES</div>
+  <div class="headline">Bitcoin bucks the trend</div>
+  <div class="rule"></div>
+  <div class="grid">
+    <div class="card"><div class="aname">Bitcoin</div><div class="aval">~$61,649</div><div class="achg pos">▲ +5%</div></div>
+    <div class="card"><div class="aname">Ethereum</div><div class="aval">~$1,700</div><div class="achg gray">≈ steady</div></div>
+    <div class="card"><div class="aname">Brent oil</div><div class="aval">~$72</div><div class="achg pos">▲ bounced</div></div>
+    <div class="card"><div class="aname">Gold</div><div class="aval">~$4,150</div><div class="achg gray">≈ steady</div></div>
+  </div>
+  <div class="dash-summary">Bitcoin's revival stood out against the chip selloff; gold held steady as investors awaited Wednesday's Fed minutes.</div>
+  <div class="dash-note">Bitcoin, Brent and gold per today's read; Ethereum approximate.</div>
+  <div class="footer-l">Daily Market Brief · July 7, 2026</div>
+  <div class="footer-r">13/15</div>
+</div>
+
+<!-- SLIDE 14: WHAT TO WATCH TOMORROW -->
+<div class="slide">
+  <div class="kicker">WHAT TO WATCH TOMORROW</div>
+  <div class="headline">On the calendar</div>
+  <div class="rule"></div>
+  <div class="watch-row"><div class="chip">Wed 2pm</div><div class="watch-text">Fed meeting minutes</div></div>
+  <div class="watch-row"><div class="chip">Wed</div><div class="watch-text">ISM services activity</div></div>
+  <div class="watch-row"><div class="chip">Soon</div><div class="watch-text">Q2 earnings season begins</div></div>
+  <div class="watch-row"><div class="chip">Key</div><div class="watch-text">Has the AI boom peaked?</div></div>
+  <div class="footer-l">Daily Market Brief · July 7, 2026</div>
+  <div class="footer-r">14/15</div>
+</div>
+
+<!-- SLIDE 15: TAKEAWAYS -->
+<div class="slide" style="page-break-after: auto;">
+  <div class="kicker">KEY TAKEAWAYS</div>
+  <div class="headline">Three things to remember</div>
+  <div class="rule"></div>
+  <div class="take"><div class="tnum">01</div><div class="ttext">Samsung set a profit record but its stock fell 7%.</div></div>
+  <div class="take"><div class="tnum">02</div><div class="ttext">Chips dragged the Nasdaq down as AI doubts crept in.</div></div>
+  <div class="take"><div class="tnum">03</div><div class="ttext">Bitcoin rallied to its best week since March.</div></div>
+  <div class="disclaimer">Not financial advice. For information only.</div>
+  <div class="footer-l">Daily Market Brief · July 7, 2026</div>
+  <div class="footer-r">15/15</div>
+</div></body>
+</html>

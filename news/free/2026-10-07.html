@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Daily brief, 7 October 2026 | Finaware</title>
+<meta charset="utf-8">
+<!--fw:head-->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Stocks retreat from records as yields hit 24-year highs. The 10-year yield hit 5.35%, highest since 2002, pulling stocks off records. Fed minutes signal…">
+<meta property="og:title" content="Daily brief, 7 October 2026 | Finaware">
+<meta property="og:description" content="Stocks retreat from records as yields hit 24-year highs. The 10-year yield hit 5.35%, highest since 2002, pulling stocks off records. Fed minutes signal…">
+<meta property="og:image" content="https://edbilous.github.io/finaware-site/assets/img/og-image.png">
+<meta property="og:type" content="website">
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<!--/fw:head--><style>
+@page { size: 1280px 720px; margin: 0; }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: "DejaVu Sans", sans-serif; color: #FFFFFF; }
+.slide {
+  width: 1280px; height: 720px;
+  background: #0E1A2B;
+  page-break-after: always;
+  position: relative;
+  padding: 60px 80px;
+  overflow: hidden;
+}
+.slide:last-child { page-break-after: avoid; }
+.footer-l { position: absolute; bottom: 28px; left: 80px; font-size: 14px; color: #5A6B7E; }
+.footer-r { position: absolute; bottom: 28px; right: 80px; font-size: 14px; color: #5A6B7E; }
+.kicker { font-size: 16px; letter-spacing: 4px; color: #F5A623; font-weight: bold; margin-bottom: 16px; }
+.headline { font-size: 40px; font-weight: bold; line-height: 1.15; margin-bottom: 14px; }
+.rule { width: 90px; height: 4px; background: #F5A623; margin-bottom: 26px; }
+.body { font-size: 22px; line-height: 1.55; color: #D7DEE6; max-width: 1040px; }
+.why { margin-top: 30px; border-left: 5px solid #F5A623; background: rgba(245,166,35,0.08); padding: 18px 26px; max-width: 1040px; }
+.why .wlabel { font-size: 14px; letter-spacing: 3px; color: #F5A623; font-weight: bold; margin-bottom: 7px; }
+.why .wtext { font-size: 21px; line-height: 1.4; color: #FFFFFF; }
+.pos { color: #2ECC71; } .neg { color: #E74C3C; }
+.gray { color: #9AA8B8; }
+
+/* Cover */
+.cover { padding-top: 150px; }
+.cover .brand { font-size: 20px; letter-spacing: 6px; color: #F5A623; font-weight: bold; margin-bottom: 26px; }
+.cover h1 { font-size: 78px; font-weight: bold; line-height: 1.05; margin-bottom: 24px; }
+.cover .date { font-size: 26px; color: #9AA8B8; margin-bottom: 44px; }
+.cover .mood { font-size: 30px; color: #FFFFFF; border-left: 6px solid #F5A623; padding-left: 22px; line-height: 1.3; }
+
+/* Dashboard */
+.grid { display: flex; flex-wrap: wrap; gap: 18px; margin-top: 8px; }
+.card { width: 258px; background: #16273C; border-radius: 12px; padding: 20px 22px; }
+.card .aname { font-size: 16px; color: #9AA8B8; margin-bottom: 10px; }
+.card .aval { font-size: 26px; font-weight: bold; margin-bottom: 8px; }
+.card .achg { font-size: 18px; font-weight: bold; }
+.dash-summary { margin-top: 28px; font-size: 23px; color: #FFFFFF; }
+.dash-note { margin-top: 10px; font-size: 15px; color: #5A6B7E; max-width: 1080px; }
+
+/* Number of the day */
+.num-wrap { display: flex; flex-direction: column; align-items: center; justify-content: center; height: 540px; text-align: center; }
+.num-wrap .bignum { font-size: 200px; font-weight: bold; color: #E74C3C; line-height: 1; }
+.num-wrap .numctx { font-size: 28px; color: #D7DEE6; margin-top: 30px; max-width: 900px; line-height: 1.4; }
+
+/* Spotlight */
+.spot-wrap { display: flex; margin-top: 26px; }
+.spot-left { width: 430px; padding-top: 16px; }
+.spot-left .ticker { font-size: 92px; font-weight: bold; line-height: 1; }
+.spot-left .move { font-size: 56px; font-weight: bold; margin-top: 14px; }
+.spot-left .price { font-size: 22px; color: #9AA8B8; margin-top: 12px; }
+.spot-right { flex: 1; padding-left: 50px; padding-top: 10px; }
+
+/* Winners & Losers */
+.wl-wrap { display: flex; gap: 40px; margin-top: 14px; }
+.wl-col { flex: 1; }
+.wl-head { font-size: 18px; letter-spacing: 3px; font-weight: bold; margin-bottom: 16px; }
+.wl-item { background: #16273C; border-radius: 10px; padding: 16px 20px; margin-bottom: 14px; }
+.wl-row { display: flex; justify-content: space-between; align-items: baseline; }
+.wl-tkr { font-size: 23px; font-weight: bold; }
+.wl-pct { font-size: 20px; font-weight: bold; }
+.wl-rsn { font-size: 17px; color: #9AA8B8; margin-top: 5px; }
+
+/* Macro inset */
+.inset { margin-top: 28px; background: #16273C; border-radius: 12px; padding: 22px 28px; max-width: 1040px; }
+.inset .ilabel { font-size: 14px; letter-spacing: 3px; color: #F5A623; font-weight: bold; margin-bottom: 8px; }
+.inset .itext { font-size: 21px; line-height: 1.5; color: #D7DEE6; }
+.macro-callout { margin-top: 24px; font-size: 28px; font-weight: bold; color: #2ECC71; }
+
+/* Sector bars */
+.sec-wrap { margin-top: 10px; }
+.sec-take { margin-top: 26px; font-size: 22px; color: #FFFFFF; }
+.sec-note { margin-top: 8px; font-size: 14px; color: #5A6B7E; }
+
+/* Watch list */
+.watch-row { display: flex; align-items: center; margin-top: 22px; }
+.chip { width: 150px; text-align: center; background: rgba(245,166,35,0.15); color: #F5A623; font-weight: bold; font-size: 16px; border-radius: 20px; padding: 9px 0; margin-right: 30px; }
+.watch-text { font-size: 22px; color: #FFFFFF; }
+
+/* Takeaways */
+.take { display: flex; margin-top: 30px; align-items: flex-start; }
+.tnum { font-size: 44px; font-weight: bold; color: #F5A623; width: 80px; }
+.ttext { font-size: 25px; line-height: 1.4; padding-top: 8px; max-width: 950px; }
+.disclaimer { position: absolute; bottom: 62px; left: 80px; font-size: 16px; color: #5A6B7E; }
+</style>
+</head>
+<body>
+<!--fw:chrome--><script src="../../assets/js/chrome.js" data-root="../../" data-ctx="{&quot;section&quot;: &quot;news&quot;, &quot;crumbs&quot;: [[&quot;Home&quot;, &quot;index.html&quot;], [&quot;Financial News&quot;, &quot;news/index.html&quot;], [&quot;Free briefs&quot;, &quot;news/index.html#free&quot;], [&quot;7 October 2026&quot;, null]], &quot;top&quot;: [], &quot;bottom&quot;: [[&quot;Newer&quot;, &quot;news/free/2026-10-08.html&quot;], [&quot;Older&quot;, &quot;news/free/2026-10-06.html&quot;]], &quot;subnav&quot;: [], &quot;rule&quot;: null}"></script><!--/fw:chrome-->
+<div class="slide cover">
+  <div class="brand">OPTIVUS · DAILY</div>
+  <h1>Daily Market Brief</h1>
+  <div class="date">Wednesday, October 7, 2026</div>
+  <div class="mood">Stocks retreat from records<br>as yields hit 24-year highs.</div>
+  <div class="footer-l">Daily Market Brief · October 7, 2026</div>
+  <div class="footer-r">1/15</div>
+</div>
+<div class="slide">
+  <div class="kicker">MARKET DASHBOARD</div>
+  <div class="headline">The day in numbers</div>
+  <div class="rule"></div>
+  <div class="grid"><div class="card"><div class="aname">S&amp;P 500</div><div class="aval">≈ −0.2%</div><div class="achg neg">▼ off record</div></div><div class="card"><div class="aname">Dow Jones</div><div class="aval">≈ −0.6%</div><div class="achg neg">▼ 12 of 30 up</div></div><div class="card"><div class="aname">Nasdaq</div><div class="aval">≈ −0.3%</div><div class="achg neg">▼ off record</div></div><div class="card"><div class="aname">Russell 2000</div><div class="aval">−1.32%</div><div class="achg neg">▼ small caps lag</div></div><div class="card"><div class="aname">10Y Treasury</div><div class="aval">5.29%</div><div class="achg neg">▲ 52-wk high</div></div><div class="card"><div class="aname">Brent oil</div><div class="aval">$102.00</div><div class="achg pos">▲ +1.40%</div></div><div class="card"><div class="aname">Gold</div><div class="aval">$4,147.70</div><div class="achg neg">▼ −0.94%</div></div></div>
+  <div class="dash-summary">Rising yields and oil pulled stocks back from Tuesday's records.</div>
+  <div class="dash-note">Afternoon/late-session reads, not official closes.</div>
+  <div class="footer-l">Daily Market Brief · October 7, 2026</div>
+  <div class="footer-r">2/15</div>
+</div>
+<div class="slide">
+  <div class="kicker">STORY OF THE DAY</div>
+  <div class="headline">Yields hit 24-year highs</div>
+  <div class="rule"></div>
+  <div class="body">The 10-year Treasury yield topped 5.35% premarket, its highest since 2002, and the 30-year hit 5.724%. After the Fed minutes, yields eased but the 10-, 20- and 30-year stayed at 52-week highs. Only about 170 S&amp;P 500 stocks advanced, and just 12 of 30 Dow members.</div>
+  <div class="why"><div class="wlabel">WHY IT MATTERS</div><div class="wtext">Investors are weighing record earnings hopes against the steepest borrowing costs in decades.</div></div>
+  <div class="footer-l">Daily Market Brief · October 7, 2026</div>
+  <div class="footer-r">3/15</div>
+</div>
+<div class="slide">
+  <div class="kicker">NUMBER OF THE DAY</div>
+  <div class="num-wrap">
+    <div class="bignum" style="color:#E74C3C;">5.35%</div>
+    <div class="numctx">The 10-year Treasury yield's morning peak — its highest level since 2002.</div>
+  </div>
+  <div class="footer-l">Daily Market Brief · October 7, 2026</div>
+  <div class="footer-r">4/15</div>
+</div>
+<div class="slide">
+  <div class="kicker">STORY #2</div>
+  <div class="headline">Fed minutes: another hike expected</div>
+  <div class="rule"></div>
+  <div class="body">September minutes show officials expect to raise rates again before year-end, after the unanimous September hike. They gave no hint whether it comes Oct 28 or Dec 9, stressing an open mind and data dependence. Markets price only about 17–20% odds of an October move.</div>
+  <div class="why"><div class="wlabel">WHY IT MATTERS</div><div class="wtext">The rate-hike cycle isn't over, which keeps long-term yields elevated.</div></div>
+  <div class="footer-l">Daily Market Brief · October 7, 2026</div>
+  <div class="footer-r">5/15</div>
+</div>
+<div class="slide">
+  <div class="kicker">STORY #3</div>
+  <div class="headline">Oil climbs on Houthi attacks, Gulf storm</div>
+  <div class="rule"></div>
+  <div class="body">Brent rose 1.4% to about $102 after Houthi attacks on Saudi airports revived Middle East fears. A Gulf system, Tropical Storm Isaias, is forecast to become the season's first hurricane, with possible landfall late Friday between eastern Louisiana and the western Florida Panhandle.</div>
+  <div class="why"><div class="wlabel">WHY IT MATTERS</div><div class="wtext">Firmer oil adds to inflation worries just as yields are surging.</div></div>
+  <div class="footer-l">Daily Market Brief · October 7, 2026</div>
+  <div class="footer-r">6/15</div>
+</div>
+<div class="slide">
+  <div class="kicker">STOCK SPOTLIGHT</div>
+  <div class="headline">Constellation Brands</div>
+  <div class="rule"></div>
+  <div class="spot-wrap">
+    <div class="spot-left">
+      <div class="ticker">STZ</div>
+      <div class="move neg">−4.8%</div>
+      <div class="price">premarket move</div>
+    </div>
+    <div class="spot-right">
+      <div class="body">The beer, wine and spirits maker beat quarterly revenue and earnings estimates and reaffirmed its full-year profit outlook, but that outlook missed Wall Street's consensus.</div>
+    </div>
+  </div>
+  <div class="footer-l">Daily Market Brief · October 7, 2026</div>
+  <div class="footer-r">7/15</div>
+</div>
+<div class="slide">
+  <div class="kicker">WINNERS &amp; LOSERS</div>
+  <div class="headline">Who moved today</div>
+  <div class="rule"></div>
+  <div class="wl-wrap">
+    <div class="wl-col">
+      <div class="wl-head pos">▲ GAINERS</div>
+<div class="wl-item"><div class="wl-row"><div class="wl-tkr">Skyworks</div><div class="wl-pct pos">+3.4%</div></div><div class="wl-rsn">Qorvo merger nears completion</div></div><div class="wl-item"><div class="wl-row"><div class="wl-tkr">Gilead</div><div class="wl-pct pos">+2.7%</div></div><div class="wl-rsn">Cognizant AI deal</div></div><div class="wl-item"><div class="wl-row"><div class="wl-tkr">Amgen</div><div class="wl-pct pos">+2.6%</div></div><div class="wl-rsn">Biotech funding round</div></div>
+    </div>
+    <div class="wl-col">
+      <div class="wl-head neg">▼ LOSERS</div>
+<div class="wl-item"><div class="wl-row"><div class="wl-tkr">Skydance</div><div class="wl-pct neg">−7.7%</div></div><div class="wl-rsn">Second day of trading</div></div><div class="wl-item"><div class="wl-row"><div class="wl-tkr">Allegion</div><div class="wl-pct neg">−6.0%</div></div><div class="wl-rsn">Industrial risk-off</div></div><div class="wl-item"><div class="wl-row"><div class="wl-tkr">Comfort Systems</div><div class="wl-pct neg">−5.9%</div></div><div class="wl-rsn">Analyst downgrade</div></div>
+    </div>
+  </div>
+  <div class="sec-note" style="margin-top:18px;">Morning reads, not closing figures.</div>
+  <div class="footer-l">Daily Market Brief · October 7, 2026</div>
+  <div class="footer-r">8/15</div>
+</div>
+<div class="slide">
+  <div class="kicker">MACRO CORNER</div>
+  <div class="headline">Curve keeps steepening</div>
+  <div class="rule"></div>
+  <div class="body">Short-term yields slipped (2-year 4.777%) while the 10-year (5.29%), 20-year (5.717%) and 30-year (5.671%) all sat at 52-week highs. The gap between 2- and 10-year yields is about 51 bps.</div>
+  <div class="inset"><div class="ilabel">THINK OF IT THIS WAY</div><div class="itext">The market expects the Fed to stay tough, so lenders demand more to lock money up for decades.</div></div>
+  <div class="macro-callout">2s/10s spread: ≈ 51 bps</div>
+  <div class="footer-l">Daily Market Brief · October 7, 2026</div>
+  <div class="footer-r">9/15</div>
+</div>
+<div class="slide">
+  <div class="kicker">CHART OF THE DAY</div>
+  <div class="headline">Today's most extreme movers</div>
+  <div class="rule"></div>
+  <svg width="1060" height="400" viewBox="0 0 1060 400">
+    <line x1="60" y1="170" x2="1000" y2="170" stroke="#3D5A80" stroke-width="2"/>
+    <text x="48" y="176" fill="#9AA8B8" font-size="15" text-anchor="end">0%</text>
+    <line x1="60" y1="109" x2="1000" y2="109" stroke="#1E2F45" stroke-width="1"/>
+    <text x="48" y="115" fill="#5A6B7E" font-size="13" text-anchor="end">+3.4%</text>
+    <line x1="60" y1="310" x2="1000" y2="310" stroke="#1E2F45" stroke-width="1"/>
+    <text x="48" y="316" fill="#5A6B7E" font-size="13" text-anchor="end">-7.7%</text>
+    <rect x="290" y="109" width="220" height="61" rx="6" fill="#F5A623"/>
+    <text x="400" y="147" fill="#0E1A2B" font-size="26" font-weight="bold" text-anchor="middle">+3.4%</text>
+    <text x="400" y="196" fill="#F5A623" font-size="22" font-weight="bold" text-anchor="middle">Skyworks</text>
+    <rect x="580" y="170" width="220" height="140" rx="6" fill="#E74C3C"/>
+    <text x="690" y="156" fill="#D7DEE6" font-size="22" font-weight="bold" text-anchor="middle">Skydance</text>
+    <text x="690" y="342" fill="#E74C3C" font-size="26" font-weight="bold" text-anchor="middle">−7.7%</text>
+  </svg>
+  <div class="body" style="margin-top:2px; font-size:21px;">Skydance slid in its second day of trading while Skyworks rose on its Qorvo deal. <span class="gray">(morning % move)</span></div>
+  <div class="footer-l">Daily Market Brief · October 7, 2026</div>
+  <div class="footer-r">10/15</div>
+</div>
+<div class="slide">
+  <div class="kicker">SECTOR PULSE</div>
+  <div class="headline">Best and worst sectors</div>
+  <div class="rule"></div>
+  <div class="sec-wrap">
+    <svg width="1060" height="330" viewBox="0 0 1060 330">
+      <line x1="530" y1="14" x2="530" y2="316" stroke="#3D5A80" stroke-width="2"/>
+      <text x="512" y="44" fill="#D7DEE6" font-size="20" text-anchor="end">Biotech/Pharma</text>
+      <rect x="530" y="22" width="150" height="34" rx="6" fill="#2ECC71"/>
+      <text x="692" y="44" fill="#2ECC71" font-size="19" font-weight="bold">AMGN, GILD</text>
+      <text x="512" y="94" fill="#D7DEE6" font-size="20" text-anchor="end">Semiconductors</text>
+      <rect x="530" y="72" width="110" height="34" rx="6" fill="#2ECC71"/>
+      <text x="652" y="94" fill="#2ECC71" font-size="19" font-weight="bold">SWKS</text>
+      <text x="512" y="144" fill="#D7DEE6" font-size="20" text-anchor="end">Energy</text>
+      <rect x="530" y="122" width="80" height="34" rx="6" fill="#2ECC71"/>
+      <text x="622" y="144" fill="#2ECC71" font-size="19" font-weight="bold">oil higher</text>
+      <text x="548" y="194" fill="#D7DEE6" font-size="20">Small caps/growth</text>
+      <rect x="360" y="172" width="170" height="34" rx="6" fill="#E74C3C"/>
+      <text x="348" y="194" fill="#E74C3C" font-size="19" font-weight="bold" text-anchor="end">Russell −1.3%</text>
+      <text x="548" y="244" fill="#D7DEE6" font-size="20">Industrials</text>
+      <rect x="410" y="222" width="120" height="34" rx="6" fill="#E74C3C"/>
+      <text x="398" y="244" fill="#E74C3C" font-size="19" font-weight="bold" text-anchor="end">ALLE, FIX</text>
+      <text x="548" y="294" fill="#D7DEE6" font-size="20">Crypto-linked</text>
+      <rect x="440" y="272" width="90" height="34" rx="6" fill="#E74C3C"/>
+      <text x="428" y="294" fill="#E74C3C" font-size="19" font-weight="bold" text-anchor="end">BMNR, XRP ETF</text>
+    </svg>
+  </div>
+  <div class="sec-take">Defensives and energy held up while small caps and industrials sold off.</div>
+  <div class="sec-note">Directional estimates, not confirmed closing figures.</div>
+  <div class="footer-l">Daily Market Brief · October 7, 2026</div>
+  <div class="footer-r">11/15</div>
+</div>
+<div class="slide">
+  <div class="kicker">GLOBAL SNAPSHOT</div>
+  <div class="headline">IMF warns on energy, debt and AI</div>
+  <div class="rule"></div>
+  <div class="body">IMF chief Kristalina Georgieva said persistent high energy prices, record public debt and risks from the AI investment boom threaten global growth. Asian and European stocks traded lower on firmer oil and yields. New IMF forecasts arrive at next week's Bangkok meetings.</div>
+  <div class="why"><div class="wlabel">WHY IT MATTERS</div><div class="wtext">Global growth faces an energy supply shock and an uneven AI demand boom at once.</div></div>
+  <div class="footer-l">Daily Market Brief · October 7, 2026</div>
+  <div class="footer-r">12/15</div>
+</div>
+<div class="slide">
+  <div class="kicker">COMMODITIES &amp; CRYPTO</div>
+  <div class="headline">Oil up, metals and crypto down</div>
+  <div class="rule"></div>
+  <div class="grid"><div class="card"><div class="aname">Gold</div><div class="aval">$4,147.70</div><div class="achg neg">▼ −0.94%</div></div><div class="card"><div class="aname">Silver</div><div class="aval">$60.40</div><div class="achg neg">▼ −1.94%</div></div><div class="card"><div class="aname">WTI oil</div><div class="aval">$90.12</div><div class="achg pos">▲ +0.76%</div></div><div class="card"><div class="aname">Brent oil</div><div class="aval">$102.00</div><div class="achg pos">▲ +1.40%</div></div></div>
+  <div class="dash-summary">Crypto sold off broadly; the XRP ETF fell 4.5% in early trading.</div>
+  <div class="dash-note">Early-morning snapshots. No reliable Bitcoin price was available.</div>
+  <div class="footer-l">Daily Market Brief · October 7, 2026</div>
+  <div class="footer-r">13/15</div>
+</div>
+<div class="slide">
+  <div class="kicker">WHAT TO WATCH TOMORROW</div>
+  <div class="headline">On the calendar</div>
+  <div class="rule"></div>
+  <div class="watch-row"><div class="chip">Thu–Sat</div><div class="watch-text">Tropical Storm Isaias heads for the Gulf Coast; landfall possible Fri/Sat</div></div>
+  <div class="watch-row"><div class="chip">This week</div><div class="watch-text">Earnings: PepsiCo, Delta, Levi Strauss</div></div>
+  <div class="watch-row"><div class="chip">Fri Oct 9</div><div class="watch-text">Moderna joins the Nasdaq-100 before the open</div></div>
+  <div class="watch-row"><div class="chip">Oct 28</div><div class="watch-text">Next FOMC meeting; the minutes point to another hike by December</div></div>
+  <div class="footer-l">Daily Market Brief · October 7, 2026</div>
+  <div class="footer-r">14/15</div>
+</div>
+<div class="slide" style="page-break-after: auto;">
+  <div class="kicker">KEY TAKEAWAYS</div>
+  <div class="headline">Three things to remember</div>
+  <div class="rule"></div>
+  <div class="take"><div class="tnum">01</div><div class="ttext">The 10-year yield hit 5.35%, highest since 2002, pulling stocks off records.</div></div>
+  <div class="take"><div class="tnum">02</div><div class="ttext">Fed minutes signal another rate hike before year-end.</div></div>
+  <div class="take"><div class="tnum">03</div><div class="ttext">Oil rose on Houthi attacks and a Gulf storm threat.</div></div>
+  <div class="disclaimer">Not financial advice. For information only.</div>
+  <div class="footer-l">Daily Market Brief · October 7, 2026</div>
+  <div class="footer-r">15/15</div>
+</div></body>
+</html>

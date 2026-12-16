@@ -1,0 +1,619 @@
+[
+ {
+  "id": "3m",
+  "ticker": "3M",
+  "name": "3M Company",
+  "sector": "Industrials",
+  "count": 2,
+  "newest": "2026-07-21",
+  "url": "companies/3m/index.html",
+  "analyses": [
+   {
+    "kind": "full-analysis",
+    "title": "Full Company Analysis",
+    "url": "companies/3m/full-analysis.html",
+    "date": "2026-07-21",
+    "summary": "One sentence (24 words): 3M sells proprietary engineered materials — abrasives, tapes, films, respirators — to industrial and consumer buyers, who pay a premium to avoid switching or product-failure risk."
+   },
+   {
+    "kind": "fair-price",
+    "title": "Fair Price Valuation",
+    "url": "companies/3m/fair-price.html",
+    "date": "2026-07-07",
+    "summary": "Independent fundamental valuation — V5 (Plain-Language & Infographics Update). Valuation date: 2026-07-07. A valuation interpretation, NOT a trading recommendation or price target."
+   }
+  ]
+ },
+ {
+  "id": "aep",
+  "ticker": "AEP",
+  "name": "American Electric Power",
+  "sector": "Utilities",
+  "count": 3,
+  "newest": "2026-11-08",
+  "url": "companies/aep/index.html",
+  "analyses": [
+   {
+    "kind": "full-analysis",
+    "title": "Full Company Analysis",
+    "url": "companies/aep/full-analysis.html",
+    "date": "2026-11-04",
+    "summary": "Regulated growth needs funded returns. New infrastructure creates shareholder value when approved recovery outpaces financing costs and dilution."
+   },
+   {
+    "kind": "fair-price",
+    "title": "Fair Price Valuation",
+    "url": "companies/aep/fair-price.html",
+    "date": "2026-11-04",
+    "summary": "Independent Fair Value Analysis | Market $130.33 (2 Nov 2026 close) | Base $124.20 | Confidence 55/100 Analysis as of 3 November 2026; produced 4 November 2026. Company filings and sourced market data; no analyst price…"
+   },
+   {
+    "kind": "12-questions",
+    "title": "12 Questions Deep Analysis",
+    "url": "companies/aep/12-questions.html",
+    "date": "2026-11-08",
+    "summary": "Audited publication edition · 8 November 2026. Research snapshot and price: 7 November 2026 / $126.53 close on 6 November. This is a bounded GPT audit of one Claude research path; no independent GPT research or…"
+   }
+  ]
+ },
+ {
+  "id": "aspi",
+  "ticker": "ASPI",
+  "name": "ASP Isotopes",
+  "sector": "Materials",
+  "count": 2,
+  "newest": "2026-09-08",
+  "url": "companies/aspi/index.html",
+  "analyses": [
+   {
+    "kind": "full-analysis",
+    "title": "Full Company Analysis",
+    "url": "companies/aspi/full-analysis.html",
+    "date": "2026-09-08",
+    "summary": "Applying the \"Anatomy of a Good Analysis\" seven-layer framework, Company_Analysis_Prompt.md , Steps 0 through 10."
+   },
+   {
+    "kind": "fair-price",
+    "title": "Fair Price Valuation",
+    "url": "companies/aspi/fair-price.html",
+    "date": "2026-09-06",
+    "summary": "Independent Fair Value Analysis - Current price $4.20 (2026-09-04 close) - Base fair value $0.45 - Confidence 34/100"
+   }
+  ]
+ },
+ {
+  "id": "avex",
+  "ticker": "AVEX",
+  "name": "AEVEX",
+  "sector": "Industrials",
+  "count": 2,
+  "newest": "2026-10-02",
+  "url": "companies/avex/index.html",
+  "analyses": [
+   {
+    "kind": "full-analysis",
+    "title": "Full Company Analysis",
+    "url": "companies/avex/full-analysis.html",
+    "date": "2026-10-02",
+    "summary": "Defense-autonomy momentum is real. AVEX has strong H1 execution, but base-value pricing, backlog refill, dilution, and BlackSea integration keep the setup disciplined."
+   },
+   {
+    "kind": "fair-price",
+    "title": "Fair Price Valuation",
+    "url": "companies/avex/fair-price.html",
+    "date": "2026-10-01",
+    "summary": "Independent Fair Value Analysis · Current price $13.36 (2026-10-01 close) · Base fair value $3.13 · Confidence 38/100"
+   }
+  ]
+ },
+ {
+  "id": "bmnr",
+  "ticker": "BMNR",
+  "name": "Bitmine Immersion Technologies",
+  "sector": "Digital Assets",
+  "count": 2,
+  "newest": "2026-07-18",
+  "url": "companies/bmnr/index.html",
+  "analyses": [
+   {
+    "kind": "full-analysis",
+    "title": "Full Company Analysis",
+    "url": "companies/bmnr/full-analysis.html",
+    "date": "2026-07-18",
+    "summary": "Bitmine Immersion Technologies, Inc. — NYSE American: BMNR Applying the “Anatomy of a Good Analysis” seven-layer framework, Company_Analysis_Prompt.md, Steps 0 through 10."
+   },
+   {
+    "kind": "fair-price",
+    "title": "Fair Price Valuation",
+    "url": "companies/bmnr/fair-price.html",
+    "date": "2026-07-18",
+    "summary": "1) Final view. BMNR looks FAIRLY VALUED at $15.44. It trades a little below our middle estimate of $16.64, but not by enough to call it a bargain."
+   }
+  ]
+ },
+ {
+  "id": "ceg",
+  "ticker": "CEG",
+  "name": "Constellation Energy",
+  "sector": "Utilities",
+  "count": 3,
+  "newest": "2026-11-09",
+  "url": "companies/ceg/index.html",
+  "analyses": [
+   {
+    "kind": "full-analysis",
+    "title": "Full Company Analysis",
+    "url": "companies/ceg/full-analysis.html",
+    "date": "2026-11-09",
+    "summary": "Scarce generation. Demanding cash economics. Nuclear reliability, contracted spreads and investment discipline determine what shareholders keep."
+   },
+   {
+    "kind": "fair-price",
+    "title": "Fair Price Valuation",
+    "url": "companies/ceg/fair-price.html",
+    "date": "2026-10-25",
+    "summary": "Independent Fair Price Report | As of 2026-10-25 | Market $253.45 (2026-10-23)"
+   },
+   {
+    "kind": "12-questions",
+    "title": "12 Questions Deep Analysis",
+    "url": "companies/ceg/12-questions.html",
+    "date": "2026-10-26",
+    "summary": "About 50m new shares went to Calpine's owners. The US Department of Justice required about 5 GW of gas plants to be sold. One sale has closed. The 4.4 GW sale in PJM, the mid-Atlantic grid, for $5.0bn should close by…"
+   }
+  ]
+ },
+ {
+  "id": "cifr",
+  "ticker": "CIFR",
+  "name": "Cipher Digital",
+  "sector": "Digital Assets",
+  "count": 2,
+  "newest": "2026-08-25",
+  "url": "companies/cifr/index.html",
+  "analyses": [
+   {
+    "kind": "full-analysis",
+    "title": "Full Company Analysis",
+    "url": "companies/cifr/full-analysis.html",
+    "date": "2026-08-25",
+    "summary": "HPC optionality is real, but not cleared. The report separates the data-center story from the common-equity math after debt, warrants, restricted cash, and execution risk."
+   },
+   {
+    "kind": "fair-price",
+    "title": "Fair Price Valuation",
+    "url": "companies/cifr/fair-price.html",
+    "date": "2026-08-25",
+    "summary": "Independent Fair Value Analysis · Current price $16.31 (2026-08-25 close) · Base fair value $0.50 · Confidence 36/100"
+   }
+  ]
+ },
+ {
+  "id": "envx",
+  "ticker": "ENVX",
+  "name": "Enovix",
+  "sector": "Industrials",
+  "count": 2,
+  "newest": "2026-07-29",
+  "url": "companies/envx/index.html",
+  "analyses": [
+   {
+    "kind": "full-analysis",
+    "title": "Full Company Analysis",
+    "url": "companies/envx/full-analysis.html",
+    "date": "2026-07-29",
+    "summary": "Enovix Corporation — NASDAQ: ENVX Applying the “Anatomy of a Good Analysis” framework in Company_Analysis_Prompt.md , Steps 0 through 10."
+   },
+   {
+    "kind": "fair-price",
+    "title": "Fair Price Valuation",
+    "url": "companies/envx/fair-price.html",
+    "date": "2026-07-29",
+    "summary": "Independent Fair Price Analysis - reference price $4.23 (2026-07-27 regular close)"
+   }
+  ]
+ },
+ {
+  "id": "etn",
+  "ticker": "ETN",
+  "name": "Eaton",
+  "sector": "Industrials",
+  "count": 2,
+  "newest": "2026-09-10",
+  "url": "companies/etn/index.html",
+  "analyses": [
+   {
+    "kind": "full-analysis",
+    "title": "Full Company Analysis",
+    "url": "companies/etn/full-analysis.html",
+    "date": "2026-09-10",
+    "summary": "Excellent business, expensive stock. Eaton's electrification and aerospace franchise is high quality, but the current price still sits above the bull fair-value case."
+   },
+   {
+    "kind": "fair-price",
+    "title": "Fair Price Valuation",
+    "url": "companies/etn/fair-price.html",
+    "date": "2026-09-09",
+    "summary": "Independent Fair Value Analysis · Current price $422.13 · Base fair value $273.81 · Confidence 61/100"
+   }
+  ]
+ },
+ {
+  "id": "f",
+  "ticker": "F",
+  "name": "Ford Motor Company",
+  "sector": "Consumer Discretionary",
+  "count": 3,
+  "newest": "2026-12-11",
+  "url": "companies/f/index.html",
+  "analyses": [
+   {
+    "kind": "full-analysis",
+    "title": "Full Company Analysis",
+    "url": "companies/f/full-analysis.html",
+    "date": "2026-12-11",
+    "summary": "Fleet profit meets the auto cycle. The decision turns on Ford Pro and Blue cash generation, Model e losses, and Ford Credit risk."
+   },
+   {
+    "kind": "fair-price",
+    "title": "Fair Price Valuation",
+    "url": "companies/f/fair-price.html",
+    "date": "2026-12-11",
+    "summary": "Independent Fair Value Analysis · 11 December 2026 · Close $11.48 · Base $13.38 · Confidence 55/100"
+   },
+   {
+    "kind": "12-questions",
+    "title": "12 Questions Deep Analysis",
+    "url": "companies/f/12-questions.html",
+    "date": "2026-12-11",
+    "summary": "Audited publication edition · PASS_WITH_LIMITATIONS. Reproduced headline math and checked selected primary sources. The margin path, exit cash convention and Ford Credit capital treatment remain material judgment…"
+   }
+  ]
+ },
+ {
+  "id": "infq",
+  "ticker": "INFQ",
+  "name": "Infleqtion",
+  "sector": "Information Technology",
+  "count": 2,
+  "newest": "2026-09-21",
+  "url": "companies/infq/index.html",
+  "analyses": [
+   {
+    "kind": "full-analysis",
+    "title": "Full Company Analysis",
+    "url": "companies/infq/full-analysis.html",
+    "date": "2026-09-21",
+    "summary": "Quantum optionality is real, but the price is ahead of proof. This standalone research view preserves the full INFQ report in the same UX design system."
+   },
+   {
+    "kind": "fair-price",
+    "title": "Fair Price Valuation",
+    "url": "companies/infq/fair-price.html",
+    "date": "2026-09-21",
+    "summary": "Independent Fair Value Analysis · Current price $14.09 (2026-09-21) · Base fair value $3.14 · Confidence 38/100"
+   }
+  ]
+ },
+ {
+  "id": "ktos",
+  "ticker": "KTOS",
+  "name": "Kratos Defense & Security Solutions",
+  "sector": "Industrials",
+  "count": 2,
+  "newest": "2026-08-06",
+  "url": "companies/ktos/index.html",
+  "analyses": [
+   {
+    "kind": "full-analysis",
+    "title": "Full Company Analysis",
+    "url": "companies/ktos/full-analysis.html",
+    "date": "2026-08-06",
+    "summary": "Defense-tech growth is real. This copy preserves the full KTOS report inside a standalone research interface with no external branding."
+   },
+   {
+    "kind": "fair-price",
+    "title": "Fair Price Valuation",
+    "url": "companies/ktos/fair-price.html",
+    "date": "2026-08-06",
+    "summary": "Five-agent fair price workflow using KTOS 10-K and 10-Q outputs, external market context, internal financials, quality/risk review, forecast/multiples, and valuation triangulation."
+   }
+  ]
+ },
+ {
+  "id": "mram",
+  "ticker": "MRAM",
+  "name": "Everspin Technologies",
+  "sector": "Information Technology",
+  "count": 2,
+  "newest": "2026-08-10",
+  "url": "companies/mram/index.html",
+  "analyses": [
+   {
+    "kind": "full-analysis",
+    "title": "Full Company Analysis",
+    "url": "companies/mram/full-analysis.html",
+    "date": "2026-08-10",
+    "summary": "Revenue rebound is real; valuation cushion is not. Everspin has rare persistent-memory optionality, but the current price already assumes meaningful execution."
+   },
+   {
+    "kind": "fair-price",
+    "title": "Fair Price Valuation",
+    "url": "companies/mram/fair-price.html",
+    "date": "2026-08-07",
+    "summary": "Independent Fair Value Analysis | Current price $16.64 (2026-08-07 regular close) | Base fair value $10.75 | Confidence 58/100"
+   }
+  ]
+ },
+ {
+  "id": "nvda",
+  "ticker": "NVDA",
+  "name": "NVIDIA",
+  "sector": "Information Technology",
+  "count": 3,
+  "newest": "2026-11-29",
+  "url": "companies/nvda/index.html",
+  "analyses": [
+   {
+    "kind": "full-analysis",
+    "title": "Full Company Analysis",
+    "url": "companies/nvda/full-analysis.html",
+    "date": "2026-11-25",
+    "summary": "Exceptional AI-platform economics meet demanding valuation. A full research report with a decision card and evidence limits."
+   },
+   {
+    "kind": "fair-price",
+    "title": "Fair Price Valuation",
+    "url": "companies/nvda/fair-price.html",
+    "date": "2026-11-25",
+    "summary": "As of 25 November 2026 · USD per share · Financials through fiscal Q3 2027"
+   },
+   {
+    "kind": "12-questions",
+    "title": "12 Questions Deep Analysis",
+    "url": "companies/nvda/12-questions.html",
+    "date": "2026-11-29",
+    "summary": "Audited research snapshot, 29 November 2026 (audit completed 30 November). The numerical model is the frozen finalizer r1; this publication edition corrects wording and discloses its assumptions. The GPT and Claude…"
+   }
+  ]
+ },
+ {
+  "id": "onds",
+  "ticker": "ONDS",
+  "name": "Ondas",
+  "sector": "Information Technology",
+  "count": 2,
+  "newest": "2026-10-09",
+  "url": "companies/onds/index.html",
+  "analyses": [
+   {
+    "kind": "full-analysis",
+    "title": "Full Company Analysis",
+    "url": "companies/onds/full-analysis.html",
+    "date": "2026-10-09",
+    "summary": "Autonomous defense growth is real. This copy preserves the full ONDS report inside a standalone research interface with no external branding."
+   },
+   {
+    "kind": "fair-price",
+    "title": "Fair Price Valuation",
+    "url": "companies/onds/fair-price.html",
+    "date": "2026-10-09",
+    "summary": "Independent Fair Value Analysis - Current price $6.85 (2026-10-08 close) - Base fair value $1.60 - Confidence 38/100"
+   }
+  ]
+ },
+ {
+  "id": "rgti",
+  "ticker": "RGTI",
+  "name": "Rigetti Computing",
+  "sector": "Information Technology",
+  "count": 2,
+  "newest": "2026-08-11",
+  "url": "companies/rgti/index.html",
+  "analyses": [
+   {
+    "kind": "full-analysis",
+    "title": "Full Company Analysis",
+    "url": "companies/rgti/full-analysis.html",
+    "date": "2026-08-11",
+    "summary": "Quantum progress is real. Commercial proof, cash conversion, and valuation support are not yet real enough for today's price."
+   },
+   {
+    "kind": "fair-price",
+    "title": "Fair Price Valuation",
+    "url": "companies/rgti/fair-price.html",
+    "date": "2026-08-11",
+    "summary": "Independent Fair Price Analysis | Current price $15.62 (2026-08-11) | Base fair value $1.21 | Confidence 42/100"
+   }
+  ]
+ },
+ {
+  "id": "rxrx",
+  "ticker": "RXRX",
+  "name": "Recursion Pharmaceuticals",
+  "sector": "Health Care",
+  "count": 2,
+  "newest": "2026-12-02",
+  "url": "companies/rxrx/index.html",
+  "analyses": [
+   {
+    "kind": "full-analysis",
+    "title": "Full Company Analysis",
+    "url": "companies/rxrx/full-analysis.html",
+    "date": "2026-12-02",
+    "summary": "Drug-discovery progress needs cash validation. Clinical signals, partner milestones and dilution are assessed in the full research record below."
+   },
+   {
+    "kind": "fair-price",
+    "title": "Fair Price Valuation",
+    "url": "companies/rxrx/fair-price.html",
+    "date": "2026-12-02",
+    "summary": "Independent Fair Price Analysis · December 1, 2026 close $3.33 · Fair price not published"
+   }
+  ]
+ },
+ {
+  "id": "smr",
+  "ticker": "SMR",
+  "name": "NuScale Power",
+  "sector": "Industrials",
+  "count": 2,
+  "newest": "2026-08-05",
+  "url": "companies/smr/index.html",
+  "analyses": [
+   {
+    "kind": "full-analysis",
+    "title": "Full Company Analysis",
+    "url": "companies/smr/full-analysis.html",
+    "date": "2026-08-05",
+    "summary": "Archetype: Externally-dependent , with a secondary pre-commercial technology-adoption flavor."
+   },
+   {
+    "kind": "fair-price",
+    "title": "Fair Price Valuation",
+    "url": "companies/smr/fair-price.html",
+    "date": "2026-07-22",
+    "summary": "Independent Fair Value Analysis · Current price $8.52 (2026-07-22) · Base fair value $2.60 · Confidence 45/100"
+   }
+  ]
+ },
+ {
+  "id": "teva",
+  "ticker": "TEVA",
+  "name": "Teva Pharmaceutical Industries",
+  "sector": "Health Care",
+  "count": 3,
+  "newest": "2026-12-10",
+  "url": "companies/teva/index.html",
+  "analyses": [
+   {
+    "kind": "full-analysis",
+    "title": "Full Company Analysis",
+    "url": "companies/teva/full-analysis.html",
+    "date": "2026-12-09",
+    "summary": "Brand growth must become owner cash. The decision turns on 2027 pricing, generic erosion, debt repayment, and legal cash."
+   },
+   {
+    "kind": "fair-price",
+    "title": "Fair Price Valuation",
+    "url": "companies/teva/fair-price.html",
+    "date": "2026-12-09",
+    "summary": "Independent Fair Price Report | Bear $11.71 | Base $24.68 | Bull $44.08 | Market $39.32 (2026-12-08)"
+   },
+   {
+    "kind": "12-questions",
+    "title": "12 Questions Deep Analysis",
+    "url": "companies/teva/12-questions.html",
+    "date": "2026-12-10",
+    "summary": "Audited publication edition — research snapshot dated 10 December 2026. CLAUDE_FINALIZER reconciliation of the GPT and Claude independent v1 research (run TEVA_20261210_01). No cross-reviews were run; the audit and…"
+   }
+  ]
+ },
+ {
+  "id": "ttwo",
+  "ticker": "TTWO",
+  "name": "Take-Two Interactive",
+  "sector": "Communication Services",
+  "count": 2,
+  "newest": "2026-11-19",
+  "url": "companies/ttwo/index.html",
+  "analyses": [
+   {
+    "kind": "full-analysis",
+    "title": "Full Company Analysis",
+    "url": "companies/ttwo/full-analysis.html",
+    "date": "2026-11-19",
+    "summary": "Franchise strength meets a demanding price. The launch cycle must turn bookings into durable cash per diluted share."
+   },
+   {
+    "kind": "fair-price",
+    "title": "Fair Price Valuation",
+    "url": "companies/ttwo/fair-price.html",
+    "date": "2026-11-13",
+    "summary": "As of 13 November 2026 · USD per share unless stated · Based on filings through 30 September 2026"
+   }
+  ]
+ },
+ {
+  "id": "twst",
+  "ticker": "TWST",
+  "name": "Twist Bioscience",
+  "sector": "Health Care",
+  "count": 2,
+  "newest": "2026-11-22",
+  "url": "companies/twst/index.html",
+  "analyses": [
+   {
+    "kind": "full-analysis",
+    "title": "Full Company Analysis",
+    "url": "companies/twst/full-analysis.html",
+    "date": "2026-11-22",
+    "summary": "Sales are growing; owner cash is still negative. The FY2026 filing and valuation triangulation frame the full analysis."
+   },
+   {
+    "kind": "fair-price",
+    "title": "Fair Price Valuation",
+    "url": "companies/twst/fair-price.html",
+    "date": "2026-11-22",
+    "summary": "Independent Fair Value Analysis · Close $103.32 (20 Nov 2026) · Base $14.45 · Confidence 42/100"
+   }
+  ]
+ },
+ {
+  "id": "usar",
+  "ticker": "USAR",
+  "name": "USA Rare Earth",
+  "sector": "Materials",
+  "count": 2,
+  "newest": "2026-09-18",
+  "url": "companies/usar/index.html",
+  "analyses": [
+   {
+    "kind": "full-analysis",
+    "title": "Full Company Analysis",
+    "url": "companies/usar/full-analysis.html",
+    "date": "2026-09-18",
+    "summary": "Strategic scarcity is real. The investability problem is that current operating proof is not yet strong enough for a stock price above modeled bull value."
+   },
+   {
+    "kind": "fair-price",
+    "title": "Fair Price Valuation",
+    "url": "companies/usar/fair-price.html",
+    "date": "2026-09-16",
+    "summary": "Independent Fair Value Analysis · Current price $15.10 (2026-09-16 close) · Base fair value $6.25 · Confidence 38/100"
+   }
+  ]
+ },
+ {
+  "id": "vst",
+  "ticker": "VST",
+  "name": "Vistra",
+  "sector": "Utilities",
+  "count": 3,
+  "newest": "2026-11-06",
+  "url": "companies/vst/index.html",
+  "analyses": [
+   {
+    "kind": "full-analysis",
+    "title": "Full Company Analysis",
+    "url": "companies/vst/full-analysis.html",
+    "date": "2026-11-06",
+    "summary": "Power scarcity must become cash per share. Reliable output, contracted spreads and financial claims determine what common owners retain."
+   },
+   {
+    "kind": "fair-price",
+    "title": "Fair Price Valuation",
+    "url": "companies/vst/fair-price.html",
+    "date": "2026-11-01",
+    "summary": "Quote $138.37 (Oct 30 close) | Base $41.05 | Confidence 40/100"
+   },
+   {
+    "kind": "12-questions",
+    "title": "12 Questions Deep Analysis",
+    "url": "companies/vst/12-questions.html",
+    "date": "2026-11-02",
+    "summary": "Audited publication edition · 2 November 2026. Business evidence, scenario assumptions and model results are distinguished throughout. This edition incorporates a separate GPT audit of Claude’s report. Its research…"
+   }
+  ]
+ }
+]

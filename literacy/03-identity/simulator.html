@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<!--fw:head-->
+<meta name="description" content="Financial literacy course: nine chapters, simulators and your own Money Rulebook.">
+<meta property="og:title" content="My Investor Profile Based on 7 Principles">
+<meta property="og:description" content="Financial literacy course: nine chapters, simulators and your own Money Rulebook.">
+<meta property="og:image" content="https://edbilous.github.io/finaware-site/assets/img/og-image.png">
+<meta property="og:type" content="website">
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<!--/fw:head--><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Investor Profile Based on 7 Principles</title>
+<style>
+  :root{
+    --navy:#1f3a5f; --accent:#2e75b6; --bg:#f4f6f9; --card:#ffffff;
+    --ink:#1d2733; --muted:#5d6b7a; --border:#dde3ea;
+    --green:#3a9d5d; --yellow:#d9b310; --orange:#e08a2b; --red:#cf5050;
+    --green-bg:#e9f6ee; --yellow-bg:#fbf6e3; --orange-bg:#fbeedd; --red-bg:#fbe9e9;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
+    background:var(--bg);color:var(--ink);line-height:1.55;}
+  .wrap{max-width:880px;margin:0 auto;padding:24px 18px 64px;}
+  header.hero{text-align:center;padding:28px 16px 8px;}
+  header.hero h1{font-size:30px;color:var(--navy);margin:0 0 8px;line-height:1.25;}
+  header.hero p{color:var(--muted);margin:0 auto;max-width:650px;font-size:16px;}
+  .card{background:var(--card);border:1px solid var(--border);border-radius:14px;
+    padding:22px;margin:18px 0;box-shadow:0 1px 3px rgba(20,40,70,.04);}
+  .card h2{margin:0 0 12px;font-size:19px;color:var(--navy);}
+  .intro-codes{font-size:15px;color:var(--muted);}
+  .intro-codes b{color:var(--ink);}
+  .legend{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px;}
+  .legend span{font-size:13px;padding:5px 10px;border-radius:999px;font-weight:600;}
+  .lv0{background:var(--red-bg);color:var(--red);}
+  .lv1{background:var(--orange-bg);color:var(--orange);}
+  .lv2{background:var(--yellow-bg);color:#a8870b;}
+  .lv3{background:var(--green-bg);color:var(--green);}
+  .example{margin-top:12px;font-size:14px;color:var(--muted);}
+  .example code{background:#eef2f7;padding:2px 7px;border-radius:6px;color:var(--navy);font-weight:600;}
+  .fields{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+  @media(max-width:620px){.fields{grid-template-columns:1fr;}}
+  .field label{display:block;font-weight:600;margin-bottom:6px;font-size:15px;color:var(--ink);}
+  .field .hint{font-size:12.5px;color:var(--muted);margin-bottom:6px;}
+  .field input{width:100%;padding:11px 12px;font-size:16px;border:1.5px solid var(--border);
+    border-radius:9px;background:#fff;transition:border-color .15s;outline:none;}
+  .field input:focus{border-color:var(--accent);}
+  .field input.err{border-color:var(--red);background:var(--red-bg);}
+  .field .msg{font-size:12.5px;color:var(--red);margin-top:5px;min-height:1px;}
+  .actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px;}
+  button{font-size:16px;font-weight:600;border:none;border-radius:10px;padding:13px 22px;
+    cursor:pointer;transition:transform .05s, background .15s;}
+  button:active{transform:translateY(1px);}
+  .btn-primary{background:var(--accent);color:#fff;flex:1;min-width:220px;}
+  .btn-primary:hover{background:#2766a3;}
+  .btn-ghost{background:#eef2f7;color:var(--navy);}
+  .btn-ghost:hover{background:#e2e9f1;}
+  .form-error{margin-top:14px;color:var(--red);font-weight:600;font-size:14px;display:none;}
+  #result{display:none;margin-top:8px;}
+  .score-head{text-align:center;padding:8px 0 4px;}
+  .score-head .num{font-size:46px;font-weight:800;color:var(--navy);line-height:1;}
+  .score-head .num small{font-size:22px;color:var(--muted);font-weight:600;}
+  .portrait-name{font-size:24px;color:var(--navy);text-align:center;margin:8px 0 2px;}
+  .scale{height:16px;border-radius:999px;margin:18px 0 6px;overflow:hidden;
+    background:linear-gradient(90deg,var(--red) 0%,var(--orange) 33%,var(--yellow) 60%,var(--green) 100%);
+    position:relative;}
+  .scale .marker{position:absolute;top:-5px;width:6px;height:26px;background:var(--navy);
+    border:2px solid #fff;border-radius:3px;transform:translateX(-50%);box-shadow:0 0 0 1px rgba(0,0,0,.15);}
+  .scale-labels{display:flex;justify-content:space-between;font-size:11.5px;color:var(--muted);margin-bottom:6px;}
+  .block{margin-top:18px;}
+  .block h3{font-size:16px;color:var(--accent);margin:0 0 6px;}
+  .pill-row{display:flex;flex-wrap:wrap;gap:8px;}
+  .pill{padding:6px 12px;border-radius:999px;font-weight:600;font-size:13.5px;}
+  table{width:100%;border-collapse:collapse;margin-top:8px;font-size:14px;}
+  th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--border);}
+  th{background:var(--navy);color:#fff;font-weight:600;font-size:13px;}
+  td .lvtag{font-weight:700;}
+  .reco li, .improve li{margin-bottom:8px;}
+  .improve .it{background:var(--red-bg);border-left:4px solid var(--red);padding:12px 14px;
+    border-radius:8px;margin-bottom:10px;}
+  .improve .it b{color:var(--navy);}
+  .disclaimer{font-size:12.5px;color:var(--muted);font-style:italic;margin-top:18px;
+    border-top:1px solid var(--border);padding-top:12px;}
+  .risk{background:var(--orange-bg);border-left:4px solid var(--orange);padding:12px 14px;border-radius:8px;}
+</style>
+</head>
+<body>
+<!--fw:chrome--><script src="../../assets/js/chrome.js" data-root="../../" data-ctx="{&quot;section&quot;: &quot;literacy&quot;, &quot;crumbs&quot;: [[&quot;Home&quot;, &quot;index.html&quot;], [&quot;Financial Literacy&quot;, &quot;literacy/index.html&quot;], [&quot;Chapter 3: My Investor Identity&quot;, &quot;literacy/03-identity/lesson.html&quot;], [&quot;Simulator&quot;, null]], &quot;top&quot;: [[&quot;Back to lesson&quot;, &quot;literacy/03-identity/lesson.html&quot;], [&quot;Open My Money Rulebook&quot;, &quot;literacy/rulebook.html&quot;]], &quot;bottom&quot;: [[&quot;Previous: My Starting Discipline&quot;, &quot;literacy/02-discipline/simulator.html&quot;], [&quot;Next: My Asset Rules&quot;, &quot;literacy/04-asset-rules/simulator.html&quot;]], &quot;subnav&quot;: [], &quot;rule&quot;: {&quot;id&quot;: &quot;identity&quot;, &quot;title&quot;: &quot;My Investor Identity&quot;}}"></script><!--/fw:chrome--><div class="wrap">
+  <header class="hero">
+    <h1>My Investor Profile Based on 7 Principles</h1>
+    <p>Enter the 7 codes you received after the posts in the “Seven Principles of Investing” series. The simulator will show your investor profile, strengths, weak spots, and practical next steps.</p>
+  </header>
+
+  <section class="card">
+    <h2>How the codes work</h2>
+    <p class="intro-codes">Each code has two digits. <b>The first digit</b> is the principle number (1-7). <b>The second digit</b> is your level from the mini-test:</p>
+    <div class="legend">
+      <span class="lv0">0 - weak zone</span>
+      <span class="lv1">1 - basic level</span>
+      <span class="lv2">2 - good level</span>
+      <span class="lv3">3 - strong level</span>
+    </div>
+    <p class="example">Example: <code>12, 21, 32, 41, 50, 62, 71</code>. The first digit must match the principle field. Otherwise, the code belongs to another principle.</p>
+  </section>
+
+  <section class="card">
+    <h2>Enter your 7 codes</h2>
+    <div class="fields" id="fields"></div>
+    <div class="actions">
+      <button class="btn-primary" id="calcBtn">Show my investor profile</button>
+      <button class="btn-ghost" id="clearBtn">Clear</button>
+    </div>
+    <div class="form-error" id="formError"></div>
+  </section>
+
+  <section class="card" id="result">
+    <div class="score-head">
+      <div class="num" id="scoreNum">0<small> / 21</small></div>
+    </div>
+    <div class="portrait-name" id="portraitName"></div>
+    <div class="scale"><div class="marker" id="scaleMarker"></div></div>
+    <div class="scale-labels"><span>0</span><span>5</span><span>10</span><span>15</span><span>21</span></div>
+
+    <div class="block"><p id="portraitDesc"></p></div>
+
+    <div class="block">
+      <h3>Main risk</h3>
+      <div class="risk" id="portraitRisk"></div>
+    </div>
+
+    <div class="block">
+      <h3>Strongest principles</h3>
+      <div class="pill-row" id="strongPills"></div>
+    </div>
+
+    <div class="block">
+      <h3>Weakest principles</h3>
+      <div class="pill-row" id="weakPills"></div>
+    </div>
+
+    <div class="block">
+      <h3>Three general recommendations</h3>
+      <ol class="reco" id="recoList"></ol>
+    </div>
+
+    <div class="block" id="improveBlock">
+      <h3>Personal improvement steps for weaker principles</h3>
+      <div class="improve" id="improveList"></div>
+    </div>
+
+    <div class="block">
+      <h3>Results table</h3>
+      <table id="resultTable">
+        <thead><tr><th>No.</th><th>Principle</th><th>Code</th><th>Level</th><th>Interpretation</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+
+    <div class="disclaimer">This simulator is educational and is not personal investment advice. The result is not a return forecast and does not guarantee any financial outcome.</div>
+  </section>
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  var PRINCIPLES = [
+    "Accumulate",
+    "Accumulate assets, not just money",
+    "Quality before quantity",
+    "Diversify wisely",
+    "Protect the foundation",
+    "Think long term",
+    "Do not delay"
+  ];
+
+  var LEVEL_TEXT = {
+    0: "Weak zone",
+    1: "Basic level",
+    2: "Good level",
+    3: "Strong level"
+  };
+  var LEVEL_CLASS = {0:"lv0",1:"lv1",2:"lv2",3:"lv3"};
+
+  var IMPROVE = {
+    1: "Create an automatic saving rule: right after income arrives, move 5-10% to a separate account.",
+    2: "Split money into three baskets: living expenses, emergency reserve, and investments. Do not mix them.",
+    3: "Before buying an asset, write: 'I own this because...' If you cannot explain it simply, pause.",
+    4: "Check your portfolio across four dimensions: countries, currencies, sectors, and asset classes.",
+    5: "Build an emergency reserve of 3-6 months of expenses before increasing risky investments.",
+    6: "Write your financial goals and 5-10+ year horizon. Do not judge a long-term portfolio by one week of movement.",
+    7: "Take one concrete step within 24 hours: open a separate account, set an automatic transfer, or write down the regular contribution amount."
+  };
+
+  var PORTRAITS = [
+    { min:0, max:5, name:"Financial Starter",
+      desc:"You are at the stage of building a financial base. The priority is not complex instruments, but regular saving, a reserve, and clear separation of money by purpose.",
+      risk:"Starting to invest without a foundation, or postponing the start because of fear.",
+      reco:[
+        "Start saving at least 5-10% of income.",
+        "Build an emergency reserve of at least 1 month of expenses.",
+        "Do not buy assets you cannot explain in simple words."
+      ]},
+    { min:6, max:10, name:"Cautious Saver",
+      desc:"You already have some financial discipline, but investing may not yet be a complete system. You may be better at preserving money than turning it into productive assets.",
+      risk:"Getting stuck in cash and not moving toward systematic asset accumulation.",
+      reco:[
+        "Separate money into living expenses, reserve, and investments.",
+        "Set a regular contribution schedule.",
+        "Start with simple, understandable, diversified instruments."
+      ]},
+    { min:11, max:15, name:"Potential Investor",
+      desc:"You have a good starting base. You understand many principles, but one or two weak points may reduce the effectiveness of the whole system.",
+      risk:"Unevenness: one principle may be strong while another is weak enough to damage the portfolio.",
+      reco:[
+        "Find the lowest code and improve that principle first.",
+        "Write simple portfolio rules.",
+        "Check whether news or emotions influence your decisions too much."
+      ]},
+    { min:16, max:18, name:"Systematic Investor",
+      desc:"You already have a clear investment structure. You know how to save, understand the role of assets, have a horizon, and show discipline.",
+      risk:"Making the system too complex or trying to outsmart the market too often.",
+      reco:[
+        "Review the portfolio once a year.",
+        "Do not add assets without a clear role.",
+        "Follow your rules during market noise."
+      ]},
+    { min:19, max:21, name:"Disciplined Strategist",
+      desc:"You have a strong investor profile. Your decisions are likely based on system, discipline, and long-term thinking rather than emotions.",
+      risk:"Leaving your own strategy because of overconfidence or short-term news.",
+      reco:[
+        "Write a one-page investment policy.",
+        "Define rebalancing rules.",
+        "Do not change a long-term plan because of short-term events."
+      ]}
+  ];
+
+  var fieldsEl = document.getElementById("fields");
+  for (var i=1;i<=7;i++){
+    var wrap = document.createElement("div");
+    wrap.className = "field";
+    wrap.innerHTML =
+      '<label for="code'+i+'">Code for principle '+i+' - '+PRINCIPLES[i-1]+'</label>'+
+      '<div class="hint">Allowed codes: '+i+'0, '+i+'1, '+i+'2, '+i+'3</div>'+ 
+      '<input id="code'+i+'" inputmode="numeric" maxlength="2" autocomplete="off" placeholder="e.g. '+i+'2">'+
+      '<div class="msg" id="msg'+i+'"></div>';
+    fieldsEl.appendChild(wrap);
+  }
+
+  var inputs = [];
+  for (var j=1;j<=7;j++) inputs.push(document.getElementById("code"+j));
+
+  inputs.forEach(function(inp){
+    inp.addEventListener("input", function(){
+      this.value = this.value.replace(/[^0-9]/g,"").slice(0,2);
+      this.classList.remove("err");
+      var n = this.id.replace("code","");
+      document.getElementById("msg"+n).textContent = "";
+      document.getElementById("formError").style.display = "none";
+    });
+  });
+
+  function validateOne(idx){
+    var inp = inputs[idx];
+    var msg = document.getElementById("msg"+(idx+1));
+    var val = inp.value.trim();
+    if (val === ""){
+      fail(inp,msg,"Please enter the code for this principle."); return null;
+    }
+    if (!/^\d{2}$/.test(val)){
+      fail(inp,msg,"The code must contain two digits, for example "+(idx+1)+"2."); return null;
+    }
+    var principleDigit = parseInt(val.charAt(0),10);
+    var level = parseInt(val.charAt(1),10);
+    if (level < 0 || level > 3){
+      fail(inp,msg,"The second digit must be from 0 to 3."); return null;
+    }
+    if (principleDigit !== (idx+1)){
+      fail(inp,msg,"This code belongs to another principle."); return null;
+    }
+    inp.classList.remove("err"); msg.textContent="";
+    return level;
+  }
+
+  function fail(inp,msg,text){ inp.classList.add("err"); msg.textContent = text; }
+
+  function getPortrait(score){
+    for (var k=0;k<PORTRAITS.length;k++){
+      if (score>=PORTRAITS[k].min && score<=PORTRAITS[k].max) return PORTRAITS[k];
+    }
+    return PORTRAITS[PORTRAITS.length-1];
+  }
+
+  document.getElementById("calcBtn").addEventListener("click", function(){
+    var levels = [];
+    var ok = true;
+    for (var idx=0; idx<7; idx++){
+      var lv = validateOne(idx);
+      if (lv === null){ ok = false; } else { levels[idx] = lv; }
+    }
+    if (!ok){
+      var fe = document.getElementById("formError");
+      fe.textContent = "Please check and correct the marked fields. The result appears only when all 7 codes are entered correctly.";
+      fe.style.display = "block";
+      document.getElementById("result").style.display = "none";
+      return;
+    }
+
+    var score = levels.reduce(function(a,b){return a+b;},0);
+    var maxLv = Math.max.apply(null, levels);
+    var minLv = Math.min.apply(null, levels);
+
+    document.getElementById("scoreNum").innerHTML = score + "<small> / 21</small>";
+    var p = getPortrait(score);
+    document.getElementById("portraitName").textContent = p.name;
+    document.getElementById("portraitDesc").textContent = p.desc;
+    document.getElementById("portraitRisk").textContent = p.risk;
+
+    document.getElementById("scaleMarker").style.left = (score/21*100) + "%";
+
+    var recoList = document.getElementById("recoList");
+    recoList.innerHTML = "";
+    p.reco.forEach(function(r){ var li=document.createElement("li"); li.textContent=r; recoList.appendChild(li); });
+
+    var strongEl = document.getElementById("strongPills");
+    var weakEl = document.getElementById("weakPills");
+    strongEl.innerHTML=""; weakEl.innerHTML="";
+    levels.forEach(function(lv,idx){
+      if (lv === maxLv){ strongEl.appendChild(makePill(idx,lv)); }
+      if (lv === minLv){ weakEl.appendChild(makePill(idx,lv)); }
+    });
+
+    var improveList = document.getElementById("improveList");
+    improveList.innerHTML="";
+    var anyWeak = false;
+    levels.forEach(function(lv,idx){
+      if (lv <= 1){
+        anyWeak = true;
+        var d = document.createElement("div");
+        d.className="it";
+        d.innerHTML = "<b>Principle "+(idx+1)+" - "+PRINCIPLES[idx]+":</b> "+IMPROVE[idx+1];
+        improveList.appendChild(d);
+      }
+    });
+    if (!anyWeak){
+      var d2=document.createElement("div");
+      d2.className="it";
+      d2.style.background="var(--green-bg)";
+      d2.style.borderLeftColor="var(--green)";
+      d2.innerHTML="<b>Excellent:</b> no principle is at weak or basic level. Keep the discipline and review your system once a year.";
+      improveList.appendChild(d2);
+    }
+
+    var tbody = document.querySelector("#resultTable tbody");
+    tbody.innerHTML="";
+    levels.forEach(function(lv,idx){
+      var tr=document.createElement("tr");
+      tr.innerHTML =
+        "<td>"+(idx+1)+"</td>"+
+        "<td>"+PRINCIPLES[idx]+"</td>"+
+        "<td>"+(idx+1)+""+lv+"</td>"+
+        '<td><span class="lvtag '+LEVEL_CLASS[lv]+'" style="padding:2px 8px;border-radius:999px;">'+lv+"</span></td>"+
+        "<td>"+LEVEL_TEXT[lv]+"</td>";
+      tbody.appendChild(tr);
+    });
+
+    var res = document.getElementById("result");
+    res.style.display = "block";
+    res.scrollIntoView({behavior:"smooth", block:"start"});
+  });
+
+  function makePill(idx,lv){
+    var s=document.createElement("span");
+    s.className="pill "+LEVEL_CLASS[lv];
+    s.textContent="Principle "+(idx+1)+" - "+PRINCIPLES[idx]+" (level "+lv+")";
+    return s;
+  }
+
+  document.getElementById("clearBtn").addEventListener("click", function(){
+    inputs.forEach(function(inp,idx){
+      inp.value=""; inp.classList.remove("err");
+      document.getElementById("msg"+(idx+1)).textContent="";
+    });
+    document.getElementById("formError").style.display="none";
+    document.getElementById("result").style.display="none";
+    inputs[0].focus();
+  });
+})();
+</script></body>
+</html>

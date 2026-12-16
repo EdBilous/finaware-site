@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Saturday brief, 29 August 2026 | Finaware</title>
+<meta charset="utf-8">
+<!--fw:head-->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Nvidia dazzles, Warsh turns unexpectedly hawkish. Nvidia beat estimates and guided to 70% growth, sparking the Nasdaq&#x27;s best day since August 4. Fed…">
+<meta property="og:title" content="Saturday brief, 29 August 2026 | Finaware">
+<meta property="og:description" content="Nvidia dazzles, Warsh turns unexpectedly hawkish. Nvidia beat estimates and guided to 70% growth, sparking the Nasdaq&#x27;s best day since August 4. Fed…">
+<meta property="og:image" content="https://edbilous.github.io/finaware-site/assets/img/og-image.png">
+<meta property="og:type" content="website">
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<!--/fw:head--><style>
+@page { size: 1280px 720px; margin: 0; }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: "DejaVu Sans", sans-serif; color: #FFFFFF; }
+.slide {
+  width: 1280px; height: 720px;
+  background: #0E1A2B;
+  page-break-after: always;
+  position: relative;
+  padding: 60px 80px;
+  overflow: hidden;
+}
+.slide:last-child { page-break-after: avoid; }
+.footer-l { position: absolute; bottom: 28px; left: 80px; font-size: 14px; color: #5A6B7E; }
+.footer-r { position: absolute; bottom: 28px; right: 80px; font-size: 14px; color: #5A6B7E; }
+.kicker { font-size: 16px; letter-spacing: 4px; color: #F5A623; font-weight: bold; margin-bottom: 16px; }
+.headline { font-size: 40px; font-weight: bold; line-height: 1.15; margin-bottom: 14px; }
+.rule { width: 90px; height: 4px; background: #F5A623; margin-bottom: 26px; }
+.body { font-size: 22px; line-height: 1.55; color: #D7DEE6; max-width: 1040px; }
+.why { margin-top: 30px; border-left: 5px solid #F5A623; background: rgba(245,166,35,0.08); padding: 18px 26px; max-width: 1040px; }
+.why .wlabel { font-size: 14px; letter-spacing: 3px; color: #F5A623; font-weight: bold; margin-bottom: 7px; }
+.why .wtext { font-size: 21px; line-height: 1.4; color: #FFFFFF; }
+.pos { color: #2ECC71; } .neg { color: #E74C3C; }
+.gray { color: #9AA8B8; }
+
+/* Cover */
+.cover { padding-top: 150px; }
+.cover .brand { font-size: 20px; letter-spacing: 6px; color: #F5A623; font-weight: bold; margin-bottom: 26px; }
+.cover h1 { font-size: 70px; font-weight: bold; line-height: 1.05; margin-bottom: 24px; }
+.cover .date { font-size: 26px; color: #9AA8B8; margin-bottom: 44px; }
+.cover .mood { font-size: 30px; color: #FFFFFF; border-left: 6px solid #F5A623; padding-left: 22px; line-height: 1.3; }
+
+/* Dashboard */
+.grid { display: flex; flex-wrap: wrap; gap: 18px; margin-top: 8px; }
+.card { width: 258px; background: #16273C; border-radius: 12px; padding: 20px 22px; }
+.card .aname { font-size: 16px; color: #9AA8B8; margin-bottom: 10px; }
+.card .aval { font-size: 28px; font-weight: bold; margin-bottom: 8px; }
+.card .achg { font-size: 19px; font-weight: bold; }
+.dash-summary { margin-top: 28px; font-size: 23px; color: #FFFFFF; }
+.dash-note { margin-top: 10px; font-size: 15px; color: #5A6B7E; max-width: 1080px; }
+
+/* Number of the day */
+.num-wrap { display: flex; flex-direction: column; align-items: center; justify-content: center; height: 540px; text-align: center; }
+.num-wrap .bignum { font-size: 170px; font-weight: bold; color: #E74C3C; line-height: 1; }
+.num-wrap .numctx { font-size: 28px; color: #D7DEE6; margin-top: 30px; max-width: 900px; line-height: 1.4; }
+
+/* Spotlight */
+.spot-wrap { display: flex; margin-top: 26px; }
+.spot-left { width: 430px; padding-top: 16px; }
+.spot-left .ticker { font-size: 92px; font-weight: bold; line-height: 1; }
+.spot-left .move { font-size: 56px; font-weight: bold; margin-top: 14px; }
+.spot-left .price { font-size: 22px; color: #9AA8B8; margin-top: 12px; }
+.spot-right { flex: 1; padding-left: 50px; padding-top: 10px; }
+
+/* Winners & Losers */
+.wl-wrap { display: flex; gap: 40px; margin-top: 14px; }
+.wl-col { flex: 1; }
+.wl-head { font-size: 18px; letter-spacing: 3px; font-weight: bold; margin-bottom: 16px; }
+.wl-item { background: #16273C; border-radius: 10px; padding: 16px 20px; margin-bottom: 14px; }
+.wl-row { display: flex; justify-content: space-between; align-items: baseline; }
+.wl-tkr { font-size: 23px; font-weight: bold; }
+.wl-pct { font-size: 20px; font-weight: bold; }
+.wl-rsn { font-size: 17px; color: #9AA8B8; margin-top: 5px; }
+
+/* Macro inset */
+.inset { margin-top: 28px; background: #16273C; border-radius: 12px; padding: 22px 28px; max-width: 1040px; }
+.inset .ilabel { font-size: 14px; letter-spacing: 3px; color: #F5A623; font-weight: bold; margin-bottom: 8px; }
+.inset .itext { font-size: 21px; line-height: 1.5; color: #D7DEE6; }
+.macro-callout { margin-top: 24px; font-size: 28px; font-weight: bold; color: #2ECC71; }
+
+/* Sector bars */
+.sec-wrap { margin-top: 10px; }
+.sec-take { margin-top: 26px; font-size: 22px; color: #FFFFFF; }
+.sec-note { margin-top: 8px; font-size: 14px; color: #5A6B7E; }
+
+/* Watch list */
+.watch-row { display: flex; align-items: center; margin-top: 22px; }
+.chip { width: 150px; text-align: center; background: rgba(245,166,35,0.15); color: #F5A623; font-weight: bold; font-size: 16px; border-radius: 20px; padding: 9px 0; margin-right: 30px; }
+.watch-text { font-size: 23px; color: #FFFFFF; }
+
+/* Takeaways */
+.take { display: flex; margin-top: 30px; align-items: flex-start; }
+.tnum { font-size: 44px; font-weight: bold; color: #F5A623; width: 80px; }
+.ttext { font-size: 25px; line-height: 1.4; padding-top: 8px; max-width: 950px; }
+.disclaimer { position: absolute; bottom: 62px; left: 80px; font-size: 16px; color: #5A6B7E; }
+</style>
+</head>
+<body>
+<!--fw:chrome--><script src="../../assets/js/chrome.js" data-root="../../" data-ctx="{&quot;section&quot;: &quot;news&quot;, &quot;crumbs&quot;: [[&quot;Home&quot;, &quot;index.html&quot;], [&quot;Financial News&quot;, &quot;news/index.html&quot;], [&quot;Free briefs&quot;, &quot;news/index.html#free&quot;], [&quot;29 August 2026&quot;, null]], &quot;top&quot;: [], &quot;bottom&quot;: [[&quot;Newer&quot;, &quot;news/free/2026-08-30.html&quot;], [&quot;Older&quot;, &quot;news/free/2026-08-28.html&quot;]], &quot;subnav&quot;: [], &quot;rule&quot;: null}"></script><!--/fw:chrome-->
+<!-- SLIDE 1: COVER -->
+<div class="slide cover">
+  <div class="brand">OPTIVUS · WEEKEND</div>
+  <h1>Weekend Deep Dive</h1>
+  <div class="date">Saturday, August 29, 2026 · Week of Aug 24-28</div>
+  <div class="mood">Nvidia dazzles, Warsh<br>turns unexpectedly hawkish.</div>
+  <div class="footer-l">Weekend Deep Dive · August 29, 2026</div>
+  <div class="footer-r">1/15</div>
+</div>
+
+<!-- SLIDE 2: DASHBOARD -->
+<div class="slide">
+  <div class="kicker">THE WEEK IN NUMBERS</div>
+  <div class="headline">How the week closed</div>
+  <div class="rule"></div>
+  <div class="grid">
+    <div class="card"><div class="aname">Dow Jones</div><div class="aval">53,559.99</div><div class="achg pos">▲ +0.5% week</div></div>
+    <div class="card"><div class="aname">S&amp;P 500</div><div class="aval">7,711.76</div><div class="achg pos">▲ +0.5% week</div></div>
+    <div class="card"><div class="aname">Nasdaq</div><div class="aval">26,402.42</div><div class="achg pos">▲ +0.9% week</div></div>
+    <div class="card"><div class="aname">VIX</div><div class="aval">~14.4</div><div class="achg pos">▼ −5% week</div></div>
+    <div class="card"><div class="aname">Brent oil</div><div class="aval">~$88.58</div><div class="achg pos">▼ eased Tue</div></div>
+    <div class="card"><div class="aname">2Y Treasury</div><div class="aval">4.22%→4.30%</div><div class="achg neg">▲ rose post-Warsh</div></div>
+    <div class="card"><div class="aname">Bitcoin</div><div class="aval">choppy</div><div class="achg gray">≈ no major catalyst</div></div>
+  </div>
+  <div class="dash-summary">All three major indices snapped back from last week's bond selloff, led by a Nvidia-fueled Nasdaq.</div>
+  <div class="dash-note">Weekly % changes per CNBC's Friday close report; oil, Treasury yield and bitcoin are approximate/directional.</div>
+  <div class="footer-l">Weekend Deep Dive · August 29, 2026</div>
+  <div class="footer-r">2/15</div>
+</div>
+
+<!-- SLIDE 3: STORY OF THE WEEK -->
+<div class="slide">
+  <div class="kicker">STORY OF THE WEEK</div>
+  <div class="headline">Nvidia crushes estimates, forecasts 70% growth</div>
+  <div class="rule"></div>
+  <div class="body">Nvidia's fiscal Q2 revenue more than doubled year-over-year, beating the roughly $92 billion consensus. CFO Colette Kress guided to 70% revenue growth for fiscal 2028 — far above the 44% analysts expected. Shares jumped as much as 8.9% Thursday, driving the S&amp;P 500 and Nasdaq's best day since August 4.</div>
+  <div class="why"><div class="wlabel">WHY IT MATTERS</div><div class="wtext">Nvidia's guidance is a bellwether for the entire AI trade — and this quarter reassured investors demand isn't slowing.</div></div>
+  <div class="footer-l">Weekend Deep Dive · August 29, 2026</div>
+  <div class="footer-r">3/15</div>
+</div>
+
+<!-- SLIDE 4: NUMBER OF THE WEEK -->
+<div class="slide">
+  <div class="kicker">NUMBER OF THE WEEK</div>
+  <div class="num-wrap">
+    <div class="bignum">70%</div>
+    <div class="numctx">Nvidia's guided revenue growth for fiscal 2028 — far above the 44% Wall Street expected, and the figure that reignited the AI trade this week.</div>
+  </div>
+  <div class="footer-l">Weekend Deep Dive · August 29, 2026</div>
+  <div class="footer-r">4/15</div>
+</div>
+
+<!-- SLIDE 5: STORY 2 OF THE WEEK -->
+<div class="slide">
+  <div class="kicker">STORY #2 OF THE WEEK</div>
+  <div class="headline">Warsh's Jackson Hole debut turns hawkish</div>
+  <div class="rule"></div>
+  <div class="body">In his first Jackson Hole keynote as Fed Chair, Kevin Warsh said this summer's cooler inflation readings "do not tell me that underlying trends have meaningfully improved." Markets read it as opening the door to a possible rate hike, not the cut many had priced in — the 2-year Treasury yield jumped and stocks slipped Friday.</div>
+  <div class="why"><div class="wlabel">WHY IT MATTERS</div><div class="wtext">A new Fed Chair's first major speech resets how markets read every future policy signal — and this one leaned hawkish.</div></div>
+  <div class="footer-l">Weekend Deep Dive · August 29, 2026</div>
+  <div class="footer-r">5/15</div>
+</div>
+
+<!-- SLIDE 6: STORY 3 OF THE WEEK -->
+<div class="slide">
+  <div class="kicker">STORY #3 OF THE WEEK</div>
+  <div class="headline">Salesforce delivers the week's biggest surprise</div>
+  <div class="rule"></div>
+  <div class="body">Salesforce's adjusted EPS of $5.90 crushed the $3.27 consensus — an 80% beat — while free cash flow nearly doubled estimates. Agentforce annual recurring revenue hit $1.5 billion, up 240% year-over-year, alongside a new partnership integrating Anthropic's Claude. The stock surged 22% for the week.</div>
+  <div class="why"><div class="wlabel">WHY IT MATTERS</div><div class="wtext">Salesforce's AI story moved from aspirational to real revenue — a signal other enterprise-software names will be measured against.</div></div>
+  <div class="footer-l">Weekend Deep Dive · August 29, 2026</div>
+  <div class="footer-r">6/15</div>
+</div>
+
+<!-- SLIDE 7: SPOTLIGHT -->
+<div class="slide">
+  <div class="kicker">STOCK OF THE WEEK</div>
+  <div class="headline">Salesforce</div>
+  <div class="rule"></div>
+  <div class="spot-wrap">
+    <div class="spot-left">
+      <div class="ticker">CRM</div>
+      <div class="move pos">+22%</div>
+      <div class="price">the week's biggest mover</div>
+    </div>
+    <div class="spot-right">
+      <div class="body">Salesforce delivered an 80% EPS beat ($5.90 vs. $3.27 expected) on its fiscal Q2 report, with free cash flow nearly doubling estimates and full-year EPS guidance raised sharply, from $14.06-14.12 to $16.67-16.71. Agentforce ARR hit $1.5 billion, up 240% year-over-year, giving the stock its best week after being down 22% year-to-date heading into the print.</div>
+    </div>
+  </div>
+  <div class="footer-l">Weekend Deep Dive · August 29, 2026</div>
+  <div class="footer-r">7/15</div>
+</div>
+
+<!-- SLIDE 8: WINNERS & LOSERS -->
+<div class="slide">
+  <div class="kicker">WINNERS &amp; LOSERS</div>
+  <div class="headline">Who moved this week</div>
+  <div class="rule"></div>
+  <div class="wl-wrap">
+    <div class="wl-col">
+      <div class="wl-head pos">▲ GAINERS</div>
+      <div class="wl-item"><div class="wl-row"><div class="wl-tkr">Salesforce</div><div class="wl-pct pos">+22%</div></div><div class="wl-rsn">Blowout AI-driven earnings beat</div></div>
+      <div class="wl-item"><div class="wl-row"><div class="wl-tkr">Nvidia</div><div class="wl-pct pos">+8.7%</div></div><div class="wl-rsn">Record revenue, 70% growth guide (Thu)</div></div>
+      <div class="wl-item"><div class="wl-row"><div class="wl-tkr">Ross Stores</div><div class="wl-pct pos">+4.4%</div></div><div class="wl-rsn">Raised annual profit forecast</div></div>
+    </div>
+    <div class="wl-col">
+      <div class="wl-head neg">▼ LOSERS</div>
+      <div class="wl-item"><div class="wl-row"><div class="wl-tkr">Nvidia</div><div class="wl-pct neg">−3%</div></div><div class="wl-rsn">Profit-taking Friday after the surge</div></div>
+      <div class="wl-item"><div class="wl-row"><div class="wl-tkr">Rate-sensitive names</div><div class="wl-pct neg">Softer</div></div><div class="wl-rsn">Warsh's hawkish Friday remarks</div></div>
+      <div class="wl-item"><div class="wl-row"><div class="wl-tkr">Brent crude</div><div class="wl-pct neg">−3.9%</div></div><div class="wl-rsn">Easing Iran war fears (Tue)</div></div>
+    </div>
+  </div>
+  <div class="sec-note" style="margin-top:18px;">Weekly moves reflect individual stock/earnings reactions and net commodity change.</div>
+  <div class="footer-l">Weekend Deep Dive · August 29, 2026</div>
+  <div class="footer-r">8/15</div>
+</div>
+
+<!-- SLIDE 9: MACRO CORNER -->
+<div class="slide">
+  <div class="kicker">MACRO CORNER</div>
+  <div class="headline">Why one speech moved bond markets</div>
+  <div class="rule"></div>
+  <div class="body">Fed Chair Kevin Warsh's first Jackson Hole keynote was the week's pivotal event. He said cooler recent inflation readings "do not tell me that underlying trends have meaningfully improved" — a more hawkish tone than markets expected from a new chair.</div>
+  <div class="inset"><div class="ilabel">THINK OF IT THIS WAY</div><div class="itext">A Fed Chair's words are like a coach's pregame speech — investors don't just hear what's said, they trade on what it implies about the next play call. Warsh's tone shifted the odds toward "hike," not "hold."</div></div>
+  <div class="macro-callout">Rate-hike odds: 35.4% → 57.5% after the speech</div>
+  <div class="footer-l">Weekend Deep Dive · August 29, 2026</div>
+  <div class="footer-r">9/15</div>
+</div>
+
+<!-- SLIDE 10: CHART OF THE WEEK -->
+<div class="slide">
+  <div class="kicker">CHART OF THE WEEK</div>
+  <div class="headline">Nasdaq led the week's rebound</div>
+  <div class="rule"></div>
+  <svg width="1060" height="400" viewBox="0 0 1060 400">
+    <line x1="60" y1="330" x2="1000" y2="330" stroke="#3D5A80" stroke-width="2"/>
+    <text x="48" y="336" fill="#9AA8B8" font-size="15" text-anchor="end">0%</text>
+    <line x1="60" y1="230" x2="1000" y2="230" stroke="#1E2F45" stroke-width="1"/>
+    <text x="48" y="236" fill="#5A6B7E" font-size="13" text-anchor="end">+1%</text>
+
+    <!-- Dow +0.5 -> h50 -->
+    <rect x="150" y="280" width="220" height="50" rx="6" fill="#2ECC71"/>
+    <text x="260" y="266" fill="#2ECC71" font-size="22" font-weight="bold" text-anchor="middle">+0.5%</text>
+    <text x="260" y="356" fill="#D7DEE6" font-size="20" font-weight="bold" text-anchor="middle">Dow Jones</text>
+
+    <!-- S&P +0.5 -> h50 -->
+    <rect x="430" y="280" width="220" height="50" rx="6" fill="#2ECC71"/>
+    <text x="540" y="266" fill="#2ECC71" font-size="22" font-weight="bold" text-anchor="middle">+0.5%</text>
+    <text x="540" y="356" fill="#D7DEE6" font-size="20" font-weight="bold" text-anchor="middle">S&amp;P 500</text>
+
+    <!-- Nasdaq +0.9 -> h90 (hero) -->
+    <rect x="710" y="240" width="220" height="90" rx="6" fill="#F5A623"/>
+    <text x="820" y="226" fill="#F5A623" font-size="24" font-weight="bold" text-anchor="middle">+0.9%</text>
+    <text x="820" y="356" fill="#D7DEE6" font-size="20" font-weight="bold" text-anchor="middle">Nasdaq</text>
+  </svg>
+  <div class="body" style="margin-top:10px; font-size:21px;">All three major indices bounced back from last week's selloff, with Nvidia's earnings driving the Nasdaq's outperformance. <span class="gray">(week-over-week % move)</span></div>
+  <div class="footer-l">Weekend Deep Dive · August 29, 2026</div>
+  <div class="footer-r">10/15</div>
+</div>
+
+<!-- SLIDE 11: SECTOR PULSE -->
+<div class="slide">
+  <div class="kicker">SECTOR PULSE</div>
+  <div class="headline">Best and worst sectors this week</div>
+  <div class="rule"></div>
+  <div class="sec-wrap">
+    <svg width="1060" height="330" viewBox="0 0 1060 330">
+      <line x1="530" y1="14" x2="530" y2="316" stroke="#3D5A80" stroke-width="2"/>
+      <!-- Best (right, green) -->
+      <text x="512" y="44" fill="#D7DEE6" font-size="20" text-anchor="end">Comm. Services</text>
+      <rect x="530" y="22" width="170" height="34" rx="6" fill="#2ECC71"/>
+      <text x="712" y="44" fill="#2ECC71" font-size="19" font-weight="bold">+1.4%</text>
+      <text x="512" y="94" fill="#D7DEE6" font-size="20" text-anchor="end">Information Tech</text>
+      <rect x="530" y="72" width="130" height="34" rx="6" fill="#2ECC71"/>
+      <text x="672" y="94" fill="#2ECC71" font-size="19" font-weight="bold">+1.3%</text>
+      <text x="512" y="144" fill="#D7DEE6" font-size="20" text-anchor="end">Semiconductors</text>
+      <rect x="530" y="122" width="95" height="34" rx="6" fill="#2ECC71"/>
+      <text x="637" y="144" fill="#2ECC71" font-size="19" font-weight="bold">Post-Nvidia rally</text>
+      <!-- Worst (left, red/gray - only 3 of 11 sectors higher) -->
+      <text x="548" y="194" fill="#D7DEE6" font-size="20">Rate-sensitive</text>
+      <rect x="410" y="172" width="120" height="34" rx="6" fill="#E74C3C"/>
+      <text x="398" y="194" fill="#E74C3C" font-size="19" font-weight="bold" text-anchor="end">Warsh reaction</text>
+      <text x="548" y="244" fill="#D7DEE6" font-size="20">Most sectors</text>
+      <rect x="440" y="222" width="90" height="34" rx="6" fill="#E74C3C"/>
+      <text x="428" y="244" fill="#E74C3C" font-size="19" font-weight="bold" text-anchor="end">Thin leadership</text>
+      <text x="548" y="294" fill="#D7DEE6" font-size="20">Energy</text>
+      <rect x="460" y="272" width="70" height="34" rx="6" fill="#E74C3C"/>
+      <text x="448" y="294" fill="#E74C3C" font-size="19" font-weight="bold" text-anchor="end">Oil eased</text>
+    </svg>
+  </div>
+  <div class="sec-take">Comm. services and tech led on Nvidia/Salesforce strength; only 3 of 11 sectors finished higher.</div>
+  <div class="sec-note">Directional weekly synthesis, not a single sourced sector table.</div>
+  <div class="footer-l">Weekend Deep Dive · August 29, 2026</div>
+  <div class="footer-r">11/15</div>
+</div>
+
+<!-- SLIDE 12: GLOBAL SNAPSHOT -->
+<div class="slide">
+  <div class="kicker">GLOBAL SNAPSHOT</div>
+  <div class="headline">The world's central bankers convene in Wyoming</div>
+  <div class="rule"></div>
+  <div class="body">Central bankers and finance officials from more than 70 countries gathered at the Kansas City Fed's Jackson Hole symposium, including Bank of England Governor Andrew Bailey alongside Fed Chair Warsh. The symposium's official theme touched on stablecoins and payments, but markets focused almost entirely on inflation and rate-path signals.</div>
+  <div class="why"><div class="wlabel">WHY IT MATTERS</div><div class="wtext">Jackson Hole remains the year's most-watched venue for signals on where global interest rates are headed next.</div></div>
+  <div class="footer-l">Weekend Deep Dive · August 29, 2026</div>
+  <div class="footer-r">12/15</div>
+</div>
+
+<!-- SLIDE 13: CRYPTO & COMMODITIES -->
+<div class="slide">
+  <div class="kicker">CRYPTO &amp; COMMODITIES</div>
+  <div class="headline">A quieter week after last week's surge</div>
+  <div class="rule"></div>
+  <div class="grid">
+    <div class="card"><div class="aname">Bitcoin</div><div class="aval">choppy</div><div class="achg gray">≈ no major catalyst</div></div>
+    <div class="card"><div class="aname">Brent oil</div><div class="aval">~$88.58</div><div class="achg pos">▼ −3.9% Tue</div></div>
+    <div class="card"><div class="aname">Gold</div><div class="aval">rally paused</div><div class="achg gray">≈ after 5-week streak</div></div>
+    <div class="card"><div class="aname">VIX</div><div class="aval">~14.4</div><div class="achg pos">▼ −5% week</div></div>
+  </div>
+  <div class="dash-summary">Bitcoin cooled after last week's 20%+ surge; oil eased as Iran war fears gave way to economic-pressure tactics.</div>
+  <div class="dash-note">Bitcoin and gold are described directionally; oil and VIX are approximate for the week.</div>
+  <div class="footer-l">Weekend Deep Dive · August 29, 2026</div>
+  <div class="footer-r">13/15</div>
+</div>
+
+<!-- SLIDE 14: THE WEEK AHEAD -->
+<div class="slide">
+  <div class="kicker">THE WEEK AHEAD</div>
+  <div class="headline">On the calendar: Aug 31-Sep 4</div>
+  <div class="rule"></div>
+  <div class="watch-row"><div class="chip">Mon</div><div class="watch-text">Labor Day — U.S. markets closed; ISM Manufacturing, JOLTS due</div></div>
+  <div class="watch-row"><div class="chip">Tue</div><div class="watch-text">Broadcom, Dell, lululemon, Zscaler, Palo Alto earnings</div></div>
+  <div class="watch-row"><div class="chip">Wed</div><div class="watch-text">ADP private payrolls; ISM Services PMI</div></div>
+  <div class="watch-row"><div class="chip">Fri</div><div class="watch-text">August jobs report — the week's key catalyst before the Fed meets</div></div>
+  <div class="footer-l">Weekend Deep Dive · August 29, 2026</div>
+  <div class="footer-r">14/15</div>
+</div>
+
+<!-- SLIDE 15: TAKEAWAYS -->
+<div class="slide" style="page-break-after: auto;">
+  <div class="kicker">KEY TAKEAWAYS</div>
+  <div class="headline">Three things to remember from this week</div>
+  <div class="rule"></div>
+  <div class="take"><div class="tnum">01</div><div class="ttext">Nvidia beat estimates and guided to 70% growth, sparking the Nasdaq's best day since August 4.</div></div>
+  <div class="take"><div class="tnum">02</div><div class="ttext">Fed Chair Warsh's first Jackson Hole speech turned unexpectedly hawkish, lifting rate-hike odds sharply.</div></div>
+  <div class="take"><div class="tnum">03</div><div class="ttext">Salesforce surged 22% on an 80% earnings beat, proof its AI bet is now translating into real revenue.</div></div>
+  <div class="disclaimer">Not financial advice. For information only.</div>
+  <div class="footer-l">Weekend Deep Dive · August 29, 2026</div>
+  <div class="footer-r">15/15</div>
+</div></body>
+</html>

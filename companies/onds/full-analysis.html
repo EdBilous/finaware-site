@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html data-theme="light" lang="en">
+<head>
+<meta charset="utf-8">
+<!--fw:head-->
+<meta name="description" content="Ondas (ONDS): Full Company Analysis. Autonomous defense growth is real. This copy preserves the full ONDS report inside a standalone research interface…">
+<meta property="og:title" content="ONDS Company Analysis - UX Design Copy">
+<meta property="og:description" content="Ondas (ONDS): Full Company Analysis. Autonomous defense growth is real. This copy preserves the full ONDS report inside a standalone research interface…">
+<meta property="og:image" content="https://edbilous.github.io/finaware-site/assets/img/og-image.png">
+<meta property="og:type" content="website">
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<!--/fw:head--><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>ONDS Company Analysis - UX Design Copy</title>
+<style>
+:root{color-scheme:light;--paper:#F6F7F3;--paper-alt:#ECEFF1;--card:#FFFFFF;--card-soft:#F1F4F2;--ink:#111827;--muted:#667085;--faint:#98A2B3;--line:#D8DEE4;--line-strong:#B8C2CC;--blue:#0B3B5D;--blue-2:#155E75;--blue-soft:rgba(11,59,93,.08);--orange:#C58B2B;--orange-soft:rgba(197,139,43,.11);--violet:#536976;--violet-soft:rgba(83,105,118,.10);--green:#217A54;--green-soft:rgba(33,122,84,.10);--red:#A43F3B;--red-soft:rgba(164,63,59,.10);--amber:#B7791F;--amber-soft:rgba(183,121,31,.12);--shadow-xs:0 1px 2px rgba(16,24,40,.04);--shadow-sm:0 8px 24px rgba(16,24,40,.07);--shadow-md:0 18px 55px rgba(16,24,40,.12);--max:1180px;--radius:18px;--font-display:Inter,Aptos,"Segoe UI",Helvetica,Arial,sans-serif;--font-body:Inter,Aptos,"Segoe UI",system-ui,-apple-system,BlinkMacSystemFont,sans-serif;--font-mono:"JetBrains Mono","SFMono-Regular",Consolas,"Liberation Mono",monospace}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:88px}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.65 var(--font-body);text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased}body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;background:radial-gradient(circle at 8% 2%,var(--blue-soft),transparent 28rem),radial-gradient(circle at 92% 7%,var(--orange-soft),transparent 25rem)}::selection{background:var(--blue);color:#fff}a{color:var(--blue);text-decoration-thickness:.08em;text-underline-offset:.18em}strong{font-weight:750}.progress{position:fixed;left:0;top:0;height:3px;background:linear-gradient(90deg,var(--blue),var(--violet),var(--orange));width:0;z-index:1200;transition:width .08s linear}.topbar{position:sticky;top:0;z-index:1000;background:color-mix(in srgb,var(--paper) 90%,transparent);backdrop-filter:blur(18px) saturate(140%);-webkit-backdrop-filter:blur(18px) saturate(140%);border-bottom:1px solid var(--line)}.topbar-inner{max-width:var(--max);margin:auto;display:flex;align-items:center;gap:18px;min-height:70px;padding:10px 24px}.brand{display:flex;align-items:center;gap:11px;min-width:max-content;color:var(--ink);text-decoration:none}.brand-lockup{display:grid;line-height:1}.brand-lockup strong{font-family:var(--font-display);font-size:21px;line-height:.9;letter-spacing:-.03em;font-weight:900}.brand-lockup small{font-family:var(--font-mono);font-size:8.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-top:6px}.nav{display:flex;align-items:center;gap:2px;overflow-x:auto;scrollbar-width:none;flex:1;padding:2px}.nav::-webkit-scrollbar{display:none}.nav a{white-space:nowrap;color:var(--muted);font-family:var(--font-mono);font-size:10.5px;font-weight:700;letter-spacing:.045em;text-transform:uppercase;text-decoration:none;padding:9px 9px;border-radius:9px}.nav a:hover,.nav a.active{color:var(--blue);background:var(--blue-soft)}.container{max-width:var(--max);margin:auto;padding:0 24px}.hero{position:relative;padding:68px 0 42px;overflow:hidden;border-bottom:1px solid var(--line)}.hero::after{content:"ONDS";position:absolute;right:-.06em;top:-.13em;font-family:var(--font-display);font-size:clamp(160px,28vw,430px);font-weight:900;line-height:1;color:color-mix(in srgb,var(--blue) 4%,transparent);letter-spacing:-.09em;pointer-events:none;z-index:-1}.hero-layout{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(330px,.75fr);gap:44px;align-items:start}.hero-kicker{display:flex;flex-wrap:wrap;align-items:center;gap:9px 14px;font-family:var(--font-mono);font-size:11px;font-weight:700;letter-spacing:.115em;text-transform:uppercase;color:var(--muted)}.hero-kicker .accent{color:var(--blue)}.hero-kicker .asof{display:inline-flex;align-items:center;gap:7px;padding:4px 8px;border:1px solid var(--line);border-radius:999px;background:var(--card)}.hero-kicker .asof::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--green)}.hero h1{font-family:var(--font-display);font-weight:900;font-size:clamp(54px,8.5vw,104px);line-height:.94;letter-spacing:-.032em;margin:22px 0 28px;max-width:860px;text-wrap:balance}.title-blue{color:var(--blue);display:block}.title-orange{color:var(--orange);display:block}.hero-sub{font-size:clamp(18px,2.1vw,25px);line-height:1.36;max-width:780px;color:var(--muted);letter-spacing:-.012em}.hero-sub strong{color:var(--ink)}.disclaimer{margin-top:24px;padding:14px 16px;border:1px solid color-mix(in srgb,var(--amber) 34%,var(--line));background:var(--amber-soft);border-radius:14px;color:var(--muted);font-size:13px;line-height:1.55}.hero-thesis{position:sticky;top:96px;background:var(--card);border:1px solid var(--line);border-radius:26px;padding:25px;box-shadow:var(--shadow-md);overflow:hidden}.hero-thesis::before{content:"";position:absolute;inset:0 auto 0 0;width:6px;background:linear-gradient(180deg,var(--blue),var(--violet),var(--orange))}.thesis-label{display:flex;justify-content:space-between;align-items:center;gap:12px;font-family:var(--font-mono);font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}.thesis-label span:last-child{color:var(--orange)}.thesis-number{font-family:var(--font-display);font-weight:900;font-size:clamp(44px,5vw,68px);line-height:1;letter-spacing:-.022em;color:var(--blue);margin:20px 0 2px}.thesis-caption{color:var(--muted);font-size:13px}.thesis-equation{margin-top:20px;padding:14px 15px;border-radius:14px;background:var(--blue);color:#fff;font-family:var(--font-display);font-size:18px;font-weight:800;line-height:1.2}.thesis-foot{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}.thesis-foot div{padding:11px;border:1px solid var(--line);border-radius:12px;background:var(--card-soft)}.thesis-foot b{display:block;font-size:16px}.thesis-foot span{display:block;color:var(--muted);font-size:10.5px;margin-top:2px}.metric-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin-top:38px}.metric{position:relative;padding:17px 16px 16px;background:var(--card);border:1px solid var(--line);border-radius:16px;min-height:116px;box-shadow:var(--shadow-xs);overflow:hidden}.metric::before{content:"";position:absolute;left:0;top:0;right:0;height:3px;background:var(--blue)}.metric:nth-child(2)::before{background:var(--violet)}.metric:nth-child(3)::before{background:var(--green)}.metric:nth-child(4)::before{background:var(--amber)}.metric:nth-child(5)::before{background:var(--red)}.metric:nth-child(6)::before{background:var(--orange)}.metric .tag{font-family:var(--font-mono);font-size:9.5px;letter-spacing:.085em;text-transform:uppercase;color:var(--green);font-weight:800}.metric .v{font-family:var(--font-display);font-size:27px;font-weight:900;line-height:1;letter-spacing:-.012em;margin-top:8px}.metric .k{font-size:11.5px;color:var(--muted);margin-top:8px;line-height:1.35}main>section:not(.hero){padding:72px 0;border-bottom:1px solid var(--line)}.section-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(280px,510px);gap:40px;align-items:end;margin-bottom:27px}.section-head h2{font-family:var(--font-display);font-weight:850;font-size:clamp(34px,4.5vw,56px);letter-spacing:-.022em;line-height:1.06;margin:7px 0 0;text-wrap:balance}.section-head p{color:var(--muted);margin:0;line-height:1.62}.eyebrow{font-family:var(--font-mono);font-size:10.5px;text-transform:uppercase;letter-spacing:.14em;color:var(--blue);font-weight:800}.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow-xs)}.report-card{padding:34px 38px;overflow:hidden}.report-content{max-width:980px;margin:auto}.report-content h1{font-family:var(--font-display);font-size:clamp(34px,4.4vw,58px);line-height:1.02;letter-spacing:-.026em;color:var(--blue);margin:48px 0 20px;padding-bottom:14px;border-bottom:3px solid var(--orange)}.report-content h1:first-child{margin-top:0}.report-content h2{font-family:var(--font-display);font-size:clamp(27px,3vw,40px);line-height:1.1;letter-spacing:-.018em;color:var(--ink);margin:38px 0 14px;padding-top:18px;border-top:1px solid var(--line)}.report-content h3{font-family:var(--font-display);font-size:22px;line-height:1.18;letter-spacing:-.012em;margin:28px 0 10px;color:var(--ink)}.report-content p{margin:10px 0}.report-content em{color:var(--muted)}.report-content code{background:var(--card-soft);padding:2px 6px;border:1px solid var(--line);border-radius:7px;font:13px/1.3 var(--font-mono)}.report-content ul,.report-content ol{padding-left:23px}.report-content li{margin:6px 0}.report-content hr{border:none;border-top:1px solid var(--line);margin:32px 0}.report-content table{width:100%;border-collapse:separate;border-spacing:0;margin:18px 0;font-size:13px;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--card);box-shadow:var(--shadow-xs)}.report-content th,.report-content td{padding:10px 12px;text-align:left;vertical-align:top;border-right:1px solid var(--line);border-bottom:1px solid var(--line)}.report-content th:last-child,.report-content td:last-child{border-right:none}.report-content tr:last-child td{border-bottom:none}.report-content th{background:var(--blue);color:#fff;font-weight:800}.report-content tr:nth-child(even) td{background:var(--card-soft)}.footer{padding:28px 0;color:var(--muted)}.footer-inner{display:flex;justify-content:space-between;gap:20px;align-items:center}.back-top{position:fixed;right:18px;bottom:18px;width:44px;height:44px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--blue);box-shadow:var(--shadow-sm);font-weight:900;cursor:pointer;opacity:0;pointer-events:none;transform:translateY(8px);transition:.18s ease}.back-top.visible{opacity:1;pointer-events:auto;transform:translateY(0)}@media (max-width:980px){.hero-layout{grid-template-columns:1fr}.hero-thesis{position:relative;top:auto}.metric-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.section-head{grid-template-columns:1fr}.report-card{padding:24px 18px}}@media (max-width:620px){.topbar-inner{padding:10px 14px}.nav{display:none}.container{padding:0 16px}.hero{padding:44px 0 30px}.hero h1{font-size:48px}.metric-grid{grid-template-columns:1fr}.thesis-foot{grid-template-columns:1fr}.report-content table{display:block;overflow-x:auto}.footer-inner{display:block}.report-card{border-left:none;border-right:none;border-radius:0}}@media print{.topbar,.progress,.back-top,.footer{display:none}.hero{padding:0 0 22px}.hero-thesis{position:relative;top:auto}.metric-grid{grid-template-columns:repeat(3,1fr)}main>section:not(.hero){padding:24px 0}.report-card{box-shadow:none;border:0;padding:0}.report-content h1{font-size:26px}.report-content h2{font-size:21px}.report-content h3{font-size:16px}.report-content table{font-size:10px}body{background:#fff}.container{max-width:none}}
+</style>
+</head>
+<body id="top">
+<!--fw:chrome--><script src="../../assets/js/chrome.js" data-root="../../" data-ctx="{&quot;section&quot;: &quot;companies&quot;, &quot;crumbs&quot;: [[&quot;Home&quot;, &quot;index.html&quot;], [&quot;Company Analysis&quot;, &quot;companies/index.html&quot;], [&quot;ONDS&quot;, &quot;companies/onds/index.html&quot;], [&quot;Full Company Analysis&quot;, null]], &quot;top&quot;: [[&quot;All companies&quot;, &quot;companies/index.html&quot;]], &quot;bottom&quot;: [], &quot;subnav&quot;: [[&quot;Full Analysis&quot;, &quot;companies/onds/full-analysis.html&quot;, true], [&quot;Fair Price&quot;, &quot;companies/onds/fair-price.html&quot;, false]], &quot;rule&quot;: null}"></script><!--/fw:chrome--><div class="progress" id="progress"></div>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="#top" aria-label="ONDS Research - top">
+      <span class="brand-lockup"><strong>ONDS</strong><small>Company Analysis</small></span>
+    </a>
+    <nav class="nav" id="nav" aria-label="Report navigation">
+      <a href="#summary">Summary</a><a href="#full-report">Full report</a><a href="#decision">Decision</a><a href="#monitoring">Monitoring</a>
+    </nav>
+  </div>
+</header>
+<main>
+<section class="hero" id="summary">
+  <div class="container">
+    <div class="hero-layout">
+      <div class="hero-copy">
+        <div class="hero-kicker"><span class="accent">NASDAQ: ONDS</span><span class="asof">As of 2026-10-09</span><span>Steps 0-10</span></div>
+        <h1><span class="title-blue">ONDS Company</span><span class="title-orange">Analysis</span></h1>
+        <p class="hero-sub"><strong>Autonomous defense growth is real.</strong> This copy preserves the full ONDS report inside a standalone research interface with no external branding.</p>
+        <div class="disclaimer"><strong>Verdict:</strong> Forbidden / Not Cleared for new standard-size buying at $6.85. This is analytical work, not investment advice.</div>
+      </div>
+      <aside class="hero-thesis" id="decision">
+        <div class="thesis-label"><span>Base fair value</span><span>No margin of safety</span></div>
+        <div class="thesis-number">$1.60</div>
+        <div class="thesis-caption">Current price used: $6.85. Bull fair value: $3.86.</div>
+        <div class="thesis-equation">Backlog &rarr; integration &rarr; EBITDA &rarr; FCF per share</div>
+        <div class="thesis-foot"><div><b>State 4</b><span>Watch only</span></div><div><b>PQI 34</b><span>Bronze quality</span></div></div>
+      </aside>
+    </div>
+    <div class="metric-grid" id="monitoring">
+      <div class="metric"><div class="tag">Price</div><div class="v">$6.85</div><div class="k">Current price used in the report</div></div>
+      <div class="metric"><div class="tag">Base FV</div><div class="v">$1.60</div><div class="k">Step 5 triangulation anchor</div></div>
+      <div class="metric"><div class="tag">Bull FV</div><div class="v">$3.86</div><div class="k">Only modest upside to bull case</div></div>
+      <div class="metric"><div class="tag">Backlog</div><div class="v">$757M</div><div class="k">Q2 2026 backlog proxy</div></div>
+      <div class="metric"><div class="tag">FCF</div><div class="v">-$146.5M</div><div class="k">H1 2026 after capex</div></div>
+      <div class="metric"><div class="tag">Cash</div><div class="v">$1.384B</div><div class="k">Q2 2026 cash balance</div></div>
+    </div>
+  </div>
+</section>
+<section id="full-report">
+  <div class="container">
+    <div class="section-head"><div><div class="eyebrow">Full source copy</div><h2>ONDS final report in dedicated visual design</h2></div><p>The content below is the full HTML copy of <code>ONDS_Full_Company_Analysis.html</code>, restyled with an independent research layout, sticky navigation, metric tiles, and card/table system.</p></div>
+    <article class="card report-card"><div class="report-content">
+<h1>ONDS - Company Analysis (Full Report, Steps 0-10)</h1>
+<p><strong>Ondas Inc. - NASDAQ: ONDS</strong>  </p>
+<p>Applying the "Anatomy of a Good Analysis" seven-layer framework, <code>Company_Analysis_Prompt.md</code>, Steps 0 through 10.</p>
+<p><strong>As-of date:</strong> 2026-10-09 | <strong>Price:</strong> $6.85 | <strong>Base diluted shares used:</strong> 700.0M | <strong>Q2 2026 cash + short-term investments:</strong> $1.384B | <strong>Ordinary debt:</strong> $11.4M | <strong>Base fair value:</strong> $1.60</p>
+<hr>
+<h2>Executive summary</h2>
+<p>ONDS is an <strong>acquisition-built autonomous defense, security, robotics, and critical-infrastructure intelligence platform</strong>. The platform story is real enough to monitor: Q2 2026 revenue, orders, backlog, DZYNE, Cyberhawk, and Ondas Sentinel all point to a much larger business than the old Ondas. The investment problem is that the stock price is already far above the completed fair-price report's base and bull values while the company has not yet proven self-funded free cash flow per diluted share.</p>
+<p><strong>Key findings across the ten-step pipeline:</strong></p>
+<table>
+<tr><th>Step</th><th>Finding</th></tr>
+<tr><td>0. Archetype</td><td>Externally-dependent acquisition-platform with partially-observable integration and cash-conversion risk</td></tr>
+<tr><td>1. Seven layers</td><td>Business clarity: <strong>Low / Medium</strong>. Demand is understandable, but the key variable is backlog-to-FCF conversion after rapid acquisitions</td></tr>
+<tr><td>2. Basket</td><td><strong>Rocket Growth / Special Situation watchlist</strong>, speculative only at current price</td></tr>
+<tr><td>3. Four traps</td><td>Not a value trap; <strong>valuation and dilution traps are active</strong>. Liquidity is fine, but per-share economics are not proven</td></tr>
+<tr><td>4. PQI</td><td><strong>~34/100 - Red Flag</strong>. Liquidity is strong; profitability, cash conversion, asset quality, dilution, and integration risk are weak</td></tr>
+<tr><td>5. Fair value</td><td>Bear <strong>$0.66</strong> / Base <strong>$1.60</strong> / Bull <strong>$3.86</strong>, vs. current <strong>$6.85</strong></td></tr>
+<tr><td>6. ROP scenarios</td><td>Even the bull fair value is below current price; blended fair value is around <strong>$1.93</strong></td></tr>
+<tr><td>7. Stress test</td><td>Beta shock takes the stock to about <strong>$3.63</strong>, still above base fair value</td></tr>
+<tr><td>8. QPTA</td><td><strong>Forbidden / Not Cleared</strong> because Quality, Price, and Timing fail</td></tr>
+<tr><td>9. Decision card</td><td>Preferred watch zone is <strong>$1.60-$3.86</strong> only with improving cash evidence; conservative value zone <strong>$0.66-$1.60</strong></td></tr>
+<tr><td>10. Earnings check</td><td>Q2 2026 was strong on revenue/orders/backlog, still weak on adjusted EBITDA and FCF</td></tr>
+</table>
+<p><strong>Bottom line by investor profile:</strong> Saver - avoid. Investor - watch, do not initiate at the current price. Speculator - catalyst-only and small, with strict dilution and cash-burn monitoring.</p>
+<p><em>This is analytical work built from ONDS filings, the completed local fair-price pipeline, and public company/SEC source checks. It is not investment advice or a trading recommendation.</em></p>
+<hr>
+<h1>ONDS - Company Analysis, Steps 0 &amp; 1</h1>
+<p><em>Applying the "Anatomy of a Good Analysis" framework (<code>Company_Analysis_Prompt.md</code>) to Ondas Inc. (NASDAQ: ONDS).</em></p>
+<p><strong>As-of:</strong> 2026-10-09. Current valuation price used: <strong>$6.85</strong> from the completed ONDS fair-price report. Latest basic share reference: <strong>570.6M</strong> shares as of 2026-08-11. Base diluted share count used in valuation: <strong>700.0M</strong>. Q2 2026 cash plus short-term investments: <strong>$1.384B</strong>. Ordinary debt: <strong>$11.4M</strong>. Warrant liability: <strong>$1.044B</strong>. Base fair value from the existing fair-price report: <strong>$1.60/share</strong>.</p>
+<p>Sourced from ONDS FY2025 10-K and Q2 2026 10-Q conversions in <code>ONDS/10-K_output/</code> and <code>ONDS/10-Q_output/</code>, the completed ONDS fair-price pipeline in <code>ONDS/Fair_Price_Analysis_ONDS/</code>, and public source checks listed in the final report's source register. Analyst targets, recommendations, and consensus fair values were not used.</p>
+<hr>
+<h2>0. Archetype classification</h2>
+<p><strong>Primary archetype: Externally-dependent acquisition-platform, with a partially-observable execution overlay.</strong></p>
+<p>ONDS is externally dependent because the economic payoff depends on government and critical-infrastructure adoption of autonomous systems, counter-UAS, ISR, unmanned ground systems, precision strike, and industrial inspection intelligence. Demand is real, but the specific conversion from program pipeline to delivered revenue, gross margin, working capital, and free cash flow is only partly observable from outside.</p>
+<p>Two secondary traits matter:</p>
+<ul><li><strong>Rocket Growth / special-situation overlay:</strong> revenue is scaling at extraordinary rates after 2025-2026 acquisitions, but GAAP losses, negative FCF, and integration risk remain central.</li><li><strong>Multiple-dominated overlay:</strong> at <strong>$6.85</strong>, ONDS trades above the fair-price report's bull value of <strong>$3.86</strong>. Even strong operating momentum can be overwhelmed by valuation compression if per-share cash generation does not arrive quickly.</li></ul>
+<p>Calibration this implies: do not treat ONDS as a mature defense contractor or a simple drone hardware company. It is an acquisition-led autonomous-systems platform whose value depends on proving that bought revenue and backlog become durable, self-funded cash flow per share.</p>
+<hr>
+<h2>1. The seven layers of the onion</h2>
+<h3>Layer 1 - The essence of the business</h3>
+<p><strong>One sentence (24 words):</strong> Ondas sells autonomous defense, security, drone, robotics, and inspection systems because governments and critical-infrastructure operators need mission automation in complex environments.</p>
+<p><strong>Working analogy:</strong> It is like an integrated mission-automation contractor, except ONDS is assembling the platform through rapid acquisitions before the combined business has proven steady cash generation.</p>
+<p><strong>Economic formula (5 variables):</strong></p>
+<p>Revenue = defense/security/customer programs x platform portfolio fit x delivered units/services x contract pricing</p>
+<p>Gross profit = revenue x product/service/development gross margin</p>
+<p>Free cash flow = gross profit - operating platform cost - integration cost - working capital - capex</p>
+<p>Per-share value = enterprise value + net cash - warrant/acquisition economics, divided by diluted shares</p>
+<h3>Layer 2 - How the money actually flows</h3>
+<ol><li><strong>What creates the narrative:</strong> counter-UAS, ISR, unmanned aerial and ground systems, DZYNE, Cyberhawk, Ondas Sentinel, AI/software-defined systems-of-systems, defense adoption, and large backlog/order headlines.</li><li><strong>What creates the cash today:</strong> cash on the balance sheet, recently acquired operating businesses, product/service/development revenue from OAS-centered platforms, and future delivery against backlog. The business itself is not yet self-funding: H1 2026 free cash flow was <strong>-$146.5M</strong>.</li><li><strong>What creates the multiple:</strong> the possibility that ONDS becomes a scaled autonomous defense and critical-infrastructure platform, not merely a roll-up of drone and robotics assets.</li></ol>
+<p>The gap that matters: the story is platform scale and order growth, but the current cash proof is still weak. A large cash balance is valuable, yet it was raised through heavy equity issuance and can be consumed by acquisitions, losses, and integration spending.</p>
+<h3>Layer 3 - Health metrics</h3>
+<p><strong>North Star Metric: pro forma backlog/orders converting into revenue at improving gross margin and shrinking adjusted EBITDA/FCF losses, with dilution controlled.</strong> The crowd watches revenue growth and acquisition announcements. The better signal is whether the same portfolio can grow organically while cash losses, customer concentration, and share issuance decline.</p>
+<p>Evidence:</p>
+<ul><li>Q2 2026 revenue was <strong>$83.8M</strong>, up from <strong>$50.1M</strong> in Q1 2026 and <strong>$6.3M</strong> in Q2 2025.</li><li>The company reported <strong>$175M</strong> of Q2 2026 new orders, <strong>$105M</strong> of Q3-to-date orders as of 2026-08-10, and pro forma backlog of <strong>$757M</strong> including DZYNE and Cyberhawk.</li><li>Full-year 2026 revenue target was raised to <strong>$525M-$550M</strong>.</li><li>H1 2026 free cash flow remained <strong>-$146.5M</strong>; Q2 2026 adjusted EBITDA loss was <strong>$50.6M</strong>.</li><li>Shares outstanding rose from <strong>93.2M</strong> at 2024-12-31 to <strong>570.6M</strong> by 2026-08-11; the fair-price report uses <strong>700M</strong> diluted shares in the base case.</li></ul>
+<p><strong>ROIC vs. WACC:</strong> current ROIC is negative and not meaningfully above WACC. The fair-price model uses a <strong>20.0%</strong> WACC / cost of equity because beta, dilution, acquisition risk, and operating losses make the hurdle rate high. ONDS is destroying value on current operating returns unless the acquired platform inflects toward positive EBITDA and FCF.</p>
+<p><strong>ROE:</strong> FY2025 ROE was about <strong>-58.2%</strong> via DuPont; earlier years were also deeply negative. <strong>Beta:</strong> the fair-price model used a moderated <strong>2.35</strong> beta input, with low/medium confidence.</p>
+<h3>Layer 4 - The hidden variable</h3>
+<p>What actually moves ONDS is not "drone demand is strong." The hidden variable is:</p>
+<p><strong>integration-adjusted backlog conversion into self-funded free cash flow per diluted share.</strong></p>
+<p><strong>Causal chain:</strong> defense and critical-infrastructure customers increase demand for autonomy, ISR, counter-UAS, robotics, and inspection intelligence -&gt; ONDS wins orders and acquires capability -&gt; backlog grows -&gt; revenue ramps -&gt; gross margin and operating leverage improve -&gt; adjusted EBITDA losses narrow -&gt; cash burn falls -&gt; share count stabilizes -&gt; the market assigns a scalable defense-tech/platform multiple. If backlog grows but cash burn and dilution continue, per-share value still falls.</p>
+<p>Interlocking drivers:</p>
+<ol><li><strong>Backlog quality:</strong> reported and pro forma backlog must become delivered revenue, not merely acquired pipeline.</li><li><strong>Organic growth vs. purchased growth:</strong> same-portfolio growth matters more than headline acquisition-driven revenue.</li><li><strong>Margin mix:</strong> DZYNE and other defense assets may improve margins, but Cyberhawk and services change the mix.</li><li><strong>Operating-cost absorption:</strong> corporate development, integration, G&amp;A, R&amp;D, and sales expenses must stop rising in line with revenue.</li><li><strong>Balance-sheet volatility:</strong> warrant liabilities, contingent consideration, and fair-value accounting can distort GAAP income and investor perception.</li><li><strong>Dilution:</strong> even successful acquisitions can fail shareholders if the share count expands faster than enterprise value.</li></ol>
+<p><strong>The thesis breaks if:</strong> (A) reported/pro forma backlog stops rising or fails to convert to revenue; (B) adjusted EBITDA losses do not decline in H2 2026 and 2027; (C) FCF remains heavily negative despite revenue scale; (D) gross margin falls below the low-40% zone; (E) customer concentration remains high while receivables build; (F) share count moves materially above the base diluted assumption without matching per-share value creation; (G) goodwill or intangible impairments signal overpriced acquisitions.</p>
+<h3>Layer 5 - The business cycle</h3>
+<p>ONDS sits inside a <strong>defense autonomy adoption and acquisition-integration cycle</strong>, not a normal industrial replacement cycle.</p>
+<ol><li><strong>Current phase:</strong> expansion / acquisition reset. Demand and order intake are strong, but the company is still integrating a transformed asset base.</li><li><strong>What happens to the business in this phase:</strong> revenue and backlog rise quickly; cash, shares, goodwill, intangibles, and integration complexity rise too.</li><li><strong>What happens to the stock in this phase:</strong> the market can reward order momentum and platform ambition, but the stock becomes highly sensitive to financing, dilution, and proof of operating leverage.</li><li><strong>Next phase:</strong> operating leverage proof, where same-portfolio growth should still be high while adjusted EBITDA loss narrows and FCF burn declines.</li><li><strong>Earliest signal of transition:</strong> Q3/Q4 2026 revenue meeting guidance while adjusted EBITDA loss declines sequentially and cash burn as a percentage of revenue improves.</li></ol>
+<p><strong>Classification: hard-to-underwrite growth / special-situation cycle.</strong> Demand may be secular, but ONDS's profit can remain deeply negative if integration fails. The stock can behave like a hard-cyclical because valuation depends on financing windows and investor risk appetite.</p>
+<h3>Layer 6 - Competitive moat and the external thesis-killer</h3>
+<p><strong>Primary moat candidate: assembled mission portfolio, customer relationships, regulatory/operational know-how, and systems integration across air, ground, counter-UAS, ISR, and inspection workflows.</strong></p>
+<ol><li><strong>What it is made of:</strong> autonomous air and ground platforms, counter-UAS capabilities, DZYNE's defense portfolio, Cyberhawk's inspection intelligence, OAS operating history, customer references, FAA/FCC/export-control experience, and integration into mission workflows.</li><li><strong>What a competitor needs to overcome it:</strong> match the portfolio, win defense and critical-infrastructure trust, pass regulatory/export gates, field reliable systems, and build service/support capacity.</li><li><strong>Time and money to overcome:</strong> years and large capital, but not impossible. Defense primes, venture-backed autonomy companies, Anduril-style platforms, drone OEMs, and specialized robotics firms can attack parts of the stack.</li></ol>
+<p><strong>Moat destruction scenario:</strong> the moat weakens if customers prefer prime-led architectures where ONDS becomes a lower-margin subcontractor, or if the acquired companies fail to integrate into a single operating platform. In that case, the company is a collection of assets with roll-up risk rather than a durable systems-of-systems platform.</p>
+<p><strong>External thesis-killers:</strong></p>
+<ul><li><strong>If autonomy/counter-UAS procurement shifts away from ONDS-relevant platforms for 2+ budget cycles, the platform thesis loses its demand engine.</strong> Earliest signal: order intake and backlog stop growing despite strong sector demand.</li><li><strong>If customers delay acceptance, certification, or deployment because of FAA/FCC/export-control/procurement constraints, revenue conversion slips.</strong> Earliest signal: backlog rises while revenue misses guidance and receivables/inventory rise.</li><li><strong>If capital markets close or the stock weakens before the company becomes self-funding, acquisition-led growth becomes more expensive and dilution worsens.</strong> Earliest signal: new equity/warrant issuance or contingent consideration settlement materially above the base share-count path.</li></ul>
+<h3>Layer 7 - Synthesis and business clarity</h3>
+<p><strong>One thesis (3 sentences, 50 words):</strong> ONDS is assembling an autonomous defense, security, robotics, and inspection platform through rapid acquisitions. The stock moves on whether backlog converts into improving EBITDA, lower cash burn, and stable diluted shares. The main risk is that acquired scale never becomes self-funded per-share value.</p>
+<p><strong>Ideal buying scenario (numeric):</strong> attractive only below the <strong>$1.60 base fair-value zone</strong>, or below <strong>$3.86</strong> if Q3/Q4 2026 revenue tracks the <strong>$525M-$550M</strong> full-year target, pro forma backlog remains above <strong>$750M</strong>, gross margin holds above <strong>43%</strong>, adjusted EBITDA loss declines sequentially, and diluted share assumptions remain near the base <strong>700M</strong> path. A conservative entry zone is <strong>$0.66-$1.60</strong>, where price begins to compensate for execution risk.</p>
+<p><strong>Business clarity score: Low / Medium.</strong> The demand narrative and product categories are understandable, but the decisive variable is not yet proven: multi-acquisition integration into recurring, self-funded FCF per share. The framework's hard filter treats this as not ready for a standard investment position at the current price.</p>
+<h3>Layer 7b - Leading signals</h3>
+<table>
+<tr><th>Field</th><th>Signal 1</th><th>Signal 2</th><th>Signal 3</th></tr>
+<tr><td><strong>Metric</strong></td><td>Reported/pro forma backlog and new orders</td><td>Adjusted EBITDA loss and FCF burn as % of revenue</td><td>Diluted share count, warrants, and acquisition consideration</td></tr>
+<tr><td><strong>Source</strong></td><td>ONDS earnings releases, 10-Q/10-K, 8-Ks</td><td>ONDS 10-Q/10-K, earnings releases</td><td>10-Q/10-K EPS notes, warrant notes, acquisition 8-Ks</td></tr>
+<tr><td><strong>Frequency</strong></td><td>Quarterly, with 8-K checks monthly</td><td>Quarterly</td><td>Quarterly and whenever acquisitions/financings close</td></tr>
+<tr><td><strong>Lead time</strong></td><td>1-3 quarters before revenue</td><td>Same quarter; confirms operating leverage</td><td>Immediate impact on per-share value</td></tr>
+<tr><td><strong>Bull threshold</strong></td><td>Backlog &gt;$750M and book/order momentum &gt;1.0x revenue</td><td>Adj. EBITDA loss narrows sequentially; FCF burn/revenue improves by 15+ pp YoY</td><td>Diluted path near 700M shares; no large new equity/warrant reset</td></tr>
+<tr><td><strong>Bear threshold</strong></td><td>Backlog down 2 quarters or orders &lt;0.8x revenue</td><td>Losses widen while revenue grows; FCF burn &gt;50% of revenue</td><td>Diluted path &gt;850M without offsetting FCF/EV creation</td></tr>
+<tr><td><strong>Current state</strong></td><td>Pro forma backlog about $757M; Q2 orders $175M; Q3-to-date orders $105M</td><td>Q2 adj. EBITDA loss $50.6M; H1 FCF -$146.5M</td><td>570.6M basic reference; base valuation assumes 700M diluted shares</td></tr>
+<tr><td><strong>Edge vs. consensus</strong></td><td>Requires separating organic/pro forma order quality from acquisition headlines</td><td>Forces cash discipline before growth narrative is disproved</td><td>Per-share math is easy to ignore in platform stories</td></tr>
+<tr><td><strong>False-positive risk</strong></td><td>One large order can be lumpy</td><td>Integration investment can depress near-term margins before payoff</td><td>Warrant accounting can distort GAAP without equivalent cash effect</td></tr>
+</table>
+<hr>
+<p><em>This document covers Steps 0-1. Steps 2-10 are produced in companion intermediate reports and consolidated into the final ONDS full report.</em></p>
+<hr>
+<h1>ONDS - Company Analysis, Steps 2-4</h1>
+<p><em>Continues <code>ONDS_Step0-1_Archetype_SevenLayers.md</code>. Applies Sections 2 (basket), 3 (four traps), and 4 (Profit Quality Index) of <code>Company_Analysis_Prompt.md</code>.</em></p>
+<p><strong>As-of:</strong> 2026-10-09. Price <strong>$6.85</strong>. Fair-value range from the completed ONDS fair-price report: bear <strong>$0.66</strong>, base <strong>$1.60</strong>, bull <strong>$3.86</strong>. Business clarity from Step 1: <strong>Low / Medium</strong>.</p>
+<hr>
+<h2>2. Basket classification</h2>
+<p><strong>Best-fit basket: Rocket Growth / Special Situation, capped as a watch-only setup at the current price.</strong></p>
+<p>Why this basket is the cleanest fit:</p>
+<ul><li><strong>Rocket Growth:</strong> fits the revenue acceleration, negative ROIC, negative FCF, and dependence on future operating leverage. Unlike a clean early-stage growth company, however, ONDS is acquisition-led and already has a complex capital structure.</li><li><strong>Quality Momentum:</strong> partially fits because orders, backlog, and guidance are moving in the right direction, but earnings quality and cash conversion are too weak for a quality label.</li><li><strong>Expansion Compounder / Steady Compounder:</strong> rejected because ROIC, ROE, GAAP operating income, and FCF are negative.</li><li><strong>Deep Value:</strong> rejected at the current price because the stock is above bull fair value.</li><li><strong>Fallen Angel:</strong> rejected. This is not a recovery from a temporarily depressed mature business; it is a transformed platform trying to prove a new model.</li></ul>
+<p><strong>Horizon / size / exit rule:</strong> 2-4 years for a risk-tolerant speculator, but <strong>0% standard allocation at $6.85</strong> under the framework because Price and Timing fail. If price falls into the fair-value zone and operating leverage improves, any position should be capped at <strong>1-2%</strong> until FCF burn and dilution are visibly improving. Exit if backlog conversion fails, losses widen despite revenue growth, or share count/warrant economics move materially above the base path.</p>
+<hr>
+<h2>3. Check for the four traps</h2>
+<h3>1. Value trap - not the issue; valuation trap is the issue</h3>
+<p>ONDS is not cheap under the completed valuation. The fair-price report classifies it as <strong>EXPENSIVE</strong>: current price <strong>$6.85</strong> is above bull fair value <strong>$3.86</strong> and far above base fair value <strong>$1.60</strong>. The trap is paying a premium platform multiple before cash conversion has arrived.</p>
+<h3>2. Dilution trap - active and central</h3>
+<p>This is the most important trap. Common shares outstanding rose from <strong>93.2M</strong> at 2024-12-31 to <strong>380.8M</strong> at 2025-12-31, <strong>529.8M</strong> at 2026-06-30, and <strong>570.6M</strong> at 2026-08-11. The fair-price report uses <strong>700M</strong> base diluted shares and identifies up to <strong>374.1M</strong> potentially dilutive securities in Q2 2026 context. Enterprise value can grow while per-share value disappoints.</p>
+<h3>3. Liquidity trap - not a primary concern</h3>
+<p>ONDS trades on Nasdaq with a multi-billion-dollar market capitalization in the fair-price snapshot. Ordinary liquidity is not the central risk for an individual investor. The central risks are valuation, dilution, and cash conversion.</p>
+<h3>4. Cyclical trap - present through financing and theme cycle</h3>
+<p>Autonomous defense and counter-UAS demand can be secular, but the stock can still behave cyclically. Buying after order headlines, acquisitions, and raised guidance can be dangerous if valuation already discounts future scale. The financing cycle also matters: acquisition-led companies are strongest when equity markets are open and weakest when the stock price falls before self-funding arrives.</p>
+<hr>
+<h2>4. Quality-of-earnings check (Profit Quality Index)</h2>
+<p>All figures use FY2025 and H1/Q2 2026 where they better capture the current acquisition-reset state.</p>
+<table>
+<tr><th>#</th><th>Metric</th><th>Value</th><th>Assessment</th></tr>
+<tr><td>1</td><td><strong>QoE (OCF / Net income)</strong></td><td>FY2025 CFO <strong>-$38.7M</strong> vs. net loss <strong>-$133.4M</strong>; H1 2026 GAAP net income distorted by fair-value gains</td><td><strong>RED/YELLOW.</strong> Losses and fair-value accounting make this ratio hard to interpret; the business is not self-funding.</td></tr>
+<tr><td>2</td><td><strong>FCF vs. earnings</strong></td><td>FY2025 FCF <strong>-$40.8M</strong>; H1 2026 FCF <strong>-$146.5M</strong></td><td><strong>RED.</strong> Revenue growth has not converted into free cash flow.</td></tr>
+<tr><td>3</td><td><strong>Sloan Accrual Ratio</strong></td><td>FY2025 approx. <strong>-15.2%</strong></td><td><strong>GREEN mechanically, LOW informational value.</strong> Non-cash losses and acquisition accounting distort the signal.</td></tr>
+<tr><td>4</td><td><strong>Beneish M-Score</strong></td><td>Not computed from the available structured dataset</td><td><strong>DATA GAP.</strong> No manipulation conclusion is drawn.</td></tr>
+<tr><td>5</td><td><strong>DSO / customer concentration</strong></td><td>FY2025 customers at <strong>55%</strong> and <strong>11%</strong> of revenue; H1 2026 Customer A <strong>37%</strong> of revenue and <strong>43%</strong> of receivables</td><td><strong>RED/YELLOW.</strong> Concentration raises collection and demand volatility risk.</td></tr>
+<tr><td>6</td><td><strong>Inventory / working capital</strong></td><td>Q2 2026 inventory <strong>$52.0M</strong> vs. <strong>$22.0M</strong> at FY2025; receivables <strong>$72.2M</strong> vs. <strong>$22.4M</strong></td><td><strong>YELLOW.</strong> Growth and acquisitions explain part of the increase, but working capital must not outrun revenue.</td></tr>
+<tr><td>7</td><td><strong>SBC / CFO</strong></td><td>FY2025 SBC is meaningful while CFO is negative; H1 2026 stock-based comp was large after acquisitions</td><td><strong>RED.</strong> SBC and equity issuance matter because cash flow is negative.</td></tr>
+<tr><td>8</td><td><strong>Capex &amp; intangibles</strong></td><td>Goodwill plus intangibles were about <strong>41.6%</strong> of Q2 2026 assets</td><td><strong>RED.</strong> Acquisition asset quality and impairment risk are material.</td></tr>
+</table>
+<p><strong>Composite Profit Quality Index (PQI): ~34/100 -&gt; Red Flag.</strong></p>
+<p>This matches the fair-price quality score of <strong>34/100</strong>. ONDS has a strong liquidity cushion, but profitability, cash conversion, asset quality, dilution, and acquisition integration are weak or unstable. A Red Flag PQI does not mean the company must fail; it means valuation must demand a very large margin of safety.</p>
+<h3>Leverage, assessed separately</h3>
+<ul><li><strong>Net Debt / EBITDA:</strong> ordinary debt is low and cash plus short-term investments were <strong>$1.384B</strong> at Q2 2026, so traditional net debt is not the solvency issue. EBITDA is negative, making the ratio not meaningful.</li><li><strong>Balance-sheet volatility:</strong> warrant liability of <strong>$1.044B</strong>, accrued purchase/contingent consideration of <strong>$134.1M</strong>, and post-quarter acquisition cash use make the balance sheet far less simple than the cash balance alone suggests.</li></ul>
+<p><strong>Net takeaway:</strong> liquidity is a real positive, but earnings quality is Red Flag. The company must prove that the cash raised and assets acquired produce durable per-share FCF before the stock deserves a core-investment multiple.</p>
+<hr>
+<p><em>This document covers Steps 2-4. Steps 5-10 are produced in the companion valuation-decision report and consolidated final report.</em></p>
+<hr>
+<h1>ONDS - Company Analysis, Steps 5-10</h1>
+<p><em>Continues <code>ONDS_Step0-1_Archetype_SevenLayers.md</code> and <code>ONDS_Step2-4_Basket_Traps_PQI.md</code>. Applies Sections 5-10 of <code>Company_Analysis_Prompt.md</code>.</em></p>
+<p><strong>As-of:</strong> 2026-10-09. Price <strong>$6.85</strong>. Beta used in valuation: <strong>2.35</strong>. Base WACC from the fair-price report: <strong>20.0%</strong>.</p>
+<hr>
+<h2>5. Fair value via four anchors</h2>
+<p>Per the user's note, this section's primary input is the existing ONDS Step 5 report: <code>ONDS/Fair_Price_Analysis_ONDS/05_Final_Valuation_Report.md</code>, under <strong>"Triangulation table - final fair-value synthesis"</strong>. The required fair-value anchor is the <strong>Final fair value/share</strong> column.</p>
+<table>
+<tr><th>Scenario</th><th>DCF 50%</th><th>Net cash 20%</th><th>Peer 10%</th><th>Pre-overlay value</th><th>Quality/dilution overlay</th><th>Final fair value/share</th></tr>
+<tr><td>Bear</td><td>$0.23</td><td>$0.26</td><td>$0.17</td><td>$0.82</td><td>$-0.16</td><td><strong>$0.66</strong></td></tr>
+<tr><td>Base</td><td>$0.91</td><td>$0.32</td><td>$0.28</td><td>$1.88</td><td>$-0.28</td><td><strong>$1.60</strong></td></tr>
+<tr><td>Bull</td><td>$2.63</td><td>$0.36</td><td>$0.44</td><td>$4.29</td><td>$-0.43</td><td><strong>$3.86</strong></td></tr>
+</table>
+<p>Mapping the framework's four anchors:</p>
+<table>
+<tr><th>Framework anchor</th><th>ONDS equivalent</th><th>Interpretation</th></tr>
+<tr><td><strong>1. Sector norm</strong></td><td>Peer / relative value</td><td>Peer evidence is capped because complete EV-based peer data is weak; the fair-price report uses only 10% peer weight.</td></tr>
+<tr><td><strong>2. Company's own history</strong></td><td>Historical/current market multiples</td><td>Own-history comparability is poor because 2025-2026 acquisitions transformed the company. Current EV/Sales around <strong>14.7x</strong> is demanding while FCF is negative.</td></tr>
+<tr><td><strong>3. Cycle-normalized valuation</strong></td><td>DCF after quality/dilution overlay</td><td>Base DCF value is low because cash burn remains negative through 2030 in the base case.</td></tr>
+<tr><td><strong>4. Scenario-based ROP</strong></td><td>Bear/base/bull fair-value synthesis</td><td>The triangulated range is <strong>$0.66 / $1.60 / $3.86</strong>.</td></tr>
+</table>
+<p><strong>Adopted fair value for this analysis:</strong> bear <strong>$0.66</strong>, base <strong>$1.60</strong>, bull <strong>$3.86</strong>. The current <strong>$6.85</strong> price is above bull value and about <strong>4.3x</strong> base fair value. This is not a margin-of-safety setup.</p>
+<hr>
+<h2>6. ROP scenario model</h2>
+<p>The standard ROP chain is adapted from net-income/P-E to revenue, EBITDA, FCF, terminal EV/Sales, and diluted shares because ONDS is still loss-making and acquisition-reset. The fair-price report's DCF is the most relevant scenario engine.</p>
+<table>
+<tr><th>Scenario</th><th>2030 revenue</th><th>2030 EBITDA</th><th>Terminal EV/Sales</th><th>Shares used</th><th>Final fair value</th><th>Return implication from $6.85</th></tr>
+<tr><td>Bear</td><td>$465M</td><td>-$263M</td><td>1.25x</td><td>850M</td><td><strong>$0.66</strong></td><td>Severe downside</td></tr>
+<tr><td>Base</td><td>$1.02B</td><td>-$111M</td><td>2.50x</td><td>700M</td><td><strong>$1.60</strong></td><td>Large negative IRR</td></tr>
+<tr><td>Bull</td><td>$1.80B</td><td>$118M</td><td>4.00x</td><td>625M</td><td><strong>$3.86</strong></td><td>Still below current price</td></tr>
+</table>
+<p><strong>Probability blend:</strong> using 25% bear / 50% base / 25% bull gives a blended fair value around <strong>$1.93/share</strong>, far below <strong>$6.85</strong>. The ROP result does <strong>not</strong> clear the alpha filter of SPY-like 8% plus 2 percentage points.</p>
+<p><strong>Discipline check:</strong> the scenarios are internally consistent with the hidden variable. Bear means acquired scale fails to generate cash and share count rises. Base means very large revenue growth but continued FCF burn. Bull means revenue scale and margin inflection arrive, yet the current stock price is still above that fair-value case.</p>
+<hr>
+<h2>7. Position-level stress test (beta x -20% market)</h2>
+<ul><li>Beta: <strong>2.35</strong></li><li>Market shock: <strong>-20%</strong></li><li>Stock-specific shock: <strong>2.35 x -20% = -47%</strong></li><li>Stressed price: <strong>$6.85 x (1 - 0.47) = $3.63</strong></li><li>Partial recovery assumption: <strong>60%</strong> of the shock recovered over about two years</li><li>Recovered price after two years: <strong>$5.56</strong></li></ul>
+<p>The stress test fails because the partially recovered price remains above the <strong>$1.60</strong> base fair value and still above the <strong>$3.86</strong> bull fair value. A beta-driven market shock would move ONDS closer to fair value, but it would not create a valuation-backed entry unless operating evidence also improves.</p>
+<p><strong>Pass condition:</strong> stressed IRR should still clear the alpha-filter hurdle. It does not. Under the framework, this supports no new standard position at the current price.</p>
+<hr>
+<h2>8. QPTA test and investability state</h2>
+<table>
+<tr><th>Check</th><th>Verdict</th><th>Reasoning</th></tr>
+<tr><td><strong>Q - Quality</strong></td><td><strong>No / marginal watch</strong></td><td>Business mechanism is understandable, but PQI is Red Flag, FCF is negative, and integration/dilution risks are unresolved.</td></tr>
+<tr><td><strong>P - Price</strong></td><td><strong>No</strong></td><td>Current price <strong>$6.85</strong> is above bull fair value <strong>$3.86</strong> and far above base fair value <strong>$1.60</strong>.</td></tr>
+<tr><td><strong>T - Timing</strong></td><td><strong>No / watch</strong></td><td>Order momentum is strong, but the stock already prices a large amount of future success before cash conversion is proven.</td></tr>
+<tr><td><strong>A - Allocation</strong></td><td><strong>No for standard allocation</strong></td><td>Speculative sizing only could be considered after price or operating evidence improves; the current setup fails Q, P, and T.</td></tr>
+</table>
+<p><strong>Framework result:</strong> one "No" forbids the trade. ONDS is therefore <strong>Forbidden / Not Cleared for a new standard-size position at $6.85</strong> under this process.</p>
+<p><strong>Investability state: State 4 today, with a possible path to State 3.</strong> There is no fully investable Layer 7 at the current price because the key variable is not only partly observable, it is not yet proven. It could migrate to State 3 if backlog converts, losses narrow, and dilution stabilizes.</p>
+<hr>
+<h2>9. Final one-page decision card</h2>
+<table>
+<tr><th>Field</th><th>Value</th></tr>
+<tr><td><strong>1. Ticker</strong></td><td>ONDS</td></tr>
+<tr><td><strong>2. Basket</strong></td><td>Rocket Growth / Special Situation watchlist; speculative only, not standard allocation</td></tr>
+<tr><td><strong>3. Business clarity</strong></td><td>Low / Medium</td></tr>
+<tr><td><strong>4. PQI / Net Debt-EBITDA</strong></td><td>PQI approx. <strong>34/100 (Red Flag)</strong> / ordinary net-cash balance sheet, but EBITDA negative and warrant/acquisition liabilities material</td></tr>
+<tr><td><strong>5. Investability state</strong></td><td>State 4 today; possible State 3 if operating leverage and dilution improve</td></tr>
+<tr><td><strong>6. Verdict</strong></td><td><strong>Forbidden / Not Cleared for new standard-size buying at $6.85</strong></td></tr>
+<tr><td><strong>7. One-sentence thesis</strong></td><td>ONDS is an acquisition-built autonomy platform whose value depends on converting backlog into improving EBITDA, lower cash burn, and stable diluted shares before the premium multiple compresses.</td></tr>
+<tr><td><strong>8. Buy zone</strong></td><td>Preferred watch zone: <strong>$1.60-$3.86</strong> only with improving EBITDA/FCF evidence. Conservative value zone: <strong>$0.66-$1.60</strong>. Avoid above <strong>$3.86</strong> unless bull-case assumptions become visibly more likely.</td></tr>
+<tr><td><strong>9. Thesis-cancellation conditions</strong></td><td>Backlog below $750M or orders &lt;0.8x revenue; gross margin below 40%; adjusted EBITDA loss widens for 2 quarters; FCF burn &gt;50% of revenue after the H2 2026 ramp; diluted share path &gt;850M without offsetting FCF/EV creation; goodwill/intangible impairment.</td></tr>
+<tr><td><strong>10. Next mandatory review date</strong></td><td>Next ONDS earnings release / Q3 2026 10-Q, or immediately if price falls below <strong>$3.86</strong> bull fair value or rises above <strong>$6.85</strong> without upgraded margin/cash evidence.</td></tr>
+</table>
+<p><strong>Three action lines:</strong></p>
+<ul><li><strong>Saver:</strong> Avoid. The balance sheet has cash, but the stock does not meet capital-preservation standards at this price.</li><li><strong>Investor:</strong> Watch, do not initiate a standard long-term position here. Revisit after the Q3/Q4 2026 operating-leverage proof or a pullback toward fair value.</li><li><strong>Speculator:</strong> Momentum/catalyst exposure only, capped small, with strict monitoring of backlog, adjusted EBITDA loss, FCF burn, and dilution.</li></ul>
+<p><strong>Compact monitoring table:</strong></p>
+<table>
+<tr><th>Metric</th><th>Source</th><th>Frequency</th><th>Bull / Bear threshold</th><th>Lead time</th></tr>
+<tr><td>Backlog and orders</td><td>ONDS earnings releases, 10-Q/10-K, 8-Ks</td><td>Quarterly plus monthly 8-K checks</td><td>Backlog &gt;$750M and orders &gt;1.0x revenue / backlog down 2 quarters or orders &lt;0.8x revenue</td><td>1-3 quarters</td></tr>
+<tr><td>Adjusted EBITDA and FCF burn</td><td>Earnings releases, cash-flow statement</td><td>Quarterly</td><td>Loss narrows sequentially and FCF burn/revenue improves / losses widen while revenue grows</td><td>Same quarter</td></tr>
+<tr><td>Diluted share path and warrant/acquisition economics</td><td>EPS notes, warrant notes, acquisition filings</td><td>Quarterly and event-driven</td><td>Near 700M base diluted path / &gt;850M without offsetting value creation</td><td>Immediate</td></tr>
+</table>
+<hr>
+<h2>10. Quarterly earnings check - ten pillars</h2>
+<p>Applied to the most recent available period in this project: <strong>Q2 2026 / H1 2026</strong>, with public Q2 2026 earnings release on <strong>2026-08-13</strong>.</p>
+<ol><li><strong>Management confidence in guidance:</strong> strong. Management raised 2026 revenue target to <strong>$525M-$550M</strong> and cited order/backlog momentum.</li><li><strong>Capital allocation discipline:</strong> unproven. Acquisitions have built scale, but H1 2026 FCF was <strong>-$146.5M</strong> and share count has increased sharply.</li><li><strong>Tone and body language:</strong> confident. The right check is whether confidence is matched by Q3/Q4 operating leverage.</li><li><strong>Response to hard analyst questions:</strong> partial data gap. Earnings-call transcript review would improve this pillar.</li><li><strong>Operational execution:</strong> strong on revenue and orders, weak on cash. Q2 revenue was <strong>$83.8M</strong>, but Q2 adjusted EBITDA loss was <strong>$50.6M</strong>.</li><li><strong>Competitive positioning:</strong> improving but contested. DZYNE, Cyberhawk, OAS, and Ondas Sentinel broaden the portfolio, but defense primes and autonomy startups remain credible competitors.</li><li><strong>Macro-risk awareness:</strong> favorable sector demand, but dependent on defense/security procurement, export controls, and critical-infrastructure deployment cycles.</li><li><strong>Pricing power:</strong> not yet proven. Gross margin and FCF will show whether ONDS has pricing power or is buying low-margin scale.</li><li><strong>Forward demand visibility:</strong> promising. Pro forma backlog of <strong>$757M</strong> is meaningful, but the margin and cash content of that backlog is decisive.</li><li><strong>The unsaid:</strong> the most important unsaid is not demand. It is whether the transformed platform can stop needing outside capital and become self-funding per diluted share.</li></ol>
+<hr>
+<p><em>This completes Sections 5-10 of <code>Company_Analysis_Prompt.md</code> for ONDS. Combined with Steps 0-1 and 2-4, the full company-analysis pipeline is covered.</em></p></div></article>
+  </div>
+</section>
+</main>
+<footer class="footer"><div class="container footer-inner"><a class="brand" href="#top"><span class="brand-lockup"><strong>ONDS</strong><small>UX copy</small></span></a><div>Autonomous HTML copy generated from the ONDS final report using a standalone visual design.</div></div></footer>
+<button class="back-top" id="backTop" aria-label="Back to top" type="button">^</button>
+<script>
+const progress=document.getElementById('progress');
+const backTop=document.getElementById('backTop');
+function updateUI(){const h=document.documentElement.scrollHeight-innerHeight;progress.style.width=(h?scrollY/h*100:0)+'%';backTop.classList.toggle('visible',scrollY>700);}
+addEventListener('scroll',updateUI,{passive:true});updateUI();backTop.addEventListener('click',()=>scrollTo({top:0,behavior:'smooth'}));
+</script></body>
+</html>

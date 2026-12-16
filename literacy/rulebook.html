@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="en" lang="en">
+<head>
+<meta charset="UTF-8">
+<!--fw:head-->
+<meta name="description" content="Financial literacy course: nine chapters, simulators and your own Money Rulebook.">
+<meta property="og:title" content="My Money Rulebook">
+<meta property="og:description" content="Financial literacy course: nine chapters, simulators and your own Money Rulebook.">
+<meta property="og:image" content="https://edbilous.github.io/finaware-site/assets/img/og-image.png">
+<meta property="og:type" content="website">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<!--/fw:head--><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Money Rulebook</title>
+<script>
+(function(){
+  try{
+    var saved = localStorage.getItem('mmr_theme_pref');
+    if(saved === 'light') document.documentElement.setAttribute('data-theme','light');
+  }catch(e){}
+})();
+</script>
+<style>
+  :root{--bg:#0e1621;--panel:#182533;--panel2:#12202c;--ink:#e9eff5;--muted:#93a6b8;
+    --accent:#4fd1c5;--accent2:#f6ad55;--good:#48bb78;--bad:#fc8181;--line:#2a3b4a;
+    --green:#48bb78;--yellow:#ecc94b;--orange:#ed8936;--page-grad:linear-gradient(160deg,#0a1017,#0e1621);}
+  html[data-theme="light"]{--bg:#f4f6f8;--panel:#ffffff;--panel2:#eef1f3;--ink:#1a2530;--muted:#5b6b7a;
+    --accent:#0d9488;--accent2:#c2660d;--good:#16a34a;--bad:#dc2626;--line:#dfe6ec;
+    --green:#16a34a;--yellow:#b45309;--orange:#c2660d;--page-grad:linear-gradient(160deg,#f7f9fa,#eef1f3);}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--page-grad);color:var(--ink);
+    font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+  .theme-toggle{position:fixed;top:14px;right:14px;z-index:999;width:40px;height:40px;border-radius:50%;
+    border:1px solid rgba(127,127,127,.35);background:rgba(127,127,127,.15);backdrop-filter:blur(6px);
+    font-size:1.1rem;cursor:pointer;display:flex;align-items:center;justify-content:center;color:inherit}
+  .theme-toggle:hover{background:rgba(127,127,127,.28)}
+  .wrap{max-width:920px;margin:0 auto;padding:24px 18px 90px}
+  h1{text-align:center;font-size:1.8rem;margin:.3em 0 .15em}
+  .sub{text-align:center;color:var(--muted);margin-bottom:10px}
+  .disclaimer{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:12px 16px;
+    color:var(--muted);font-size:.87rem;text-align:center;margin:0 0 20px}
+  .tabs{display:flex;gap:8px;justify-content:center;margin:18px 0 26px;flex-wrap:wrap}
+  .tab{padding:10px 18px;border-radius:999px;border:1px solid var(--line);background:var(--panel);
+    color:var(--muted);cursor:pointer;font-weight:600;font-size:.95rem}
+  .tab.active{background:var(--accent);color:#08121a;border-color:var(--accent)}
+  .screen{display:none}.screen.active{display:block;animation:fade .35s ease}
+  @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:22px 24px;margin:16px 0;
+    box-shadow:0 8px 24px rgba(0,0,0,.25)}
+  .card h2{margin:0 0 4px;font-size:1.2rem}
+  .card h3{margin:0 0 6px;font-size:1.05rem}
+  .hint{color:var(--muted);font-size:.88rem}
+  .btn{padding:11px 20px;border-radius:12px;border:none;background:var(--accent);color:#08121a;
+    font-weight:800;cursor:pointer;font-size:.95rem;text-decoration:none;display:inline-block}
+  .btn:hover{filter:brightness(1.08)}
+  .btn.ghost{background:transparent;color:var(--accent);border:1px solid var(--accent)}
+  .btn.small{padding:7px 14px;font-size:.85rem;font-weight:700}
+  .btn.warn{background:transparent;color:var(--bad);border:1px solid var(--bad)}
+  .btn-row{display:flex;gap:12px;flex-wrap:wrap;margin-top:14px}
+  .progresswrap{margin:10px 0 6px}
+  .progresslabel{display:flex;justify-content:space-between;font-size:.88rem;color:var(--muted);margin-bottom:6px}
+  .progresstrack{height:12px;border-radius:8px;background:var(--panel2);overflow:hidden}
+  .progressfill{height:100%;border-radius:8px;background:linear-gradient(90deg,var(--accent),var(--accent2));transition:width .4s}
+  .banner{border-radius:14px;padding:16px 20px;margin:14px 0;text-align:center;font-weight:700}
+  .banner.complete{background:linear-gradient(135deg,#123,#1b3242);border:1px solid var(--accent);color:var(--accent)}
+  .node{display:flex;gap:14px;align-items:flex-start;padding:16px;border:1px solid var(--line);border-radius:14px;
+    background:var(--panel2);margin:10px 0}
+  .node .num{width:34px;height:34px;border-radius:50%;background:var(--line);color:var(--muted);
+    display:flex;align-items:center;justify-content:center;font-weight:800;flex:0 0 auto}
+  .node.done .num{background:var(--good);color:#08121a}
+  .node .body{flex:1;min-width:0}
+  .node .title-row{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+  .node .title-row h3{margin:0}
+  .badge{display:inline-block;padding:4px 12px;border-radius:999px;font-weight:700;font-size:.8rem}
+  .badge.done{background:var(--good);color:#08121a}
+  .badge.todo{background:var(--panel);color:var(--muted);border:1px solid var(--line)}
+  .node .range{color:var(--accent2);font-size:.82rem;font-weight:700;text-transform:uppercase;letter-spacing:.04em}
+  .node .theme{margin:4px 0 8px;color:var(--ink)}
+  .node .unlockhint{color:var(--muted);font-size:.85rem;margin-top:4px}
+  .empty{text-align:center;padding:40px 20px}
+  .empty .big{font-size:2.4rem}
+  .entry{padding:18px 20px;border-left:4px solid var(--accent);background:var(--panel2);border-radius:12px;margin:14px 0}
+  .entry .range{color:var(--accent2);font-size:.8rem;font-weight:700;text-transform:uppercase;letter-spacing:.04em}
+  .entry h3{margin:6px 0 4px}
+  .entry .date{color:var(--muted);font-size:.82rem;margin-bottom:8px}
+  .entry .text{font-size:1rem;line-height:1.65}
+  .entry .links{margin-top:10px;display:flex;gap:14px;flex-wrap:wrap}
+  .entry .links a{color:var(--accent);font-size:.88rem;text-decoration:none;font-weight:700}
+  .entry .links a:hover{text-decoration:underline}
+  .placeholder{padding:14px 18px;border-left:4px dashed var(--line);background:var(--panel2);border-radius:12px;
+    margin:14px 0;color:var(--muted);display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+  .placeholder a{color:var(--accent);text-decoration:none;font-weight:700;white-space:nowrap}
+  .codebox{text-align:center;padding:20px;border-radius:14px;background:linear-gradient(135deg,#123,#1b3242);
+    border:1px solid var(--accent);margin:16px 0}
+  .codebox .big{font-size:2.8rem;font-weight:900;letter-spacing:8px;color:var(--accent)}
+  .codebox .lbl{color:var(--muted);font-size:.82rem;text-transform:uppercase;letter-spacing:.1em}
+  .narrative{font-size:1.05rem;line-height:1.75}
+  .narrative b{color:var(--accent2)}
+  .final-msg{margin-top:20px;padding:18px 20px;border-radius:14px;background:var(--panel2);border:1px dashed var(--accent);
+    font-style:italic;color:var(--ink)}
+  .locked-box{text-align:center;padding:30px 20px}
+  .missinglist{list-style:none;padding:0;margin:14px 0;text-align:left;max-width:480px;margin-left:auto;margin-right:auto}
+  .missinglist li{padding:9px 14px;margin:6px 0;background:var(--panel2);border-left:3px solid var(--line);border-radius:8px;
+    display:flex;justify-content:space-between;gap:10px;align-items:center}
+  .missinglist a{color:var(--accent);text-decoration:none;font-weight:700;font-size:.88rem;white-space:nowrap}
+  select,input[type=file]{width:100%;padding:10px 12px;border-radius:10px;border:1px solid var(--line);
+    background:var(--panel2);color:var(--ink);font-size:.95rem}
+  label.q{display:block;font-weight:600;margin:14px 0 6px}
+  .toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:var(--accent);color:#08121a;
+    padding:10px 22px;border-radius:999px;font-weight:800;opacity:0;pointer-events:none;transition:opacity .25s;z-index:50}
+  .toast.show{opacity:1}
+  @media print{.tabs,.btn-row{display:none}}
+</style>
+</head>
+<body>
+<!--fw:chrome--><script src="../assets/js/chrome.js" data-root="../" data-ctx="{&quot;section&quot;: &quot;literacy&quot;, &quot;crumbs&quot;: [[&quot;Home&quot;, &quot;index.html&quot;], [&quot;Financial Literacy&quot;, &quot;literacy/index.html&quot;], [&quot;My Money Rulebook&quot;, null]], &quot;top&quot;: [], &quot;bottom&quot;: [], &quot;subnav&quot;: [], &quot;rule&quot;: null}"></script><!--/fw:chrome--><button class="theme-toggle" id="themeToggle" onclick="toggleTheme()" aria-label="Toggle light/dark mode">🌙</button>
+<div class="wrap">
+  <h1>📘 My Money Rulebook</h1>
+  <div class="sub">The central artifact of your Financial Literacy journey — one rule at a time, in your own words.</div>
+  <div class="disclaimer">This Rulebook reflects your own answers from the Financial Literacy journey. It is for education and self-reflection only, and is not personalized financial advice.</div>
+
+  <div class="tabs">
+    <div class="tab active" data-screen="journey">① Journey Map</div>
+    <div class="tab" data-screen="rulebook">② The Rulebook</div>
+    <div class="tab" data-screen="summary">③ Closing Summary</div>
+    <div class="tab" data-screen="export">④ Export / Backup</div>
+  </div>
+
+  <!-- ============ SCREEN 1: JOURNEY MAP ============ -->
+  <div class="screen active" id="screen-journey">
+    <div class="card">
+      <h2>Your journey so far</h2>
+      <div class="progresswrap">
+        <div class="progresslabel"><span id="jm-count">0 of 9 chapters written</span><span id="jm-pct">0%</span></div>
+        <div class="progresstrack"><div class="progressfill" id="jm-bar" style="width:0%"></div></div>
+      </div>
+      <div id="jm-banner"></div>
+    </div>
+    <div id="jm-nodes"></div>
+  </div>
+
+  <!-- ============ SCREEN 2: THE RULEBOOK ============ -->
+  <div class="screen" id="screen-rulebook">
+    <div id="rb-empty" class="card empty" style="display:none">
+      <div class="big">📖</div>
+      <h2>Your Rulebook starts here</h2>
+      <p class="hint">Complete any chapter's simulator and save your rule — it will appear here, in reading order, as the document you're building for yourself.</p>
+      <div class="btn-row" style="justify-content:center">
+        <div class="tab" data-screen="journey" style="border:1px solid var(--line)" onclick="switchScreen('journey')">Go to the Journey Map →</div>
+      </div>
+    </div>
+    <div id="rb-list"></div>
+  </div>
+
+  <!-- ============ SCREEN 3: CLOSING SUMMARY ============ -->
+  <div class="screen" id="screen-summary">
+    <div id="sum-locked" class="card locked-box" style="display:none">
+      <h2>Your Closing Summary unlocks at 9 of 9 chapters</h2>
+      <p class="hint" id="sum-locked-progress"></p>
+      <ul class="missinglist" id="sum-missing"></ul>
+    </div>
+    <div id="sum-unlocked" style="display:none">
+      <div class="card">
+        <h2>Your journey, in full</h2>
+        <div class="narrative" id="sum-narrative"></div>
+      </div>
+      <div class="codebox">
+        <div class="lbl">Declaration completion code</div>
+        <div class="big" id="sum-code">--</div>
+        <div class="hint" id="sum-codehint"></div>
+      </div>
+      <div class="card">
+        <div class="final-msg">"This is yours. Every rule in this document came from something you decided, not something you were told. Read it before your next real financial decision — and update it, deliberately, when your life or your evidence changes."</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ SCREEN 4: EXPORT / BACKUP ============ -->
+  <div class="screen" id="screen-export">
+    <div class="card">
+      <h2>Download my Rulebook</h2>
+      <p class="hint">A readable, Word-compatible document — formatted like something worth printing or keeping.</p>
+      <div class="btn-row"><button class="btn" onclick="downloadRulebookDoc()">⬇ Download my Rulebook (.doc)</button></div>
+    </div>
+    <div class="card">
+      <h2>Backup &amp; restore</h2>
+      <p class="hint">Export a full JSON backup, or import one to restore your Rulebook on another device or browser.</p>
+      <div class="btn-row">
+        <button class="btn ghost" onclick="exportJSON()">⬇ Export JSON</button>
+      </div>
+      <label class="q">Import JSON backup</label>
+      <input type="file" id="importFile" accept="application/json">
+      <div class="btn-row"><button class="btn ghost" onclick="importJSON()">⬆ Import selected file</button></div>
+    </div>
+    <div class="card">
+      <h2>Reset a chapter</h2>
+      <p class="hint">Clears just that section's saved rule, in case you want to redo it from scratch.</p>
+      <label class="q">Chapter</label>
+      <select id="resetSelect"></select>
+      <div class="btn-row"><button class="btn warn" onclick="resetChapter()">Reset this chapter</button></div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* =========================================================
+   DATA MODEL
+   ========================================================= */
+const KEY = 'mmr_rulebook_v1';
+
+const SECTIONS = [
+  {id:'foundation', title:'My Foundation', range:'Post 0',
+   theme:"Family budget: income, expenses, what's actually investable",
+   path:'01-foundation/simulator.html',
+   unlock:'your baseline income and investable amount'},
+  {id:'discipline', title:'My Starting Discipline', range:'Post 1-2',
+   theme:'Inflation gap, why waiting costs money, commitment to start',
+   path:'02-discipline/simulator.html',
+   unlock:'your inflation-gap commitment'},
+  {id:'identity', title:'My Investor Identity', range:'Post 3-14',
+   theme:'Seven investing principles, investor profile: goals, horizon, risk, behavior type',
+   path:'03-identity/simulator.html',
+   unlock:'your investor profile score and strongest/weakest principles'},
+  {id:'asset_rules', title:'My Asset Rules', range:'Post 15',
+   theme:'How I tell a valuable asset from a bad one',
+   path:'04-asset-rules/simulator.html',
+   unlock:'your asset-quality rules and portfolio role'},
+  {id:'never_do', title:'What I Will Never Do', range:'Post 16-23',
+   theme:'The seven ways money gets lost, named and personally ruled out',
+   path:'05-never-do/simulator.html',
+   unlock:'your investor-safety score'},
+  {id:'crash_protocol', title:'My Crash Protocol', range:'Post 24-31',
+   theme:'Pre-committed actions at -10% / -20% / -35% / survival threat',
+   path:'06-crash-protocol/simulator.html',
+   unlock:'your written crash protocol and current fall-ladder step'},
+  {id:'emotional_guardrails', title:'My Emotional Guardrails', range:'Post 32-38',
+   theme:'Patterns I catch in myself: fear, greed, panic, overconfidence',
+   path:'07-emotional-guardrails/simulator.html',
+   unlock:'your emotional patterns and personal rule'},
+  {id:'portfolio', title:'My Portfolio Construction', range:'Post 39-50',
+   theme:'Volatility, diversification, how the pieces fit together',
+   path:'08-portfolio/lesson.html',
+   unlock:'your actual portfolio allocation'},
+  {id:'declaration', title:'My Investment Declaration', range:'Posts 51-54',
+   theme:'Final Passport + Declaration: the signed summary of all of the above',
+   path:'09-declaration/simulator.html',
+   unlock:'your signed Investment Declaration and completion code'}
+];
+
+function loadData(){
+  try{
+    const d = JSON.parse(localStorage.getItem(KEY) || '{"sections":{}}');
+    if(!d.sections) d.sections = {};
+    return d;
+  }catch(e){ return {sections:{}}; }
+}
+function saveData(d){ localStorage.setItem(KEY, JSON.stringify(d)); }
+
+function code2(str){let h=0;for(let i=0;i<str.length;i++){h=(h*31+str.charCodeAt(i))>>>0;}return String(h%100).padStart(2,'0');}
+
+function completedCount(d){ return SECTIONS.filter(s => !!d.sections[s.id]).length; }
+function fmtDate(iso){
+  try{ const dt = new Date(iso); return dt.toLocaleDateString(undefined,{year:'numeric',month:'short',day:'numeric'}); }
+  catch(e){ return iso || ''; }
+}
+
+/* =========================================================
+   TAB SWITCHING
+   ========================================================= */
+document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>switchScreen(t.dataset.screen));
+function switchScreen(name){
+  document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('active', t.dataset.screen===name));
+  document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('active', s.id==='screen-'+name));
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+/* =========================================================
+   SCREEN 1 — JOURNEY MAP
+   ========================================================= */
+function renderJourney(){
+  const d = loadData();
+  const done = completedCount(d);
+  const pct = Math.round(done/9*100);
+  document.getElementById('jm-count').textContent = done + ' of 9 chapters written';
+  document.getElementById('jm-pct').textContent = pct + '%';
+  document.getElementById('jm-bar').style.width = pct + '%';
+
+  const banner = document.getElementById('jm-banner');
+  banner.innerHTML = done===9
+    ? '<div class="banner complete">🎉 Journey Complete — every chapter is written. Open your Closing Summary.</div>'
+    : '';
+
+  const nodes = document.getElementById('jm-nodes');
+  nodes.innerHTML = '';
+  SECTIONS.forEach((s,i)=>{
+    const entry = d.sections[s.id];
+    const div = document.createElement('div');
+    div.className = 'node' + (entry ? ' done' : '');
+    div.innerHTML =
+      '<div class="num">'+(entry?'✓':(i+1))+'</div>'+
+      '<div class="body">'+
+        '<div class="title-row"><h3>'+s.title+'</h3><span class="badge '+(entry?'done':'todo')+'">'+(entry?'Complete':'Not started yet')+'</span></div>'+
+        '<div class="range">'+s.range+'</div>'+
+        '<div class="theme">'+s.theme+'</div>'+
+        (entry
+          ? '<div class="unlockhint">Saved '+fmtDate(entry.savedAt)+'. <a href="#" onclick="viewInRulebook(\''+s.id+'\');return false;" style="color:var(--accent);font-weight:700;text-decoration:none">Read my rule →</a></div>'
+          : '<div class="unlockhint">Completing this unlocks <b style="color:var(--accent2)">'+s.unlock+'</b> in your Closing Summary. <a href="'+s.path+'" target="_blank" style="color:var(--accent);font-weight:700;text-decoration:none">Start this simulator →</a>'+(/lesson\.html$/.test(s.path)?'':' <a href="'+s.path.replace(/[^/]+$/,'lesson.html')+'" style="color:var(--accent2);font-weight:700;text-decoration:none;margin-left:10px">Read lesson</a>')+'</div>'
+        )+
+      '</div>';
+    nodes.appendChild(div);
+  });
+}
+function viewInRulebook(id){
+  switchScreen('rulebook');
+  setTimeout(()=>{ const el=document.getElementById('entry-'+id); if(el) el.scrollIntoView({behavior:'smooth',block:'center'}); }, 60);
+}
+
+/* =========================================================
+   SCREEN 2 — THE RULEBOOK
+   ========================================================= */
+function renderRulebook(){
+  const d = loadData();
+  const done = completedCount(d);
+  document.getElementById('rb-empty').style.display = done===0 ? 'block' : 'none';
+  const list = document.getElementById('rb-list');
+  list.innerHTML = '';
+  if(done===0) return;
+  SECTIONS.forEach(s=>{
+    const entry = d.sections[s.id];
+    if(entry){
+      const div = document.createElement('div');
+      div.className = 'entry';
+      div.id = 'entry-'+s.id;
+      div.innerHTML =
+        '<div class="range">'+s.range+'</div>'+
+        '<h3>'+(entry.title||s.title)+'</h3>'+
+        '<div class="date">Saved '+fmtDate(entry.savedAt)+'</div>'+
+        '<div class="text">'+escapeHtml(entry.text)+'</div>'+
+        '<div class="links"><a href="'+s.path+'" target="_blank">Edit / redo this chapter →</a></div>';
+      list.appendChild(div);
+    } else {
+      const div = document.createElement('div');
+      div.className = 'placeholder';
+      div.innerHTML = '<span><b>'+s.title+'</b> ('+s.range+') — not written yet.</span><a href="'+s.path+'" target="_blank">Go to chapter →</a>';
+      list.appendChild(div);
+    }
+  });
+}
+function escapeHtml(s){return String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+
+/* =========================================================
+   SCREEN 3 — CLOSING SUMMARY
+   ========================================================= */
+function renderSummary(){
+  const d = loadData();
+  const done = completedCount(d);
+  if(done < 9){
+    document.getElementById('sum-locked').style.display = 'block';
+    document.getElementById('sum-unlocked').style.display = 'none';
+    document.getElementById('sum-locked-progress').textContent = done + ' of 9 chapters written. Complete the remaining chapters below to unlock your narrative summary and completion code.';
+    const ul = document.getElementById('sum-missing');
+    ul.innerHTML = '';
+    SECTIONS.filter(s=>!d.sections[s.id]).forEach(s=>{
+      const li = document.createElement('li');
+      li.innerHTML = '<span>'+s.title+' · '+s.range+'</span><a href="'+s.path+'" target="_blank">Go →</a>';
+      ul.appendChild(li);
+    });
+    return;
+  }
+  document.getElementById('sum-locked').style.display = 'none';
+  document.getElementById('sum-unlocked').style.display = 'block';
+  document.getElementById('sum-narrative').innerHTML = buildNarrative(d);
+
+  const dc = d.sections.declaration;
+  const code = (dc && dc.raw && dc.raw.compCode) ? dc.raw.compCode : code2(SECTIONS.map(s=>(d.sections[s.id]||{}).text||'').join('|'));
+  document.getElementById('sum-code').textContent = code;
+  document.getElementById('sum-codehint').textContent = (dc && dc.raw && dc.raw.compCode)
+    ? 'This is the completion code from your Investment Declaration (Posts 51-54).'
+    : 'Generated from your saved rules — your Investment Declaration did not record a code.';
+}
+
+function money(n){ if(typeof n!=='number' || isNaN(n)) return null; return '$'+Math.round(n).toLocaleString('en-US'); }
+
+function buildNarrative(d){
+  const s = d.sections;
+  const parts = [];
+
+  // Foundation
+  (function(){
+    const r = s.foundation && s.foundation.raw;
+    if(r && typeof r.income==='number'){
+      const investable = money((r.investments||0) + (r.capacity||0));
+      parts.push('You started this journey with a monthly income of '+money(r.income)+', and '+(investable||'a defined amount')+' actually available to invest and save each month.');
+    } else if(s.foundation){
+      parts.push(s.foundation.text);
+    }
+  })();
+
+  // Discipline
+  (function(){
+    if(s.discipline) parts.push(s.discipline.text);
+  })();
+
+  // Identity
+  (function(){
+    const r = s.identity && s.identity.raw;
+    if(r && r.portraitName){
+      parts.push('You defined yourself as a <b>'+r.portraitName+'</b> investor (score '+(r.score!=null?r.score+'/21':'—')+'), with your own goals, horizon and risk tolerance guiding every decision that followed.');
+    } else if(s.identity){
+      parts.push(s.identity.text);
+    }
+  })();
+
+  // Asset rules
+  (function(){
+    const r = s.asset_rules && s.asset_rules.raw;
+    if(r && r.userRole){
+      parts.push('You know how to test an asset before buying it — checking as a <b>'+r.userRole+'</b> across '+(r.assetsCount||'several')+' assets before deciding what belongs in your portfolio.');
+    } else if(s.asset_rules){
+      parts.push(s.asset_rules.text);
+    }
+  })();
+
+  // Never do
+  (function(){
+    const r = s.never_do && s.never_do.raw;
+    if(r && typeof r.total==='number'){
+      parts.push('You know the seven ways this journey warned you not to lose money, scoring <b>'+r.total+'/70</b> on your investor-safety profile ('+(r.band||'')+').');
+    } else if(s.never_do){
+      parts.push(s.never_do.text);
+    }
+  })();
+
+  // Crash protocol
+  (function(){
+    const r = s.crash_protocol && s.crash_protocol.raw;
+    if(r && r.stepTitle){
+      parts.push('You have a written protocol for -10%, -20%, -35% and true crisis — currently at <b>Step '+r.step+' of 6</b> ('+r.stepTitle+') on the fall-ladder.');
+    } else if(s.crash_protocol){
+      parts.push(s.crash_protocol.text);
+    }
+  })();
+
+  // Emotional guardrails
+  (function(){
+    const r = s.emotional_guardrails && s.emotional_guardrails.raw;
+    if(r && r.invClass){
+      parts.push("You've named your emotional patterns — a <b>"+r.invClass+'</b> with a '+(r.model||'')+' behavior model and '+(r.temperament||'')+' temperament — and how you handle them when afraid or greedy.');
+    } else if(s.emotional_guardrails){
+      parts.push(s.emotional_guardrails.text);
+    }
+  })();
+
+  // Portfolio
+  (function(){
+    const r = s.portfolio && s.portfolio.raw;
+    if(r && typeof r.stockPct==='number'){
+      parts.push('Your portfolio is built around roughly <b>'+r.stockPct.toFixed(0)+'% stocks</b>, with the rest split across cash, bonds and gold for the regime that follows.');
+    } else if(s.portfolio){
+      parts.push(s.portfolio.text);
+    }
+  })();
+
+  // Declaration
+  (function(){
+    const r = s.declaration && s.declaration.raw;
+    if(r && typeof r.score==='number'){
+      parts.push("And you've signed your Investment Declaration — a consistency score of <b>"+r.score+'/100</b> ('+(r.band||'')+') — committing to all of it.');
+    } else if(s.declaration){
+      parts.push(s.declaration.text);
+    }
+  })();
+
+  return parts.map(p=>'<p>'+p+'</p>').join('');
+}
+
+/* =========================================================
+   SCREEN 4 — EXPORT / BACKUP
+   ========================================================= */
+function populateResetSelect(){
+  const sel = document.getElementById('resetSelect');
+  sel.innerHTML = SECTIONS.map(s=>'<option value="'+s.id+'">'+s.title+' ('+s.range+')</option>').join('');
+}
+
+function dl(content, name, type){
+  const b = new Blob([content], {type: type||'text/plain'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(b);
+  a.download = name;
+  a.click();
+}
+
+function downloadRulebookDoc(){
+  const d = loadData();
+  const done = completedCount(d);
+  let body = '<h1>My Money Rulebook</h1>'+
+    '<p style="color:#666;font-style:italic">This Rulebook reflects your own answers from the Financial Literacy journey. It is for education and self-reflection only, and is not personalized financial advice.</p>'+
+    '<p><b>'+done+' of 9 chapters written.</b></p><hr>';
+  SECTIONS.forEach(s=>{
+    const entry = d.sections[s.id];
+    body += '<h2>'+s.title+' <span style="color:#888;font-weight:normal;font-size:.8em">— '+s.range+'</span></h2>';
+    if(entry){
+      body += '<p style="color:#888;font-size:.85em">Saved '+fmtDate(entry.savedAt)+'</p>';
+      body += '<p>'+escapeHtml(entry.text)+'</p>';
+    } else {
+      body += '<p style="color:#999"><em>Not written yet.</em></p>';
+    }
+    body += '<hr>';
+  });
+  if(done===9){
+    body += '<h2>Closing Summary</h2>' + buildNarrative(d);
+    const dc = d.sections.declaration;
+    const code = (dc && dc.raw && dc.raw.compCode) ? dc.raw.compCode : code2(SECTIONS.map(x=>(d.sections[x.id]||{}).text||'').join('|'));
+    body += '<p style="font-size:1.6em;font-weight:bold;letter-spacing:4px;color:#1f6f78">Completion code: '+code+'</p>';
+    body += '<p style="font-style:italic">This is yours. Every rule in this document came from something you decided, not something you were told. Read it before your next real financial decision — and update it, deliberately, when your life or your evidence changes.</p>';
+  }
+  const html = '<!DOCTYPE html><html><head><meta charset="utf-8"><title>My Money Rulebook</title>'+
+    '<style>body{font-family:Georgia,serif;max-width:680px;margin:40px auto;color:#1a2530;line-height:1.6}'+
+    'h1{color:#1f6f78}h2{color:#1f6f78;margin-top:1.4em}hr{border:none;border-top:1px solid #ddd;margin:18px 0}</style>'+
+    '</head><body>'+body+'</body></html>';
+  dl(html, 'My_Money_Rulebook.doc', 'application/msword');
+  showToast('Rulebook downloaded');
+}
+
+function exportJSON(){
+  const d = loadData();
+  dl(JSON.stringify(d, null, 2), 'my_money_rulebook_backup.json', 'application/json');
+  showToast('Backup exported');
+}
+
+function importJSON(){
+  const input = document.getElementById('importFile');
+  const file = input.files && input.files[0];
+  if(!file){ alert('Choose a JSON backup file first.'); return; }
+  const reader = new FileReader();
+  reader.onload = function(e){
+    try{
+      const parsed = JSON.parse(e.target.result);
+      if(!parsed || typeof parsed !== 'object' || !parsed.sections) throw new Error('bad shape');
+      if(!confirm('Import this backup? It will replace your current Rulebook data in this browser.')) return;
+      saveData(parsed);
+      renderAll();
+      showToast('Rulebook imported');
+    }catch(err){
+      alert('This file does not look like a valid My Money Rulebook backup.');
+    }
+  };
+  reader.readAsText(file);
+}
+
+function resetChapter(){
+  const id = document.getElementById('resetSelect').value;
+  const s = SECTIONS.find(x=>x.id===id);
+  if(!confirm('Reset "'+(s?s.title:id)+'"? This clears just this chapter\'s saved rule.')) return;
+  const d = loadData();
+  delete d.sections[id];
+  saveData(d);
+  renderAll();
+  showToast('Chapter reset');
+}
+
+/* =========================================================
+   TOAST + BOOT
+   ========================================================= */
+let toastTimer=null;
+function showToast(msg){
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(()=>t.classList.remove('show'), 2200);
+}
+
+function renderAll(){
+  renderJourney();
+  renderRulebook();
+  renderSummary();
+  populateResetSelect();
+}
+renderAll();
+
+/* ---------------- Light / dark mode ---------------- */
+function toggleTheme(){
+  const isLight = document.documentElement.getAttribute('data-theme') === 'light';
+  const next = isLight ? 'dark' : 'light';
+  if(next === 'light') document.documentElement.setAttribute('data-theme','light');
+  else document.documentElement.removeAttribute('data-theme');
+  try{ localStorage.setItem('mmr_theme_pref', next); }catch(e){}
+  updateThemeIcon();
+}
+function updateThemeIcon(){
+  const isLight = document.documentElement.getAttribute('data-theme') === 'light';
+  const btn = document.getElementById('themeToggle');
+  if(btn) btn.textContent = isLight ? '☀️' : '🌙';
+}
+updateThemeIcon();
+
+// Re-render if another tab/window (e.g. a simulator) updates the shared key.
+window.addEventListener('storage', function(e){ if(e.key===KEY) renderAll(); });
+</script></body>
+</html>

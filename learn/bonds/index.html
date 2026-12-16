@@ -1,0 +1,959 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<!--fw:head-->
+<meta name="description" content="Learn seven asset classes with lessons and hands-on simulators.">
+<meta property="og:title" content="Bonds: A Beginner&#x27;s Learning Path">
+<meta property="og:description" content="Learn seven asset classes with lessons and hands-on simulators.">
+<meta property="og:image" content="https://edbilous.github.io/finaware-site/assets/img/og-image.png">
+<meta property="og:type" content="website">
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<!--/fw:head--><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bonds: A Beginner's Learning Path</title><style>
+:root { --accent: #2f7d4f; }
+* { box-sizing: border-box; }
+body { font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  line-height: 1.7; color: #1f2933; max-width: 820px; margin: 0 auto;
+  padding: 48px 28px 80px; background: #ffffff; }
+.cover { border-bottom: 4px solid var(--accent); padding-bottom: 22px; margin-bottom: 32px; }
+.cover h1 { font-size: 2.2rem; margin: 0 0 6px; color: #102a43; }
+.cover .sub { font-size: 1.05rem; color: #52606d; margin: 0; }
+.cover .badge { display:inline-block; margin-top:14px; background:var(--accent); color:#fff;
+  font-size:.78rem; font-weight:600; letter-spacing:.04em; padding:5px 12px; border-radius:20px; text-transform:uppercase; }
+h2 { color: #102a43; font-size: 1.5rem; margin-top: 2.4em; padding-top: .6em;
+  border-top: 1px solid #e4e7eb; }
+h2:first-of-type { border-top: none; }
+h3 { color: var(--accent); font-size: 1.1rem; margin-top: 1.6em; }
+strong { color: #102a43; }
+blockquote { background: #f5f7fa; border-left: 4px solid var(--accent);
+  margin: 1.2em 0; padding: 12px 18px; border-radius: 0 6px 6px 0; color: #3e4c59; }
+code { background:#f0f4f8; padding:1px 5px; border-radius:4px; font-size:.92em; }
+ul, ol { padding-left: 1.4em; }
+li { margin: .3em 0; }
+hr { border: none; border-top: 1px solid #e4e7eb; margin: 2.4em 0; }
+em { color: #52606d; }
+a { color: var(--accent); }
+@media print { body { padding: 0; } h2 { page-break-after: avoid; } }
+table { border-collapse: collapse; width: 100%; margin: 1em 0; font-size: .95em; }
+th, td { border: 1px solid #e4e7eb; padding: 8px 10px; text-align: left; }
+th { background: #f5f7fa; color: #102a43; }
+blockquote p { margin: 0; }
+
+/* ---- Lesson carousel ---- */
+html { scroll-behavior: smooth; }
+body.carousel { padding-top: 0; padding-bottom: 120px; }
+.lc-bar { position: sticky; top: 0; z-index: 20; background: rgba(255,255,255,.96);
+  backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+  margin: 0 -28px 28px; padding: 14px 28px 0; border-bottom: 1px solid #e4e7eb; }
+.lc-bar-row { display: flex; align-items: center; gap: 12px; justify-content: space-between; }
+.lc-course { font-size: .82rem; font-weight: 600; color: #52606d; letter-spacing: .02em;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+.lc-count { font-size: .82rem; font-weight: 700; color: var(--accent); white-space: nowrap; }
+.lc-jump { font: inherit; font-size: .85rem; color: #102a43; border: 1px solid #cbd2d9; border-radius: 8px;
+  padding: 6px 8px; background: #fff; max-width: 46%; cursor: pointer; }
+.lc-sim { font-size: .82rem; font-weight: 600; color: var(--accent); text-decoration: none; white-space: nowrap;
+  border: 1px solid var(--accent); border-radius: 8px; padding: 5px 10px; }
+.lc-sim:hover { background: var(--accent); color: #fff; }
+.lc-sim-cta { display: inline-block; margin: .4em 0 1.2em; background: var(--accent); color: #fff !important;
+  text-decoration: none; font-weight: 600; padding: 12px 20px; border-radius: 10px; }
+.lc-sim-cta:hover { filter: brightness(1.08); }
+@media (max-width: 640px) { .lc-course { display: none; } }
+.lc-progress { height: 4px; background: #e4e7eb; border-radius: 4px; margin-top: 12px; overflow: hidden; }
+.lc-progress > span { display: block; height: 100%; width: 0; background: var(--accent);
+  border-radius: 4px; transition: width .35s ease; }
+.lc-dots { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; padding: 10px 0 12px; }
+.lc-dot { width: 10px; height: 10px; border-radius: 50%; border: 0; padding: 0; cursor: pointer;
+  background: #d9e2ec; transition: transform .2s, background .2s; }
+.lc-dot.done { background: color-mix(in srgb, var(--accent) 45%, #ffffff); }
+.lc-dot.active { background: var(--accent); transform: scale(1.35); }
+.lc-dot:focus-visible, .lc-btn:focus-visible, .lc-jump:focus-visible { outline: 3px solid color-mix(in srgb, var(--accent) 40%, transparent); outline-offset: 2px; }
+.lc-viewport { overflow: hidden; }
+.lc-track { display: flex; align-items: flex-start; transition: transform .45s cubic-bezier(.22,.61,.36,1); will-change: transform; }
+.slide { flex: 0 0 100%; min-width: 100%; padding: 0 2px; visibility: hidden; }
+.slide.active { visibility: visible; }
+.slide:not(.active) { height: 0; overflow: hidden; }
+.slide > h2:first-child { margin-top: .2em; padding-top: 0; border-top: none; }
+.slide .lc-kicker { font-size: .78rem; font-weight: 700; text-transform: uppercase; letter-spacing: .08em;
+  color: var(--accent); margin: 0 0 -.4em; }
+.slide table { display: block; overflow-x: auto; }
+.lc-nav { position: fixed; left: 0; right: 0; bottom: 0; z-index: 20; background: rgba(255,255,255,.97);
+  border-top: 1px solid #e4e7eb; backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+.lc-nav-inner { max-width: 820px; margin: 0 auto; padding: 12px 28px calc(12px + env(safe-area-inset-bottom));
+  display: flex; gap: 12px; align-items: center; justify-content: space-between; }
+.lc-btn { font: inherit; font-weight: 600; font-size: .95rem; border-radius: 10px; padding: 10px 18px;
+  cursor: pointer; border: 1px solid #cbd2d9; background: #fff; color: #102a43; max-width: 48%;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.lc-btn.next { background: var(--accent); border-color: var(--accent); color: #fff; }
+.lc-btn:disabled { opacity: .35; cursor: default; }
+.lc-hint { font-size: .78rem; color: #9aa5b1; text-align: center; flex: 1; }
+@media (max-width: 640px) {
+  body.carousel { padding-left: 18px; padding-right: 18px; }
+  .lc-bar { margin: 0 -18px 22px; padding: 12px 18px 0; }
+  .lc-nav-inner { padding-left: 18px; padding-right: 18px; }
+  .lc-hint { display: none; }
+  .lc-btn { flex: 1; max-width: none; }
+  .lc-dot { width: 8px; height: 8px; }
+}
+@media (prefers-reduced-motion: reduce) { .lc-track, .lc-progress > span { transition: none; } html { scroll-behavior: auto; } }
+@media print {
+  .lc-bar, .lc-nav { display: none !important; }
+  .lc-viewport { overflow: visible; }
+  .lc-track { display: block; transform: none !important; }
+  .slide, .slide:not(.active) { visibility: visible; height: auto; overflow: visible; }
+  .slide + .slide { page-break-before: always; }
+}
+</style></head>
+<body class="carousel">
+<!--fw:chrome--><script src="../../assets/js/chrome.js" data-root="../../" data-ctx="{&quot;section&quot;: &quot;learn&quot;, &quot;crumbs&quot;: [[&quot;Home&quot;, &quot;index.html&quot;], [&quot;Learning Hub&quot;, &quot;learn/index.html&quot;], [&quot;Bonds&quot;, null]], &quot;top&quot;: [[&quot;Try the simulator&quot;, &quot;learn/bonds/simulator.html&quot;]], &quot;bottom&quot;: [], &quot;subnav&quot;: [], &quot;rule&quot;: null}"></script><!--/fw:chrome--><header class="lc-bar" aria-label="Lesson navigation">
+  <div class="lc-bar-row">
+    <span class="lc-course">Bonds: A Beginner&#x27;s Learning Path</span>
+    <select class="lc-jump" aria-label="Jump to lesson"></select>
+    <a class="lc-sim" href="simulator.html" title="Bond Yield and Price Simulator">▶ Simulator</a>
+    <span class="lc-count" aria-live="polite"></span>
+  </div>
+  <div class="lc-progress" role="presentation"><span></span></div>
+  <div class="lc-dots" role="tablist" aria-label="Lessons"></div>
+</header>
+<main class="lc-viewport" aria-roledescription="carousel">
+<div class="lc-track">
+<section class="slide" id="slide-intro" data-title="Welcome" aria-roledescription="slide" aria-label="Welcome">
+<div class="cover">
+  <h1>Bonds: A Beginner's Learning Path</h1>
+  <p class="sub">15 practical lessons — understanding safer income investments</p>
+  <span class="badge">Learning Hub</span>
+</div>
+<p><em>This is educational content, not financial advice.</em></p>
+<p>Welcome. This curriculum teaches you bonds from zero, in plain language. There are <strong>15 lessons</strong>. Lessons 1–13 are free. Lessons 14–15 are premium lessons on analyzing bonds and building a fixed-income strategy.</p>
+<p>Each lesson follows a “learn → practice → decide” shape: a learning goal, why it matters in real life, a plain-English explanation, key terms defined the moment they appear, a real example, a decision scenario where you choose an action and see the trade-offs, a small calculation, common mistakes, a red flag, one costly mistake to remember, an action to take before the next lesson, an idea for a hands-on simulator, key takeaways, and a preview of what’s next.</p>
+<p><strong>A running example.</strong> Throughout this path you’ll follow the same $1,000 bond — issued by a fictional company, <strong>Meridian Utilities</strong>, paying a 5% coupon over 6 years — and watch how the same bond behaves differently as rates, credit conditions, and inflation change around it. By the later lessons you’ll also be building your own <strong>Income Ladder</strong>, a personal set of staggered bonds you assemble lesson by lesson toward a real income goal.</p>
+</section>
+<section class="slide" id="slide-lesson-1-what-is-a-bond-and-where-this-path-will-take-you" data-title="Lesson 1 — What Is a Bond, and Where This Path Will Take You" aria-roledescription="slide" aria-label="Lesson 1 — What Is a Bond, and Where This Path Will Take You">
+<h2 id="lesson-1-what-is-a-bond-and-where-this-path-will-take-you">Lesson 1 — What Is a Bond, and Where This Path Will Take You</h2>
+<p><strong>Learning goal:</strong> Understand what a bond is and see the full map of what you’ll learn.</p>
+<p><strong>Why this matters.</strong>
+Bonds look boring and safe on the surface, but the rest of this path will show you that a “safe” bond can still lose value, and an “income” investment can quietly lose purchasing power. You need the basic loan structure first, because everything else in this path is really just variations on this one relationship: you lend, they pay interest, they repay you later.</p>
+<p><strong>Plain-English explanation.</strong>
+A <strong>bond</strong> is a loan. When you buy a bond, you are lending money to a borrower — usually a government or a company. In return, they promise to pay you interest at regular intervals and to give your original money back on a set future date. You are the lender; they are the borrower.</p>
+<p>This is the opposite of a stock. With a stock you own a piece of a company and share in its ups and downs. With a bond you don’t own anything — you’re owed money, with terms agreed in advance. That makes bonds generally steadier and more predictable than stocks, which is why people use them for income and stability.</p>
+<p>You earn from bonds in two ways: the regular interest payments (called the <strong>coupon</strong>), and any change in the bond’s price if you sell before it matures. For most beginners, the appeal of bonds is dependable income and a calmer ride.</p>
+<p><strong>Meet the running example: the Meridian Utilities bond.</strong> Throughout this path, picture a $1,000 face-value bond issued by a fictional company, Meridian Utilities, paying a 5% annual coupon, maturing in 6 years, currently rated A. You’ll watch this same bond react to rate changes, credit questions, and inflation across the lessons — the numbers stay consistent so you can see how each new concept changes the picture.</p>
+<p><strong>Your learning path.</strong> Lessons 2–4 cover the basics: the key bond terms, government bonds, and corporate bonds. Lessons 5–7 explain the engine: interest rates, bond prices, and the yield curve. Lessons 8–9 cover risk: credit ratings and inflation. Lessons 10–13 turn it into practice: bond ETFs, bond ladders, the role of bonds in a portfolio, and income planning. Lessons 14–15 are premium: analyzing a bond and building a fixed-income strategy.</p>
+<p><strong>Important terms explained simply.</strong></p>
+<ul>
+<li><strong>Bond:</strong> a loan to a government or company that pays interest.</li>
+<li><strong>Coupon:</strong> the regular interest payment a bond makes.</li>
+<li><strong>Maturity:</strong> the date the borrower repays your original money.</li>
+<li><strong>Issuer:</strong> the government or company that borrows by selling the bond.</li>
+</ul>
+<p><strong>Practical example — the cash-flow timeline.</strong>
+You buy the Meridian Utilities bond: $1,000 face value, 5% coupon, 6 years to maturity. Picture the timeline: Year 1: +$50. Year 2: +$50. Year 3: +$50. Year 4: +$50. Year 5: +$50. Year 6: +$50 <strong>and</strong> +$1,000 (face value returned) = $1,050. Total received over 6 years: $300 in interest plus your original $1,000 — a predictable outcome you knew from day one, as long as Meridian Utilities keeps paying.</p>
+<p><strong>Decision scenario.</strong>
+You have $1,000 to invest for 6 years and are choosing between the Meridian Utilities bond above and a volatile individual stock a friend recommends. Which fits a goal where you specifically cannot afford to lose the money?
+A. The stock, because it has higher long-term average return potential.
+B. The bond, because its cash flows and repayment date are contractually agreed in advance.
+<em>B is the standard answer for money you can’t afford to lose by a specific date. The stock might do better on average, but “might” is the operative word — the whole appeal of a bond is that, absent default, the outcome is known up front.</em></p>
+<p><strong>Mini exercise.</strong>
+A $1,000 bond pays a 5% coupon. How much interest do you receive each year? <em>Answer:</em> 5% × $1,000 = <strong>$50</strong>.</p>
+<p><strong>Common mistakes.</strong></p>
+<ul>
+<li>Thinking bonds are completely risk-free. They’re safer than stocks but not risk-free.</li>
+<li>Confusing a bond (a loan you’re owed) with a stock (ownership you hold).</li>
+<li>Assuming bond prices never move; they do, especially with interest rates.</li>
+</ul>
+<p><strong>Red flag.</strong>
+Anyone describing a bond as “guaranteed” without naming the issuer. Every bond’s safety depends entirely on who’s borrowing — a government or a shaky company are not remotely the same “guarantee.”</p>
+<p><strong>One mistake that costs money.</strong> Assuming all bonds are equally safe just because they’re bonds, without ever checking who the borrower actually is.</p>
+<p><strong>Before you continue.</strong> Start a notes document titled “My Income Ladder.” Write: “Bond #1 (example): Meridian Utilities, $1,000 face value, 5% coupon, 6-year maturity, rated A.” You’ll build real rungs onto this ladder starting in Lesson 11.</p>
+<p><strong>Key takeaways.</strong>
+A bond is a loan that pays you interest and returns your money at maturity. Bonds are generally steadier than stocks and prized for income and stability. This path moves from basics to a full fixed-income strategy.</p>
+<p><strong>Suggested simulator idea.</strong>
+A “bond cash flow” tool: enter face value, coupon, and years, and see the schedule of interest payments plus the final repayment, using the Meridian Utilities numbers as the default.</p>
+<p><strong>Next lesson preview.</strong>
+Next we define the three numbers that describe every bond: coupon, maturity, and yield.</p>
+</section>
+<section class="slide" id="slide-lesson-2-coupon-maturity-and-yield" data-title="Lesson 2 — Coupon, Maturity, and Yield" aria-roledescription="slide" aria-label="Lesson 2 — Coupon, Maturity, and Yield">
+<h2 id="lesson-2-coupon-maturity-and-yield">Lesson 2 — Coupon, Maturity, and Yield</h2>
+<p><strong>Learning goal:</strong> Understand the three core numbers that define a bond and how they relate.</p>
+<p><strong>Why this matters.</strong>
+You need to separate coupon from yield because the coupon never changes once a bond is issued, but the yield you actually earn depends entirely on the price you pay — and confusing the two is one of the most common beginner errors in fixed income.</p>
+<p><strong>Plain-English explanation.</strong>
+Every bond is described by a few key figures. The <strong>face value</strong> (or “par value”) is the amount repaid at the end — usually $1,000 per bond. The <strong>coupon rate</strong> is the annual interest, stated as a percentage of face value. The <strong>maturity</strong> is when the face value is repaid.</p>
+<p>The trickier idea is <strong>yield</strong>, which measures your actual return — and it isn’t always the same as the coupon. If you buy a bond for exactly its face value, the yield equals the coupon. But bonds can trade for more or less than face value, and then the yield differs. The <strong>current yield</strong> is the annual coupon divided by the price you paid. The most complete measure, <strong>yield to maturity (YTM)</strong>, accounts for the coupon plus any gain or loss from buying above or below face value, held to the end.</p>
+<p>The key insight: the coupon is fixed, but your yield depends on the price you pay.</p>
+<p><strong>Important terms explained simply.</strong></p>
+<ul>
+<li><strong>Face value (par):</strong> the amount repaid at maturity, usually $1,000.</li>
+<li><strong>Coupon rate:</strong> annual interest as a percentage of face value.</li>
+<li><strong>Current yield:</strong> annual coupon ÷ the price you paid.</li>
+<li><strong>Yield to maturity (YTM):</strong> total annual return if you hold to maturity, including price gain or loss.</li>
+</ul>
+<p><strong>Practical example — coupon vs. yield comparison.</strong>
+The Meridian Utilities bond has a $1,000 face value and a 5% coupon, so it pays $50 a year — that never changes. If you buy it for $1,000, your current yield is 5%. But if the market price has dropped to $900, your current yield is $50 ÷ $900 = <strong>5.56%</strong> — same $50, lower price paid, higher yield. Plus you’ll get $1,000 back at maturity, a $100 gain, raising your YTM further still.</p>
+<p><strong>Decision scenario.</strong>
+Two bonds both show a “5% coupon” in an ad. Bond X trades at $1,000 (face value). Bond Y trades at $880. A friend says “they’re identical — same coupon.” Do you agree?
+A. Yes, the coupon is the same, so the return is the same.
+B. No — Bond Y’s current yield is already higher ($50 ÷ $880 ≈ 5.7%) purely because of the lower price, before even counting the gain to face value at maturity.
+<em>B. This is the whole point of this lesson: the coupon rate describes the bond at issuance, but your actual return depends on what you pay today, not the label on the coupon.</em></p>
+<p><strong>Mini exercise.</strong>
+A bond pays a $60 annual coupon and you buy it for $1,200. What is the current yield? <em>Answer:</em> $60 ÷ $1,200 = <strong>5%</strong>.</p>
+<p><strong>Common mistakes.</strong></p>
+<ul>
+<li>Confusing coupon rate with yield; they match only at face value.</li>
+<li>Ignoring the price you pay, which determines your real return.</li>
+<li>Forgetting that buying below face value adds a gain at maturity.</li>
+</ul>
+<p><strong>Red flag.</strong>
+An advertisement or quote that only shows the coupon rate and never mentions the current price. Without the price, you cannot know your actual yield.</p>
+<p><strong>One mistake that costs money.</strong> Comparing two bonds by coupon rate alone and picking the “higher coupon” one, without checking what price you’d actually have to pay for each.</p>
+<p><strong>Before you continue.</strong> In your Income Ladder notes, add a “current yield” column and calculate it for the Meridian Utilities example at both $1,000 and a hypothetical $900 price.</p>
+<p><strong>Key takeaways.</strong>
+Face value is repaid at maturity; the coupon is fixed interest; yield is your actual return and depends on price. Current yield is coupon ÷ price; YTM adds the gain or loss to maturity.</p>
+<p><strong>Suggested simulator idea.</strong>
+A yield calculator: enter face value, coupon, price, and years, and it returns current yield and an approximate YTM, defaulting to the Meridian Utilities numbers.</p>
+<p><strong>Next lesson preview.</strong>
+Next we meet the safest borrower of all: governments.</p>
+</section>
+<section class="slide" id="slide-lesson-3-government-bonds" data-title="Lesson 3 — Government Bonds" aria-roledescription="slide" aria-label="Lesson 3 — Government Bonds">
+<h2 id="lesson-3-government-bonds">Lesson 3 — Government Bonds</h2>
+<p><strong>Learning goal:</strong> Understand government bonds and why they’re considered the safest bonds.</p>
+<p><strong>Why this matters.</strong>
+You need a safety benchmark before judging any other bond, because every other bond in this path — corporate, high-yield, foreign — gets measured against what a stable government pays for the same maturity.</p>
+<p><strong>Plain-English explanation.</strong>
+<strong>Government bonds</strong> are loans to a national government. In the United States these are <strong>Treasuries</strong>, and they’re considered among the safest investments in the world because a stable government with control of its currency is extremely unlikely to miss a payment.</p>
+<p>U.S. Treasuries come in three main lengths: <strong>Treasury bills (T-bills)</strong> mature in a year or less, <strong>Treasury notes</strong> in two to ten years, and <strong>Treasury bonds</strong> in twenty to thirty years. There are also <strong>TIPS (Treasury Inflation-Protected Securities)</strong>, whose value rises with inflation to protect your purchasing power.</p>
+<p>Because government bonds are so safe, they usually pay lower interest than riskier bonds — safety and return trade off. They’re the bedrock of conservative portfolios and the benchmark against which all other bonds are measured.</p>
+<p><strong>Safety vs. return scale.</strong> Picture a scale: a short-term T-bill sits at the very safe, lower-yielding end. A long-term Treasury bond sits further along — still very safe from default, but with more price sensitivity to rates (Lesson 6). The Meridian Utilities corporate bond, by contrast, will sit further along the scale still — more yield, more credit risk — which is exactly what Lesson 4 explores.</p>
+<p><strong>Important terms explained simply.</strong></p>
+<ul>
+<li><strong>Government bond / Treasury:</strong> a loan to a national government.</li>
+<li><strong>T-bill / note / bond:</strong> short / medium / long maturity government debt.</li>
+<li><strong>TIPS:</strong> government bonds whose value adjusts with inflation.</li>
+<li><strong>Default risk:</strong> the chance a borrower fails to pay; very low for stable governments.</li>
+</ul>
+<p><strong>Practical example.</strong>
+You buy a 2-year Treasury note paying 4%. You’re lending to the government, receiving interest twice a year, and getting your money back in two years. The interest is modest, but the safety is very high — you’re not worried about the government failing to repay. Compare that 4% to the Meridian Utilities bond’s 5% coupon: the extra 1% you’d get from Meridian is your first hint of a credit spread, which Lesson 4 explains fully.</p>
+<p><strong>Decision scenario.</strong>
+You have money you’ll need in exactly 8 months for a planned expense. Do you put it in a 3-month T-bill rolled over, or a 30-year Treasury bond?
+A. The 30-year bond, because it pays a higher yield.
+B. The 3-month T-bill (or similar short instrument), because you need the money on a fixed near-term date and can’t risk a rate-driven price swing before then.
+<em>B. Higher yield on the long bond isn’t free — it comes with price sensitivity that could work against you exactly when you need to sell.</em></p>
+<p><strong>Mini exercise.</strong>
+You want the shortest, safest government option for cash you’ll need within a year. Which fits: a 30-year Treasury bond or a 3-month T-bill? <em>Answer:</em> the <strong>3-month T-bill</strong>.</p>
+<p><strong>Common mistakes.</strong></p>
+<ul>
+<li>Assuming government bonds can’t lose value; their prices still move with interest rates.</li>
+<li>Locking into very long maturities for money you’ll need soon.</li>
+<li>Ignoring inflation’s effect on fixed payments (TIPS address this).</li>
+</ul>
+<p><strong>Red flag.</strong>
+Treating “government bond” as a synonym for “cannot lose money in any circumstance” — a long-duration government bond can still drop meaningfully in price if rates rise, even though default risk stays near zero.</p>
+<p><strong>One mistake that costs money.</strong> Putting near-term savings into a long-term Treasury bond for the extra yield, then being forced to sell early at a loss when rates rise and the money is needed.</p>
+<p><strong>Before you continue.</strong> In your Income Ladder notes, write the current-ish yield you’d expect from a short Treasury vs. a long Treasury, and one sentence on why the gap exists.</p>
+<p><strong>Key takeaways.</strong>
+Government bonds (Treasuries) are the safest bonds, with low default risk and correspondingly lower yields. They range from short T-bills to long bonds, plus inflation-protected TIPS. They anchor conservative portfolios.</p>
+<p><strong>Suggested simulator idea.</strong>
+A “ladder of maturities” tool comparing income and price sensitivity of short, medium, and long government bonds.</p>
+<p><strong>Next lesson preview.</strong>
+Next, bonds that pay more because they carry more risk: corporate bonds.</p>
+</section>
+<section class="slide" id="slide-lesson-4-corporate-bonds" data-title="Lesson 4 — Corporate Bonds" aria-roledescription="slide" aria-label="Lesson 4 — Corporate Bonds">
+<h2 id="lesson-4-corporate-bonds">Lesson 4 — Corporate Bonds</h2>
+<p><strong>Learning goal:</strong> Understand corporate bonds and the trade-off between higher yield and higher risk.</p>
+<p><strong>Why this matters.</strong>
+You need to understand credit spreads because the extra yield a corporate bond offers over a government bond isn’t a free gift — it’s the market’s price tag on real, measurable risk that you’re being asked to accept.</p>
+<p><strong>Plain-English explanation.</strong>
+<strong>Corporate bonds</strong> are loans to companies rather than governments. Companies issue bonds to raise money for things like building factories or refinancing debt. Because a company is more likely to run into trouble than a stable government, corporate bonds carry more <strong>credit risk</strong> — the chance the borrower can’t pay — so they pay higher interest to compensate.</p>
+<p>Corporate bonds split into two big groups. <strong>Investment-grade</strong> bonds come from financially strong companies and are relatively safe. <strong>High-yield bonds</strong> (also bluntly called “junk bonds”) come from weaker or riskier companies; they pay much higher interest but with a real chance of <strong>default</strong> (failure to repay).</p>
+<p>The extra yield over a government bond is called the <strong>credit spread</strong> — your pay for taking on the risk. Wider spreads mean more perceived risk.</p>
+<p><strong>Practical example — credit spread explorer.</strong>
+A 6-year government bond yields 4%. The Meridian Utilities bond (6-year, A-rated) yields 5.2% — a 1.2% spread for modest extra risk, reasonable for a solid investment-grade utility. A weaker, high-yield company’s 6-year bond yields 9% — a 5% spread, reflecting a real chance of default. Same maturity, wildly different compensation for risk.</p>
+<p><strong>Important terms explained simply.</strong></p>
+<ul>
+<li><strong>Corporate bond:</strong> a loan to a company.</li>
+<li><strong>Credit risk:</strong> the chance the borrower can’t repay.</li>
+<li><strong>Investment-grade vs. high-yield:</strong> safer companies vs. riskier ones paying more.</li>
+<li><strong>Credit spread:</strong> the extra yield over a government bond, compensating for risk.</li>
+</ul>
+<p><strong>Decision scenario.</strong>
+You’re comparing three 6-year bonds: a government bond at 4%, the Meridian Utilities (A-rated) bond at 5.2%, and a high-yield bond at 9%. Which spread would you investigate hardest before buying?
+A. Meridian’s 1.2% spread — it seems oddly specific.
+B. The high-yield bond’s 5% spread — an unusually wide spread is the market’s way of pricing in a real, non-trivial chance of default.
+<em>B. A wide credit spread isn’t automatically bad — some investors deliberately seek it out — but it demands real due diligence on the issuer’s finances, not just an eye for the bigger number.</em></p>
+<p><strong>Mini exercise.</strong>
+A government bond yields 4% and a corporate bond yields 6.5%. What is the credit spread? <em>Answer:</em> 6.5% − 4% = <strong>2.5%</strong>.</p>
+<p><strong>Common mistakes.</strong></p>
+<ul>
+<li>Chasing high-yield bonds for the income without weighing default risk.</li>
+<li>Assuming a familiar company name means a safe bond.</li>
+<li>Ignoring the credit spread, which tells you how risky the market thinks a bond is.</li>
+</ul>
+<p><strong>Red flag.</strong>
+A credit spread far wider than similar bonds in the same industry and rating tier, with no clear explanation. That’s the bond-market equivalent of a stock’s suspiciously low P/E — check why before assuming it’s a bargain.</p>
+<p><strong>One mistake that costs money.</strong> Buying a high-yield bond purely for the attractive coupon number, without reading anything about whether the company can actually cover its debt payments.</p>
+<p><strong>Before you continue.</strong> In your Income Ladder notes, record the credit spread for Meridian Utilities (5.2% − 4% = 1.2%) and note it as your reference point for “reasonable, investment-grade” spread.</p>
+<p><strong>Key takeaways.</strong>
+Corporate bonds pay more than government bonds because they carry credit risk. Investment-grade is safer; high-yield pays more but can default. The credit spread is your compensation for that risk.</p>
+<p><strong>Suggested simulator idea.</strong>
+A spread explorer: set a government yield and a credit spread, and see the corporate yield and a simple risk label.</p>
+<p><strong>Next lesson preview.</strong>
+Now the master force behind all bonds: interest rates.</p>
+</section>
+<section class="slide" id="slide-lesson-5-interest-rates" data-title="Lesson 5 — Interest Rates" aria-roledescription="slide" aria-label="Lesson 5 — Interest Rates">
+<h2 id="lesson-5-interest-rates">Lesson 5 — Interest Rates</h2>
+<p><strong>Learning goal:</strong> Understand how interest rates drive the entire bond market.</p>
+<p><strong>Why this matters.</strong>
+You need to understand this relationship because it’s the single most counterintuitive fact in fixed income: a “safe” bond you already own can lose real market value the moment rates move, with nothing wrong with the borrower at all.</p>
+<p><strong>Plain-English explanation.</strong>
+<strong>Interest rates</strong> are the cost of borrowing money. They’re heavily influenced by <strong>central banks</strong> (like the U.S. Federal Reserve), which raise or lower a key rate to manage the economy and inflation. When central banks move rates, the whole bond market reacts.</p>
+<p>Here’s the crucial relationship, which we’ll build on next lesson: when interest rates <strong>rise</strong>, the prices of existing bonds <strong>fall</strong>; when rates <strong>fall</strong>, existing bond prices <strong>rise</strong>. Why? Because new bonds start paying the new, higher rate, making your older, lower-paying bond less attractive — so its price drops until its yield matches the market.</p>
+<p>Rates also shape how much income you can earn from new bonds. In a high-rate environment, freshly issued bonds pay more; in a low-rate environment, they pay less. Understanding the rate cycle helps you set expectations for both income and price changes.</p>
+<p><strong>Important terms explained simply.</strong></p>
+<ul>
+<li><strong>Interest rate:</strong> the cost of borrowing money.</li>
+<li><strong>Central bank:</strong> the institution that sets a key interest rate (e.g., the Federal Reserve).</li>
+<li><strong>Rate hike / cut:</strong> raising or lowering interest rates.</li>
+<li><strong>Inverse relationship:</strong> bond prices move opposite to interest rates.</li>
+</ul>
+<p><strong>Practical example — the price/rate seesaw.</strong>
+You own the Meridian Utilities bond paying 5%. The central bank raises rates, and new 6-year bonds of similar risk now pay 7%. No one will pay full price for your 5% bond when they can get 7% elsewhere, so its market price falls until its effective yield rises toward 7%. You still get your $50 a year and your $1,000 back at maturity — but if you sold today, you’d take a loss.</p>
+<p><strong>Decision scenario.</strong>
+Rates have just risen sharply, and your Meridian Utilities bond’s market price has dropped noticeably below what you paid. You don’t need the money for years. Do you:
+A. Sell now to “cut your losses” before the price falls further.
+B. Hold, since you plan to keep the bond to maturity and will still receive every coupon plus full face value regardless of today’s market price.
+<em>B is the standard answer if your plan was always to hold to maturity — the paper loss only becomes a real loss if you sell early. Selling in a panic converts an on-paper price move into a locked-in loss.</em></p>
+<p><strong>Mini exercise.</strong>
+If interest rates fall, what generally happens to the price of existing bonds? <em>Answer:</em> their prices <strong>rise</strong> (the inverse relationship).</p>
+<p><strong>Common mistakes.</strong></p>
+<ul>
+<li>Forgetting that rising rates hurt the price of bonds you already own.</li>
+<li>Panicking and selling at a loss when rates rise, instead of holding to maturity.</li>
+<li>Assuming central-bank moves don’t affect your bonds; they affect all of them.</li>
+</ul>
+<p><strong>Red flag.</strong>
+Panic-selling a bond purely because its quoted market price dropped after a rate hike, without checking whether your original plan was to hold it to maturity anyway.</p>
+<p><strong>One mistake that costs money.</strong> Selling a perfectly healthy bond at a rate-driven price dip, locking in a loss that would have fully reversed by maturity.</p>
+<p><strong>Before you continue.</strong> In your Income Ladder notes, write one sentence: "If rates rise after I buy a rung, I will [hold to maturity / reassess] because my plan is ___." Decide this before it happens, not during.</p>
+<p><strong>Key takeaways.</strong>
+Interest rates, steered by central banks, drive the bond market. The core rule: bond prices move opposite to rates. Rates also set the income available from new bonds.</p>
+<p><strong>Suggested simulator idea.</strong>
+An interest-rate seesaw: move a rate slider and watch the Meridian Utilities bond’s modeled price tip up or down.</p>
+<p><strong>Next lesson preview.</strong>
+Let’s look more closely at exactly how bond prices move.</p>
+</section>
+<section class="slide" id="slide-lesson-6-bond-prices" data-title="Lesson 6 — Bond Prices" aria-roledescription="slide" aria-label="Lesson 6 — Bond Prices">
+<h2 id="lesson-6-bond-prices">Lesson 6 — Bond Prices</h2>
+<p><strong>Learning goal:</strong> Understand why and how much a bond’s price changes, and the role of duration.</p>
+<p><strong>Why this matters.</strong>
+You need to understand duration because it turns Lesson 5’s vague “rates went up, prices went down” into an actual number: roughly how much your specific bond will move for a specific rate change.</p>
+<p><strong>Plain-English explanation.</strong>
+A bond’s price reflects how attractive its fixed payments are compared with current rates. When you can buy a bond for less than its face value, it trades at a <strong>discount</strong>; for more than face value, at a <strong>premium</strong>. Discounts happen when a bond’s coupon is below current rates; premiums when it’s above.</p>
+<p>How <em>much</em> a bond’s price moves when rates change depends on its <strong>duration</strong> — a measure of price sensitivity to interest rates, expressed in years. A rough rule: for each 1% change in rates, a bond’s price changes by about its duration, in the opposite direction. A bond with a duration of 7 falls about 7% if rates rise 1%, and rises about 7% if rates fall 1%.</p>
+<p>Longer-maturity bonds generally have higher duration and bigger price swings; shorter bonds are steadier. If you hold a bond to maturity, these price swings don’t matter for your final outcome — you still get face value back. They matter only if you sell early.</p>
+<p><strong>Important terms explained simply.</strong></p>
+<ul>
+<li><strong>Discount / premium:</strong> trading below / above face value.</li>
+<li><strong>Duration:</strong> how sensitive a bond’s price is to interest-rate changes (in years).</li>
+<li><strong>Price sensitivity:</strong> bigger for longer bonds, smaller for shorter ones.</li>
+<li><strong>Hold to maturity:</strong> keeping a bond until it repays, sidestepping price swings.</li>
+</ul>
+<p><strong>Practical example — duration shock calculator.</strong>
+The Meridian Utilities bond (6 years to maturity) has a duration of about 5. If rates rise 1%, its price falls roughly 5%, from $1,000 toward about $950. If rates rise 2%, the estimated drop is roughly 10%, toward about $900 — matching the discount scenario used in later lessons. Held to maturity, none of this changes the $1,050 you collect in year 6.</p>
+<p><strong>Decision scenario.</strong>
+You’re choosing between the Meridian Utilities bond (duration ≈5) and a longer bond from the same company (duration ≈12) that pays a slightly higher coupon. You might need to sell either bond early if an emergency comes up. Which carries less price risk if rates jump 1%?
+A. The longer bond, since it pays more income.
+B. The Meridian Utilities bond, since a duration of 5 means roughly half the price swing of a duration of 12 for the same rate move.
+<em>B. The longer bond’s extra income isn’t free — it comes with roughly double the price sensitivity, which matters a lot if there’s a real chance you’d need to sell before maturity.</em></p>
+<p><strong>Mini exercise.</strong>
+A bond has a duration of 5. If rates rise 2%, roughly how much does its price fall? <em>Answer:</em> about 5 × 2 = <strong>10%</strong>.</p>
+<p><strong>Common mistakes.</strong></p>
+<ul>
+<li>Buying long-duration bonds without realizing how much they can swing.</li>
+<li>Selling in a panic when a rate-driven price drop is only temporary on paper.</li>
+<li>Ignoring duration when choosing bonds for money you may need soon.</li>
+</ul>
+<p><strong>Red flag.</strong>
+A bond marketed as “stable income” with no duration disclosed at all. Income stability and price stability are two different promises — the label doesn’t tell you which one you’re getting.</p>
+<p><strong>One mistake that costs money.</strong> Buying a long-duration bond for money that might actually be needed within a year or two, without checking how much a 1–2% rate move could shave off its resale price.</p>
+<p><strong>Before you continue.</strong> In your Income Ladder notes, note the estimated duration next to each rung you’ve mentioned so far, and rank them from least to most rate-sensitive.</p>
+<p><strong>Key takeaways.</strong>
+Bond prices move to keep yields in line with the market: discounts when coupons lag rates, premiums when they lead. Duration measures the size of price swings — longer bonds swing more. Held to maturity, swings don’t change your final outcome.</p>
+<p><strong>Suggested simulator idea.</strong>
+A duration shock calculator: set duration and a rate change, and see the estimated price move and whether holding to maturity avoids it, defaulting to the Meridian Utilities bond.</p>
+<p><strong>Next lesson preview.</strong>
+Next, the big-picture map of rates across time: the yield curve.</p>
+</section>
+<section class="slide" id="slide-lesson-7-the-yield-curve" data-title="Lesson 7 — The Yield Curve" aria-roledescription="slide" aria-label="Lesson 7 — The Yield Curve">
+<h2 id="lesson-7-the-yield-curve">Lesson 7 — The Yield Curve</h2>
+<p><strong>Learning goal:</strong> Understand what the yield curve is and what its shape can signal.</p>
+<p><strong>Why this matters.</strong>
+You need to read the yield curve’s shape because it answers a very practical question every bond buyer faces: is the market actually paying you more to lock up your money for longer right now, or not?</p>
+<p><strong>Plain-English explanation.</strong>
+The <strong>yield curve</strong> is a simple chart showing the yields of bonds (usually government bonds) across different maturities — from short-term to long-term. It answers the question: “How much extra interest do I get for lending my money for longer?”</p>
+<p>Normally, longer loans pay more, because you tie up your money longer and take on more uncertainty. This is a <strong>normal (upward-sloping) yield curve</strong>. Sometimes the curve <strong>flattens</strong> (short and long yields are similar) or even <strong>inverts</strong> (short-term yields are higher than long-term). An <strong>inverted yield curve</strong> is unusual and has historically often preceded economic slowdowns, so investors watch it closely.</p>
+<p>You don’t need to predict the economy from the curve, but understanding its shape helps you see the trade-off between locking in longer maturities (for more yield) versus staying short (for flexibility and less price risk).</p>
+<p><strong>Important terms explained simply.</strong></p>
+<ul>
+<li><strong>Yield curve:</strong> a chart of yields across maturities.</li>
+<li><strong>Normal curve:</strong> longer maturities pay more (upward slope).</li>
+<li><strong>Flat curve:</strong> short and long yields are similar.</li>
+<li><strong>Inverted curve:</strong> short-term yields exceed long-term yields; historically a warning sign.</li>
+</ul>
+<p><strong>Practical example — curve labeler.</strong>
+The yield curve shows: 1-year bonds at 4.5%, 5-year at 4.0%, 10-year at 3.8%. Short-term yields are higher than long-term — an <strong>inverted</strong> curve. This unusual shape suggests investors expect rates (and perhaps the economy) to cool. Compare that to: 1-year at 3.5%, 5-year at 4.2%, 10-year at 4.6% — a <strong>normal</strong> curve, where you’re clearly paid more for locking up money longer.</p>
+<p><strong>Decision scenario.</strong>
+The yield curve is currently inverted: short-term yields exceed long-term yields. A friend argues this means you should lock all your money into 30-year bonds immediately to “grab the best deal before rates change.” Do you agree?
+A. Yes — lock in long-term now.
+B. No — an inverted curve is a signal worth noting, not a guarantee, and locking into decades-long duration is still a separate decision about your own time horizon and rate-risk tolerance (Lesson 6), regardless of what the curve currently shows.
+<em>B. The curve tells you about relative pricing across maturities right now; it doesn’t override your own need for liquidity or your own duration comfort.</em></p>
+<p><strong>Mini exercise.</strong>
+If a 2-year bond yields 3% and a 10-year yields 4.5%, is the curve normal or inverted? <em>Answer:</em> <strong>normal</strong> (longer pays more).</p>
+<p><strong>Common mistakes.</strong></p>
+<ul>
+<li>Treating the yield curve as a precise crystal ball; it’s a signal, not a guarantee.</li>
+<li>Always reaching for the highest yield (longest bonds) without considering price risk.</li>
+<li>Ignoring the curve entirely when deciding which maturities to hold.</li>
+</ul>
+<p><strong>Red flag.</strong>
+Treating a single day’s yield-curve snapshot as a confident, actionable economic forecast rather than one data point among many.</p>
+<p><strong>One mistake that costs money.</strong> Restructuring an entire bond ladder around a curve shape that reverses a few months later, incurring transaction costs and locking in unfavorable prices along the way.</p>
+<p><strong>Before you continue.</strong> In your Income Ladder notes, sketch (in words) what a normal, flat, and inverted curve would mean for your own ladder’s rungs.</p>
+<p><strong>Key takeaways.</strong>
+The yield curve plots yields across maturities. Normally it slopes up; a flat or inverted curve is notable, and inversion has historically often preceded slowdowns. Use it to weigh longer yield against flexibility and price risk.</p>
+<p><strong>Suggested simulator idea.</strong>
+A yield-curve sketcher: set short, medium, and long yields and label the shape (normal, flat, inverted) automatically.</p>
+<p><strong>Next lesson preview.</strong>
+Next, how to judge a borrower’s safety: credit ratings.</p>
+<hr />
+<h3 id="checkpoint-before-you-continue-after-lesson-7">✅ Checkpoint — Before You Continue (After Lesson 7)</h3>
+<p>Before moving into risk and practice, make sure you can answer these without looking back:</p>
+<ul>
+<li>Can you explain the Meridian Utilities bond’s cash-flow timeline in one sentence?</li>
+<li>Can you calculate a current yield from a coupon and a price?</li>
+<li>Can you explain the inverse relationship between rates and bond prices?</li>
+<li>Can you estimate a bond’s price move from its duration and a rate change?</li>
+<li>Can you label a yield curve as normal, flat, or inverted from three sample yields?</li>
+</ul>
+<p>If any of these feel shaky, skim back before continuing — Lessons 8 through 13 build directly on this foundation.</p>
+</section>
+<section class="slide" id="slide-lesson-8-credit-ratings" data-title="Lesson 8 — Credit Ratings" aria-roledescription="slide" aria-label="Lesson 8 — Credit Ratings">
+<h2 id="lesson-8-credit-ratings">Lesson 8 — Credit Ratings</h2>
+<p><strong>Learning goal:</strong> Understand credit ratings and how to use them to judge a bond’s safety.</p>
+<p><strong>Why this matters.</strong>
+You need to understand credit ratings because “the yield is much higher than similar bonds” is one of the clearest warning signs in fixed income — and the rating is the fastest first check on whether that extra yield is compensation for real risk.</p>
+<p><strong>Plain-English explanation.</strong>
+A <strong>credit rating</strong> is a grade that rating agencies (such as Moody’s, S&amp;P, and Fitch) assign to a borrower, estimating how likely they are to repay. It’s a quick shorthand for credit risk, running from very safe to very speculative.</p>
+<p>Ratings use letter scales. The top grades — roughly <strong>AAA down to BBB</strong> — are <strong>investment grade</strong>, meaning relatively safe. Below that — <strong>BB and lower</strong> — is <strong>high-yield</strong> (junk) territory, meaning higher risk and higher interest. A downgrade (a cut in rating) usually pushes a bond’s price down; an upgrade can lift it.</p>
+<p>Ratings are useful but not perfect: they’re opinions, they can lag reality, and they don’t capture everything. Use them as a starting filter, then consider the borrower’s actual finances and the credit spread the market is demanding.</p>
+<p><strong>Important terms explained simply.</strong></p>
+<ul>
+<li><strong>Credit rating:</strong> a grade estimating a borrower’s ability to repay.</li>
+<li><strong>Rating agency:</strong> a firm that assigns ratings (Moody’s, S&amp;P, Fitch).</li>
+<li><strong>Investment grade vs. high-yield:</strong> roughly BBB and above vs. BB and below.</li>
+<li><strong>Downgrade / upgrade:</strong> a cut or rise in a borrower’s rating.</li>
+</ul>
+<p><strong>Practical example — rating-to-risk translator.</strong>
+Meridian Utilities is rated A: comfortably investment-grade, offering 5.2% (a modest 1.2% spread over government, Lesson 4). A rival bond rated B — solidly speculative — offers 9%. The higher rate on the B-rated bond is your compensation for a real chance it won’t fully repay. A cautious investor might prefer Meridian’s lower-but-safer income.</p>
+<p><strong>Decision scenario.</strong>
+Meridian Utilities gets downgraded from A to BBB after a rough earnings report, and its bond’s market price drops. You planned to hold to maturity and the coupon payments haven’t stopped. Do you:
+A. Sell immediately — any downgrade is a reason to exit.
+B. Read into <em>why</em> it was downgraded, and reassess whether the company can still cover its debt payments, before deciding.
+<em>B. A downgrade is a real, meaningful signal worth investigating — but reacting on the label alone, without checking the underlying reason, can mean selling a still-serviceable bond at an unnecessary loss, or missing a genuine early warning. Either way, the label alone isn’t the full analysis.</em></p>
+<p><strong>Mini exercise.</strong>
+Is a bond rated BBB investment grade or high-yield? <em>Answer:</em> <strong>investment grade</strong> (the lowest investment-grade tier).</p>
+<p><strong>Common mistakes.</strong></p>
+<ul>
+<li>Treating ratings as guarantees rather than opinions that can change.</li>
+<li>Buying junk bonds for the yield without accepting the default risk.</li>
+<li>Ignoring downgrades, which can hit prices and signal trouble.</li>
+</ul>
+<p><strong>Red flag.</strong>
+“The yield is much higher than similar bonds, but the rating is weak” — this is the single clearest fixed-income red flag in this entire path. A wide spread relative to a bond’s own rating tier deserves real scrutiny, not excitement.</p>
+<p><strong>One mistake that costs money.</strong> Buying a bond purely because its yield looks better than similar bonds, without checking whether its rating explains that gap.</p>
+<p><strong>Before you continue.</strong> In your Income Ladder notes, record Meridian Utilities’ rating (A) next to its yield (5.2%), and note that as your reference point for “yield that roughly matches its rating.”</p>
+<p><strong>Key takeaways.</strong>
+Credit ratings grade a borrower’s likelihood of repaying. Investment grade (≈BBB+) is relatively safe; high-yield (≈BB and below) pays more but risks default. Use ratings as a filter, not the whole story.</p>
+<p><strong>Suggested simulator idea.</strong>
+A rating-vs-yield tool: pick a rating and see a typical yield range and a plain-language risk note, flagging bonds whose yield is unusually high for their rating.</p>
+<p><strong>Next lesson preview.</strong>
+Next, a quiet risk that erodes fixed payments: inflation.</p>
+</section>
+<section class="slide" id="slide-lesson-9-inflation-risk" data-title="Lesson 9 — Inflation Risk" aria-roledescription="slide" aria-label="Lesson 9 — Inflation Risk">
+<h2 id="lesson-9-inflation-risk">Lesson 9 — Inflation Risk</h2>
+<p><strong>Learning goal:</strong> Understand how inflation affects bonds and how to protect against it.</p>
+<p><strong>Why this matters.</strong>
+You need to understand real yield because collecting interest every year can still mean you’re losing purchasing power the whole time — the coupon can be positive while your actual wealth, measured in what it can buy, quietly shrinks.</p>
+<p><strong>Plain-English explanation.</strong>
+<strong>Inflation</strong> is the gradual rise in prices over time, which means each dollar buys a little less. Bonds pay fixed amounts, so inflation is a particular threat: if your bond pays 3% but prices rise 4%, your money is actually losing purchasing power even as you collect interest.</p>
+<p>The return you see on paper is the <strong>nominal yield</strong>. Subtract inflation and you get the <strong>real yield</strong> — what you actually gain in buying power. In high-inflation periods, the real yield on low-paying bonds can even be negative.</p>
+<p>To defend against this, some bonds adjust for inflation. <strong>TIPS (Treasury Inflation-Protected Securities)</strong> increase their value with inflation, so your real return is protected. Holding shorter-maturity bonds also helps, because you get your money back sooner and can reinvest at new, higher rates if inflation pushes rates up.</p>
+<p><strong>Important terms explained simply.</strong></p>
+<ul>
+<li><strong>Inflation:</strong> the gradual rise in prices; erodes purchasing power.</li>
+<li><strong>Nominal yield:</strong> the stated return before inflation.</li>
+<li><strong>Real yield:</strong> the return after subtracting inflation.</li>
+<li><strong>TIPS:</strong> inflation-protected government bonds.</li>
+</ul>
+<p><strong>Practical example — nominal vs. real yield calculator.</strong>
+The Meridian Utilities bond yields 5.2% nominal. Inflation runs at 3%. Real yield = 5.2% − 3% = <strong>2.2%</strong> — still positive, a genuine gain in purchasing power. Now imagine inflation jumps to 6%: real yield becomes 5.2% − 6% = <strong>−0.8%</strong> — you’re collecting interest but losing ground in real terms. Same bond, same coupon, very different outcome depending on inflation.</p>
+<p><strong>Decision scenario.</strong>
+Inflation is running hot and expected to stay elevated. You’re deciding between more of the fixed-coupon Meridian Utilities bond or a TIPS allocation for a portion of your bond money. Which better protects purchasing power specifically during a high-inflation stretch?
+A. More of the fixed-coupon bond, since its nominal yield is higher today.
+B. A TIPS allocation, since its value adjusts with inflation, directly protecting the real yield that Lesson 9 is built around.
+<em>B, specifically for the inflation-protection job. The fixed bond may still be a reasonable holding for other reasons (Lesson 4’s credit spread, for instance), but it does nothing to defend against inflation risk on its own.</em></p>
+<p><strong>Mini exercise.</strong>
+A bond yields 5% and inflation is 2%. What is the real yield? <em>Answer:</em> 5% − 2% = <strong>3%</strong>.</p>
+<p><strong>Common mistakes.</strong></p>
+<ul>
+<li>Judging a bond only by its nominal yield and ignoring inflation.</li>
+<li>Locking into long, low-yield bonds just before inflation rises.</li>
+<li>Forgetting that inflation protection (like TIPS) exists.</li>
+</ul>
+<p><strong>Red flag.</strong>
+A real yield that is negative or close to zero, especially on a long-duration bond — you’d be locking up money for years while barely keeping pace with rising prices, or losing ground outright.</p>
+<p><strong>One mistake that costs money.</strong> Locking a large sum into a long-term, fixed-rate bond right as inflation is accelerating, with no TIPS or short-duration flexibility to adjust.</p>
+<p><strong>Before you continue.</strong> In your Income Ladder notes, add a “real yield” column: subtract a reasonable inflation estimate from each rung’s nominal yield.</p>
+<p><strong>Key takeaways.</strong>
+Inflation eats into fixed bond payments. What matters is the real yield (nominal minus inflation). TIPS and shorter maturities help protect purchasing power.</p>
+<p><strong>Suggested simulator idea.</strong>
+A real-yield tool: enter nominal yield and inflation, and see the real return with a warning if it’s negative, defaulting to the Meridian Utilities bond.</p>
+<p><strong>Next lesson preview.</strong>
+Next, the easiest way for most people to own bonds: bond ETFs.</p>
+</section>
+<section class="slide" id="slide-lesson-10-bond-etfs" data-title="Lesson 10 — Bond ETFs" aria-roledescription="slide" aria-label="Lesson 10 — Bond ETFs">
+<h2 id="lesson-10-bond-etfs">Lesson 10 — Bond ETFs</h2>
+<p><strong>Learning goal:</strong> Understand bond ETFs and how they make bond investing simple and diversified.</p>
+<p><strong>Why this matters.</strong>
+You need to understand what a bond ETF does <em>not</em> do — mature on a fixed date and hand back a set amount — because that single difference from an individual bond trips up more beginners than almost anything else in this lesson’s topic.</p>
+<p><strong>Plain-English explanation.</strong>
+A <strong>bond ETF</strong> is a fund that holds many individual bonds and trades on an exchange like a stock. Instead of researching and buying single bonds (which can be complex and require large amounts), you buy one fund and instantly own a diversified basket of bonds.</p>
+<p>Bond ETFs come in flavors that match what you’ve learned: government bond ETFs (safest), corporate bond ETFs (more yield, more credit risk), high-yield ETFs (most yield, most risk), and short-, intermediate-, or long-duration ETFs (less or more price sensitivity to rates). There are also TIPS ETFs for inflation protection.</p>
+<p>A key difference from a single bond: a bond ETF doesn’t have a single maturity date — it continuously holds and replaces bonds, so it doesn’t “mature” and return a fixed amount. Its price moves with interest rates, but it pays steady income and is easy to buy, sell, and diversify.</p>
+<p><strong>Important terms explained simply.</strong></p>
+<ul>
+<li><strong>Bond ETF:</strong> a fund holding many bonds, trading like a stock.</li>
+<li><strong>Diversification:</strong> spreading across many bonds so one default barely matters.</li>
+<li><strong>Duration (in an ETF):</strong> the fund’s overall sensitivity to rate changes.</li>
+<li><strong>No fixed maturity:</strong> an ETF rolls its bonds rather than maturing on one date.</li>
+</ul>
+<p><strong>Practical example — maturity vs. ETF difference.</strong>
+Instead of buying ten individual corporate bonds like Meridian Utilities (needing perhaps $10,000+ and careful research), you buy one investment-grade corporate bond ETF. You instantly hold hundreds of bonds, receive monthly income, and can sell any time. But unlike your single Meridian Utilities bond, which you know will hand back exactly $1,000 in year 6, the ETF never “matures” — it keeps rolling into new bonds forever, so its price simply floats with rates indefinitely.</p>
+<p><strong>Decision scenario.</strong>
+You want a specific, known amount of cash available in exactly 6 years for a planned expense — like the Meridian Utilities bond would provide. Do you:
+A. Use a long-duration bond ETF instead, since it’s easier to buy.
+B. Use an actual individual bond (or a defined-maturity/target-date bond ETF) with a matching maturity, since a normal bond ETF has no fixed date and can’t promise a specific amount back on a specific day.
+<em>B. This is exactly the ETF’s structural limitation: it’s excellent for ongoing diversified income, but it cannot promise a fixed sum on a fixed future date the way a single bond (or a target-maturity product) can.</em></p>
+<p><strong>Mini exercise.</strong>
+You want low rate sensitivity. Should you choose a short-duration or long-duration bond ETF? <em>Answer:</em> <strong>short-duration</strong>.</p>
+<p><strong>Common mistakes.</strong></p>
+<ul>
+<li>Expecting a bond ETF to “mature” and return a set amount; it doesn’t.</li>
+<li>Holding only long-duration bond ETFs and being surprised by price swings.</li>
+<li>Reaching for high-yield ETFs without accepting their extra risk.</li>
+</ul>
+<p><strong>Red flag.</strong>
+Assuming a bond ETF behaves exactly like a single bond you already understand (like Meridian Utilities) — no fixed maturity date is the single biggest structural difference, and forgetting it leads to real planning mistakes.</p>
+<p><strong>One mistake that costs money.</strong> Relying on a regular bond ETF to deliver a fixed sum on a specific future date, then discovering it has no maturity and its value depends entirely on where rates happen to be when you need to sell.</p>
+<p><strong>Before you continue.</strong> In your Income Ladder notes, mark clearly which rungs are individual bonds (fixed maturity) and which, if any, are bond ETFs (no fixed maturity).</p>
+<p><strong>Key takeaways.</strong>
+Bond ETFs give diversified, easy bond exposure in one trade, in every flavor (government, corporate, high-yield, by duration, TIPS). They pay steady income but don’t mature like a single bond, and their prices move with rates.</p>
+<p><strong>Suggested simulator idea.</strong>
+A bond-ETF picker: choose type and duration, and preview a typical yield and rate-sensitivity level, alongside a side-by-side comparison with a single bond’s fixed maturity.</p>
+<p><strong>Next lesson preview.</strong>
+Next, a clever way to manage maturities yourself: bond ladders.</p>
+</section>
+<section class="slide" id="slide-lesson-11-bond-ladders" data-title="Lesson 11 — Bond Ladders" aria-roledescription="slide" aria-label="Lesson 11 — Bond Ladders">
+<h2 id="lesson-11-bond-ladders">Lesson 11 — Bond Ladders</h2>
+<p><strong>Learning goal:</strong> Understand the bond ladder strategy and the problems it solves.</p>
+<p><strong>Why this matters.</strong>
+You need a ladder strategy because committing all your bond money to a single maturity date means betting everything on where rates happen to be at that one moment — and a ladder is the simplest fix.</p>
+<p><strong>Plain-English explanation.</strong>
+A <strong>bond ladder</strong> is a simple strategy: instead of putting all your money into bonds that mature on one date, you spread it across several bonds maturing at different times — like rungs on a ladder. For example, you might buy bonds maturing in 1, 2, 3, 4, and 5 years.</p>
+<p>This solves two problems at once. First, <strong>reinvestment timing</strong>: every year a rung matures, freeing up cash you can reinvest at whatever rates exist then — so you’re never forced to commit everything at a single moment that might turn out to be a bad one. Second, <strong>flexibility</strong>: you regularly get money back, which you can spend or reinvest, without selling bonds early at a possible loss.</p>
+<p>A ladder smooths out interest-rate risk. If rates rise, you’ll soon have maturing money to reinvest at the new higher rates. If rates fall, much of your ladder is still locked in at older, higher rates. It’s a balanced, low-stress approach to owning individual bonds.</p>
+<p><strong>Time to build your real Income Ladder.</strong> You’ve been tracking a notes-based ladder since Lesson 1. Now formalize it: pick 4–5 rungs with real (even if invented) issuers, coupons, and maturities — Meridian Utilities can be one rung among several.</p>
+<p><strong>Important terms explained simply.</strong></p>
+<ul>
+<li><strong>Bond ladder:</strong> bonds spread across staggered maturity dates.</li>
+<li><strong>Rung:</strong> one bond (one maturity) in the ladder.</li>
+<li><strong>Reinvestment:</strong> putting matured money back into a new bond.</li>
+<li><strong>Reinvestment risk:</strong> the risk of having to reinvest at lower rates.</li>
+</ul>
+<p><strong>Practical example — ladder builder.</strong>
+You have $50,000. Instead of one 6-year Meridian Utilities-style bond, you build a 5-rung ladder: $10,000 each maturing in 1, 2, 3, 4, and 5 years, from a mix of issuers and ratings similar to the ones you’ve met in this path (a government bond, Meridian Utilities, and a couple of other investment-grade names). Each year, $10,000 matures. You can spend it or buy a new 5-year bond to extend the ladder. You always have cash coming due soon, and you capture changing rates over time instead of betting on one moment.</p>
+<p><strong>Decision scenario.</strong>
+You’ve built your 5-rung ladder. Rates rise sharply right after you finish building it. A friend says you “missed out” by not putting everything into the now-higher-yielding 5-year rung alone. How do you respond?
+A. Agree — you should have gone all-in on the longest maturity.
+B. Point out that your 1-year rung matures soon and can be reinvested at the new, higher rate — the ladder is specifically designed so you’re never stuck fully committed at the wrong moment, in either direction.
+<em>B. The ladder isn’t designed to maximize any single outcome — it’s designed to avoid the worst outcome of betting everything on one maturity and one moment in the rate cycle.</em></p>
+<p><strong>Mini exercise.</strong>
+You build a 4-rung ladder with $20,000. How much is in each rung if split evenly? <em>Answer:</em> <strong>$5,000</strong> each.</p>
+<p><strong>Common mistakes.</strong></p>
+<ul>
+<li>Putting everything into one maturity and being stuck if rates change.</li>
+<li>Forgetting to reinvest maturing rungs, breaking the ladder.</li>
+<li>Building rungs too far apart, reducing the smoothing benefit.</li>
+</ul>
+<p><strong>Red flag.</strong>
+A “ladder” where every rung matures within a few months of each other — that’s not a ladder, it’s a single concentrated maturity date wearing a ladder’s name.</p>
+<p><strong>One mistake that costs money.</strong> Letting a matured rung sit uninvested in cash for a long stretch instead of reinvesting it, quietly breaking the ladder’s whole reinvestment design.</p>
+<p><strong>Before you continue.</strong> Finalize your 4–5 rung Income Ladder in your notes with real numbers: issuer (invented is fine), face value, coupon, maturity year, and rating for each rung.</p>
+<p><strong>Key takeaways.</strong>
+A bond ladder staggers maturities so money comes due regularly. It reduces the risk of committing everything at one moment, smooths interest-rate changes, and provides steady, flexible cash flow.</p>
+<p><strong>Suggested simulator idea.</strong>
+A ladder builder: set total amount and number of rungs, and visualize the maturity schedule and annual cash returned.</p>
+<p><strong>Next lesson preview.</strong>
+Next, why bonds belong in a portfolio at all.</p>
+</section>
+<section class="slide" id="slide-lesson-12-the-role-of-bonds-in-a-portfolio" data-title="Lesson 12 — The Role of Bonds in a Portfolio" aria-roledescription="slide" aria-label="Lesson 12 — The Role of Bonds in a Portfolio">
+<h2 id="lesson-12-the-role-of-bonds-in-a-portfolio">Lesson 12 — The Role of Bonds in a Portfolio</h2>
+<p><strong>Learning goal:</strong> Understand why investors hold bonds alongside stocks and other assets.</p>
+<p><strong>Why this matters.</strong>
+You need to understand bonds’ stabilizing role because the decision isn’t “bonds or stocks” — it’s how much of each, and getting that ratio wrong in either direction has a real, calculable cost.</p>
+<p><strong>Plain-English explanation.</strong>
+Bonds play a specific role in a portfolio: they’re the <strong>stabilizer</strong>. Stocks offer higher long-term growth but big swings; bonds offer lower growth but much steadier behavior. Combining them smooths the overall ride.</p>
+<p>The key benefit is that high-quality bonds often behave differently from stocks — sometimes holding steady or even rising when stocks fall. This <strong>low correlation</strong> means bonds can cushion a portfolio during stock-market drops, reducing the worst losses and making it easier to stay invested without panic.</p>
+<p>How many bonds you hold depends on your <strong>risk tolerance</strong> and <strong>time horizon</strong>. A young investor with decades ahead might hold few bonds; someone near or in retirement often holds many, for stability and income. A traditional starting point many people reference is a stock-heavy mix when young, gradually adding bonds as goals approach.</p>
+<p><strong>Important terms explained simply.</strong></p>
+<ul>
+<li><strong>Stabilizer:</strong> bonds’ role in steadying a portfolio.</li>
+<li><strong>Correlation:</strong> how much two investments move together; low is good for diversification.</li>
+<li><strong>Risk tolerance:</strong> how much volatility you can handle calmly.</li>
+<li><strong>Glide path:</strong> gradually adding bonds as a goal approaches.</li>
+</ul>
+<p><strong>Practical example.</strong>
+An all-stock portfolio falls 35% in a crash — terrifying, and many panic-sell at the bottom. A 60% stock / 40% high-quality-bond portfolio (including rungs like your Income Ladder) might fall closer to 20% in the same crash, because the bonds hold steadier. The smaller drop makes it far easier to stay the course and recover.</p>
+<p><strong>Decision scenario.</strong>
+You’re 28 years old, investing for retirement decades away, with a high tolerance for short-term swings. A relative insists you should hold 50% bonds “to be safe.” Do you:
+A. Follow the advice exactly, regardless of your own horizon.
+B. Recognize that a 50% bond allocation is a common recommendation for someone much closer to retirement, and that your own multi-decade horizon and stated risk tolerance argue for a much smaller bond allocation today, growing later via a glide path.
+<em>B. The “right” amount of bonds depends on your own horizon and temperament, not a one-size-fits-all rule — this is the same goal-based thinking used throughout this path.</em></p>
+<p><strong>Mini exercise.</strong>
+You hold 70% stocks and 30% bonds. If stocks fall 30% and bonds are flat, what’s the rough portfolio loss? <em>Answer:</em> about 70% × 30% = <strong>21%</strong> (versus 30% for all stocks).</p>
+<p><strong>Common mistakes.</strong></p>
+<ul>
+<li>Holding no bonds and being unable to stomach a big stock crash.</li>
+<li>Holding too many bonds when young, sacrificing long-term growth.</li>
+<li>Forgetting to shift toward bonds as a goal nears.</li>
+</ul>
+<p><strong>Red flag.</strong>
+A stock/bond mix chosen purely by copying someone else’s allocation, without reference to your own time horizon or ability to tolerate a large drawdown.</p>
+<p><strong>One mistake that costs money.</strong> Holding a heavy bond allocation for decades while young, quietly sacrificing a large amount of long-term growth for stability that wasn’t yet needed.</p>
+<p><strong>Before you continue.</strong> Write your own target stock/bond split and one sentence justifying it based on your own horizon and risk tolerance — not someone else’s.</p>
+<p><strong>Key takeaways.</strong>
+Bonds stabilize a portfolio and cushion stock declines thanks to low correlation. The right amount depends on your risk tolerance and horizon, typically rising as goals approach.</p>
+<p><strong>Suggested simulator idea.</strong>
+A stock/bond blend tool: set the mix and a market shock, and compare the loss to an all-stock portfolio.</p>
+<p><strong>Next lesson preview.</strong>
+Next, using bonds for steady income in retirement and beyond.</p>
+</section>
+<section class="slide" id="slide-lesson-13-retirement-and-income-planning-with-bonds" data-title="Lesson 13 — Retirement and Income Planning with Bonds" aria-roledescription="slide" aria-label="Lesson 13 — Retirement and Income Planning with Bonds">
+<h2 id="lesson-13-retirement-and-income-planning-with-bonds">Lesson 13 — Retirement and Income Planning with Bonds</h2>
+<p><strong>Learning goal:</strong> Understand how bonds provide reliable income, especially in retirement.</p>
+<p><strong>Why this matters.</strong>
+You need an income plan, not just a pile of bonds, because the whole point of this final free lesson is turning everything you’ve learned — ladders, ratings, duration, real yield — into an actual monthly number you can live on.</p>
+<p><strong>Plain-English explanation.</strong>
+Bonds shine when you need <strong>predictable income</strong> rather than maximum growth — most classically in retirement, when you’re drawing money to live on instead of adding to your savings. The steady coupons from bonds (or distributions from bond funds) can help cover regular expenses without forcing you to sell stocks at a bad time.</p>
+<p>A common approach is to match safe, predictable bond income to essential expenses, while keeping some stocks for long-term growth to fight inflation over a long retirement. Strategies like <strong>bond ladders</strong> (Lesson 11) provide cash coming due on a schedule. Some retirees keep a <strong>cash buffer</strong> of a year or two of expenses, refilled from maturing bonds, so they never have to sell stocks during a downturn.</p>
+<p>The balance matters: too few bonds and your income is at the mercy of the stock market; too many and inflation may erode your purchasing power over a decades-long retirement. The goal is dependable income plus enough growth to keep up with rising prices.</p>
+<p><strong>Important terms explained simply.</strong></p>
+<ul>
+<li><strong>Income investing:</strong> prioritizing steady cash flow over growth.</li>
+<li><strong>Cash buffer:</strong> a reserve of near-term expenses, so you don’t sell at a bad time.</li>
+<li><strong>Sequence-of-returns risk:</strong> the danger of big losses early in retirement.</li>
+<li><strong>Inflation hedge:</strong> keeping some growth assets to outpace rising prices.</li>
+</ul>
+<p><strong>Practical example — monthly income estimator.</strong>
+A retiree needs $40,000 a year beyond other income. They build a bond ladder (like your Income Ladder from Lesson 11) and hold bond funds generating much of that as steady interest, keep a one-year cash buffer, and hold a stock portion for long-term growth. When stocks dip, they live off bond income and the cash buffer instead of selling stocks low — protecting their nest egg.</p>
+<p><strong>Decision scenario.</strong>
+Using your own Income Ladder from Lesson 11, estimate its rough total annual coupon income (add up each rung’s face value × coupon rate). Is it enough to cover a hypothetical $30,000/year need, or would you need more rungs / a larger ladder?
+A. Just eyeball it — the exact number doesn’t matter much.
+B. Actually add it up rung by rung, since this lesson is about converting a ladder into a real income number, not a vague impression.
+<em>B. This is the whole point of Lesson 13 — a ladder is only as useful as the income plan built on top of it.</em></p>
+<p><strong>Mini exercise.</strong>
+You need $2,000 a month in income. How much annual bond income is that? <em>Answer:</em> $2,000 × 12 = <strong>$24,000 per year</strong>.</p>
+<p><strong>Common mistakes.</strong></p>
+<ul>
+<li>Holding only bonds in a long retirement, letting inflation erode buying power.</li>
+<li>Holding too few bonds and being forced to sell stocks during a crash.</li>
+<li>Skipping a cash buffer, leaving no shield against bad-timing sales.</li>
+</ul>
+<p><strong>Red flag.</strong>
+An income plan with no cash buffer at all — meaning any unexpected expense forces selling stocks (or bonds) at whatever price the market happens to offer that day.</p>
+<p><strong>One mistake that costs money.</strong> Retiring with an income plan that assumes bond income alone will keep pace with inflation for 30 years, with no growth-asset component at all.</p>
+<p><strong>Before you continue.</strong> Calculate your own Income Ladder’s total annual coupon income (sum of face value × coupon rate across all rungs) and compare it to a real or hypothetical monthly need.</p>
+<p><strong>Key takeaways.</strong>
+Bonds provide predictable income, valuable in retirement. Match safe income to essential expenses, keep a cash buffer, and retain some growth assets to fight inflation. Balance income with long-term purchasing power.</p>
+<p><strong>Suggested simulator idea.</strong>
+An income planner: enter desired monthly income and an average bond yield, and see how much in bonds is needed to generate it, using your Income Ladder as a starting point.</p>
+<p><strong>Next lesson preview.</strong>
+You’ve finished the free path. Lessons 14–15 are premium: analyzing a bond, then a full fixed-income strategy.</p>
+<hr />
+<h3 id="checkpoint-before-you-continue-after-lesson-13">✅ Checkpoint — Before You Continue (After Lesson 13)</h3>
+<ul>
+<li>Can you state your own target stock/bond split and why it fits your horizon?</li>
+<li>Can you list your Income Ladder’s rungs with face value, coupon, maturity, and rating for each?</li>
+<li>Can you calculate your ladder’s total annual coupon income?</li>
+<li>Can you explain the difference between a bond ETF and an individual bond’s maturity?</li>
+<li>Do you have a written rule for what you’ll do if rates rise sharply right after you buy a bond?</li>
+</ul>
+</section>
+<section class="slide" id="slide-lesson-14-premium-analyzing-a-bond-step-by-step" data-title="Lesson 14 — Premium: Analyzing a Bond, Step by Step" aria-roledescription="slide" aria-label="Lesson 14 — Premium: Analyzing a Bond, Step by Step">
+<h2 id="lesson-14-premium-analyzing-a-bond-step-by-step">Lesson 14 — Premium: Analyzing a Bond, Step by Step</h2>
+<blockquote>
+<p><strong>Premium lesson.</strong> A structured, repeatable process for evaluating any individual bond before you buy — using the Meridian Utilities bond you’ve followed since Lesson 1.</p>
+</blockquote>
+<p><strong>Learning goal:</strong> Follow a clear checklist to assess a bond’s income, risk, and value.</p>
+<p><strong>Why this matters.</strong>
+You need one repeatable process, applied the same way every time, because otherwise every bond gets judged by whichever single number happens to catch your eye first — usually the coupon or the headline yield.</p>
+<p><strong>Plain-English explanation.</strong>
+Analyzing a bond means answering, in order: <em>What will it pay me? How likely am I to be repaid? Is the yield fair for the risk?</em></p>
+<p><strong>Step 1 — Read the terms.</strong> Note the face value, coupon rate, maturity date, and price. Calculate the current yield (coupon ÷ price) and estimate the yield to maturity (which adds any gain or loss from buying below or above face value). This tells you the actual return you’d lock in.</p>
+<p><strong>Step 2 — Assess credit risk.</strong> Check the credit rating (Lesson 8) and, for corporate bonds, the issuer’s financial health — can they comfortably cover their debt payments? Compare the credit spread over a government bond of the same maturity: is the extra yield enough for the risk?</p>
+<p><strong>Step 3 — Measure interest-rate risk.</strong> Look at the duration (Lesson 6). How much would the price move if rates shift 1–2%? Does that matter for your situation — will you hold to maturity, or might you need to sell early?</p>
+<p><strong>Step 4 — Check inflation and fit.</strong> Compare the yield to expected inflation for the real return (Lesson 9). Finally, ask how the bond fits your goals: is it for income, stability, a known future expense, or diversification?</p>
+<p><strong>Important terms explained simply.</strong></p>
+<ul>
+<li><strong>Yield to maturity (YTM):</strong> total annual return if held to maturity.</li>
+<li><strong>Credit spread:</strong> extra yield over a government bond, paying you for risk.</li>
+<li><strong>Duration:</strong> the bond’s price sensitivity to rate changes.</li>
+<li><strong>Real return:</strong> yield minus expected inflation.</li>
+</ul>
+<p><strong>Practical example (worked, full Meridian Utilities analysis).</strong>
+Face value $1,000, 5% coupon ($50/year), price $960, 6 years to maturity, rated A, duration about 5. <strong>Step 1:</strong> Current yield = $50 ÷ $960 ≈ 5.2%; buying $40 below face adds a gain to maturity, pushing YTM toward ~5.8%. <strong>Step 2:</strong> The credit spread over a 6-year government bond (4%, from Lesson 3) is about 1.8% for an A-rated issuer — reasonable, not a red flag (Lesson 8). <strong>Step 3:</strong> Duration 5 means a 1% rate rise would cut the price ~5% (only matters if you sell early — Lesson 6). <strong>Step 4:</strong> With expected inflation of 2.5%, the real return is roughly 3.3% (Lesson 9) — solidly positive. <strong>Verdict:</strong> fair yield for moderate risk, suitable if held to maturity for income — a reasonable rung for your Income Ladder.</p>
+<p><strong>Decision scenario.</strong>
+Apply the same four steps to a hypothetical second bond: face value $1,000, 8% coupon, price $1,000, 6 years to maturity, rated BB, duration about 5, government yield 4%. Work through Steps 1–4 yourself before reading on.
+<em>A reasonable read: Step 1 — current yield 8%, at face value so YTM ≈ 8%. Step 2 — credit spread is 8% − 4% = 4%, a wide spread for a BB (high-yield) rating — worth real scrutiny into the issuer’s finances (Lesson 4’s red flag). Step 3 — same duration risk as Meridian. Step 4 — real return around 5.5% before considering default risk, which is not trivial at BB. Verdict: higher income, but only appropriate as a small, deliberate high-yield allocation, not a core Income Ladder rung.</em></p>
+<p><strong>Mini exercise.</strong>
+A bond pays a $45 annual coupon and trades at $900. What’s its current yield? <em>Answer:</em> $45 ÷ $900 = <strong>5%</strong>. Then ask: how does that compare to a same-maturity government bond?</p>
+<p><strong>Common mistakes.</strong></p>
+<ul>
+<li>Judging a bond by coupon alone, ignoring price, YTM, and risk.</li>
+<li>Overlooking credit risk on higher-yielding bonds.</li>
+<li>Ignoring duration when you might need to sell before maturity.</li>
+</ul>
+<p><strong>Red flag.</strong>
+Any single step — yield, credit risk, rate risk, or real return — that clearly fails. No amount of strength in the other three should override a genuine failure in one.</p>
+<p><strong>One mistake that costs money.</strong> Skipping straight to the yield number without ever completing Steps 2–4, and discovering the credit or inflation risk only after buying.</p>
+<p><strong>Before you continue.</strong> Run this same four-step analysis on one rung of your own Income Ladder, writing out all four steps explicitly.</p>
+<p><strong>Key takeaways.</strong>
+Analyze in order: terms and yield, credit risk and spread, interest-rate risk (duration), then inflation and portfolio fit. Demand a yield that fairly compensates for the risks you’re taking.</p>
+<p><strong>Suggested simulator idea.</strong>
+A bond-analysis worksheet: enter terms, rating, and duration, and it computes yields, flags the spread, and estimates rate and inflation impact, defaulting to the Meridian Utilities bond.</p>
+<p><strong>Next lesson preview.</strong>
+Finally, we combine everything into a complete fixed-income strategy.</p>
+</section>
+<section class="slide" id="slide-lesson-15-premium-building-a-fixed-income-strategy" data-title="Lesson 15 — Premium: Building a Fixed-Income Strategy" aria-roledescription="slide" aria-label="Lesson 15 — Premium: Building a Fixed-Income Strategy">
+<h2 id="lesson-15-premium-building-a-fixed-income-strategy">Lesson 15 — Premium: Building a Fixed-Income Strategy</h2>
+<blockquote>
+<p><strong>Premium lesson.</strong> Assembling bonds into a coherent, lasting income-and-stability strategy.</p>
+</blockquote>
+<p><strong>Learning goal:</strong> Design a complete fixed-income strategy matched to your goals and the rate environment.</p>
+<p><strong>Why this matters.</strong>
+You need a system, not a pile of individually reasonable bonds, because the goal isn’t picking one good rung — it’s building a fixed-income structure you can run for decades through multiple rate cycles.</p>
+<p><strong>Plain-English explanation.</strong>
+A fixed-income strategy is a deliberate plan for <em>which</em> bonds you hold and <em>why</em>, built around your goals for income, stability, and protection.</p>
+<p><strong>Define the job.</strong> Decide what your bonds are for: steady income, a cushion against stock drops, money for a known future expense, or inflation protection. Different jobs call for different bonds.</p>
+<p><strong>Choose quality and duration deliberately.</strong> Set how much credit risk you’ll accept (mostly government and investment-grade for safety; a small slice of high-yield only if you understand it). Then set your <strong>duration</strong> to match your horizon and your view on rates: shorter duration for less price risk and flexibility, longer to lock in yields if you’re confident.</p>
+<p><strong>Structure for resilience.</strong> Use diversification (across issuers and maturities), consider a <strong>bond ladder</strong> for predictable cash flow, and add <strong>TIPS</strong> if inflation protection matters. Bond ETFs make all of this easy to implement and diversify.</p>
+<p><strong>Maintain with rules.</strong> Reinvest maturing bonds or fund distributions, rebalance the bond portion against your stocks periodically, and adjust gradually as rates and your life change. As with all investing, consistency and clear rules beat trying to predict rate moves.</p>
+<p><strong>Important terms explained simply.</strong></p>
+<ul>
+<li><strong>Fixed-income strategy:</strong> your overall plan for holding bonds.</li>
+<li><strong>Credit-quality target:</strong> how much default risk you’ll accept.</li>
+<li><strong>Duration target:</strong> your chosen sensitivity to rate changes.</li>
+<li><strong>Laddering:</strong> staggering maturities for steady, flexible cash flow.</li>
+</ul>
+<p><strong>Practical example (worked).</strong>
+A near-retiree wants stability and income. Strategy: 80% high-quality bonds (government and investment-grade, including a Meridian Utilities-style A-rated rung), 20% in a small high-yield and TIPS mix for extra income and inflation protection. Target intermediate duration (~4–5 years) to balance yield and price risk. Implementation: a government bond ETF, an investment-grade corporate ETF, a TIPS ETF, plus a short ladder of individual bonds (your Income Ladder) for predictable annual cash. They reinvest maturing rungs, rebalance yearly against their stock holdings, and keep a one-year cash buffer. The plan delivers steady income, modest growth, and resilience to both rate moves and stock dips.</p>
+<p><strong>Decision scenario.</strong>
+Your finished Income Ladder (Lesson 11) skews heavily toward a single A-rated issuer across all 5 rungs. Reviewing it against this lesson’s “structure for resilience” principle, do you:
+A. Leave it as is — the rating is solid, so issuer concentration doesn’t matter.
+B. Diversify some rungs across different issuers and a bit of government exposure, since even a single solid A-rated company represents concentrated issuer risk that a resilient strategy is designed to avoid.
+<em>B. This lesson’s whole point is that a good rating on one issuer isn’t the same as a diversified, resilient structure — the same logic as not putting all your stock money in one company, applied to bonds.</em></p>
+<p><strong>Mini exercise.</strong>
+You want lower price sensitivity to rates. Do you target shorter or longer duration? <em>Answer:</em> <strong>shorter duration</strong>.</p>
+<p><strong>Common mistakes.</strong></p>
+<ul>
+<li>Reaching for yield by overloading on high-yield bonds.</li>
+<li>Mismatching duration to your time horizon.</li>
+<li>Trying to time interest-rate moves instead of building a resilient, diversified mix.</li>
+</ul>
+<p><strong>Red flag.</strong>
+A fixed-income “strategy” that is really just a single bond or a single issuer, dressed up with a plan-sounding name.</p>
+<p><strong>One mistake that costs money.</strong> Concentrating an entire retirement income plan in bonds from one issuer or one narrow credit tier, discovering the concentration only after a downgrade or default.</p>
+<p><strong>Before you continue.</strong> Write your own one-page fixed-income strategy: the job your bonds are doing, your credit-quality and duration targets, your diversification/laddering plan, and your maintenance rules (rebalancing schedule, reinvestment rule).</p>
+<p><strong>Key takeaways.</strong>
+A fixed-income strategy starts with the bonds’ job, then sets credit quality and duration, builds in diversification and laddering (and TIPS if needed), and maintains with clear rules. Resilience and consistency beat rate forecasting.</p>
+<p><strong>Suggested simulator idea.</strong>
+A strategy builder: set income goal, risk tolerance, and rate view, and it proposes a quality/duration mix with a sample ladder and projected income, building on your own Income Ladder inputs.</p>
+</section>
+<section class="slide" id="slide-final-challenge-build-a-bond-ladder-for-income-and-safety" data-title="Final Challenge — Build a Bond Ladder for Income and Safety" aria-roledescription="slide" aria-label="Final Challenge — Build a Bond Ladder for Income and Safety">
+<h2 id="final-challenge-build-a-bond-ladder-for-income-and-safety">Final Challenge — Build a Bond Ladder for Income and Safety</h2>
+<p>You’ve followed the Meridian Utilities bond through the whole path and built your own Income Ladder along the way. Now build a fresh, complete ladder from scratch for a new scenario.</p>
+<p><strong>The scenario.</strong> You are planning for $30,000 in annual income starting in retirement, 5 years from now, and want a mix of safety and reasonable yield. You have $150,000 to allocate to bonds today.</p>
+<p><strong>The data — five fresh fictional bonds to choose from:</strong></p>
+<table>
+<thead>
+<tr class="header">
+<th>Bond (fictional)</th>
+<th>Rating</th>
+<th>Coupon</th>
+<th>Maturity</th>
+<th>Price (per $1,000 face)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>U.S. Treasury note</td>
+<td>AAA (government)</td>
+<td>3.8%</td>
+<td>2 years</td>
+<td>$1,010</td>
+</tr>
+<tr class="even">
+<td>U.S. Treasury note</td>
+<td>AAA (government)</td>
+<td>4.0%</td>
+<td>5 years</td>
+<td>$995</td>
+</tr>
+<tr class="odd">
+<td>Palisade Grid Co.</td>
+<td>A</td>
+<td>5.0%</td>
+<td>3 years</td>
+<td>$985</td>
+</tr>
+<tr class="even">
+<td>Palisade Grid Co.</td>
+<td>A</td>
+<td>5.4%</td>
+<td>5 years</td>
+<td>$970</td>
+</tr>
+<tr class="odd">
+<td>Ferrow Industrial</td>
+<td>BB</td>
+<td>8.5%</td>
+<td>4 years</td>
+<td>$940</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Your task.</strong> Build a 4–5 rung bond ladder using these (or additional fictional bonds you invent) to work toward the $30,000/year income goal, applying the Lesson 14 four-step analysis to at least one bond and the Lesson 15 resilience principle (issuer diversification) to your overall ladder. State your rung choices, your estimated total annual income, and your reasoning.</p>
+<p><strong>A guided answer (compare after you’ve written your own):</strong>
+A resilience-minded ladder avoids putting everything into Ferrow Industrial’s tempting 8.5% coupon (a BB rating is a real red flag per Lesson 8 — the wide spread over the ~4% government yield signals real credit risk) and avoids concentrating entirely in Palisade Grid Co. despite its solid A rating (Lesson 15’s issuer-diversification principle). A reasonable allocation: $40,000 in the 2-year Treasury, $30,000 in the 5-year Treasury, $40,000 in the 3-year Palisade Grid bond, $30,000 in the 5-year Palisade Grid bond, and a smaller $10,000 in the Ferrow Industrial bond as a deliberate, small, high-yield satellite rather than a core holding. Estimated annual coupon income: roughly $40,000×3.8% + $30,000×4.0% + $40,000×5.0% + $30,000×5.4% + $10,000×8.5% ≈ $1,520 + $1,200 + $2,000 + $1,620 + $850 = <strong>about $7,190/year</strong> on $150,000 — short of the full $30,000 target, which correctly signals that $150,000 in bonds alone, at these yields, isn’t enough to fully fund a $30,000/year goal without either more capital, a longer accumulation period, or accepting more risk than this resilience-minded ladder takes on. That gap is itself the lesson: Lesson 13’s income math should drive how much capital you actually need, not wishful thinking.</p>
+</section>
+<section class="slide" id="slide-youve-completed-the-bonds-path" data-title="You’ve Completed the Bonds Path" aria-roledescription="slide" aria-label="You’ve Completed the Bonds Path">
+<h2 id="youve-completed-the-bonds-path">You’ve Completed the Bonds Path</h2>
+<p>You now understand what bonds are, the meaning of coupon, maturity, and yield, the major bond types, how interest rates and prices interact, the key risks, and how to build a complete fixed-income strategy. You followed the Meridian Utilities bond from a simple cash-flow timeline through a full four-step analysis, and built your own Income Ladder from Lesson 1 through the Final Challenge.</p>
+<p><strong>Badges you’ve earned on this path:</strong> Bond Income Planner · Duration Reader · Credit Rating Translator · Ladder Builder · Real-Yield Checker · Fixed-Income Strategist (premium).</p>
+<p>Practice with the companion <a href="simulator.html"><strong>Bond Yield and Price Simulator</strong></a> to see how rates, coupons, and maturity shape a bond’s price and income.</p>
+<p><a class="lc-sim-cta" href="simulator.html">Open the Bond Yield and Price Simulator →</a></p>
+<p><em>Reminder: This is educational content, not financial advice. Investing involves risk, including the possible loss of money you invest. Consider your own situation and, if needed, consult a qualified professional.</em></p>
+</section>
+</div>
+</main>
+<nav class="lc-nav" aria-label="Previous and next lesson"><div class="lc-nav-inner">
+  <button type="button" class="lc-btn prev">← Previous</button>
+  <span class="lc-hint">Use ← → keys or swipe</span>
+  <button type="button" class="lc-btn next">Next →</button>
+</div></nav>
+<script>
+(function () {
+  var track = document.querySelector('.lc-track');
+  var slides = Array.prototype.slice.call(track.querySelectorAll('.slide'));
+  var n = slides.length;
+  var dotsWrap = document.querySelector('.lc-dots');
+  var jump = document.querySelector('.lc-jump');
+  var bar = document.querySelector('.lc-progress > span');
+  var count = document.querySelector('.lc-count');
+  var prev = document.querySelector('.lc-btn.prev');
+  var next = document.querySelector('.lc-btn.next');
+  var key = 'lc:' + location.pathname;
+  var cur = 0, seen = 0;
+  try { seen = parseInt(localStorage.getItem(key + ':max') || '0', 10) || 0; } catch (e) {}
+
+  slides.forEach(function (s, i) {
+    var t = s.getAttribute('data-title');
+    var d = document.createElement('button');
+    d.className = 'lc-dot'; d.type = 'button';
+    d.setAttribute('aria-label', 'Go to ' + t); d.title = t;
+    d.addEventListener('click', function () { go(i); });
+    dotsWrap.appendChild(d);
+    var o = document.createElement('option'); o.value = i; o.textContent = t; jump.appendChild(o);
+  });
+  var dots = dotsWrap.children;
+
+  function short(t) { return t.length > 34 ? t.slice(0, 32) + '…' : t; }
+
+  function go(i, opts) {
+    i = Math.max(0, Math.min(n - 1, i));
+    cur = i; if (i > seen) seen = i;
+    track.style.transform = 'translateX(' + (-100 * i) + '%)';
+    slides.forEach(function (s, k) {
+      s.classList.toggle('active', k === i);
+      s.setAttribute('aria-hidden', k === i ? 'false' : 'true');
+      if (k === i) s.removeAttribute('inert'); else s.setAttribute('inert', '');
+    });
+    for (var k = 0; k < dots.length; k++) {
+      dots[k].classList.toggle('active', k === i);
+      dots[k].classList.toggle('done', k <= seen && k !== i);
+      dots[k].setAttribute('aria-current', k === i ? 'step' : 'false');
+    }
+    jump.value = i;
+    bar.style.width = (n > 1 ? (i / (n - 1)) * 100 : 100) + '%';
+    count.textContent = (i + 1) + ' / ' + n;
+    prev.disabled = i === 0; next.disabled = i === n - 1;
+    prev.textContent = i > 0 ? '← ' + short(slides[i - 1].getAttribute('data-title')) : '← Previous';
+    next.textContent = i < n - 1 ? short(slides[i + 1].getAttribute('data-title')) + ' →' : 'Finished ✓';
+    try { localStorage.setItem(key, i); localStorage.setItem(key + ':max', seen); } catch (e) {}
+    if (history.replaceState) history.replaceState(null, '', '#' + (i + 1));
+    if (!(opts && opts.noScroll)) window.scrollTo({ top: 0, behavior: 'auto' });
+  }
+
+  prev.addEventListener('click', function () { go(cur - 1); });
+  next.addEventListener('click', function () { go(cur + 1); });
+  jump.addEventListener('change', function () { go(parseInt(jump.value, 10)); });
+
+  document.addEventListener('keydown', function (e) {
+    var t = e.target.tagName;
+    if (t === 'INPUT' || t === 'TEXTAREA' || t === 'SELECT' || e.altKey || e.ctrlKey || e.metaKey) return;
+    if (e.key === 'ArrowRight') { e.preventDefault(); go(cur + 1); }
+    else if (e.key === 'ArrowLeft') { e.preventDefault(); go(cur - 1); }
+    else if (e.key === 'Home' && e.shiftKey) { go(0); }
+    else if (e.key === 'End' && e.shiftKey) { go(n - 1); }
+  });
+
+  // Swipe (ignored inside horizontally scrollable tables and when mostly vertical)
+  var sx = 0, sy = 0, tracking = false;
+  track.addEventListener('touchstart', function (e) {
+    if (e.touches.length !== 1) { tracking = false; return; }
+    var el = e.target.closest ? e.target.closest('table') : null;
+    tracking = !(el && el.scrollWidth > el.clientWidth);
+    sx = e.touches[0].clientX; sy = e.touches[0].clientY;
+  }, { passive: true });
+  track.addEventListener('touchend', function (e) {
+    if (!tracking) return; tracking = false;
+    var dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy;
+    if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.5) go(cur + (dx < 0 ? 1 : -1));
+  }, { passive: true });
+
+  // In-page links (e.g. "see Lesson 6") jump to the right slide
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href^="#"]');
+    if (!a) return;
+    var target = document.getElementById(decodeURIComponent(a.getAttribute('href').slice(1)));
+    var s = target && target.closest('.slide');
+    if (s) { e.preventDefault(); go(slides.indexOf(s)); if (target !== s) target.scrollIntoView(); }
+  });
+
+  // Start: URL hash > saved position > first slide
+  var start = 0;
+  var h = decodeURIComponent(location.hash.slice(1));
+  var hs = h && document.getElementById(h);
+  if (/^\d+$/.test(h)) start = parseInt(h, 10) - 1;
+  else if (hs && hs.closest('.slide')) start = slides.indexOf(hs.closest('.slide'));
+  else { try { start = parseInt(localStorage.getItem(key) || '0', 10) || 0; } catch (e) {} }
+  go(start, { noScroll: true });
+})();
+</script></body></html>

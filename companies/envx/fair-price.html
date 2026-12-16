@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<!--fw:head-->
+<meta name="description" content="Enovix (ENVX): Fair Price Valuation. Independent Fair Price Analysis - reference price $4.23 (2026-07-27 regular close)">
+<meta property="og:title" content="Enovix Corporation (ENVX) - Independent Fair Price Analysis">
+<meta property="og:description" content="Enovix (ENVX): Fair Price Valuation. Independent Fair Price Analysis - reference price $4.23 (2026-07-27 regular close)">
+<meta property="og:image" content="https://edbilous.github.io/finaware-site/assets/img/og-image.png">
+<meta property="og:type" content="website">
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<!--/fw:head--><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Enovix Corporation (ENVX) - Independent Fair Price Analysis</title>
+<style>
+  :root {
+    --navy:#10233f; --navy2:#1b3a63; --ink:#172033; --muted:#5d6878;
+    --blue:#2563eb; --blue-bg:#eaf2ff; --teal:#0f766e; --teal-bg:#e8f7f5;
+    --red:#c0392b; --red-bg:#fdecea; --amber:#b26a00; --amber-bg:#fff3da;
+    --green:#187744; --green-bg:#e8f7ee; --line:#d8dee8; --page:#f6f8fb;
+    --white:#fff; --slate:#7a8494;
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--page); color:var(--ink); font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif; line-height:1.5; }
+  .wrap { max-width:1000px; margin:0 auto; padding:30px 24px 80px; }
+  .hero { color:#fff; background:linear-gradient(135deg,var(--navy),var(--navy2)); border-radius:16px; padding:34px 32px; box-shadow:0 14px 35px rgba(16,35,63,.16); }
+  .hero h1 { margin:8px 0 4px; font-size:28px; line-height:1.18; }
+  .hero p { margin:5px 0; opacity:.88; font-size:14px; }
+  .badge { display:inline-block; border-radius:999px; padding:5px 12px; background:#fff; color:var(--red); font-weight:800; font-size:12px; letter-spacing:.04em; }
+  .hero-metrics { display:grid; grid-template-columns:repeat(4,1fr); gap:10px; margin-top:20px; }
+  .hero-metric { background:rgba(255,255,255,.1); border:1px solid rgba(255,255,255,.2); border-radius:10px; padding:11px; }
+  .hero-metric span { display:block; font-size:11px; opacity:.74; text-transform:uppercase; letter-spacing:.05em; }
+  .hero-metric b { display:block; font-size:20px; margin-top:2px; }
+  h2.section-title { font-size:22px; color:var(--navy); border-bottom:3px solid var(--navy); padding-bottom:7px; margin:38px 0 18px; }
+  h3 { color:var(--navy2); font-size:17px; margin:25px 0 10px; }
+  p { margin:8px 0 12px; }
+  ul { margin:8px 0 14px; }
+  .summary-grid { display:grid; grid-template-columns:1fr 1fr; gap:14px; margin:14px 0; }
+  .summary-card { background:#fff; border:1px solid var(--line); border-radius:12px; padding:15px 17px; }
+  .summary-card.buy { border-top:5px solid var(--green); }
+  .summary-card.avoid { border-top:5px solid var(--red); }
+  .summary-card h3 { margin:0 0 6px; }
+  .callout { background:#f1f5fb; border-left:5px solid var(--navy2); border-radius:6px; padding:13px 16px; margin:15px 0; }
+  .takeaway { background:var(--blue-bg); border-left:5px solid var(--blue); border-radius:6px; padding:10px 14px; margin-top:11px; font-size:13px; }
+  .takeaway b { color:#174ea6; }
+  .warning { background:var(--amber-bg); border-left:5px solid var(--amber); border-radius:6px; padding:10px 14px; margin-top:11px; font-size:13px; }
+  .viz { background:#fff; border:1px solid var(--line); border-radius:13px; padding:17px; margin:14px 0 22px; box-shadow:0 3px 12px rgba(16,35,63,.04); break-inside:avoid; }
+  .viz h3 { margin:0 0 12px; }
+  .viz-sub { color:var(--muted); font-size:13px; margin:-5px 0 12px; }
+  table { width:100%; border-collapse:collapse; margin:12px 0 15px; font-size:13px; }
+  th,td { border:1px solid var(--line); padding:7px 9px; text-align:left; vertical-align:top; }
+  th { background:#eef2f7; color:var(--navy2); font-weight:750; }
+  td.num,th.num { text-align:right; font-variant-numeric:tabular-nums; }
+  .glossary { display:grid; grid-template-columns:1fr 1fr; gap:9px 18px; }
+  .term { background:#fff; border:1px solid var(--line); border-radius:9px; padding:10px 12px; font-size:13px; }
+  .term b { color:var(--navy2); display:block; margin-bottom:2px; }
+
+  /* A: thermometer */
+  .thermo { position:relative; height:66px; margin:38px 14px 28px; }
+  .thermo-track { position:absolute; left:0; right:0; top:20px; height:20px; border-radius:12px; background:linear-gradient(90deg,var(--green-bg) 0 5%,var(--amber-bg) 5% 49%,var(--red-bg) 49% 100%); border:1px solid var(--line); }
+  .thermo-zone { position:absolute; top:43px; font-size:10px; color:var(--muted); }
+  .mark { position:absolute; top:4px; transform:translateX(-50%); font-size:11px; font-weight:750; text-align:center; white-space:nowrap; }
+  .mark:after { content:""; display:block; width:9px; height:9px; border-radius:50%; background:var(--navy); margin:5px auto 0; }
+  .mark.current { color:var(--red); top:-8px; font-size:12px; }
+  .mark.current:after { width:14px; height:14px; background:var(--red); box-shadow:0 0 0 5px rgba(192,57,43,.15); }
+  .mark.bear { left:2%; transform:none; }
+  .mark.base { left:7%; transform:none; top:48px; }
+  .mark.base:after { display:none; }
+  .mark.current { left:49%; }
+  .mark.bull { left:100%; transform:translateX(-100%); }
+
+  /* B: scenario cards */
+  .cards { display:grid; grid-template-columns:repeat(3,1fr); gap:13px; }
+  .card { border:1px solid var(--line); border-radius:11px; padding:14px; background:#fff; }
+  .card h4 { margin:0; font-size:14px; }
+  .card .fv { font-size:28px; font-weight:850; color:var(--navy); margin:3px 0 7px; }
+  .card ul { padding-left:17px; font-size:12px; color:var(--muted); }
+  .card.bear { border-top:5px solid var(--red); }
+  .card.base { border-top:5px solid var(--amber); }
+  .card.bull { border-top:5px solid var(--green); }
+
+  /* C: gauge */
+  .gauge { position:relative; display:grid; grid-template-columns:repeat(4,1fr); height:36px; border-radius:9px; overflow:hidden; border:1px solid var(--line); margin:22px 0 8px; }
+  .gauge div { display:flex; align-items:center; justify-content:center; color:#fff; font-size:11px; font-weight:800; }
+  .gauge .none { background:#707785; } .gauge .weak { background:#d29a36; } .gauge .moderate { background:#4d9c61; } .gauge .strong { background:#187744; }
+  .gauge-pin { color:var(--red); font-weight:850; margin-top:4px; }
+
+  /* D: donut */
+  .method-grid { display:grid; grid-template-columns:180px 1fr; gap:22px; align-items:center; }
+  .donut { width:158px; height:158px; border-radius:50%; background:conic-gradient(var(--blue) 0 70%,var(--amber) 70% 85%,var(--green) 85% 100%); position:relative; margin:auto; }
+  .donut:after { content:"100%"; position:absolute; inset:31px; background:#fff; border-radius:50%; display:flex; align-items:center; justify-content:center; color:var(--navy); font-weight:850; font-size:19px; }
+  .legend-row { display:grid; grid-template-columns:12px 42px 1fr; gap:8px; align-items:center; margin:8px 0; font-size:13px; }
+  .swatch { width:12px; height:12px; border-radius:3px; }
+
+  /* Generic bars */
+  .bar-row { display:grid; grid-template-columns:105px 1fr 72px; gap:9px; align-items:center; margin:9px 0; font-size:12px; }
+  .bar-track { height:19px; background:#eef1f5; border-radius:5px; overflow:hidden; }
+  .bar-fill { height:100%; border-radius:5px; background:var(--blue); min-width:3px; }
+  .bar-fill.green { background:var(--green); } .bar-fill.red { background:var(--red); } .bar-fill.amber { background:var(--amber); } .bar-fill.slate { background:var(--slate); }
+  .bar-val { text-align:right; font-weight:750; font-variant-numeric:tabular-nums; }
+
+  /* E heat */
+  .heat-lo { background:var(--green-bg); } .heat-mid { background:var(--amber-bg); } .heat-hi { background:var(--red-bg); }
+  .heat-base { box-shadow:inset 0 0 0 2px var(--navy2); font-weight:800; }
+
+  /* F risk */
+  .risk-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:10px; }
+  .risk-tile { border-radius:9px; padding:11px 12px; font-size:12px; border:1px solid var(--line); }
+  .risk-tile.neg { background:var(--red-bg); border-left:5px solid var(--red); }
+  .risk-tile.pos { background:var(--green-bg); border-left:5px solid var(--green); }
+  .risk-tile b { display:block; margin-bottom:3px; }
+
+  /* H WACC */
+  .equation { display:grid; grid-template-columns:1fr 32px 1fr 32px 1fr; gap:7px; align-items:stretch; }
+  .eq-card { border:1px solid var(--line); border-radius:10px; padding:13px 8px; text-align:center; background:#f8fafc; }
+  .eq-card b { font-size:21px; color:var(--navy2); display:block; }
+  .eq-sign { display:flex; align-items:center; justify-content:center; font-size:22px; font-weight:800; color:var(--muted); }
+  .blend { display:grid; grid-template-columns:65fr 35fr; height:35px; margin-top:12px; border-radius:8px; overflow:hidden; color:#fff; font-size:11px; font-weight:750; }
+  .blend div { display:flex; align-items:center; justify-content:center; }
+  .blend .equity { background:var(--blue); } .blend .debt { background:var(--teal); }
+
+  /* I traffic */
+  .light-row { display:grid; grid-template-columns:18px 155px 1fr; gap:9px; align-items:center; padding:8px 0; border-bottom:1px solid var(--line); font-size:12px; }
+  .light { width:15px; height:15px; border-radius:50%; }
+  .light.red { background:var(--red); } .light.yellow { background:#d39a33; } .light.green { background:var(--green); }
+  .light-label { font-weight:750; }
+  .light-reason { color:var(--muted); }
+
+  /* J reliability */
+  .peer-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:9px; }
+  .peer { border:1px solid var(--line); border-radius:9px; padding:11px; text-align:center; background:#f8fafc; }
+  .peer b { color:var(--navy2); display:block; font-size:15px; }
+  .peer span { color:var(--red); font-size:11px; font-weight:750; }
+
+  /* K waterfall */
+  .waterfall { display:grid; grid-template-columns:repeat(5,1fr); gap:8px; align-items:end; min-height:170px; margin-top:10px; }
+  .wf { text-align:center; font-size:11px; }
+  .wf-bar { border-radius:6px 6px 0 0; display:flex; align-items:flex-start; justify-content:center; padding-top:6px; color:#fff; font-weight:800; min-height:20px; }
+  .wf-label { margin-top:6px; color:var(--muted); }
+
+  /* L margin cards */
+  .metric-cards { display:grid; grid-template-columns:repeat(4,1fr); gap:9px; }
+  .mini { border:1px solid var(--line); border-radius:9px; padding:11px; text-align:center; background:#f8fafc; }
+  .mini span { color:var(--muted); font-size:11px; display:block; }
+  .mini b { font-size:20px; color:var(--navy2); }
+  .mini.good b { color:var(--green); } .mini.bad b { color:var(--red); }
+
+  /* P timeline */
+  .timeline { display:grid; grid-template-columns:repeat(5,1fr); gap:0; margin:16px 0 8px; }
+  .step { position:relative; padding-top:30px; text-align:center; font-size:11px; color:var(--muted); }
+  .step:before { content:""; position:absolute; top:11px; left:0; right:0; height:4px; background:#cad3df; }
+  .step:first-child:before { left:50%; } .step:last-child:before { right:50%; }
+  .step:after { content:""; position:absolute; top:4px; left:calc(50% - 9px); width:18px; height:18px; border-radius:50%; background:var(--blue); border:3px solid #dbeafe; }
+  .step b { display:block; color:var(--navy2); margin-bottom:3px; }
+
+  .technical { font-size:13px; }
+  .footer-note { margin-top:35px; padding-top:14px; border-top:1px solid var(--line); color:var(--muted); font-size:11px; }
+  .page-break { break-before:page; }
+  @media (max-width:620px) {
+    .hero-metrics,.cards,.metric-cards,.peer-grid { grid-template-columns:1fr 1fr; }
+    .summary-grid,.risk-grid,.glossary { grid-template-columns:1fr; }
+    .method-grid { grid-template-columns:1fr; }
+    .equation { grid-template-columns:1fr; }
+    .eq-sign { min-height:20px; }
+  }
+  @page { size:A4; margin:13mm 12mm 15mm; }
+  @media print {
+    body { background:#fff; font-size:11px; -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+    .wrap { max-width:none; padding:0; }
+    .hero { border-radius:0; box-shadow:none; }
+    .viz,.summary-card,.term,.card { box-shadow:none; break-inside:avoid; }
+    h2.section-title { break-after:avoid; }
+    h3 { break-after:avoid; }
+    .technical { font-size:10.5px; line-height:1.35; }
+    .technical h3 { font-size:15px; margin:13px 0 6px; }
+    .technical table { font-size:10.5px; margin:7px 0 10px; }
+    .technical th,.technical td { padding:4px 6px; }
+    .technical ul { margin:4px 0 9px; padding-left:20px; }
+    .technical li { margin:1px 0; }
+    a { color:inherit; text-decoration:none; }
+    .footer-note { display:none; }
+  }
+</style>
+</head>
+<body>
+<!--fw:chrome--><script src="../../assets/js/chrome.js" data-root="../../" data-ctx="{&quot;section&quot;: &quot;companies&quot;, &quot;crumbs&quot;: [[&quot;Home&quot;, &quot;index.html&quot;], [&quot;Company Analysis&quot;, &quot;companies/index.html&quot;], [&quot;ENVX&quot;, &quot;companies/envx/index.html&quot;], [&quot;Fair Price Valuation&quot;, null]], &quot;top&quot;: [[&quot;All companies&quot;, &quot;companies/index.html&quot;]], &quot;bottom&quot;: [], &quot;subnav&quot;: [[&quot;Full Analysis&quot;, &quot;companies/envx/full-analysis.html&quot;, false], [&quot;Fair Price&quot;, &quot;companies/envx/fair-price.html&quot;, true]], &quot;rule&quot;: null}"></script><!--/fw:chrome--><div class="wrap">
+
+<header class="hero">
+  <span class="badge">EXPENSIVE / HIGH-EXPECTATION</span>
+  <h1>Enovix Corporation (NASDAQ: ENVX)</h1>
+  <p>Independent Fair Price Analysis - reference price $4.23 (2026-07-27 regular close)</p>
+  <p>Five-stage research and valuation flow using company filings and named external sources. No analyst price targets. Not investment advice.</p>
+  <div class="hero-metrics">
+    <div class="hero-metric"><span>Bear value</span><b>$0.15</b></div>
+    <div class="hero-metric"><span>Base value</span><b>$0.42</b></div>
+    <div class="hero-metric"><span>Bull value</span><b>$8.62</b></div>
+    <div class="hero-metric"><span>Confidence</span><b>38 / 100</b></div>
+  </div>
+</header>
+
+<h2 class="section-title">Ordinary Investor Summary</h2>
+<p>ENVX is <b>expensive/high-expectation</b> at $4.23. The price is far above the $0.42 base estimate but below the $8.62 bull estimate. Investors at today's price are paying for a rapid manufacturing and customer-conversion success story that is possible, but not yet proven.</p>
+<div class="summary-grid">
+  <div class="summary-card buy"><h3>Main reason to buy</h3><p>Differentiated silicon-anode battery technology, positive gross margin, a substantial liquid investment portfolio, and strong demand for higher-energy-density devices.</p></div>
+  <div class="summary-card avoid"><h3>Main reason to avoid</h3><p>Large operating losses and cash burn, meaningful convertible debt and dilution, plus a valuation that needs successful high-volume scale-up.</p></div>
+</div>
+<div class="callout"><b>Decision map:</b> below $0.15 may be attractive if risk is stable; $0.15-$0.42 is the reasonable-value zone; $0.42-$8.62 requires increasingly strong execution; above $8.62 assumes outcomes beyond this bull case.</div>
+
+<h2 class="section-title">Key Terms in Plain English</h2>
+<div class="glossary">
+  <div class="term"><b>WACC</b>The minimum return required by lenders and shareholders. Higher WACC lowers fair value.</div>
+  <div class="term"><b>DCF</b>A method that converts expected future cash into today's value.</div>
+  <div class="term"><b>UFCF</b>Cash generated by the business before financing decisions.</div>
+  <div class="term"><b>Enterprise value</b>The operating-business value before subtracting debt and adding excess cash.</div>
+  <div class="term"><b>Terminal value</b>The estimated value after the detailed forecast period.</div>
+  <div class="term"><b>Margin of safety</b>The cushion between market price and estimated fair value.</div>
+</div>
+
+<h2 class="section-title">Investor Infographics</h2>
+
+<section class="viz">
+  <h3>A. Fair-value thermometer</h3>
+  <p class="viz-sub">Where the $4.23 reference price sits inside the full scenario range.</p>
+  <div class="thermo">
+    <div class="thermo-track"></div>
+    <div class="mark bear">Bear $0.15</div>
+    <div class="mark base">Base $0.42</div>
+    <div class="mark current">Current $4.23</div>
+    <div class="mark bull">Bull $8.62</div>
+  </div>
+  <div class="takeaway"><b>Investor takeaway:</b> The market price is about halfway to the bull value but roughly ten times the base value.</div>
+</section>
+
+<section class="viz">
+  <h3>B. Bear, base and bull scenario cards</h3>
+  <div class="cards">
+    <div class="card bear"><h4>BEAR</h4><div class="fv">$0.15</div><ul><li>2030 revenue: $56M</li><li>2030 gross margin: 22%</li><li>Terminal sales multiple: 2x</li></ul><p>Limited customer conversion; post-claim cash value dominates.</p></div>
+    <div class="card base"><h4>BASE</h4><div class="fv">$0.42</div><ul><li>2030 revenue: $300M</li><li>2030 gross margin: 35%</li><li>Terminal sales multiple: 4x</li></ul><p>Growth improves, but operating costs remain too high.</p></div>
+    <div class="card bull"><h4>BULL</h4><div class="fv">$8.62</div><ul><li>2030 revenue: $900M</li><li>2030 gross margin: 45%</li><li>Terminal sales multiple: 6x</li></ul><p>Several programs qualify and production scales successfully.</p></div>
+  </div>
+  <div class="takeaway"><b>Investor takeaway:</b> The range is unusually wide because both shipment volume and manufacturing margin are uncertain.</div>
+</section>
+
+<section class="viz">
+  <h3>C. Margin-of-safety gauge</h3>
+  <div class="gauge"><div class="none">NONE</div><div class="weak">WEAK</div><div class="moderate">MODERATE</div><div class="strong">STRONG</div></div>
+  <div class="gauge-pin">Current reading: -90.1% versus base fair value - classified NONE</div>
+  <div class="takeaway"><b>Investor takeaway:</b> A negative margin of safety means the market price is above base fair value.</div>
+</section>
+
+<section class="viz">
+  <h3>D. Valuation-method contribution</h3>
+  <div class="method-grid">
+    <div class="donut"></div>
+    <div>
+      <div class="legend-row"><span class="swatch" style="background:var(--blue)"></span><b>70%</b><span>DCF - future operating cash-flow model</span></div>
+      <div class="legend-row"><span class="swatch" style="background:var(--amber)"></span><b>15%</b><span>Terminal sales value - value after 2030</span></div>
+      <div class="legend-row"><span class="swatch" style="background:var(--green)"></span><b>15%</b><span>Net-cash asset floor - post-claim liquidity</span></div>
+      <div class="legend-row"><span class="swatch" style="background:#ddd"></span><b>0%</b><span>Peer multiples - not used because market data was incomplete</span></div>
+    </div>
+  </div>
+  <div class="takeaway"><b>Investor takeaway:</b> Future cash generation drives the conclusion; peer pricing does not support the final blend.</div>
+</section>
+
+<section class="viz">
+  <h3>E. What changes fair value the most?</h3>
+  <p class="viz-sub">Tested WACC and terminal-sales combinations from the valuation model.</p>
+  <table>
+    <tr><th>Required return (WACC)</th><th>Terminal sales multiple</th><th class="num">Base fair value/share</th><th>Reading</th></tr>
+    <tr class="heat-lo"><td>9.00%</td><td>3x</td><td class="num">$0.66</td><td>Most supportive tested pair</td></tr>
+    <tr class="heat-mid heat-base"><td>10.62%</td><td>4x</td><td class="num">$0.42</td><td>Report base case</td></tr>
+    <tr class="heat-hi"><td>12.00%</td><td>5x</td><td class="num">$0.25</td><td>Higher required return dominates</td></tr>
+    <tr class="heat-hi"><td>15.00%</td><td>6x</td><td class="num">$0.12</td><td>Highest required return tested</td></tr>
+  </table>
+  <div class="takeaway"><b>Investor takeaway:</b> Even the most supportive tested combination stays far below the $4.23 market reference.</div>
+</section>
+
+<section class="viz">
+  <h3>F. Key-risk impact map</h3>
+  <div class="risk-grid">
+    <div class="risk-tile neg"><b>Persistent operating losses</b>More cash or external financing may be needed.</div>
+    <div class="risk-tile neg"><b>Convertible debt</b>Debt holders rank ahead of common shareholders and conversion can dilute them.</div>
+    <div class="risk-tile neg"><b>Manufacturing execution</b>Large factory assets need utilization and yield improvement.</div>
+    <div class="risk-tile neg"><b>Customer conversion</b>Qualification programs must become repeat, high-volume shipments.</div>
+    <div class="risk-tile pos"><b>Positive gross margin</b>Product economics have improved from deeply negative levels.</div>
+    <div class="risk-tile pos"><b>Cash and investments</b>The liquid portfolio provides runway and an asset cushion.</div>
+  </div>
+  <div class="takeaway"><b>Investor takeaway:</b> The major downside risks affect cash and per-share ownership; the main offsets are liquidity and improving product economics.</div>
+</section>
+
+<section class="viz">
+  <h3>G. Bear-to-bull assumption bridge</h3>
+  <table>
+    <tr><th>Assumption</th><th class="num">Bear</th><th class="num">Base</th><th class="num">Bull</th><th>Why it matters</th></tr>
+    <tr><td>2030 revenue</td><td class="num">$56M</td><td class="num">$300M</td><td class="num">$900M</td><td>Volume and customer conversion</td></tr>
+    <tr><td>2030 gross margin</td><td class="num">22%</td><td class="num">35%</td><td class="num">45%</td><td>Yield, mix and manufacturing cost</td></tr>
+    <tr><td>Terminal sales multiple</td><td class="num">2x</td><td class="num">4x</td><td class="num">6x</td><td>Long-run confidence and growth</td></tr>
+    <tr><td>2030 UFCF</td><td class="num">($151M)</td><td class="num">($98.5M)</td><td class="num">$109M</td><td>Only the bull case becomes cash-positive</td></tr>
+  </table>
+  <div class="takeaway"><b>Investor takeaway:</b> The bull value needs both much higher sales and much better margin; revenue growth alone is not enough.</div>
+</section>
+
+<section class="viz">
+  <h3>H. How WACC is built</h3>
+  <p class="viz-sub">WACC is the required return used to shrink future cash into today's value.</p>
+  <div class="equation">
+    <div class="eq-card"><span>Risk-free rate</span><b>4.65%</b><small>Federal Reserve H.15</small></div>
+    <div class="eq-sign">+</div>
+    <div class="eq-card"><span>Beta x ERP</span><b>9.00%</b><small>2.0 x 4.5%</small></div>
+    <div class="eq-sign">=</div>
+    <div class="eq-card"><span>Cost of equity</span><b>13.65%</b><small>Proxy-based</small></div>
+  </div>
+  <div class="blend"><div class="equity">65% equity at 13.65%</div><div class="debt">35% debt at 5.0%</div></div>
+  <p style="text-align:center;font-weight:850;color:var(--navy2)">Blended WACC = 10.62%</p>
+  <div class="warning"><b>Confidence: LOW.</b> Beta and the equity risk premium are explicit proxy assumptions.</div>
+</section>
+
+<section class="viz">
+  <h3>I. Quality scorecard</h3>
+  <div class="light-row"><div class="light red"></div><div class="light-label">Profitability</div><div class="light-reason">Operating and net losses remain large.</div></div>
+  <div class="light-row"><div class="light red"></div><div class="light-label">Cash conversion</div><div class="light-reason">Operating cash flow remains negative.</div></div>
+  <div class="light-row"><div class="light yellow"></div><div class="light-label">Balance sheet</div><div class="light-reason">Large liquid assets, but also large debt.</div></div>
+  <div class="light-row"><div class="light yellow"></div><div class="light-label">Capital allocation</div><div class="light-reason">Debt issuance and repurchases preceded profitability.</div></div>
+  <div class="light-row"><div class="light yellow"></div><div class="light-label">Legal / regulatory</div><div class="light-reason">Ordinary-course risks; no quantified material reserve identified.</div></div>
+  <div class="light-row"><div class="light yellow"></div><div class="light-label">Asset quality</div><div class="light-reason">Manufacturing assets need successful scale-up.</div></div>
+  <div class="light-row"><div class="light red"></div><div class="light-label">Overall: 38 / 100</div><div class="light-reason">Liquidity helps, but current business quality remains weak.</div></div>
+</section>
+
+<section class="viz">
+  <h3>J. Why peer valuation carries no weight</h3>
+  <div class="peer-grid">
+    <div class="peer"><b>AMPX</b><span>Market cap / EV missing</span></div>
+    <div class="peer"><b>QS</b><span>Zero revenue; EV missing</span></div>
+    <div class="peer"><b>SLDP</b><span>EBITDA / EV incomplete</span></div>
+    <div class="peer"><b>SES</b><span>Market cap / EV missing</span></div>
+  </div>
+  <div class="warning"><b>Peer reliability: LOW.</b> The workflow allows at most 15% weight with fewer than three clean peers. This report uses 0% because no complete verified peer set was available.</div>
+</section>
+
+<section class="viz">
+  <h3>K. What claims sit ahead of common equity?</h3>
+  <div class="waterfall">
+    <div class="wf"><div class="wf-bar" style="height:150px;background:var(--blue)">$580.8M</div><div class="wf-label">Cash + investments</div></div>
+    <div class="wf"><div class="wf-bar" style="height:137px;background:var(--red)">-$529.6M</div><div class="wf-label">Debt</div></div>
+    <div class="wf"><div class="wf-bar" style="height:28px;background:#d97706">-$10.9M</div><div class="wf-label">Leases</div></div>
+    <div class="wf"><div class="wf-bar" style="height:20px;background:#9b5c00">-$0.2M</div><div class="wf-label">Warrant liability</div></div>
+    <div class="wf"><div class="wf-bar" style="height:42px;background:var(--green)">$40.2M</div><div class="wf-label">Net cash after claims</div></div>
+  </div>
+  <div class="takeaway"><b>Investor takeaway:</b> The headline liquid portfolio is mostly offset by debt and debt-like claims.</div>
+</section>
+
+<h2 class="section-title">Additional ENVX Operating Infographics</h2>
+
+<section class="viz">
+  <h3>L. Revenue trajectory: growth from a small base</h3>
+  <div class="bar-row"><span>2023 FY</span><div class="bar-track"><div class="bar-fill" style="width:24%"></div></div><span class="bar-val">$7.6M</span></div>
+  <div class="bar-row"><span>2024 FY</span><div class="bar-track"><div class="bar-fill" style="width:73%"></div></div><span class="bar-val">$23.1M</span></div>
+  <div class="bar-row"><span>2025 FY</span><div class="bar-track"><div class="bar-fill" style="width:100%"></div></div><span class="bar-val">$31.8M</span></div>
+  <div class="bar-row"><span>2026 Q1</span><div class="bar-track"><div class="bar-fill amber" style="width:24%"></div></div><span class="bar-val">$7.6M</span></div>
+  <div class="takeaway"><b>Investor takeaway:</b> Revenue is rising, but the absolute scale remains small compared with the cost base and current enterprise value.</div>
+</section>
+
+<section class="viz">
+  <h3>M. Gross-margin turnaround</h3>
+  <div class="metric-cards">
+    <div class="mini bad"><span>2023 FY</span><b>-724.7%</b></div>
+    <div class="mini bad"><span>2024 FY</span><b>-8.9%</b></div>
+    <div class="mini good"><span>2025 FY</span><b>19.2%</b></div>
+    <div class="mini good"><span>2026 Q1</span><b>20.4%</b></div>
+  </div>
+  <div class="takeaway"><b>Investor takeaway:</b> Product economics improved dramatically, but positive gross margin has not yet produced operating profitability.</div>
+</section>
+
+<section class="viz">
+  <h3>N. Operating cash-burn trend</h3>
+  <div class="bar-row"><span>2023 FY</span><div class="bar-track"><div class="bar-fill red" style="width:96%"></div></div><span class="bar-val">-$104.6M</span></div>
+  <div class="bar-row"><span>2024 FY</span><div class="bar-track"><div class="bar-fill red" style="width:100%"></div></div><span class="bar-val">-$108.6M</span></div>
+  <div class="bar-row"><span>2025 FY</span><div class="bar-track"><div class="bar-fill amber" style="width:88%"></div></div><span class="bar-val">-$95.3M</span></div>
+  <div class="bar-row"><span>2026 Q1</span><div class="bar-track"><div class="bar-fill red" style="width:30%"></div></div><span class="bar-val">-$33.1M</span></div>
+  <div class="warning"><b>Quarter caution:</b> Q1 2026 is a 14-week quarter and should not be compared with full years without adjustment.</div>
+</section>
+
+<section class="viz">
+  <h3>O. Share-count dilution</h3>
+  <div class="bar-row"><span>2023 YE</span><div class="bar-track"><div class="bar-fill slate" style="width:77%"></div></div><span class="bar-val">167.4M</span></div>
+  <div class="bar-row"><span>2024 YE</span><div class="bar-track"><div class="bar-fill slate" style="width:88%"></div></div><span class="bar-val">190.6M</span></div>
+  <div class="bar-row"><span>2025 YE</span><div class="bar-track"><div class="bar-fill amber" style="width:99%"></div></div><span class="bar-val">216.6M</span></div>
+  <div class="bar-row"><span>2026 Q1</span><div class="bar-track"><div class="bar-fill red" style="width:100%"></div></div><span class="bar-val">217.7M</span></div>
+  <div class="takeaway"><b>Investor takeaway:</b> Reported shares increased about 30% from 2023 year-end to Q1 2026, before the valuation's additional conversion-and-award reserve.</div>
+</section>
+
+<section class="viz">
+  <h3>P. Five-year UFCF path</h3>
+  <table>
+    <tr><th>Scenario</th><th class="num">2026</th><th class="num">2027</th><th class="num">2028</th><th class="num">2029</th><th class="num">2030</th></tr>
+    <tr><td>Bear</td><td class="num heat-hi">($159.0M)</td><td class="num heat-hi">($154.0M)</td><td class="num heat-hi">($152.7M)</td><td class="num heat-hi">($152.0M)</td><td class="num heat-hi">($151.0M)</td></tr>
+    <tr><td>Base</td><td class="num heat-hi">($164.4M)</td><td class="num heat-hi">($163.7M)</td><td class="num heat-hi">($154.9M)</td><td class="num heat-hi">($134.7M)</td><td class="num heat-hi">($98.5M)</td></tr>
+    <tr><td>Bull</td><td class="num heat-hi">($172.2M)</td><td class="num heat-hi">($175.3M)</td><td class="num heat-hi">($151.9M)</td><td class="num heat-mid">($64.0M)</td><td class="num heat-lo">$109.0M</td></tr>
+  </table>
+  <div class="takeaway"><b>Investor takeaway:</b> Only the bull case reaches positive modeled cash flow by 2030.</div>
+</section>
+
+<section class="viz">
+  <h3>Q. What must happen for the bull case?</h3>
+  <div class="timeline">
+    <div class="step"><b>Qualify</b>Customer programs pass technical and safety requirements.</div>
+    <div class="step"><b>Convert</b>Programs become repeat purchase orders.</div>
+    <div class="step"><b>Scale</b>Malaysia and Korea production volume rises.</div>
+    <div class="step"><b>Improve</b>Yield and mix lift gross margin toward 45%.</div>
+    <div class="step"><b>Fund</b>Debt and dilution remain manageable until cash flow turns positive.</div>
+  </div>
+  <div class="takeaway"><b>Investor takeaway:</b> Missing any major step can move fair value back toward the base or bear case.</div>
+</section>
+
+<section class="viz">
+  <h3>R. Triangulation table - final fair-value synthesis</h3>
+  <p class="viz-sub">Reusable calculation chain from the scenario DCF anchors to the reported fair-value range.</p>
+  <table>
+    <tr>
+      <th>Scenario</th>
+      <th class="num">DCF value</th>
+      <th class="num">Peer value</th>
+      <th class="num">Blended<br>(pre-adj.)</th>
+      <th class="num">x Q/DuPont<br>factor</th>
+      <th class="num"><b>Final fair<br>value/share</b></th>
+    </tr>
+    <tr>
+      <td>Bear</td>
+      <td class="num">($1.62)</td>
+      <td class="num">N/M (0%)</td>
+      <td class="num">($1.62)</td>
+      <td class="num">0.8000</td>
+      <td class="num"><b>$0.15</b></td>
+    </tr>
+    <tr>
+      <td>Base</td>
+      <td class="num">$0.55</td>
+      <td class="num">N/M (0%)</td>
+      <td class="num">$0.55</td>
+      <td class="num">0.7500</td>
+      <td class="num"><b>$0.42</b></td>
+    </tr>
+    <tr>
+      <td>Bull</td>
+      <td class="num">$9.08</td>
+      <td class="num">N/M (0%)</td>
+      <td class="num">$9.08</td>
+      <td class="num">0.9500</td>
+      <td class="num"><b>$8.62</b></td>
+    </tr>
+  </table>
+  <div class="warning"><b>Calculation rule:</b> Final value = max($0.15 post-claim net-cash floor, pre-adjustment blend x quality/DuPont factor). Peer weight is 0% because no complete verified peer set was available. DuPont contributes no separate premium or discount because classic ROE decomposition is not decision-useful while margins remain negative. Displayed anchors are rounded; reported final values use the underlying model precision.</div>
+</section>
+
+<h2 class="section-title page-break">Technical Appendix</h2>
+<div class="technical">
+  <h3>Valuation bridge</h3>
+  <table>
+    <tr><th>Item</th><th class="num">Amount / value</th><th>Use in valuation</th></tr>
+    <tr><td>Reference price</td><td class="num">$4.23</td><td>2026-07-27 regular close</td></tr>
+    <tr><td>Basic shares</td><td class="num">217.698M</td><td>Q1 2026 reported</td></tr>
+    <tr><td>Valuation share count</td><td class="num">260.0M</td><td>Includes conversion-and-award reserve</td></tr>
+    <tr><td>Cash and investments</td><td class="num">$580.840M</td><td>Added to enterprise value</td></tr>
+    <tr><td>Debt, leases and warrant liability</td><td class="num">$540.683M</td><td>Deducted once</td></tr>
+    <tr><td>Approximate net cash after claims</td><td class="num">$40.157M</td><td>Asset-floor support</td></tr>
+    <tr><td>Current approximate enterprise value</td><td class="num">$880.1M</td><td>Reference price context</td></tr>
+    <tr><td>Current EV / 2025 sales</td><td class="num">27.7x</td><td>Shows market expectations</td></tr>
+  </table>
+
+  <h3>Method summary</h3>
+  <table>
+    <tr><th>Method</th><th class="num">Weight</th><th class="num">Bear</th><th class="num">Base</th><th class="num">Bull</th><th>Reliability</th></tr>
+    <tr><td>DCF</td><td class="num">70%</td><td class="num">($1.62)</td><td class="num">$0.55</td><td class="num">$9.08</td><td>LOW-MEDIUM</td></tr>
+    <tr><td>Terminal sales value</td><td class="num">15%</td><td class="num">$0.15</td><td class="num">$0.55</td><td class="num">$9.08</td><td>LOW-MEDIUM</td></tr>
+    <tr><td>Net-cash asset floor</td><td class="num">15%</td><td class="num">$0.15</td><td class="num">$0.15</td><td class="num">$0.15</td><td>MEDIUM</td></tr>
+    <tr><td>Peer multiples</td><td class="num">0%</td><td colspan="3">Not meaningful</td><td>LOW</td></tr>
+    <tr><td><b>Final fair value/share</b></td><td></td><td class="num"><b>$0.15</b></td><td class="num"><b>$0.42</b></td><td class="num"><b>$8.62</b></td><td>Confidence 38/100</td></tr>
+  </table>
+
+  <h3>Main limitations</h3>
+  <ul>
+    <li>Enovix has fewer than three clean post-restructuring commercial years.</li>
+    <li>The revenue and margin forecasts are modeled scenarios, not company guidance.</li>
+    <li>Current peer market values were incomplete, so peer valuation receives zero weight.</li>
+    <li>Beta and equity risk premium are proxies; WACC confidence is LOW.</li>
+    <li>The exact dollar values should be read as a scenario range, not a precise price target.</li>
+  </ul>
+
+  <h3>Sources</h3>
+  <ul>
+    <li>Enovix 2025 Form 10-K and Q1 2026 Form 10-Q in the local filing archive.</li>
+    <li>External market, macro and sector data in 01_External_Data.json.</li>
+    <li>Reference quote: MarketBeat ENVX page; after-hours cross-check: Public.com ENVX page.</li>
+  </ul>
+</div>
+
+<div class="footer-note">Independent scenario valuation prepared 2026-07-29. No analyst price targets or consensus fair values were used. This report is informational and is not a recommendation to buy or sell any security.</div>
+
+</div></body>
+</html>

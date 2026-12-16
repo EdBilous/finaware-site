@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Daily brief, 17 September 2026 | Finaware</title>
+<meta charset="utf-8">
+<!--fw:head-->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Markets rebound as the Fed hikes rates. The Fed hiked rates to 3.75%-4.00%, its first increase since 2023, and signaled more ahead. Generac jumped 21% on…">
+<meta property="og:title" content="Daily brief, 17 September 2026 | Finaware">
+<meta property="og:description" content="Markets rebound as the Fed hikes rates. The Fed hiked rates to 3.75%-4.00%, its first increase since 2023, and signaled more ahead. Generac jumped 21% on…">
+<meta property="og:image" content="https://edbilous.github.io/finaware-site/assets/img/og-image.png">
+<meta property="og:type" content="website">
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<!--/fw:head--><style>
+@page { size: 1280px 720px; margin: 0; }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: "DejaVu Sans", sans-serif; color: #FFFFFF; }
+.slide {
+  width: 1280px; height: 720px;
+  background: #0E1A2B;
+  page-break-after: always;
+  position: relative;
+  padding: 60px 80px;
+  overflow: hidden;
+}
+.slide:last-child { page-break-after: avoid; }
+.footer-l { position: absolute; bottom: 28px; left: 80px; font-size: 14px; color: #5A6B7E; }
+.footer-r { position: absolute; bottom: 28px; right: 80px; font-size: 14px; color: #5A6B7E; }
+.kicker { font-size: 16px; letter-spacing: 4px; color: #F5A623; font-weight: bold; margin-bottom: 16px; }
+.headline { font-size: 40px; font-weight: bold; line-height: 1.15; margin-bottom: 14px; }
+.rule { width: 90px; height: 4px; background: #F5A623; margin-bottom: 26px; }
+.body { font-size: 22px; line-height: 1.55; color: #D7DEE6; max-width: 1040px; }
+.why { margin-top: 30px; border-left: 5px solid #F5A623; background: rgba(245,166,35,0.08); padding: 18px 26px; max-width: 1040px; }
+.why .wlabel { font-size: 14px; letter-spacing: 3px; color: #F5A623; font-weight: bold; margin-bottom: 7px; }
+.why .wtext { font-size: 21px; line-height: 1.4; color: #FFFFFF; }
+.pos { color: #2ECC71; } .neg { color: #E74C3C; }
+.gray { color: #9AA8B8; }
+
+/* Cover */
+.cover { padding-top: 150px; }
+.cover .brand { font-size: 20px; letter-spacing: 6px; color: #F5A623; font-weight: bold; margin-bottom: 26px; }
+.cover h1 { font-size: 78px; font-weight: bold; line-height: 1.05; margin-bottom: 24px; }
+.cover .date { font-size: 26px; color: #9AA8B8; margin-bottom: 44px; }
+.cover .mood { font-size: 30px; color: #FFFFFF; border-left: 6px solid #F5A623; padding-left: 22px; line-height: 1.3; }
+
+/* Dashboard */
+.grid { display: flex; flex-wrap: wrap; gap: 18px; margin-top: 8px; }
+.card { width: 258px; background: #16273C; border-radius: 12px; padding: 20px 22px; }
+.card .aname { font-size: 16px; color: #9AA8B8; margin-bottom: 10px; }
+.card .aval { font-size: 28px; font-weight: bold; margin-bottom: 8px; }
+.card .achg { font-size: 19px; font-weight: bold; }
+.dash-summary { margin-top: 28px; font-size: 23px; color: #FFFFFF; }
+.dash-note { margin-top: 10px; font-size: 15px; color: #5A6B7E; max-width: 1080px; }
+
+/* Number of the day */
+.num-wrap { display: flex; flex-direction: column; align-items: center; justify-content: center; height: 540px; text-align: center; }
+.num-wrap .bignum { font-size: 200px; font-weight: bold; color: #2ECC71; line-height: 1; }
+.num-wrap .numctx { font-size: 28px; color: #D7DEE6; margin-top: 30px; max-width: 900px; line-height: 1.4; }
+
+/* Spotlight */
+.spot-wrap { display: flex; margin-top: 26px; }
+.spot-left { width: 430px; padding-top: 16px; }
+.spot-left .ticker { font-size: 92px; font-weight: bold; line-height: 1; }
+.spot-left .move { font-size: 56px; font-weight: bold; margin-top: 14px; }
+.spot-left .price { font-size: 22px; color: #9AA8B8; margin-top: 12px; }
+.spot-right { flex: 1; padding-left: 50px; padding-top: 10px; }
+
+/* Winners & Losers */
+.wl-wrap { display: flex; gap: 40px; margin-top: 14px; }
+.wl-col { flex: 1; }
+.wl-head { font-size: 18px; letter-spacing: 3px; font-weight: bold; margin-bottom: 16px; }
+.wl-item { background: #16273C; border-radius: 10px; padding: 16px 20px; margin-bottom: 14px; }
+.wl-row { display: flex; justify-content: space-between; align-items: baseline; }
+.wl-tkr { font-size: 23px; font-weight: bold; }
+.wl-pct { font-size: 20px; font-weight: bold; }
+.wl-rsn { font-size: 17px; color: #9AA8B8; margin-top: 5px; }
+
+/* Macro inset */
+.inset { margin-top: 28px; background: #16273C; border-radius: 12px; padding: 22px 28px; max-width: 1040px; }
+.inset .ilabel { font-size: 14px; letter-spacing: 3px; color: #F5A623; font-weight: bold; margin-bottom: 8px; }
+.inset .itext { font-size: 21px; line-height: 1.5; color: #D7DEE6; }
+.macro-callout { margin-top: 24px; font-size: 30px; font-weight: bold; color: #2ECC71; }
+
+/* Sector bars */
+.sec-wrap { margin-top: 10px; }
+.sec-take { margin-top: 26px; font-size: 22px; color: #FFFFFF; }
+.sec-note { margin-top: 8px; font-size: 14px; color: #5A6B7E; }
+
+/* Watch list */
+.watch-row { display: flex; align-items: center; margin-top: 22px; }
+.chip { width: 150px; text-align: center; background: rgba(245,166,35,0.15); color: #F5A623; font-weight: bold; font-size: 16px; border-radius: 20px; padding: 9px 0; margin-right: 30px; }
+.watch-text { font-size: 23px; color: #FFFFFF; }
+
+/* Takeaways */
+.take { display: flex; margin-top: 30px; align-items: flex-start; }
+.tnum { font-size: 44px; font-weight: bold; color: #F5A623; width: 80px; }
+.ttext { font-size: 25px; line-height: 1.4; padding-top: 8px; max-width: 950px; }
+.disclaimer { position: absolute; bottom: 62px; left: 80px; font-size: 16px; color: #5A6B7E; }
+</style>
+</head>
+<body>
+<!--fw:chrome--><script src="../../assets/js/chrome.js" data-root="../../" data-ctx="{&quot;section&quot;: &quot;news&quot;, &quot;crumbs&quot;: [[&quot;Home&quot;, &quot;index.html&quot;], [&quot;Financial News&quot;, &quot;news/index.html&quot;], [&quot;Free briefs&quot;, &quot;news/index.html#free&quot;], [&quot;17 September 2026&quot;, null]], &quot;top&quot;: [], &quot;bottom&quot;: [[&quot;Newer&quot;, &quot;news/free/2026-09-18.html&quot;], [&quot;Older&quot;, &quot;news/free/2026-09-16.html&quot;]], &quot;subnav&quot;: [], &quot;rule&quot;: null}"></script><!--/fw:chrome-->
+<!-- SLIDE 1: COVER -->
+<div class="slide cover">
+  <div class="brand">OPTIVUS · DAILY</div>
+  <h1>Daily Market Brief</h1>
+  <div class="date">Thursday, September 17, 2026</div>
+  <div class="mood">Markets rebound as<br>the Fed hikes rates.</div>
+  <div class="footer-l">Daily Market Brief · September 17, 2026</div>
+  <div class="footer-r">1/15</div>
+</div>
+
+<!-- SLIDE 2: DASHBOARD -->
+<div class="slide">
+  <div class="kicker">MARKET DASHBOARD</div>
+  <div class="headline">The day in numbers</div>
+  <div class="rule"></div>
+  <div class="grid">
+    <div class="card"><div class="aname">Dow Jones</div><div class="aval">+0.67%</div><div class="achg pos">▲ higher</div></div>
+    <div class="card"><div class="aname">S&amp;P 500</div><div class="aval">+1.14%</div><div class="achg pos">▲ higher</div></div>
+    <div class="card"><div class="aname">Nasdaq</div><div class="aval">+1.69%</div><div class="achg pos">▲ higher</div></div>
+    <div class="card"><div class="aname">Brent oil</div><div class="aval">$103.60</div><div class="achg neg">▼ eased</div></div>
+    <div class="card"><div class="aname">Gold</div><div class="aval">$4,404.30</div><div class="achg pos">▲ higher</div></div>
+    <div class="card"><div class="aname">Bitcoin</div><div class="aval">~$76,265</div><div class="achg pos">▲ higher</div></div>
+    <div class="card"><div class="aname">10Y Treasury</div><div class="aval">~4.9-5.0%</div><div class="achg neg">▼ easing from 19-yr high</div></div>
+  </div>
+  <div class="dash-summary">Stocks bounced back a day after the Fed's rate hike, as oil and yields eased.</div>
+  <div class="dash-note">Oil, gold and bitcoin figures are morning snapshots for today.</div>
+  <div class="footer-l">Daily Market Brief · September 17, 2026</div>
+  <div class="footer-r">2/15</div>
+</div>
+
+<!-- SLIDE 3: STORY OF THE DAY -->
+<div class="slide">
+  <div class="kicker">STORY OF THE DAY</div>
+  <div class="headline">The Fed hiked. Stocks fell, then bounced back.</div>
+  <div class="rule"></div>
+  <div class="body">The Federal Reserve raised its key rate a quarter point to 3.75%-4.00% Wednesday — its first hike since 2023 — warning inflation "is too high and has been for too long." Stocks fell on the news, but rebounded Thursday as oil prices and bond yields eased, with the S&amp;P 500 up over 1% and the Nasdaq up nearly 1.7%.</div>
+  <div class="why"><div class="wlabel">WHY IT MATTERS</div><div class="wtext">A rate hike aimed at demand can't fix an inflation problem coming from oil supply.</div></div>
+  <div class="footer-l">Daily Market Brief · September 17, 2026</div>
+  <div class="footer-r">3/15</div>
+</div>
+
+<!-- SLIDE 4: NUMBER OF THE DAY -->
+<div class="slide">
+  <div class="kicker">NUMBER OF THE DAY</div>
+  <div class="num-wrap">
+    <div class="bignum">$8B</div>
+    <div class="numctx">The potential value of Generac's new supply deal to provide backup generators for Amazon's data centers — the news sent its stock up more than 21%.</div>
+  </div>
+  <div class="footer-l">Daily Market Brief · September 17, 2026</div>
+  <div class="footer-r">4/15</div>
+</div>
+
+<!-- SLIDE 5: STORY 2 -->
+<div class="slide">
+  <div class="kicker">STORY #2</div>
+  <div class="headline">A generator maker's AI moment</div>
+  <div class="rule"></div>
+  <div class="body">Generac shares jumped as much as 30% after the company announced a long-term deal to supply industrial backup generators for Amazon's data centers — worth $2.4 billion in initial deliveries, with potential payments up to $8 billion. It's a sign AI-infrastructure spending is now reaching well beyond chips and cloud stocks.</div>
+  <div class="why"><div class="wlabel">WHY IT MATTERS</div><div class="wtext">When AI spending starts flowing into generators, the boom is touching nearly every corner of the economy.</div></div>
+  <div class="footer-l">Daily Market Brief · September 17, 2026</div>
+  <div class="footer-r">5/15</div>
+</div>
+
+<!-- SLIDE 6: STORY 3 -->
+<div class="slide">
+  <div class="kicker">STORY #3</div>
+  <div class="headline">A possible end in sight for the Iran war</div>
+  <div class="rule"></div>
+  <div class="body">President Trump said the US is "hopefully" nearing the end of its nearly seven-month war with Iran, adding he has spoken with Tehran directly. The comments came even as fighting escalated between Saudi-backed Yemeni forces and Iran-backed Houthis. Oil prices fell Thursday as Saudi Arabia offered more crude cargoes to ease supply worries.</div>
+  <div class="why"><div class="wlabel">WHY IT MATTERS</div><div class="wtext">Any real de-escalation would matter enormously for oil prices and the inflation fight.</div></div>
+  <div class="footer-l">Daily Market Brief · September 17, 2026</div>
+  <div class="footer-r">6/15</div>
+</div>
+
+<!-- SLIDE 7: SPOTLIGHT -->
+<div class="slide">
+  <div class="kicker">STOCK SPOTLIGHT</div>
+  <div class="headline">Generac</div>
+  <div class="rule"></div>
+  <div class="spot-wrap">
+    <div class="spot-left">
+      <div class="ticker">GNRC</div>
+      <div class="move pos">+21%</div>
+      <div class="price">the AI boom reaches generators</div>
+    </div>
+    <div class="spot-right">
+      <div class="body">Generac announced a long-term deal to supply backup generators for Amazon's data centers — $2.4 billion in initial deliveries, with potential payments up to $8 billion. The deal plugs a power-equipment maker into the AI buildout, a theme that had mostly rewarded chip and cloud stocks.</div>
+    </div>
+  </div>
+  <div class="footer-l">Daily Market Brief · September 17, 2026</div>
+  <div class="footer-r">7/15</div>
+</div>
+
+<!-- SLIDE 8: WINNERS & LOSERS -->
+<div class="slide">
+  <div class="kicker">WINNERS &amp; LOSERS</div>
+  <div class="headline">Who moved today</div>
+  <div class="rule"></div>
+  <div class="wl-wrap">
+    <div class="wl-col">
+      <div class="wl-head pos">▲ GAINERS</div>
+      <div class="wl-item"><div class="wl-row"><div class="wl-tkr">Generac</div><div class="wl-pct pos">+21%</div></div><div class="wl-rsn">Amazon generator deal</div></div>
+      <div class="wl-item"><div class="wl-row"><div class="wl-tkr">Moderna</div><div class="wl-pct pos">+9.4%</div></div><div class="wl-rsn">Vaccine trial win</div></div>
+      <div class="wl-item"><div class="wl-row"><div class="wl-tkr">Micron</div><div class="wl-pct pos">+5%</div></div><div class="wl-rsn">Memory demand strong</div></div>
+    </div>
+    <div class="wl-col">
+      <div class="wl-head neg">▼ LOSERS</div>
+      <div class="wl-item"><div class="wl-row"><div class="wl-tkr">Fluence Energy</div><div class="wl-pct neg">−16.9%</div></div><div class="wl-rsn">Cut outlook</div></div>
+      <div class="wl-item"><div class="wl-row"><div class="wl-tkr">CoreWeave</div><div class="wl-pct neg">−4.7%</div></div><div class="wl-rsn">$3B debt raise</div></div>
+      <div class="wl-item"><div class="wl-row"><div class="wl-tkr">Copart</div><div class="wl-pct neg">−3.0%</div></div><div class="wl-rsn">Analyst downgrade</div></div>
+    </div>
+  </div>
+  <div class="sec-note" style="margin-top:18px;">All moves sourced (TheStreet).</div>
+  <div class="footer-l">Daily Market Brief · September 17, 2026</div>
+  <div class="footer-r">8/15</div>
+</div>
+
+<!-- SLIDE 9: MACRO CORNER -->
+<div class="slide">
+  <div class="kicker">MACRO CORNER</div>
+  <div class="headline">A hike aimed at the wrong problem?</div>
+  <div class="rule"></div>
+  <div class="body">The Fed raised rates a quarter point to 3.75%-4.00% — its first hike since 2023 — because inflation, driven largely by oil prices tied to the Iran war, remains too high. Sixteen of 18 officials expect at least one more hike this year.</div>
+  <div class="inset"><div class="ilabel">THINK OF IT THIS WAY</div><div class="itext">Raising rates to fight oil-driven inflation is like turning down the thermostat to stop a gas leak — it doesn't touch the actual source of the heat.</div></div>
+  <div class="macro-callout">Fed funds rate: 3.75%-4.00%, first hike since 2023</div>
+  <div class="footer-l">Daily Market Brief · September 17, 2026</div>
+  <div class="footer-r">9/15</div>
+</div>
+
+<!-- SLIDE 10: CHART OF THE DAY -->
+<div class="slide">
+  <div class="kicker">CHART OF THE DAY</div>
+  <div class="headline">Fed shock, then a bounce</div>
+  <div class="rule"></div>
+  <svg width="1060" height="400" viewBox="0 0 1060 400">
+    <!-- zero axis at y=210; scale 120px per 1% -->
+    <line x1="60" y1="210" x2="1000" y2="210" stroke="#3D5A80" stroke-width="2"/>
+    <text x="48" y="216" fill="#9AA8B8" font-size="15" text-anchor="end">0%</text>
+    <line x1="60" y1="70" x2="1000" y2="70" stroke="#1E2F45" stroke-width="1"/>
+    <text x="48" y="76" fill="#5A6B7E" font-size="13" text-anchor="end">+1.2%</text>
+    <line x1="60" y1="270" x2="1000" y2="270" stroke="#1E2F45" stroke-width="1"/>
+    <text x="48" y="276" fill="#5A6B7E" font-size="13" text-anchor="end">-0.5%</text>
+
+    <!-- S&P Wed -0.45 -> h54, bottom y=264 -->
+    <rect x="290" y="210" width="220" height="54" rx="6" fill="#E74C3C"/>
+    <text x="400" y="196" fill="#D7DEE6" font-size="22" font-weight="bold" text-anchor="middle">S&amp;P 500 (Wed)</text>
+    <text x="400" y="288" fill="#E74C3C" font-size="26" font-weight="bold" text-anchor="middle">−0.45%</text>
+
+    <!-- S&P Thu +1.14 -> h137, top y=73 (amber hero) -->
+    <rect x="580" y="73" width="220" height="137" rx="6" fill="#F5A623"/>
+    <text x="690" y="59" fill="#0E1A2B" font-size="24" font-weight="bold" text-anchor="middle"></text>
+    <text x="690" y="98" fill="#0E1A2B" font-size="26" font-weight="bold" text-anchor="middle">+1.14%</text>
+    <text x="690" y="236" fill="#F5A623" font-size="22" font-weight="bold" text-anchor="middle">S&amp;P 500 (Thu)</text>
+  </svg>
+  <div class="body" style="margin-top:10px; font-size:21px;">The S&amp;P 500 fell after Wednesday's hike, then rallied over 1% Thursday as yields and oil eased. <span class="gray">(single-session % move)</span></div>
+  <div class="footer-l">Daily Market Brief · September 17, 2026</div>
+  <div class="footer-r">10/15</div>
+</div>
+
+<!-- SLIDE 11: SECTOR PULSE -->
+<div class="slide">
+  <div class="kicker">SECTOR PULSE</div>
+  <div class="headline">Best and worst sectors</div>
+  <div class="rule"></div>
+  <div class="sec-wrap">
+    <svg width="1060" height="330" viewBox="0 0 1060 330">
+      <line x1="530" y1="14" x2="530" y2="316" stroke="#3D5A80" stroke-width="2"/>
+      <!-- Best (right, green) -->
+      <text x="512" y="44" fill="#D7DEE6" font-size="20" text-anchor="end">Industrials</text>
+      <rect x="530" y="22" width="170" height="34" rx="6" fill="#2ECC71"/>
+      <text x="712" y="44" fill="#2ECC71" font-size="19" font-weight="bold">Generac surge</text>
+      <text x="512" y="94" fill="#D7DEE6" font-size="20" text-anchor="end">Health Care</text>
+      <rect x="530" y="72" width="150" height="34" rx="6" fill="#2ECC71"/>
+      <text x="692" y="94" fill="#2ECC71" font-size="19" font-weight="bold">Moderna win</text>
+      <text x="512" y="144" fill="#D7DEE6" font-size="20" text-anchor="end">Info Technology</text>
+      <rect x="530" y="122" width="95" height="34" rx="6" fill="#2ECC71"/>
+      <text x="637" y="144" fill="#2ECC71" font-size="19" font-weight="bold">Chips, HPE</text>
+      <!-- Worst (left, red) -->
+      <text x="548" y="194" fill="#D7DEE6" font-size="20">Energy</text>
+      <rect x="410" y="172" width="120" height="34" rx="6" fill="#E74C3C"/>
+      <text x="398" y="194" fill="#E74C3C" font-size="19" font-weight="bold" text-anchor="end">Oil falling</text>
+      <text x="548" y="244" fill="#D7DEE6" font-size="20">Real Estate</text>
+      <rect x="440" y="222" width="90" height="34" rx="6" fill="#E74C3C"/>
+      <text x="428" y="244" fill="#E74C3C" font-size="19" font-weight="bold" text-anchor="end">Yields high</text>
+      <text x="548" y="294" fill="#D7DEE6" font-size="20">Utilities</text>
+      <rect x="460" y="272" width="70" height="34" rx="6" fill="#E74C3C"/>
+      <text x="448" y="294" fill="#E74C3C" font-size="19" font-weight="bold" text-anchor="end">FLNC drag</text>
+    </svg>
+  </div>
+  <div class="sec-take">Industrials and health care led; energy and rate-sensitive sectors lagged.</div>
+  <div class="sec-note">Directional estimates, not confirmed closing figures.</div>
+  <div class="footer-l">Daily Market Brief · September 17, 2026</div>
+  <div class="footer-r">11/15</div>
+</div>
+
+<!-- SLIDE 12: GLOBAL SNAPSHOT -->
+<div class="slide">
+  <div class="kicker">GLOBAL SNAPSHOT</div>
+  <div class="headline">Canada warms to the EU as Trump bristles</div>
+  <div class="rule"></div>
+  <div class="body">Canadian PM Mark Carney welcomed an EU proposal to make Canada an associate member of the bloc, telling EU lawmakers "Europe and Canada are stronger together." President Trump called the idea "laughable" and threatened tariffs on the EU if it moves ahead, calling Canada a "terrible trade partner."</div>
+  <div class="why"><div class="wlabel">WHY IT MATTERS</div><div class="wtext">A Canada-EU tie-up driven partly by US tariff policy could reshape trade alignment.</div></div>
+  <div class="footer-l">Daily Market Brief · September 17, 2026</div>
+  <div class="footer-r">12/15</div>
+</div>
+
+<!-- SLIDE 13: CRYPTO & COMMODITIES -->
+<div class="slide">
+  <div class="kicker">CRYPTO &amp; COMMODITIES</div>
+  <div class="headline">A new door opens for tokenized stocks</div>
+  <div class="rule"></div>
+  <div class="grid">
+    <div class="card"><div class="aname">Bitcoin</div><div class="aval">~$76,265</div><div class="achg pos">▲ higher</div></div>
+    <div class="card"><div class="aname">Ethereum</div><div class="aval">~$2,433</div><div class="achg pos">▲ higher</div></div>
+    <div class="card"><div class="aname">Brent oil</div><div class="aval">$103.60</div><div class="achg neg">▼ eased</div></div>
+    <div class="card"><div class="aname">Gold</div><div class="aval">$4,404.30</div><div class="achg pos">▲ higher</div></div>
+  </div>
+  <div class="dash-summary">The SEC created a new pathway for trading tokenized US stocks, effective immediately.</div>
+  <div class="dash-note">Bitcoin and Ethereum are early-morning snapshots for today.</div>
+  <div class="footer-l">Daily Market Brief · September 17, 2026</div>
+  <div class="footer-r">13/15</div>
+</div>
+
+<!-- SLIDE 14: WHAT TO WATCH TOMORROW -->
+<div class="slide">
+  <div class="kicker">WHAT TO WATCH TOMORROW</div>
+  <div class="headline">On the calendar</div>
+  <div class="rule"></div>
+  <div class="watch-row"><div class="chip">Fri</div><div class="watch-text">Quadruple witching day (higher volatility expected)</div></div>
+  <div class="watch-row"><div class="chip">Fri</div><div class="watch-text">Bank of Japan policy decision</div></div>
+  <div class="watch-row"><div class="chip">Ongoing</div><div class="watch-text">Iran war and Yemen's Houthi-Saudi fighting</div></div>
+  <div class="watch-row"><div class="chip">Ongoing</div><div class="watch-text">Market reaction to the Fed's rate-hike signal</div></div>
+  <div class="footer-l">Daily Market Brief · September 17, 2026</div>
+  <div class="footer-r">14/15</div>
+</div>
+
+<!-- SLIDE 15: TAKEAWAYS -->
+<div class="slide" style="page-break-after: auto;">
+  <div class="kicker">KEY TAKEAWAYS</div>
+  <div class="headline">Three things to remember</div>
+  <div class="rule"></div>
+  <div class="take"><div class="tnum">01</div><div class="ttext">The Fed hiked rates to 3.75%-4.00%, its first increase since 2023, and signaled more ahead.</div></div>
+  <div class="take"><div class="tnum">02</div><div class="ttext">Generac jumped 21% on an Amazon data-center generator deal worth up to $8 billion.</div></div>
+  <div class="take"><div class="tnum">03</div><div class="ttext">Moderna rose 9.4% on positive Phase 3 results for an mRNA cancer vaccine.</div></div>
+  <div class="disclaimer">Not financial advice. For information only.</div>
+  <div class="footer-l">Daily Market Brief · September 17, 2026</div>
+  <div class="footer-r">15/15</div>
+</div></body>
+</html>

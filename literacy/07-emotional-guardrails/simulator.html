@@ -1,0 +1,858 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<!--fw:head-->
+<meta name="description" content="Financial literacy course: nine chapters, simulators and your own Money Rulebook.">
+<meta property="og:title" content="Emotional Investor Profile Simulator">
+<meta property="og:description" content="Financial literacy course: nine chapters, simulators and your own Money Rulebook.">
+<meta property="og:image" content="https://edbilous.github.io/finaware-site/assets/img/og-image.png">
+<meta property="og:type" content="website">
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<!--/fw:head--><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Emotional Investor Profile Simulator</title>
+<style>
+  :root{
+    --green:#2e7d32; --green-bg:#e8f5e9;
+    --yellow:#b8860b; --yellow-bg:#fff8e1;
+    --orange:#c15c00; --orange-bg:#fff1e0;
+    --red:#c62828; --red-bg:#fdecea;
+    --blue:#1565c0; --blue-bg:#e8f1fb;
+    --ink:#1c2430; --muted:#5b6572; --line:#e1e5ea;
+    --card:#ffffff; --bg:#f4f6f8;
+    --radius:14px;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background:var(--bg); color:var(--ink); line-height:1.5;
+    -webkit-font-smoothing:antialiased;
+  }
+  .app{max-width:640px; margin:0 auto; padding:16px 16px 64px;}
+  header.topbar{
+    position:sticky; top:0; background:var(--bg); padding:14px 0 10px; z-index:10;
+  }
+  .brand{font-size:14px; font-weight:700; letter-spacing:.02em; color:var(--muted); text-transform:uppercase;}
+  .progress-wrap{margin-top:10px;}
+  .progress-track{background:#e3e7eb; border-radius:99px; height:8px; overflow:hidden;}
+  .progress-fill{height:100%; background:linear-gradient(90deg,#1565c0,#2e7d32); border-radius:99px; transition:width .35s ease;}
+  .progress-label{font-size:12px; color:var(--muted); margin-top:6px; display:flex; justify-content:space-between;}
+
+  .card{
+    background:var(--card); border:1px solid var(--line); border-radius:var(--radius);
+    padding:20px; margin-bottom:16px; box-shadow:0 1px 2px rgba(20,30,40,.04);
+  }
+  h1{font-size:26px; margin:0 0 6px; line-height:1.25;}
+  h2{font-size:20px; margin:0 0 12px;}
+  h3{font-size:16px; margin:18px 0 8px;}
+  .subtitle{color:var(--muted); font-size:15px; margin:0 0 18px;}
+  p{margin:0 0 12px;}
+  .muted{color:var(--muted); font-size:14px;}
+
+  .disclaimer{
+    background:var(--blue-bg); border:1px solid #c7dcf5; color:var(--blue);
+    border-radius:10px; padding:14px 16px; font-size:14px; margin-bottom:18px;
+  }
+
+  button.btn{
+    appearance:none; border:none; cursor:pointer; font-size:15px; font-weight:600;
+    border-radius:10px; padding:13px 22px; transition:transform .05s ease, opacity .15s ease;
+  }
+  button.btn:active{transform:scale(0.98);}
+  .btn-primary{background:var(--ink); color:#fff; width:100%;}
+  .btn-primary:disabled{opacity:.4; cursor:not-allowed;}
+  .btn-secondary{background:transparent; color:var(--ink); border:1px solid var(--line);}
+  .btn-row{display:flex; gap:10px; margin-top:8px;}
+  .btn-row .btn-secondary{flex:0 0 auto;}
+  .btn-row .btn-primary{flex:1;}
+
+  .q-block{border-top:1px solid var(--line); padding-top:16px; margin-top:16px;}
+  .q-block:first-of-type{border-top:none; padding-top:0; margin-top:0;}
+  .q-title{font-weight:600; font-size:15px; margin-bottom:10px;}
+  .options label{
+    display:block; border:1px solid var(--line); border-radius:10px; padding:12px 14px;
+    margin-bottom:8px; font-size:14.5px; cursor:pointer; transition:border-color .15s, background .15s;
+  }
+  .options label:hover{border-color:#b7c2cc;}
+  .options input[type="radio"]{margin-right:10px;}
+  .options label.checked{border-color:var(--ink); background:#f8f9fb;}
+
+  .scale-row{display:flex; gap:6px; margin-bottom:6px;}
+  .scale-row .scale-opt{
+    flex:1; text-align:center; border:1px solid var(--line); border-radius:8px; padding:10px 4px; cursor:pointer; font-size:13px;
+  }
+  .scale-opt.checked{background:var(--ink); color:#fff; border-color:var(--ink);}
+  .scale-labels{display:flex; justify-content:space-between; font-size:11px; color:var(--muted); margin-bottom:14px;}
+
+  .slider-block{margin-bottom:26px;}
+  .slider-block label{font-weight:600; font-size:14.5px; display:block; margin-bottom:6px;}
+  input[type=range]{width:100%; accent-color:var(--ink);}
+  .slider-value{font-size:13px; color:var(--muted); margin-top:4px;}
+
+  .badge{
+    display:inline-block; padding:5px 12px; border-radius:99px; font-size:13px; font-weight:700;
+  }
+  .badge-green{background:var(--green-bg); color:var(--green);}
+  .badge-yellow{background:var(--yellow-bg); color:var(--yellow);}
+  .badge-orange{background:var(--orange-bg); color:var(--orange);}
+  .badge-red{background:var(--red-bg); color:var(--red);}
+  .badge-blue{background:var(--blue-bg); color:var(--blue);}
+
+  table.score-table{width:100%; border-collapse:collapse; font-size:14px; margin:12px 0;}
+  table.score-table th, table.score-table td{border:1px solid var(--line); padding:8px 10px; text-align:left;}
+  table.score-table th{background:#f3f5f7; font-size:12.5px; text-transform:uppercase; color:var(--muted);}
+
+  .quadrant{display:grid; grid-template-columns:1fr 1fr; gap:8px; margin:14px 0;}
+  .quad-cell{border-radius:10px; padding:14px; font-size:13px; border:2px solid transparent;}
+  .quad-cell h4{margin:0 0 4px; font-size:14px;}
+  .quad-active{border-color:var(--ink); box-shadow:0 0 0 2px rgba(0,0,0,.05) inset;}
+  .quad-fire{background:#ffe9e0;}
+  .quad-air{background:#e6f2ff;}
+  .quad-earth{background:#f1ece2;}
+  .quad-water{background:#e2f4ee;}
+
+  .checklist-item{display:flex; gap:10px; align-items:flex-start; padding:10px 0; border-bottom:1px solid var(--line);}
+  .checklist-item:last-child{border-bottom:none;}
+  .checklist-item input{margin-top:3px;}
+
+  .microcopy{font-style:italic; color:var(--muted); font-size:13.5px; border-left:3px solid var(--line); padding-left:10px; margin:14px 0;}
+
+  .result-line{display:flex; justify-content:space-between; gap:10px; padding:9px 0; border-bottom:1px solid var(--line); font-size:14.5px;}
+  .result-line:last-child{border-bottom:none;}
+  .result-line .k{color:var(--muted);}
+  .result-line .v{font-weight:600; text-align:right;}
+
+  .toast{
+    position:fixed; bottom:20px; left:50%; transform:translateX(-50%);
+    background:var(--ink); color:#fff; padding:10px 18px; border-radius:10px; font-size:14px;
+    opacity:0; pointer-events:none; transition:opacity .25s ease;
+  }
+  .toast.show{opacity:1;}
+
+  .hidden{display:none !important;}
+  .error-text{color:var(--red); font-size:13px; margin-top:6px;}
+
+  @media (min-width:600px){
+    .quadrant{grid-template-columns:1fr 1fr;}
+  }
+</style>
+</head>
+<body>
+<!--fw:chrome--><script src="../../assets/js/chrome.js" data-root="../../" data-ctx="{&quot;section&quot;: &quot;literacy&quot;, &quot;crumbs&quot;: [[&quot;Home&quot;, &quot;index.html&quot;], [&quot;Financial Literacy&quot;, &quot;literacy/index.html&quot;], [&quot;Chapter 7: My Emotional Guardrails&quot;, &quot;literacy/07-emotional-guardrails/lesson.html&quot;], [&quot;Simulator&quot;, null]], &quot;top&quot;: [[&quot;Back to lesson&quot;, &quot;literacy/07-emotional-guardrails/lesson.html&quot;], [&quot;Open My Money Rulebook&quot;, &quot;literacy/rulebook.html&quot;]], &quot;bottom&quot;: [[&quot;Previous: My Crash Protocol&quot;, &quot;literacy/06-crash-protocol/simulator.html&quot;], [&quot;Next: My Portfolio Construction&quot;, &quot;literacy/08-portfolio/lesson.html&quot;]], &quot;subnav&quot;: [], &quot;rule&quot;: {&quot;id&quot;: &quot;emotional_guardrails&quot;, &quot;title&quot;: &quot;My Emotional Guardrails&quot;}}"></script><!--/fw:chrome--><div class="app">
+
+  <header class="topbar">
+    <div class="brand">Emotional Investor Profile Simulator</div>
+    <div class="progress-wrap" id="progressWrap">
+      <div class="progress-track"><div class="progress-fill" id="progressFill" style="width:0%"></div></div>
+      <div class="progress-label"><span id="progressText">Step 0 of 6</span><span id="progressPct">0%</span></div>
+    </div>
+  </header>
+
+  <!-- SECTION 1: WELCOME -->
+  <section id="section1" class="screen">
+    <div class="card">
+      <h1>Emotional Investor Profile Simulator</h1>
+      <p class="subtitle">Find your market role, temperament risk, current emotional state, and personal decision rule.</p>
+      <div class="disclaimer">
+        This simulator helps you understand how emotions, behavior style, temperament, and current mood can affect investment decisions. It is not financial advice. It is a self-awareness tool.
+      </div>
+      <p class="muted">Takes about 5–7 minutes. You can go back and change answers at any point before the final result.</p>
+      <button class="btn btn-primary" onclick="goTo(2)">Start</button>
+    </div>
+  </section>
+
+  <!-- SECTION 2: INVESTOR OR SPECULATOR -->
+  <section id="section2" class="screen hidden">
+    <div class="card">
+      <h2>Section 1 of 5 — Investor or Speculator?</h2>
+      <p class="muted">Answer honestly about how you actually behave, not how you'd like to behave.</p>
+      <div id="q2container"></div>
+      <div class="error-text hidden" id="q2error">Please answer all 6 questions before continuing.</div>
+      <div class="btn-row">
+        <button class="btn btn-secondary" onclick="goTo(1)">Back</button>
+        <button class="btn btn-primary" onclick="validateAndGo(2,3)">Next</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 3: BEHAVIOR MODEL -->
+  <section id="section3" class="screen hidden">
+    <div class="card">
+      <h2>Section 2 of 5 — Your Market Behavior Model</h2>
+      <p class="muted">Rambo, Commander, General, or Ruler — which fits how you actually operate?</p>
+      <div id="q3container"></div>
+      <div class="error-text hidden" id="q3error">Please answer all 8 questions before continuing.</div>
+      <div class="btn-row">
+        <button class="btn btn-secondary" onclick="goTo(2)">Back</button>
+        <button class="btn btn-primary" onclick="validateAndGo(3,4)">Next</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 4: TEMPERAMENT -->
+  <section id="section4" class="screen hidden">
+    <div class="card">
+      <h2>Section 3 of 5 — Temperament Risk Profile</h2>
+      <p class="muted">Rate each statement from 1 (strongly disagree) to 5 (strongly agree).</p>
+      <div id="q4container"></div>
+      <div class="error-text hidden" id="q4error">Please rate all 12 statements before continuing.</div>
+      <div class="btn-row">
+        <button class="btn btn-secondary" onclick="goTo(3)">Back</button>
+        <button class="btn btn-primary" onclick="validateAndGo(4,5)">Next</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 5: CURRENT STATE -->
+  <section id="section5" class="screen hidden">
+    <div class="card">
+      <h2>Section 4 of 5 — Your Current Emotional State</h2>
+      <p class="muted">Move the sliders to match how you feel right now — not usually, right now.</p>
+
+      <div class="slider-block">
+        <label for="energySlider">Energy level: <span id="energyVal">50</span></label>
+        <input type="range" min="0" max="100" value="50" id="energySlider" oninput="updateState()">
+      </div>
+      <div class="slider-block">
+        <label for="moodSlider">Mood level: <span id="moodVal">50</span></label>
+        <input type="range" min="0" max="100" value="50" id="moodSlider" oninput="updateState()">
+      </div>
+
+      <h3>Where you are right now</h3>
+      <div class="quadrant">
+        <div class="quad-cell quad-fire" id="cell-Fire">
+          <h4>🔥 Fire</h4><span class="muted">High energy, bad mood</span>
+          <p class="muted" style="margin-top:6px;">Good for: critical research. Avoid: buying, selling, negotiating.</p>
+        </div>
+        <div class="quad-cell quad-air" id="cell-Air">
+          <h4>💨 Air</h4><span class="muted">High energy, good mood</span>
+          <p class="muted" style="margin-top:6px;">Good for: brainstorming, ideas. Avoid: final investment decisions.</p>
+        </div>
+        <div class="quad-cell quad-earth" id="cell-Earth">
+          <h4>🪨 Earth</h4><span class="muted">Low energy, bad mood</span>
+          <p class="muted" style="margin-top:6px;">Good for: routine admin. Avoid: strategy, major choices.</p>
+        </div>
+        <div class="quad-cell quad-water" id="cell-Water">
+          <h4>💧 Water</h4><span class="muted">Low energy, good mood</span>
+          <p class="muted" style="margin-top:6px;">Best for: important investment decisions.</p>
+        </div>
+      </div>
+      <p><strong>Current state: <span id="stateLabel" class="badge badge-blue">Water</span></strong></p>
+      <div class="microcopy" id="stateAdvice">Water is the best state for important decisions: calm mood, low impulse.</div>
+
+      <div class="btn-row">
+        <button class="btn btn-secondary" onclick="goTo(4)">Back</button>
+        <button class="btn btn-primary" onclick="goTo(6)">Next</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 6: FINAL RESULT -->
+  <section id="section6" class="screen hidden">
+    <div class="card">
+      <h2>Section 5 of 5 — Your Final Emotional Decision Plan</h2>
+
+      <div class="result-line"><span class="k">Investor / Speculator classification</span><span class="v" id="res-invclass">—</span></div>
+      <div class="result-line"><span class="k">Main market behavior model</span><span class="v" id="res-model">—</span></div>
+      <div class="result-line"><span class="k">Secondary model</span><span class="v" id="res-model2">—</span></div>
+      <div class="result-line"><span class="k">Dominant temperament</span><span class="v" id="res-temp">—</span></div>
+      <div class="result-line"><span class="k">Secondary temperament</span><span class="v" id="res-temp2">—</span></div>
+      <div class="result-line"><span class="k">Current emotional state</span><span class="v" id="res-state">—</span></div>
+
+      <h3>Decision permission</h3>
+      <p><span class="badge" id="res-permission-badge">—</span></p>
+      <p class="muted" id="res-permission-text"></p>
+
+      <h3>Your personal rule</h3>
+      <div class="microcopy" id="res-rule" style="font-style:normal; font-size:14.5px;"></div>
+
+      <h3>Final 8-Step Self-Knowledge Checklist</h3>
+      <p class="muted">Check off each step honestly. Completing all 8 unlocks a "Green" reading whenever your state and role otherwise support it.</p>
+      <div id="checklistContainer"></div>
+
+      <div class="btn-row" style="margin-top:18px;">
+        <button class="btn btn-secondary" onclick="copyPlan()">Copy my plan</button>
+        <button class="btn btn-primary" onclick="restartSim()">Restart simulator</button>
+      </div>
+      <div class="btn-row">
+        <button class="btn btn-secondary" onclick="goTo(5)" style="width:100%;">Back to emotional state</button>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<div class="toast" id="toast">Copied to clipboard</div>
+
+<script>
+/* =========================================================
+   DATA
+   ========================================================= */
+
+// Section 2: Investor vs Speculator (6 questions)
+const q2 = [
+  {
+    title: "1. What is your main goal with your money on the market?",
+    options: [
+      {text:"Build long-term assets and wealth for the future.", inv:2, spec:0},
+      {text:"A bit of both — grow assets, but also make some short-term cash.", inv:1, spec:1},
+      {text:"Make short-term cash from price movements.", inv:0, spec:2},
+      {text:"Make fast, big money as quickly as possible, whatever it takes.", inv:0, spec:3}
+    ]
+  },
+  {
+    title: "2. What is your typical time horizon for a position?",
+    options: [
+      {text:"Years or decades.", inv:2, spec:0},
+      {text:"Roughly a year, sometimes longer.", inv:1, spec:1},
+      {text:"Weeks to a few months.", inv:0, spec:2},
+      {text:"Days, sometimes hours.", inv:0, spec:3}
+    ]
+  },
+  {
+    title: "3. Your portfolio drops 20% in a month. What do you do?",
+    options: [
+      {text:"Stay calm; if my plan allows, I may add more.", inv:2, spec:0},
+      {text:"Feel nervous, but wait it out without acting.", inv:1, spec:1},
+      {text:"Cut the losing positions and look to re-enter based on the chart.", inv:0, spec:2},
+      {text:"Panic, make an immediate emotional decision, maybe add leverage to recover fast.", inv:0, spec:3}
+    ]
+  },
+  {
+    title: "4. How often do you actually trade or rebalance?",
+    options: [
+      {text:"Rarely — a few times a year at most.", inv:2, spec:0},
+      {text:"Occasionally, roughly monthly.", inv:1, spec:1},
+      {text:"Weekly.", inv:0, spec:2},
+      {text:"Daily, or multiple times a day.", inv:0, spec:3}
+    ]
+  },
+  {
+    title: "5. What is your main reason for buying a specific asset?",
+    options: [
+      {text:"The quality of the business or asset over the long term.", inv:2, spec:0},
+      {text:"A mix of fundamentals and short-term momentum.", inv:1, spec:1},
+      {text:"A price trend or technical/chart signal.", inv:0, spec:2},
+      {text:"Hype, a hot tip, or fear of missing out.", inv:0, spec:3}
+    ]
+  },
+  {
+    title: "6. Do you have written exit rules before you enter a position?",
+    options: [
+      {text:"Yes — a clear written long-term plan for rebalancing and selling.", inv:2, spec:0},
+      {text:"A general idea, but nothing fully written down.", inv:1, spec:1},
+      {text:"Yes for trades — a mental stop-loss I try to follow.", inv:0, spec:2},
+      {text:"No — I decide in the moment.", inv:0, spec:3}
+    ]
+  }
+];
+
+// Section 3: Behavior Model (8 questions) — each option maps to one model
+const q3 = [
+  {
+    title: "1. Do you make all your market decisions completely alone?",
+    options: [
+      {text:"Yes, entirely alone — no help at all.", model:"Rambo"},
+      {text:"Mostly alone, but I lean on a partner or advisor sometimes.", model:"Commander"},
+      {text:"No — I follow an organized process with a team.", model:"General"},
+      {text:"I make ownership-level calls, often with managers or a board.", model:"Ruler"}
+    ]
+  },
+  {
+    title: "2. Do you have analysts, advisors, or a team supporting you?",
+    options: [
+      {text:"No, it's just me.", model:"Rambo"},
+      {text:"A small team or a trusted partner.", model:"Commander"},
+      {text:"Yes, a full professional team and process.", model:"General"},
+      {text:"I run or own the underlying business/assets directly.", model:"Ruler"}
+    ]
+  },
+  {
+    title: "3. Whose money are you managing?",
+    options: [
+      {text:"Only my own, and it's a relatively small account.", model:"Rambo"},
+      {text:"My own money plus some outside capital or bigger responsibility.", model:"Commander"},
+      {text:"A diversified portfolio, possibly including others' capital.", model:"General"},
+      {text:"I hold direct equity stakes or ownership in businesses.", model:"Ruler"}
+    ]
+  },
+  {
+    title: "4. What is your usual holding horizon?",
+    options: [
+      {text:"Weeks.", model:"Rambo"},
+      {text:"Weeks to months, opportunistically.", model:"Commander"},
+      {text:"Years.", model:"General"},
+      {text:"Decades.", model:"Ruler"}
+    ]
+  },
+  {
+    title: "5. Do you own businesses, or mainly buy and sell securities?",
+    options: [
+      {text:"Just buy and sell securities, on my own.", model:"Rambo"},
+      {text:"Buy and sell larger positions with some backing.", model:"Commander"},
+      {text:"Manage a diversified securities portfolio.", model:"General"},
+      {text:"Own businesses or long-term compounding assets outright.", model:"Ruler"}
+    ]
+  },
+  {
+    title: "6. How often do you actually trade?",
+    options: [
+      {text:"Very often — I'm in and out frequently.", model:"Rambo"},
+      {text:"Occasionally, when a big opportunity appears.", model:"Commander"},
+      {text:"Rarely — I rebalance according to a strategy.", model:"General"},
+      {text:"Almost never — I buy and hold indefinitely.", model:"Ruler"}
+    ]
+  },
+  {
+    title: "7. Do you rely more on short-term tactics or long-term strategy?",
+    options: [
+      {text:"Short-term tactics and reading the market.", model:"Rambo"},
+      {text:"Opportunistic tactics, but with bigger positions.", model:"Commander"},
+      {text:"A long-term, structured strategy.", model:"General"},
+      {text:"An ownership philosophy — I rarely act at all.", model:"Ruler"}
+    ]
+  },
+  {
+    title: "8. Can you wait months or years for the right opportunity?",
+    options: [
+      {text:"No, I need to act frequently to feel productive.", model:"Rambo"},
+      {text:"Sometimes, if the setup is big enough.", model:"Commander"},
+      {text:"Yes, patience is part of my strategy.", model:"General"},
+      {text:"Yes, easily — I can wait years without any issue.", model:"Ruler"}
+    ]
+  }
+];
+
+// Section 4: Temperament (12 statements, 1-5 scale)
+const q4 = [
+  {text:"I make decisions quickly when I see an opportunity.", t:"Choleric"},
+  {text:"I become impatient when a position does not move.", t:"Choleric"},
+  {text:"I like to be in control and take charge of my own decisions.", t:"Choleric"},
+  {text:"I often feel optimistic about new investment ideas.", t:"Sanguine"},
+  {text:"I may trust a good story too easily.", t:"Sanguine"},
+  {text:"I get excited talking about new investments with other people.", t:"Sanguine"},
+  {text:"I prefer slow, calm analysis before I act.", t:"Phlegmatic"},
+  {text:"I sometimes react too slowly to new information.", t:"Phlegmatic"},
+  {text:"I feel comfortable waiting a long time before making a decision.", t:"Phlegmatic"},
+  {text:"I notice risks that other people tend to ignore.", t:"Melancholic"},
+  {text:"I sometimes avoid decisions because of possible losses.", t:"Melancholic"},
+  {text:"I tend to worry about what could go wrong with an investment.", t:"Melancholic"}
+];
+
+const checklistSteps = [
+  "Am I acting as an investor or a speculator?",
+  "Am I working alone or with support?",
+  "What is my dominant temperament?",
+  "Which investment tasks are naturally difficult for me?",
+  "How will I compensate my weak points?",
+  "What tools help me manage mood and energy?",
+  "Am I currently in Fire, Air, Earth, or Water?",
+  "Should I decide now, postpone, or ask for external review?"
+];
+
+/* =========================================================
+   STATE
+   ========================================================= */
+let currentSection = 1;
+let answers2 = new Array(q2.length).fill(null);
+let answers3 = new Array(q3.length).fill(null);
+let answers4 = new Array(q4.length).fill(null);
+let checklistState = new Array(checklistSteps.length).fill(false);
+
+/* =========================================================
+   RENDER QUESTION BLOCKS
+   ========================================================= */
+function renderQ2(){
+  const c = document.getElementById('q2container');
+  c.innerHTML = '';
+  q2.forEach((q, qi) => {
+    const block = document.createElement('div');
+    block.className = 'q-block';
+    let optsHtml = '<div class="options">';
+    q.options.forEach((opt, oi) => {
+      optsHtml += `<label id="q2-${qi}-${oi}"><input type="radio" name="q2-${qi}" value="${oi}" onchange="setAnswer2(${qi},${oi})"> ${opt.text}</label>`;
+    });
+    optsHtml += '</div>';
+    block.innerHTML = `<div class="q-title">${q.title}</div>${optsHtml}`;
+    c.appendChild(block);
+  });
+}
+
+function renderQ3(){
+  const c = document.getElementById('q3container');
+  c.innerHTML = '';
+  q3.forEach((q, qi) => {
+    const block = document.createElement('div');
+    block.className = 'q-block';
+    let optsHtml = '<div class="options">';
+    q.options.forEach((opt, oi) => {
+      optsHtml += `<label id="q3-${qi}-${oi}"><input type="radio" name="q3-${qi}" value="${oi}" onchange="setAnswer3(${qi},${oi})"> ${opt.text}</label>`;
+    });
+    optsHtml += '</div>';
+    block.innerHTML = `<div class="q-title">${q.title}</div>${optsHtml}`;
+    c.appendChild(block);
+  });
+}
+
+function renderQ4(){
+  const c = document.getElementById('q4container');
+  c.innerHTML = '';
+  q4.forEach((s, si) => {
+    const block = document.createElement('div');
+    block.className = 'q-block';
+    let scaleHtml = '<div class="scale-row">';
+    for(let v=1; v<=5; v++){
+      scaleHtml += `<div class="scale-opt" id="q4-${si}-${v}" onclick="setAnswer4(${si},${v})">${v}</div>`;
+    }
+    scaleHtml += '</div><div class="scale-labels"><span>Strongly disagree</span><span>Strongly agree</span></div>';
+    block.innerHTML = `<div class="q-title">${si+1}. ${s.text}</div>${scaleHtml}`;
+    c.appendChild(block);
+  });
+}
+
+function setAnswer2(qi, oi){
+  answers2[qi] = oi;
+  q2[qi].options.forEach((_, i) => {
+    document.getElementById(`q2-${qi}-${i}`).classList.toggle('checked', i===oi);
+  });
+}
+function setAnswer3(qi, oi){
+  answers3[qi] = oi;
+  q3[qi].options.forEach((_, i) => {
+    document.getElementById(`q3-${qi}-${i}`).classList.toggle('checked', i===oi);
+  });
+}
+function setAnswer4(si, v){
+  answers4[si] = v;
+  for(let i=1;i<=5;i++){
+    document.getElementById(`q4-${si}-${i}`).classList.toggle('checked', i===v);
+  }
+}
+
+/* =========================================================
+   NAVIGATION
+   ========================================================= */
+function goTo(n){
+  for(let i=1;i<=6;i++){
+    document.getElementById('section'+i).classList.toggle('hidden', i!==n);
+  }
+  currentSection = n;
+  updateProgress();
+  if(n===2) renderQ2();
+  if(n===3) renderQ3();
+  if(n===4) renderQ4();
+  if(n===5) updateState();
+  if(n===6) renderFinal();
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+
+function updateProgress(){
+  const pct = Math.round(((currentSection-1)/5)*100);
+  document.getElementById('progressFill').style.width = pct+'%';
+  document.getElementById('progressText').textContent = 'Step ' + currentSection + ' of 6';
+  document.getElementById('progressPct').textContent = pct + '%';
+}
+
+function validateAndGo(fromSection, toSection){
+  if(fromSection===2){
+    const missing = answers2.some(a => a===null);
+    document.getElementById('q2error').classList.toggle('hidden', !missing);
+    if(missing) return;
+  }
+  if(fromSection===3){
+    const missing = answers3.some(a => a===null);
+    document.getElementById('q3error').classList.toggle('hidden', !missing);
+    if(missing) return;
+  }
+  if(fromSection===4){
+    const missing = answers4.some(a => a===null);
+    document.getElementById('q4error').classList.toggle('hidden', !missing);
+    if(missing) return;
+  }
+  goTo(toSection);
+}
+
+/* =========================================================
+   SECTION 5: STATE SLIDERS
+   ========================================================= */
+function updateState(){
+  const energy = parseInt(document.getElementById('energySlider').value, 10);
+  const mood = parseInt(document.getElementById('moodSlider').value, 10);
+  document.getElementById('energyVal').textContent = energy;
+  document.getElementById('moodVal').textContent = mood;
+
+  const state = classifyState(energy, mood);
+
+  ['Fire','Air','Earth','Water'].forEach(s => {
+    document.getElementById('cell-'+s).classList.toggle('quad-active', s===state);
+  });
+
+  const badge = document.getElementById('stateLabel');
+  badge.textContent = state;
+  badge.className = 'badge ' + (state==='Water' ? 'badge-green' : state==='Air' ? 'badge-blue' : state==='Fire' ? 'badge-red' : 'badge-yellow');
+
+  const adviceMap = {
+    Fire: "High energy, bad mood. Good for critical research and finding weak points — avoid buying, selling, or negotiating right now. Try: walk, exercise, breathe, step away from the screen.",
+    Air: "High energy, good mood. Good for brainstorming and ideas — but risky for final investment decisions. Try: reduce energy before deciding, and force a risk checklist before buying.",
+    Earth: "Low energy, bad mood. Good for routine admin and checking reports — avoid strategy and important choices. Try: rest, eat, sleep, or a short walk to restore energy and mood.",
+    Water: "Low energy, good mood. This is the best state for important investment decisions — calm mood, low impulse. Proceed only once your written checklist is complete."
+  };
+  document.getElementById('stateAdvice').textContent = adviceMap[state];
+}
+
+function classifyState(energy, mood){
+  if(energy>=50 && mood<50) return 'Fire';
+  if(energy>=50 && mood>=50) return 'Air';
+  if(energy<50 && mood<50) return 'Earth';
+  return 'Water';
+}
+
+/* =========================================================
+   SCORING
+   ========================================================= */
+function scoreInvestorSpeculator(){
+  let inv=0, spec=0;
+  answers2.forEach((oi, qi) => {
+    if(oi!==null){
+      inv += q2[qi].options[oi].inv;
+      spec += q2[qi].options[oi].spec;
+    }
+  });
+  let classification;
+  if(inv >= spec+4) classification = 'Long-Term Investor';
+  else if(Math.abs(inv-spec) <= 3) classification = 'Mixed Investor-Speculator';
+  else if(spec >= inv+4 && spec < 14) classification = 'Active Speculator';
+  else if(spec >= 14) classification = 'High-Risk Emotional Trader';
+  else classification = 'Mixed Investor-Speculator';
+  const lastAnswer = answers2[5]; // exit-rule question index
+  const noExitRule = (lastAnswer === 2 || lastAnswer === 3); // mental stop or "decide in the moment"
+  return {inv, spec, classification, noExitRule};
+}
+
+function scoreBehaviorModel(){
+  const scores = {Rambo:0, Commander:0, General:0, Ruler:0};
+  answers3.forEach((oi, qi) => {
+    if(oi!==null){
+      scores[q3[qi].options[oi].model] += 2;
+    }
+  });
+  const entries = Object.entries(scores).sort((a,b)=>b[1]-a[1]);
+  let main = entries[0][0];
+  let second = entries[1][0];
+
+  // Tie-breaking
+  if(entries[0][1] === entries[1][1]){
+    const workedAlone = answers3[0]===0; // "entirely alone"
+    const ownsBusiness = answers3.some((oi,qi)=> qi===4 && oi===3);
+    const pair = [entries[0][0], entries[1][0]].sort().join('-');
+    if(pair === 'Commander-Rambo'){
+      main = workedAlone ? 'Rambo' : 'Commander';
+      second = workedAlone ? 'Commander' : 'Rambo';
+    } else if(pair === 'General-Ruler'){
+      main = ownsBusiness ? 'Ruler' : 'General';
+      second = ownsBusiness ? 'General' : 'Ruler';
+    }
+  }
+  return {scores, main, second};
+}
+
+function scoreTemperament(){
+  const scores = {Choleric:0, Sanguine:0, Phlegmatic:0, Melancholic:0};
+  answers4.forEach((v, si) => {
+    if(v!==null) scores[q4[si].t] += v;
+  });
+  const entries = Object.entries(scores).sort((a,b)=>b[1]-a[1]);
+  return {scores, main: entries[0][0], second: entries[1][0]};
+}
+
+/* =========================================================
+   DECISION PERMISSION + PERSONAL RULE
+   ========================================================= */
+function computeDecision(invRes, modelRes, tempRes, state, checklistComplete){
+  const spec = invRes;
+  const main = modelRes.main;
+  const temp = tempRes.main;
+
+  if(state==='Fire' && spec.classification==='High-Risk Emotional Trader'){
+    return {color:'Red', text:'Do not trade now. Your speculator score is very high while you are in a high-energy, bad-mood state — this is the highest-risk combination in the simulator.'};
+  }
+  if(state==='Fire' && temp==='Choleric' && main==='Rambo'){
+    return {color:'Red', text:'Do not trade now. Your profile combines speed, isolation, and negative energy — step away, reduce energy, and return only with a written exit rule.'};
+  }
+  if(spec.classification==='High-Risk Emotional Trader' && spec.noExitRule){
+    return {color:'Red', text:'Do not trade now. Your speculative activity is very high and you have no written exit rule — this combination has the highest chance of a large, emotional loss.'};
+  }
+  if(state==='Air' && temp==='Sanguine'){
+    return {color:'Orange', text:'Postpone the decision. You may be excited by a good story right now. Do not buy today — write the risk case first and review the decision once your energy settles.'};
+  }
+  if(state==='Earth' && temp==='Melancholic'){
+    return {color:'Orange', text:'This is not the right moment for a major decision. Do routine review only, and use automated rules for regular investing instead of a one-off judgment call.'};
+  }
+  if(main==='Rambo' && spec.noExitRule){
+    return {color:'Orange', text:'Postpone the decision. You are operating alone without a clear risk rule — that is a risky combination regardless of your current mood.'};
+  }
+  if(spec.classification==='Mixed Investor-Speculator'){
+    return {color:'Yellow', text:'Proceed only after completing your checklist. Your investor and speculator scores are close, so make sure you know which pool of money — long-term or speculative — this decision belongs to.'};
+  }
+  if(main==='Commander' && spec.noExitRule){
+    return {color:'Yellow', text:'Proceed only after completing your checklist. As a Commander-style operator without a clear written risk process, admit mistakes early and confirm your process before adding size.'};
+  }
+  if(state==='Water' && !checklistComplete){
+    return {color:'Yellow', text:'You are in a good state (Water), but your checklist is not complete yet. Finish the 8-step checklist below before proceeding.'};
+  }
+  if(state==='Water' && checklistComplete){
+    return {color:'Green', text:'You may proceed carefully. You are in Water, your checklist is complete, and your role and state support a considered decision.'};
+  }
+  return {color:'Yellow', text:'Proceed with caution. Complete your checklist and re-check your state before making this decision.'};
+}
+
+function generateRule(invRes, modelRes, tempRes, state){
+  const main = modelRes.main;
+  const temp = tempRes.main;
+
+  if(main==='Rambo' && temp==='Choleric' && state==='Fire'){
+    return "Do not trade now. Your profile combines speed, isolation, and negative energy. Step away, reduce your energy, and return only with a written exit rule.";
+  }
+  if(invRes.classification==='Long-Term Investor' && temp==='Phlegmatic' && state==='Water'){
+    return "You are in a suitable decision state. Use your calm planning strength, but check honestly whether you are reacting too slowly to new information.";
+  }
+  if(temp==='Sanguine' && state==='Air'){
+    return "You may be excited by a good story right now. Do not buy today. Write the risk case first, and review the decision once your energy has settled.";
+  }
+  if(temp==='Melancholic' && state==='Earth'){
+    return "This is not the right moment for a major decision. Do routine review only. Use automated rules for regular investing instead of a one-off judgment call.";
+  }
+
+  // generic fallback combining model + temperament + state
+  const modelRule = {
+    Rambo: "Trade only when the opportunity is clear, start small, and never average down a losing position.",
+    Commander: "Survive first, earn second — and admit mistakes early, before they grow.",
+    General: "Win the long war, not every small battle — protect your diversification and your process.",
+    Ruler: "Say no often, buy quality, and protect capital above all else."
+  };
+  const stateRule = {
+    Fire: "Right now your energy is high and your mood is low — use this state for critical research, not for buying or selling.",
+    Air: "Right now your energy and mood are both high — good for ideas, risky for finalizing an investment decision.",
+    Earth: "Right now your energy and mood are both low — stick to routine review, not major strategy.",
+    Water: "Right now your energy is low and your mood is good — this is generally the safest state for an important decision, provided your checklist is complete."
+  };
+  return `${stateRule[state]} As a ${main}-leaning, ${temp}-dominant investor, your core rule is: "${modelRule[main]}"`;
+}
+
+/* =========================================================
+   RENDER FINAL RESULT
+   ========================================================= */
+function renderFinal(){
+  const invRes = scoreInvestorSpeculator();
+  const modelRes = scoreBehaviorModel();
+  const tempRes = scoreTemperament();
+  const energy = parseInt(document.getElementById('energySlider').value,10);
+  const mood = parseInt(document.getElementById('moodSlider').value,10);
+  const state = classifyState(energy, mood);
+
+  document.getElementById('res-invclass').textContent = invRes.classification;
+  document.getElementById('res-model').textContent = modelRes.main;
+  document.getElementById('res-model2').textContent = modelRes.second;
+  document.getElementById('res-temp').textContent = tempRes.main;
+  document.getElementById('res-temp2').textContent = tempRes.second;
+  document.getElementById('res-state').textContent = state;
+
+  renderChecklist();
+  const checklistComplete = checklistState.every(v => v);
+
+  const decision = computeDecision(invRes, modelRes, tempRes, state, checklistComplete);
+  const badgeClassMap = {Green:'badge-green', Yellow:'badge-yellow', Orange:'badge-orange', Red:'badge-red'};
+  const badge = document.getElementById('res-permission-badge');
+  badge.textContent = decision.color + (decision.color==='Green' ? ': You may proceed carefully' : decision.color==='Yellow' ? ': Proceed only after checklist' : decision.color==='Orange' ? ': Postpone decision' : ': Do not trade now');
+  badge.className = 'badge ' + badgeClassMap[decision.color];
+  document.getElementById('res-permission-text').textContent = decision.text;
+
+  document.getElementById('res-rule').textContent = generateRule(invRes, modelRes, tempRes, state);
+
+  window._lastResult = {invRes, modelRes, tempRes, state, decision};
+}
+
+function renderChecklist(){
+  const c = document.getElementById('checklistContainer');
+  c.innerHTML = '';
+  checklistSteps.forEach((step, i) => {
+    const row = document.createElement('div');
+    row.className = 'checklist-item';
+    row.innerHTML = `<input type="checkbox" id="chk-${i}" ${checklistState[i] ? 'checked' : ''} onchange="toggleChecklist(${i})">
+      <label for="chk-${i}">${i+1}. ${step}</label>`;
+    c.appendChild(row);
+  });
+}
+
+function toggleChecklist(i){
+  checklistState[i] = !checklistState[i];
+  renderFinal();
+}
+
+/* =========================================================
+   COPY + RESTART
+   ========================================================= */
+function copyPlan(){
+  const r = window._lastResult;
+  if(!r) return;
+  const text = `EMOTIONAL INVESTOR PROFILE — MY PLAN
+--------------------------------------
+Investor/Speculator classification: ${r.invRes.classification}
+Main market behavior model: ${r.modelRes.main} (secondary: ${r.modelRes.second})
+Dominant temperament: ${r.tempRes.main} (secondary: ${r.tempRes.second})
+Current emotional state: ${r.state}
+Decision permission: ${r.decision.color}
+${r.decision.text}
+
+My personal rule:
+${document.getElementById('res-rule').textContent}
+
+8-Step Self-Knowledge Checklist:
+${checklistSteps.map((s,i)=>`${checklistState[i] ? '[x]' : '[ ]'} ${i+1}. ${s}`).join('\n')}
+
+(Educational tool only — not financial advice.)`;
+
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(showToast, () => fallbackCopy(text));
+  } else {
+    fallbackCopy(text);
+  }
+}
+
+function fallbackCopy(text){
+  const ta = document.createElement('textarea');
+  ta.value = text;
+  ta.style.position = 'fixed';
+  ta.style.left = '-9999px';
+  document.body.appendChild(ta);
+  ta.focus();
+  ta.select();
+  try { document.execCommand('copy'); } catch(e) {}
+  document.body.removeChild(ta);
+  showToast();
+}
+
+function showToast(){
+  const t = document.getElementById('toast');
+  t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'), 1800);
+}
+
+function restartSim(){
+  answers2 = new Array(q2.length).fill(null);
+  answers3 = new Array(q3.length).fill(null);
+  answers4 = new Array(q4.length).fill(null);
+  checklistState = new Array(checklistSteps.length).fill(false);
+  document.getElementById('energySlider').value = 50;
+  document.getElementById('moodSlider').value = 50;
+  document.getElementById('q2error').classList.add('hidden');
+  document.getElementById('q3error').classList.add('hidden');
+  document.getElementById('q4error').classList.add('hidden');
+  goTo(1);
+}
+
+/* init */
+updateProgress();
+</script></body>
+</html>

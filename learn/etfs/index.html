@@ -1,0 +1,1009 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<!--fw:head-->
+<meta name="description" content="Learn seven asset classes with lessons and hands-on simulators.">
+<meta property="og:title" content="ETFs: A Beginner&#x27;s Learning Path">
+<meta property="og:description" content="Learn seven asset classes with lessons and hands-on simulators.">
+<meta property="og:image" content="https://edbilous.github.io/finaware-site/assets/img/og-image.png">
+<meta property="og:type" content="website">
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<!--/fw:head--><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ETFs: A Beginner's Learning Path</title><style>
+:root { --accent: #4361a8; }
+* { box-sizing: border-box; }
+body { font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  line-height: 1.7; color: #1f2933; max-width: 820px; margin: 0 auto;
+  padding: 48px 28px 80px; background: #ffffff; }
+.cover { border-bottom: 4px solid var(--accent); padding-bottom: 22px; margin-bottom: 32px; }
+.cover h1 { font-size: 2.2rem; margin: 0 0 6px; color: #102a43; }
+.cover .sub { font-size: 1.05rem; color: #52606d; margin: 0; }
+.cover .badge { display:inline-block; margin-top:14px; background:var(--accent); color:#fff;
+  font-size:.78rem; font-weight:600; letter-spacing:.04em; padding:5px 12px; border-radius:20px; text-transform:uppercase; }
+h2 { color: #102a43; font-size: 1.5rem; margin-top: 2.4em; padding-top: .6em;
+  border-top: 1px solid #e4e7eb; }
+h2:first-of-type { border-top: none; }
+h3 { color: var(--accent); font-size: 1.1rem; margin-top: 1.6em; }
+strong { color: #102a43; }
+blockquote { background: #f5f7fa; border-left: 4px solid var(--accent);
+  margin: 1.2em 0; padding: 12px 18px; border-radius: 0 6px 6px 0; color: #3e4c59; }
+code { background:#f0f4f8; padding:1px 5px; border-radius:4px; font-size:.92em; }
+ul, ol { padding-left: 1.4em; }
+li { margin: .3em 0; }
+hr { border: none; border-top: 1px solid #e4e7eb; margin: 2.4em 0; }
+em { color: #52606d; }
+a { color: var(--accent); }
+@media print { body { padding: 0; } h2 { page-break-after: avoid; } }
+table { border-collapse: collapse; width: 100%; margin: 1em 0; font-size: .95em; }
+th, td { border: 1px solid #e4e7eb; padding: 8px 10px; text-align: left; }
+th { background: #f5f7fa; color: #102a43; }
+blockquote p { margin: 0; }
+
+/* ---- Lesson carousel ---- */
+html { scroll-behavior: smooth; }
+body.carousel { padding-top: 0; padding-bottom: 120px; }
+.lc-bar { position: sticky; top: 0; z-index: 20; background: rgba(255,255,255,.96);
+  backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+  margin: 0 -28px 28px; padding: 14px 28px 0; border-bottom: 1px solid #e4e7eb; }
+.lc-bar-row { display: flex; align-items: center; gap: 12px; justify-content: space-between; }
+.lc-course { font-size: .82rem; font-weight: 600; color: #52606d; letter-spacing: .02em;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+.lc-count { font-size: .82rem; font-weight: 700; color: var(--accent); white-space: nowrap; }
+.lc-jump { font: inherit; font-size: .85rem; color: #102a43; border: 1px solid #cbd2d9; border-radius: 8px;
+  padding: 6px 8px; background: #fff; max-width: 46%; cursor: pointer; }
+.lc-sim { font-size: .82rem; font-weight: 600; color: var(--accent); text-decoration: none; white-space: nowrap;
+  border: 1px solid var(--accent); border-radius: 8px; padding: 5px 10px; }
+.lc-sim:hover { background: var(--accent); color: #fff; }
+.lc-sim-cta { display: inline-block; margin: .4em 0 1.2em; background: var(--accent); color: #fff !important;
+  text-decoration: none; font-weight: 600; padding: 12px 20px; border-radius: 10px; }
+.lc-sim-cta:hover { filter: brightness(1.08); }
+@media (max-width: 640px) { .lc-course { display: none; } }
+.lc-progress { height: 4px; background: #e4e7eb; border-radius: 4px; margin-top: 12px; overflow: hidden; }
+.lc-progress > span { display: block; height: 100%; width: 0; background: var(--accent);
+  border-radius: 4px; transition: width .35s ease; }
+.lc-dots { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; padding: 10px 0 12px; }
+.lc-dot { width: 10px; height: 10px; border-radius: 50%; border: 0; padding: 0; cursor: pointer;
+  background: #d9e2ec; transition: transform .2s, background .2s; }
+.lc-dot.done { background: color-mix(in srgb, var(--accent) 45%, #ffffff); }
+.lc-dot.active { background: var(--accent); transform: scale(1.35); }
+.lc-dot:focus-visible, .lc-btn:focus-visible, .lc-jump:focus-visible { outline: 3px solid color-mix(in srgb, var(--accent) 40%, transparent); outline-offset: 2px; }
+.lc-viewport { overflow: hidden; }
+.lc-track { display: flex; align-items: flex-start; transition: transform .45s cubic-bezier(.22,.61,.36,1); will-change: transform; }
+.slide { flex: 0 0 100%; min-width: 100%; padding: 0 2px; visibility: hidden; }
+.slide.active { visibility: visible; }
+.slide:not(.active) { height: 0; overflow: hidden; }
+.slide > h2:first-child { margin-top: .2em; padding-top: 0; border-top: none; }
+.slide .lc-kicker { font-size: .78rem; font-weight: 700; text-transform: uppercase; letter-spacing: .08em;
+  color: var(--accent); margin: 0 0 -.4em; }
+.slide table { display: block; overflow-x: auto; }
+.lc-nav { position: fixed; left: 0; right: 0; bottom: 0; z-index: 20; background: rgba(255,255,255,.97);
+  border-top: 1px solid #e4e7eb; backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+.lc-nav-inner { max-width: 820px; margin: 0 auto; padding: 12px 28px calc(12px + env(safe-area-inset-bottom));
+  display: flex; gap: 12px; align-items: center; justify-content: space-between; }
+.lc-btn { font: inherit; font-weight: 600; font-size: .95rem; border-radius: 10px; padding: 10px 18px;
+  cursor: pointer; border: 1px solid #cbd2d9; background: #fff; color: #102a43; max-width: 48%;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.lc-btn.next { background: var(--accent); border-color: var(--accent); color: #fff; }
+.lc-btn:disabled { opacity: .35; cursor: default; }
+.lc-hint { font-size: .78rem; color: #9aa5b1; text-align: center; flex: 1; }
+@media (max-width: 640px) {
+  body.carousel { padding-left: 18px; padding-right: 18px; }
+  .lc-bar { margin: 0 -18px 22px; padding: 12px 18px 0; }
+  .lc-nav-inner { padding-left: 18px; padding-right: 18px; }
+  .lc-hint { display: none; }
+  .lc-btn { flex: 1; max-width: none; }
+  .lc-dot { width: 8px; height: 8px; }
+}
+@media (prefers-reduced-motion: reduce) { .lc-track, .lc-progress > span { transition: none; } html { scroll-behavior: auto; } }
+@media print {
+  .lc-bar, .lc-nav { display: none !important; }
+  .lc-viewport { overflow: visible; }
+  .lc-track { display: block; transform: none !important; }
+  .slide, .slide:not(.active) { visibility: visible; height: auto; overflow: visible; }
+  .slide + .slide { page-break-before: always; }
+}
+</style></head>
+<body class="carousel">
+<!--fw:chrome--><script src="../../assets/js/chrome.js" data-root="../../" data-ctx="{&quot;section&quot;: &quot;learn&quot;, &quot;crumbs&quot;: [[&quot;Home&quot;, &quot;index.html&quot;], [&quot;Learning Hub&quot;, &quot;learn/index.html&quot;], [&quot;ETFs&quot;, null]], &quot;top&quot;: [[&quot;Try the simulator&quot;, &quot;learn/etfs/simulator.html&quot;]], &quot;bottom&quot;: [], &quot;subnav&quot;: [], &quot;rule&quot;: null}"></script><!--/fw:chrome--><header class="lc-bar" aria-label="Lesson navigation">
+  <div class="lc-bar-row">
+    <span class="lc-course">ETFs: A Beginner&#x27;s Learning Path</span>
+    <select class="lc-jump" aria-label="Jump to lesson"></select>
+    <a class="lc-sim" href="simulator.html" title="ETF Portfolio Simulator">▶ Simulator</a>
+    <span class="lc-count" aria-live="polite"></span>
+  </div>
+  <div class="lc-progress" role="presentation"><span></span></div>
+  <div class="lc-dots" role="tablist" aria-label="Lessons"></div>
+</header>
+<main class="lc-viewport" aria-roledescription="carousel">
+<div class="lc-track">
+<section class="slide" id="slide-intro" data-title="Welcome" aria-roledescription="slide" aria-label="Welcome">
+<div class="cover">
+  <h1>ETFs: A Beginner's Learning Path</h1>
+  <p class="sub">15 practical lessons — from your first fund to a complete portfolio</p>
+  <span class="badge">Learning Hub</span>
+</div>
+<p><em>This is educational content, not financial advice.</em></p>
+<p>Welcome. This curriculum teaches you exchange-traded funds (ETFs) from zero, in plain language. There are <strong>15 lessons</strong>. Lessons 1–13 are free. Lessons 14–15 are premium lessons covering portfolio design and advanced strategy.</p>
+<p>Each lesson follows a “learn → practice → decide” shape: a learning goal, why it matters in real life, a plain-English explanation, key terms defined the moment they appear, a real example, a decision scenario where you choose an action and see the trade-offs, a small calculation, common mistakes, a red flag, one costly mistake to remember, an action to take before the next lesson, an idea for a hands-on simulator, key takeaways, and a preview of what’s next.</p>
+<p><strong>A running device: the ETF Portfolio Kitchen.</strong> Throughout this path you’ll build up a personal <strong>ETF Portfolio Kitchen</strong> — a collection of “ingredient” ETFs (a broad-market ETF, a bond ETF, an international ETF, a sector ETF, a dividend ETF) that you gradually combine. By the end, you’ll be able to describe the “taste” of any combination you make: growth-oriented, balanced, income-focused, risky, or overcomplicated. Every lesson adds one ingredient or one cooking technique.</p>
+</section>
+<section class="slide" id="slide-lesson-1-what-is-an-etf-and-where-this-path-will-take-you" data-title="Lesson 1 — What Is an ETF, and Where This Path Will Take You" aria-roledescription="slide" aria-label="Lesson 1 — What Is an ETF, and Where This Path Will Take You">
+<h2 id="lesson-1-what-is-an-etf-and-where-this-path-will-take-you">Lesson 1 — What Is an ETF, and Where This Path Will Take You</h2>
+<p><strong>Learning goal:</strong> Understand what an ETF is and see the full map of what you’ll learn.</p>
+<p><strong>Why this matters.</strong>
+Most people either avoid investing because “picking stocks” feels too risky and complicated, or they gamble on one exciting company and get burned. ETFs solve both problems at once: you need to understand them because they let an ordinary person own a slice of hundreds of companies with a single purchase, at low cost, without needing to be a stock-picking expert.</p>
+<p><strong>Plain-English explanation.</strong>
+An <strong>ETF (exchange-traded fund)</strong> is a single investment that holds a basket of many other investments — often hundreds of stocks or bonds — and trades on a stock exchange just like a single share. Buy one share of an ETF and you instantly own a tiny piece of everything inside it.</p>
+<p>This solves a big problem for beginners. Buying 500 individual stocks would be expensive and time-consuming. One share of a broad ETF can give you a slice of 500 companies at once, for the price of a single share. That’s instant <strong>diversification</strong> (spreading money across many holdings so no single one can sink you).</p>
+<p>Most popular ETFs are <strong>index funds</strong> — they simply try to match a market index (like the S&amp;P 500) rather than having a manager pick winners. Because there’s little active picking, their fees are very low, and low fees are one of the biggest advantages ETFs offer.</p>
+<p><strong>Picture the difference.</strong> Imagine Investor A puts $10,000 into one small company’s stock. Imagine Investor B puts $10,000 into a broad-market ETF holding 500 companies. If a single company collapses to zero: Investor A, who owns only that one stock, loses everything. Investor B loses roughly 1/500th of the portfolio — a small dent, not a disaster. Same bad event, completely different outcome, purely because of how the money was spread out.</p>
+<p><strong>Welcome to the ETF Portfolio Kitchen.</strong> Think of this path as learning to cook with a small set of ingredients: a <strong>broad-market ETF</strong> (the flour — the base of almost everything), a <strong>bond ETF</strong> (the stabilizer), an <strong>international ETF</strong> (adds a different flavor from outside your home market), a <strong>sector ETF</strong> (a spice — powerful in small amounts, overwhelming in large ones), and a <strong>dividend ETF</strong> (adds steady “income” flavor). Lesson by lesson you’ll pick up one ingredient. By Lesson 12 you’ll be combining them into full recipes, and by the Final Challenge you’ll plate a complete dish.</p>
+<p><strong>Your learning path.</strong> Lessons 2–6 build foundations: how ETFs work, what an index is, the types of ETFs, costs, and tracking error. Lessons 7–11 tour the main ingredients: broad-market, sector, bond, dividend, and international ETFs. Lessons 12–13 turn it into action: building a portfolio and choosing ETFs by goal. Lessons 14–15 are premium: full portfolio design and advanced strategies.</p>
+<p><strong>Important terms explained simply.</strong></p>
+<ul>
+<li><strong>ETF:</strong> a fund holding many investments that trades like a single stock.</li>
+<li><strong>Diversification:</strong> spreading money across many holdings to reduce risk.</li>
+<li><strong>Index:</strong> a list that measures a slice of the market (more in Lesson 3).</li>
+<li><strong>Expense ratio:</strong> the small yearly fee an ETF charges (more in Lesson 5).</li>
+</ul>
+<p><strong>Practical example.</strong>
+You have $500. Buying one share each of 500 companies is impractical. Instead you buy one share of an S&amp;P 500 ETF for about $500. You now own a sliver of all 500 companies. If a few of them struggle, the others can carry the fund — your risk is spread out automatically.</p>
+<p><strong>Decision scenario.</strong>
+You have $1,000 and want to invest for 10 years. Which fits better?
+A. One exciting individual stock you just heard about.
+B. A broad-market ETF holding hundreds of companies.
+C. Keep it in cash because you might need it next month.
+<em>There’s no universal answer, but notice the pattern this path is built around: if your time horizon is long and you want diversification without picking winners yourself, B is the natural fit. If you truly need the money soon, C is safer regardless of what looks exciting. A concentrates your entire outcome on one company’s fortune — something worth doing only once you deeply understand that specific business.</em></p>
+<p><strong>Mini exercise.</strong>
+If an ETF holds 500 companies equally and one goes bankrupt, roughly what fraction of the fund does that represent? <em>Answer:</em> about 1/500, or 0.2% — a small dent, not a disaster.</p>
+<p><strong>Common mistakes.</strong></p>
+<ul>
+<li>Thinking an ETF is a single company. It’s a basket of many.</li>
+<li>Assuming all ETFs are cheap and safe. Some are narrow and risky (you’ll learn to tell).</li>
+<li>Believing you need lots of money to diversify. One ETF share does it.</li>
+</ul>
+<p><strong>Red flag.</strong>
+An ETF’s name sounds broad and safe (“Growth Fund,” “Innovation Fund”), but a two-minute check of its actual holdings shows it’s concentrated in one narrow theme. The name is marketing; the holdings are the truth.</p>
+<p><strong>One mistake that costs money.</strong> Buying two or three ETFs and assuming you’re automatically diversified, without ever checking whether they actually hold different companies — you’ll learn to test this directly in Lesson 8.</p>
+<p><strong>Before you continue.</strong> Open a notes document and title it “My ETF Portfolio Kitchen.” Write down today’s date and one sentence: “Ingredient #1: a broad-market ETF — the base of almost every recipe I’ll build in this course.”</p>
+<p><strong>Key takeaways.</strong>
+An ETF is a basket of investments trading like one stock, giving instant diversification, usually at low cost. Most track an index. This path builds from foundations to a complete portfolio.</p>
+<p><strong>Suggested simulator idea.</strong>
+A “one share, many companies” visual: enter an investment amount and see it split across a basket of holdings, alongside a side-by-side single-stock-collapse comparison.</p>
+<p><strong>Next lesson preview.</strong>
+Next we look under the hood: how an ETF actually works.</p>
+</section>
+<section class="slide" id="slide-lesson-2-how-etfs-work" data-title="Lesson 2 — How ETFs Work" aria-roledescription="slide" aria-label="Lesson 2 — How ETFs Work">
+<h2 id="lesson-2-how-etfs-work">Lesson 2 — How ETFs Work</h2>
+<p><strong>Learning goal:</strong> Understand the mechanics of how an ETF is created, priced, and traded.</p>
+<p><strong>Why this matters.</strong>
+You need to understand the difference between an ETF’s market price and its true value, because in rare moments they can drift apart — and knowing this keeps you from panicking over a gap that professional traders are already working to close.</p>
+<p><strong>Plain-English explanation.</strong>
+An ETF is run by a fund company (the <strong>issuer</strong>, such as Vanguard or iShares). The issuer holds the actual basket of stocks or bonds and divides ownership of that basket into shares that you can buy and sell on an exchange throughout the day — unlike older <strong>mutual funds</strong>, which only trade once per day after the market closes.</p>
+<p>Each ETF has two important values. Its <strong>market price</strong> is what it trades for on the exchange right now. Its <strong>NAV (net asset value)</strong> is the true per-share value of everything the fund holds. Special professional traders constantly buy and sell to keep the market price very close to the NAV, so you usually pay close to fair value.</p>
+<p>Because ETFs trade like stocks, you buy them through a normal <strong>brokerage account</strong>, you can use market or limit orders, and you can buy as little as one share (or even fractional shares at many brokers).</p>
+<p><strong>Picture the difference, continued.</strong> Recall Lesson 1’s single-stock-vs-ETF picture: with a single stock there is only one price to track, and one company’s news moves it entirely. With an ETF, the price reflects hundreds of underlying companies at once, smoothed together — which is part of why ETF prices are generally steadier day to day than any single holding inside them.</p>
+<p><strong>Important terms explained simply.</strong></p>
+<ul>
+<li><strong>Issuer:</strong> the company that creates and manages the ETF.</li>
+<li><strong>Mutual fund:</strong> an older type of fund that trades only once per day.</li>
+<li><strong>NAV (net asset value):</strong> the true per-share value of the fund’s holdings.</li>
+<li><strong>Market price:</strong> the live trading price of the ETF share.</li>
+</ul>
+<p><strong>Practical example.</strong>
+An ETF holds stocks worth $99.80 per share (its NAV). On the exchange it’s trading at $99.85. The tiny five-cent gap is the <strong>premium</strong>. Professional traders will act to close that gap, so the price stays near fair value — one reason ETFs are considered efficient.</p>
+<p><strong>Decision scenario.</strong>
+You check your broadly diversified ETF and notice it’s trading at $100.15 while its published NAV is $100.00 — a 0.15% premium. Do you:
+A. Panic-sell, assuming the ETF is now “overpriced.”
+B. Recognize this as a normal, tiny gap that professional trading usually closes quickly, and check back only if it’s still wide days later.
+<em>B is the sensible read for a small, temporary gap in a heavily traded ETF. A meaningful, persistent premium or discount (more than about 1%) in a normally tight-tracking ETF is worth investigating — but a few cents is just the market breathing.</em></p>
+<p><strong>Mini exercise.</strong>
+An ETF’s NAV is $50.00 and it trades at $49.90. Are you buying at a premium or a discount? <em>Answer:</em> a <strong>discount</strong> of $0.10 — you’re paying slightly less than the holdings are worth.</p>
+<p><strong>Common mistakes.</strong></p>
+<ul>
+<li>Confusing market price with true value (NAV); for popular ETFs they’re nearly identical.</li>
+<li>Trading low-volume ETFs with market orders, where price gaps can widen.</li>
+<li>Assuming ETFs and mutual funds are identical; trading timing and costs differ.</li>
+</ul>
+<p><strong>Red flag.</strong>
+A large, persistent gap between an ETF’s market price and its NAV — especially in a thinly traded or niche ETF. That’s a sign of low liquidity, not a bargain or a warning about the underlying companies.</p>
+<p><strong>One mistake that costs money.</strong> Buying overlapping ETFs and thinking you’re diversified because each one has a different price and ticker — price behavior tells you nothing about whether two funds hold the same companies underneath (more in Lesson 8).</p>
+<p><strong>Before you continue.</strong> In your Portfolio Kitchen notes, add: “NAV vs. market price — for my broad-market ingredient, these should almost always match closely. A big gap is a signal to slow down, not a bargain.”</p>
+<p><strong>Key takeaways.</strong>
+An issuer holds the basket and splits it into tradable shares. Market price tracks NAV closely thanks to professional traders. ETFs trade all day, like stocks, in a normal brokerage account.</p>
+<p><strong>Suggested simulator idea.</strong>
+A price-vs-NAV demo: nudge supply and demand and watch the premium/discount, then “arbitrage” pull it back to NAV.</p>
+<p><strong>Next lesson preview.</strong>
+Most ETFs follow an index. Next we explain exactly what an index is.</p>
+</section>
+<section class="slide" id="slide-lesson-3-indexes" data-title="Lesson 3 — Indexes" aria-roledescription="slide" aria-label="Lesson 3 — Indexes">
+<h2 id="lesson-3-indexes">Lesson 3 — Indexes</h2>
+<p><strong>Learning goal:</strong> Understand what a market index is and why so many ETFs track one.</p>
+<p><strong>Why this matters.</strong>
+You need to understand passive vs. active investing because the fund industry spends a lot of money marketing “expert stock picking” — and decades of evidence say that, after fees, that expertise rarely beats just copying the market cheaply.</p>
+<p><strong>Plain-English explanation.</strong>
+An <strong>index</strong> is a measurement of a group of investments, used like a scoreboard for part of the market. The <strong>S&amp;P 500</strong> tracks 500 large U.S. companies; a <strong>total market index</strong> tracks nearly all listed companies; a bond index tracks a basket of bonds. When you hear “the market was up today,” it usually refers to an index.</p>
+<p>An <strong>index fund</strong> (which most ETFs are) doesn’t try to beat the market — it tries to <em>match</em> an index by holding the same investments in the same proportions. This is called <strong>passive investing</strong>. The opposite, <strong>active investing</strong>, pays a manager to pick holdings and try to beat the index.</p>
+<p>Why does passive matter? Decades of evidence show that, after fees, most active managers fail to beat a simple index over long periods. So an index ETF gives you the market’s return at very low cost — a powerful default for beginners.</p>
+<p><strong>Important terms explained simply.</strong></p>
+<ul>
+<li><strong>Index:</strong> a measurement of a group of investments (a market scoreboard).</li>
+<li><strong>Index fund:</strong> a fund that copies an index instead of picking winners.</li>
+<li><strong>Passive investing:</strong> matching the market rather than trying to beat it.</li>
+<li><strong>Active investing:</strong> paying a manager to try to beat the market.</li>
+</ul>
+<p><strong>Practical example.</strong>
+The S&amp;P 500 rises 10% in a year. An S&amp;P 500 index ETF aims to return about 10% minus its tiny fee — say 9.97%. A typical active fund charging higher fees would need to beat the index by enough to overcome those fees just to break even with the simple ETF. Many don’t.</p>
+<p><strong>Decision scenario — the fee race.</strong>
+Two funds both start with $10,000 and both happen to earn the same 8% underlying market return this year. Fund A (passive index ETF) charges 0.05%. Fund B (active fund) charges 0.90%. Which one keeps more of your money, and by how much do you expect the gap to grow over 20 years?
+A. They’ll end up about the same; fees that small don’t matter.
+B. Fund A pulls meaningfully ahead every year, and the gap compounds larger over 20 years.
+<em>B is correct — this is the same fee-drag math from Lesson 5, and it’s the single biggest reason passive index ETFs are the default recommendation for most beginners.</em></p>
+<p><strong>Mini exercise.</strong>
+An index returns 8% and your index ETF charges a 0.03% fee. Roughly what do you earn? <em>Answer:</em> about 7.97% — almost the full market return.</p>
+<p><strong>Common mistakes.</strong></p>
+<ul>
+<li>Believing active funds usually beat the index. After fees, most don’t over time.</li>
+<li>Picking funds by last year’s performance instead of cost and what they track.</li>
+<li>Not knowing which index your ETF actually follows.</li>
+</ul>
+<p><strong>Red flag.</strong>
+A fund advertising “beat the market” performance from a single good year, with no mention of its fee or its performance over a full decade including down years.</p>
+<p><strong>One mistake that costs money.</strong> Chasing an actively managed fund’s hot recent year, then holding it for the following decade of higher fees quietly dragging behind a plain index ETF.</p>
+<p><strong>Before you continue.</strong> In your Portfolio Kitchen notes, write one line: “Default rule: prefer low-cost index ETFs unless I have a specific, well-understood reason not to.”</p>
+<p><strong>Key takeaways.</strong>
+An index measures part of the market; an index ETF copies it cheaply (passive investing). For most beginners, low-cost index ETFs are a strong, evidence-based default.</p>
+<p><strong>Suggested simulator idea.</strong>
+A passive-vs-active race: set index return and two fee levels, then compare ending values over many years.</p>
+<p><strong>Next lesson preview.</strong>
+Indexes come in many flavors, and so do ETFs. Next: the main types.</p>
+</section>
+<section class="slide" id="slide-lesson-4-types-of-etfs" data-title="Lesson 4 — Types of ETFs" aria-roledescription="slide" aria-label="Lesson 4 — Types of ETFs">
+<h2 id="lesson-4-types-of-etfs">Lesson 4 — Types of ETFs</h2>
+<p><strong>Learning goal:</strong> Recognize the main categories of ETFs so you can pick the right tool.</p>
+<p><strong>Why this matters.</strong>
+You need to know the risk spectrum of ETF types because “it’s an ETF” tells you almost nothing about safety by itself — a broad-market ETF and a leveraged ETF are both technically ETFs, but one is a sensible core holding and the other can lose most of its value in a bad month.</p>
+<p><strong>Plain-English explanation.</strong>
+ETFs come in several families, each serving a purpose.</p>
+<p><strong>Broad-market ETFs</strong> hold a wide slice of the market (like the whole U.S. stock market) — the most diversified and a common core holding. <strong>Sector or theme ETFs</strong> focus on one area, like technology, healthcare, or clean energy — more concentrated and riskier. <strong>Bond ETFs</strong> hold many bonds, providing steadier income and stability. <strong>Dividend ETFs</strong> focus on companies that pay reliable dividends. <strong>International ETFs</strong> invest outside your home country, adding global diversification.</p>
+<p>There are also more specialized and riskier types you should approach with caution as a beginner: <strong>commodity ETFs</strong> (gold, oil), <strong>leveraged ETFs</strong> (which amplify daily moves and can lose value quickly), and <strong>inverse ETFs</strong> (which rise when a market falls). The last two are short-term tools, not buy-and-hold investments.</p>
+<p><strong>The risk spectrum.</strong> Picture a line from safest/most-diversified to riskiest/most-concentrated: broad-market ETFs and short-term bond ETFs sit on the calm end; sector, dividend, and international ETFs sit in the middle; commodity ETFs sit further out; leveraged and inverse ETFs sit at the far, most volatile end. Knowing where an ETF sits on this line tells you more about what to expect from it than its name does.</p>
+<p><strong>Important terms explained simply.</strong></p>
+<ul>
+<li><strong>Broad-market ETF:</strong> holds a wide slice of the market; most diversified.</li>
+<li><strong>Sector/theme ETF:</strong> focuses on one industry or idea; more concentrated.</li>
+<li><strong>Bond ETF:</strong> holds many bonds for income and stability.</li>
+<li><strong>Leveraged / inverse ETF:</strong> amplifies or reverses moves; risky, short-term only.</li>
+</ul>
+<p><strong>Practical example.</strong>
+A new investor builds a simple two-fund base: a broad U.S. stock ETF plus a broad international stock ETF. That’s most of the world’s companies in two holdings. Later they might add a small slice of a sector ETF they understand — but they keep speculative leveraged ETFs out entirely.</p>
+<p><strong>Decision scenario.</strong>
+You want maximum diversification in a single fund for money you won’t touch for 20 years. Which do you choose?
+A. A broad-market ETF.
+B. A leveraged sector ETF that promises 2x the daily return of a hot industry.
+C. A narrow theme ETF built around this month’s trending topic.
+<em>A fits a long, buy-and-hold horizon. B is built for short-term trading and can decay in value over long holding periods even if the underlying sector eventually rises — it compounds daily, not over your whole horizon. C concentrates your bet on a trend that may not last. For a 20-year core holding, A is the sound default; B and C are, at most, small satellites for someone who fully understands the mechanics.</em></p>
+<p><strong>Mini exercise.</strong>
+You want maximum diversification in one fund. Which type fits best: a sector ETF or a broad-market ETF? <em>Answer:</em> a <strong>broad-market ETF</strong>.</p>
+<p><strong>Common mistakes.</strong></p>
+<ul>
+<li>Loading up on exciting theme ETFs while skipping a diversified core.</li>
+<li>Buying leveraged or inverse ETFs without understanding they decay over time.</li>
+<li>Assuming every ETF is well-diversified; narrow ones aren’t.</li>
+</ul>
+<p><strong>Red flag.</strong>
+An ETF description containing words like “2x,” “3x,” or “daily target” — these are leveraged products built for short-term trading, not long-term holding, and most beginners should treat them as off-limits until they specifically understand daily compounding decay.</p>
+<p><strong>One mistake that costs money.</strong> Buying overlapping ETFs — say, a broad-market ETF and three sector ETFs that happen to be dominated by the same handful of giant companies already inside the broad fund — and believing the extra tickers mean extra diversification.</p>
+<p><strong>Before you continue.</strong> In your Portfolio Kitchen notes, sketch the risk spectrum from Lesson 4 and mark where each “ingredient” (broad-market, bond, international, sector, dividend) sits on it.</p>
+<p><strong>Key takeaways.</strong>
+ETFs range from broad and diversified to narrow and speculative. Build around broad-market (and bond) ETFs; treat sector, leveraged, and inverse ETFs as specialized tools.</p>
+<p><strong>Suggested simulator idea.</strong>
+A risk-spectrum tool: place each ETF type (broad-market, sector, bond, commodity, leveraged/inverse) on a visual scale from diversified/steady to concentrated/volatile.</p>
+<p><strong>Next lesson preview.</strong>
+The quiet thing that decides long-term results: cost. Next: expense ratios.</p>
+</section>
+<section class="slide" id="slide-lesson-5-costs-and-expense-ratios" data-title="Lesson 5 — Costs and Expense Ratios" aria-roledescription="slide" aria-label="Lesson 5 — Costs and Expense Ratios">
+<h2 id="lesson-5-costs-and-expense-ratios">Lesson 5 — Costs and Expense Ratios</h2>
+<p><strong>Learning goal:</strong> Understand the fees ETFs charge and why small differences matter enormously over time.</p>
+<p><strong>Why this matters.</strong>
+You need to understand expense ratios because a fee that looks tiny — a fraction of one percent — can quietly consume a huge share of your final wealth over decades, simply because every dollar paid in fees is also a dollar that never gets to compound.</p>
+<p><strong>Plain-English explanation.</strong>
+The main ongoing cost of an ETF is its <strong>expense ratio</strong> — the percentage of your money the fund charges each year to run itself. An expense ratio of 0.03% means $3 per year for every $10,000 invested. Broad index ETFs are famously cheap; some active or niche ETFs charge 0.50% to 1.00% or more.</p>
+<p><strong>Three levels of depth.</strong></p>
+<ul>
+<li><strong>Simple:</strong> the expense ratio is the yearly fee, expressed as a percentage.</li>
+<li><strong>Practical:</strong> lower fees leave more money in the fund to keep compounding, year after year.</li>
+<li><strong>Analytical:</strong> compare two ETFs — one charging 0.05%, one charging 0.80% — over 20 years on the same starting amount, and watch how far apart the endings become (see the worked example below).</li>
+</ul>
+<p>Fees feel tiny but compound against you. Over decades, a 1% annual fee can quietly consume a large chunk of your final wealth, because every dollar paid in fees is also a dollar that never gets to compound.</p>
+<p>Watch for other small costs too: the <strong>bid-ask spread</strong> (the gap between buy and sell prices, larger for low-volume ETFs) and any <strong>trading commissions</strong> (now often zero at major brokers). But the expense ratio is the one to check first and compare hardest.</p>
+<p><strong>Important terms explained simply.</strong></p>
+<ul>
+<li><strong>Expense ratio:</strong> the yearly percentage fee an ETF charges.</li>
+<li><strong>Bid-ask spread:</strong> the gap between the buy and sell price; a hidden trading cost.</li>
+<li><strong>Commission:</strong> a fee per trade (often $0 today).</li>
+<li><strong>Compounding (against you):</strong> fees you pay also lose all their future growth.</li>
+</ul>
+<p><strong>Practical example.</strong>
+You invest $10,000 for 30 years at a 7% return before fees. With a 0.05% fee you end with roughly $75,000. With a 1.0% fee you end with roughly $57,000 — the higher fee quietly cost you around $18,000. Same investment, very different ending, because of fees alone.</p>
+<p><strong>Decision scenario.</strong>
+You’re choosing between two broad-market ETFs that track the same index almost identically. Fund X charges 0.04%. Fund Y charges 0.45% and has a slightly flashier marketing page. Which do you pick, and does the marketing matter?
+A. Fund Y — the extra attention to marketing suggests a better-run fund.
+B. Fund X — if they track the same index with similar quality, the lower fee wins by default.
+<em>B is the standard answer. When two funds track the same thing, the expense ratio is often the single clearest tiebreaker, because it’s the one factor guaranteed to compound against you every single year, regardless of the market’s mood.</em></p>
+<p><strong>Mini exercise.</strong>
+An ETF charges 0.20%. How much is that per year on a $25,000 holding? <em>Answer:</em> 0.20% × $25,000 = <strong>$50 per year</strong>.</p>
+<p><strong>Common mistakes.</strong></p>
+<ul>
+<li>Ignoring fees because they “look small.” Over decades they’re huge.</li>
+<li>Paying high active fees for performance that rarely beats a cheap index.</li>
+<li>Forgetting bid-ask spreads on thinly traded ETFs.</li>
+</ul>
+<p><strong>Red flag.</strong>
+An ETF charging noticeably more than similar funds tracking the same or a very similar index, with no clear extra service or strategy to justify it.</p>
+<p><strong>One mistake that costs money.</strong> Buying overlapping ETFs — for example, a “core” fund and a slightly more expensive fund holding nearly identical companies — and paying two fees to hold what is essentially one diversified position.</p>
+<p><strong>Before you continue.</strong> In your Portfolio Kitchen notes, write down the expense ratio of every “ingredient” ETF you’ve mentioned so far, even if the numbers are estimates. You’ll compare them directly in the fee-drag calculator.</p>
+<p><strong>Key takeaways.</strong>
+The expense ratio is your most controllable lever. Favor low-cost broad ETFs; tiny fee differences compound into large sums over time.</p>
+<p><strong>Suggested simulator idea.</strong>
+A fee-drag calculator: enter amount, years, return, and two expense ratios, and compare the ending values and total fees paid.</p>
+<p><strong>Next lesson preview.</strong>
+Even good index ETFs don’t track perfectly. Next: tracking error.</p>
+<hr />
+<h3 id="checkpoint-before-you-continue-after-lesson-5">✅ Checkpoint — Before You Continue (After Lesson 5)</h3>
+<p>Before moving into the ETF categories, make sure you can answer these without looking back:</p>
+<ul>
+<li>Can you explain what an ETF is, in one sentence, using the “one share, many companies” idea?</li>
+<li>Can you name the main advantage of a passive index ETF over an active fund (cost, mostly)?</li>
+<li>Can you name the main risk of the riskiest ETF types (leveraged/inverse decay, narrow-theme concentration)?</li>
+<li>Can you calculate the yearly dollar cost of an expense ratio on a given holding amount?</li>
+<li>Can you explain when a broad-market ETF fits an investor’s goal, and when a narrower ETF might not?</li>
+</ul>
+<p>If any of these feel shaky, skim back before continuing — Lessons 6 through 11 build directly on this foundation.</p>
+</section>
+<section class="slide" id="slide-lesson-6-tracking-error" data-title="Lesson 6 — Tracking Error" aria-roledescription="slide" aria-label="Lesson 6 — Tracking Error">
+<h2 id="lesson-6-tracking-error">Lesson 6 — Tracking Error</h2>
+<p><strong>Learning goal:</strong> Understand why an ETF’s return can drift from its index, and how to spot a well-run fund.</p>
+<p><strong>Why this matters.</strong>
+You need to understand tracking error because two ETFs can claim to follow the exact same index and still deliver noticeably different results — and the gap is one more quiet signal of fund quality, alongside the fee.</p>
+<p><strong>Plain-English explanation.</strong>
+An index ETF tries to match its index, but it rarely matches it perfectly. The small gap between the ETF’s return and the index’s return is called <strong>tracking error</strong>. A well-run, low-cost broad ETF usually tracks its index very closely; a poorly run or expensive one drifts more.</p>
+<p>Why does drift happen? Mainly <strong>fees</strong> (the expense ratio is subtracted from returns), plus the practical friction of buying and selling holdings, holding a little cash, and the timing of dividends. Some ETFs also use <strong>sampling</strong> — holding a representative subset rather than every single index member — which can add small differences.</p>
+<p>You don’t need to obsess over tracking error, but checking it helps you choose between similar ETFs: prefer one that tracks its index tightly and charges little.</p>
+<p><strong>Important terms explained simply.</strong></p>
+<ul>
+<li><strong>Tracking error:</strong> how much an ETF’s return differs from its index.</li>
+<li><strong>Sampling:</strong> holding a representative subset of an index instead of all of it.</li>
+<li><strong>Cash drag:</strong> the small drag from holding uninvested cash.</li>
+</ul>
+<p><strong>Practical example — index vs. ETF return comparison.</strong>
+An index returns 10.00% for the year. A cheap, well-run ETF returns 9.95% — a tracking difference of just 0.05%, mostly its fee. A pricier rival returns 9.40%, a 0.60% gap. Over many years, the tighter-tracking fund leaves you with noticeably more.</p>
+<p><strong>Decision scenario.</strong>
+Two ETFs both claim to track the same total-market index. Over the last five years, Fund M has averaged a 0.06% annual gap from the index; Fund N has averaged a 0.55% gap, despite similar advertised fees. Which is the better-run fund, and what would you check next?
+A. They’re equivalent since the fees look similar on paper.
+B. Fund M — a persistently tighter tracking gap suggests better fund management, and it’s worth checking Fund N’s actual expense ratio and trading costs, since something is causing that extra drift.
+<em>B is the sharper read. Persistent, larger-than-expected tracking error is a signal to look closer, the same way an unusually low P/E is a signal to look closer at a stock.</em></p>
+<p><strong>Mini exercise.</strong>
+The index returned 6.0% and your ETF returned 5.85%. What’s the tracking difference? <em>Answer:</em> <strong>0.15%</strong>.</p>
+<p><strong>Common mistakes.</strong></p>
+<ul>
+<li>Expecting an ETF to match its index exactly; small drift is normal.</li>
+<li>Ignoring large, persistent tracking error, which signals a weaker fund.</li>
+<li>Blaming tracking error for what is really just the fee.</li>
+</ul>
+<p><strong>Red flag.</strong>
+A tracking gap that is consistently much larger than the ETF’s stated expense ratio would explain. That points to a fund management or liquidity problem beyond the fee alone.</p>
+<p><strong>One mistake that costs money.</strong> Assuming all ETFs tracking “the same index” perform identically, then discovering years later that a poorly run version quietly gave up meaningfully more return than its tighter-tracking peer.</p>
+<p><strong>Before you continue.</strong> In your Portfolio Kitchen notes, add a habit: “Before choosing a broad-market ingredient, check both its fee and its tracking error, not just the fee.”</p>
+<p><strong>Key takeaways.</strong>
+Tracking error is the small gap between an ETF and its index, driven mostly by fees and trading friction. Prefer ETFs that track tightly and cost little.</p>
+<p><strong>Suggested simulator idea.</strong>
+A tracking-difference visual: set index return and ETF fee/drift, and compare the two return lines over time.</p>
+<p><strong>Next lesson preview.</strong>
+Now we tour the categories, starting with the workhorse: broad-market ETFs.</p>
+</section>
+<section class="slide" id="slide-lesson-7-broad-market-etfs" data-title="Lesson 7 — Broad-Market ETFs" aria-roledescription="slide" aria-label="Lesson 7 — Broad-Market ETFs">
+<h2 id="lesson-7-broad-market-etfs">Lesson 7 — Broad-Market ETFs</h2>
+<p><strong>Learning goal:</strong> Understand broad-market ETFs and why they’re a common portfolio core.</p>
+<p><strong>Why this matters.</strong>
+You need a dependable “core” holding before adding anything more exciting, because a portfolio built entirely from narrow bets has no stable center to fall back on when one bet goes wrong.</p>
+<p><strong>Plain-English explanation.</strong>
+A <strong>broad-market ETF</strong> holds a very wide slice of a market in one fund — for example, the entire U.S. stock market or all the large companies in the S&amp;P 500. Because it owns so many companies, no single one can do much damage, and you capture the overall growth of the economy.</p>
+<p>These funds are the classic <strong>core holding</strong> — the large, stable center of a portfolio that everything else is built around. They’re cheap, deeply diversified, and easy to understand. A single total-market ETF can represent thousands of companies across every sector.</p>
+<p>For many beginners, one or two broad-market ETFs (often one domestic and one international) make up the bulk of a sensible portfolio. You can add other ETFs around them, but the broad core does most of the work.</p>
+<p><strong>Ingredient #1 for your Portfolio Kitchen: the broad-market ETF.</strong> This is your flour — the base almost every recipe in this course will start from.</p>
+<p><strong>Important terms explained simply.</strong></p>
+<ul>
+<li><strong>Broad-market ETF:</strong> one fund holding a wide slice of the whole market.</li>
+<li><strong>Core holding:</strong> the large, stable center of a portfolio.</li>
+<li><strong>Total market index:</strong> an index covering nearly all listed companies.</li>
+</ul>
+<p><strong>Practical example.</strong>
+An investor puts 70% of their stock money in a total U.S. market ETF and 30% in a total international ETF. With just two funds they own thousands of companies worldwide. When one sector struggles, others can offset it — the diversification is built in.</p>
+<p><strong>Decision scenario — core portfolio builder.</strong>
+You’re starting your Portfolio Kitchen with $5,000 and want a simple, diversified core. Do you:
+A. Split it across five different narrow sector ETFs you find interesting.
+B. Put most of it in one or two broad-market ETFs, and consider narrower ideas later, in small amounts.
+<em>B builds the stable core this lesson is about. A skips the core entirely and starts with five separate concentrated bets — more complexity, not more diversification. You can always add sector “spice” later in small doses (Lesson 8), but the flour should go in the bowl first.</em></p>
+<p><strong>Mini exercise.</strong>
+If a total-market ETF holds 3,000 companies, roughly what weight does an average single company carry? <em>Answer:</em> very roughly 1/3,000 — though in reality bigger companies carry more weight than smaller ones.</p>
+<p><strong>Common mistakes.</strong></p>
+<ul>
+<li>Skipping a broad core in favor of only narrow, exciting bets.</li>
+<li>Owning several broad ETFs that overlap heavily, adding complexity without more diversification.</li>
+<li>Forgetting international exposure entirely.</li>
+</ul>
+<p><strong>Red flag.</strong>
+A portfolio with no broad-market core at all — just a stack of narrow sector or theme ETFs, each one seeming reasonable alone but collectively leaving no stable center.</p>
+<p><strong>One mistake that costs money.</strong> Buying two or three “broad-market” ETFs from different issuers, assuming that owning multiple funds automatically means better diversification, when in fact they may hold nearly the same 500 companies — extra complexity, zero extra diversification.</p>
+<p><strong>Before you continue.</strong> In your Portfolio Kitchen notes, name your first real ingredient: pick (or invent) one broad-market ETF, note its expense ratio, and write “This is my core.”</p>
+<p><strong>Key takeaways.</strong>
+Broad-market ETFs give wide, cheap diversification and make an ideal portfolio core. One or two can represent most of the global market.</p>
+<p><strong>Suggested simulator idea.</strong>
+A core-builder: choose domestic/international split and see combined diversification and a sample blended return.</p>
+<p><strong>Next lesson preview.</strong>
+Next, the more focused (and riskier) cousins: sector ETFs.</p>
+</section>
+<section class="slide" id="slide-lesson-8-sector-etfs" data-title="Lesson 8 — Sector ETFs" aria-roledescription="slide" aria-label="Lesson 8 — Sector ETFs">
+<h2 id="lesson-8-sector-etfs">Lesson 8 — Sector ETFs</h2>
+<p><strong>Learning goal:</strong> Understand sector ETFs, their appeal, and the extra risk they carry.</p>
+<p><strong>Why this matters.</strong>
+You need to understand sector concentration and fund overlap because two ETFs with completely different names can secretly hold most of the same giant companies — leaving you far less diversified than the number of tickers in your account would suggest.</p>
+<p><strong>Plain-English explanation.</strong>
+A <strong>sector ETF</strong> holds companies from just one part of the economy — for example, technology, healthcare, energy, or financials. Instead of betting on the whole market, you’re betting on one slice of it.</p>
+<p>Sector ETFs let you lean into an area you believe in or understand, and they’re far more diversified than buying a single company in that sector. But they’re also more <strong>concentrated</strong> than broad-market funds: if that sector has a bad year, there’s nothing else in the fund to cushion the fall. Sectors also tend to move in cycles, taking turns leading and lagging.</p>
+<p>Used in moderation — as a smaller “satellite” around a broad core — sector ETFs can express a view without betting the farm. Used as your whole portfolio, they expose you to big swings.</p>
+<p><strong>Overlap detection — a key Portfolio Kitchen skill.</strong> Here’s a trap even careful investors fall into: your broad-market ETF (Lesson 7) may already hold the biggest technology companies at a large weight. If you then add a technology sector ETF on top, you’re not adding new diversification — you’re doubling down on the same handful of giant companies through two different tickers. Before adding a sector “spice,” it’s worth checking roughly how much its top holdings already overlap with your core. High overlap means you’re concentrating, not diversifying, even though it feels like you added something new.</p>
+<p><strong>Ingredient #2: the sector ETF (“spice”).</strong> Powerful in small amounts, overwhelming in large ones — and easy to accidentally double up on if it overlaps your core.</p>
+<p><strong>Important terms explained simply.</strong></p>
+<ul>
+<li><strong>Sector ETF:</strong> a fund holding companies from one industry.</li>
+<li><strong>Concentration:</strong> having too much riding on one area.</li>
+<li><strong>Satellite holding:</strong> a smaller position around your core.</li>
+<li><strong>Sector rotation:</strong> the tendency of different sectors to lead at different times.</li>
+<li><strong>Overlap:</strong> two funds holding many of the same underlying companies.</li>
+</ul>
+<p><strong>Practical example.</strong>
+You believe healthcare will grow as populations age. Rather than guess one winning company, you buy a healthcare sector ETF holding dozens of firms. You keep it to 10% of your portfolio, with a broad-market ETF as the core. If healthcare lags, only a tenth of your money is affected.</p>
+<p><strong>Decision scenario.</strong>
+You already hold a broad U.S. market ETF that is roughly 30% technology companies by weight. A friend suggests adding a technology sector ETF to “diversify into tech.” Do you:
+A. Add it at a large weight (say 25% of your portfolio), trusting that a new ticker means new diversification.
+B. Check the overlap first — if the sector ETF’s top holdings closely match what your broad ETF already owns heavily, treat any addition as a small, deliberate concentration choice, not “extra diversification.”
+<em>B is the disciplined answer. This is the overlap trap in action: the new ticker doesn’t cancel out the fact that you’d be increasing your bet on the same companies you already own through the core.</em></p>
+<p><strong>Mini exercise.</strong>
+You hold 90% broad-market ETF and a 10% tech sector ETF. If tech falls 20% but the broad market is flat, what’s the rough impact on your total? <em>Answer:</em> about −2% (10% × 20%).</p>
+<p><strong>Common mistakes.</strong></p>
+<ul>
+<li>Concentrating heavily in one trendy sector.</li>
+<li>Chasing whichever sector did best last year.</li>
+<li>Forgetting sector ETFs are far riskier than broad-market funds.</li>
+</ul>
+<p><strong>Red flag.</strong>
+A sector ETF whose top 10 holdings are nearly identical to the top 10 holdings of your “diversified” broad-market core. That’s the overlap trap, not extra diversification.</p>
+<p><strong>One mistake that costs money.</strong> Buying overlapping ETFs — a broad fund plus a sector fund dominated by the same mega-companies — and thinking the extra ticker means you’re better diversified than before.</p>
+<p><strong>Before you continue.</strong> Run a rough overlap check on paper: list your core ETF’s top 3 known holdings and your candidate sector ETF’s top 3 holdings. If they substantially match, note it as “concentration, not diversification” in your Portfolio Kitchen notes.</p>
+<p><strong>Key takeaways.</strong>
+Sector ETFs target one industry: more focused, more diversified than single stocks, but more concentrated than broad funds. Check for overlap with your core before assuming a new sector ETF adds real diversification. Use them as small satellites, not the core.</p>
+<p><strong>Suggested simulator idea.</strong>
+A satellite position-sizing tool paired with an overlap detector: set a sector tilt percentage and an estimated overlap percentage with your core, and see both the shock impact and a diversification-quality verdict.</p>
+<p><strong>Next lesson preview.</strong>
+Next, ETFs for stability and income: bond ETFs.</p>
+</section>
+<section class="slide" id="slide-lesson-9-bond-etfs" data-title="Lesson 9 — Bond ETFs" aria-roledescription="slide" aria-label="Lesson 9 — Bond ETFs">
+<h2 id="lesson-9-bond-etfs">Lesson 9 — Bond ETFs</h2>
+<p><strong>Learning goal:</strong> Understand bond ETFs and the role they play in steadying a portfolio.</p>
+<p><strong>Why this matters.</strong>
+You need to understand duration because a “safe-sounding” bond ETF can still fall in price when interest rates rise — bonds behave mathematically, not just emotionally, and that math is worth knowing before you lean on them for stability.</p>
+<p><strong>Plain-English explanation.</strong>
+A <strong>bond</strong> is essentially a loan you make to a government or company that pays you interest and returns your money at the end. A <strong>bond ETF</strong> holds many bonds at once, giving you diversified, steady income in a single fund without having to buy individual bonds.</p>
+<p>Bonds generally swing less than stocks, so bond ETFs add <strong>stability</strong>. When stocks fall, high-quality bond ETFs often hold up better, cushioning your portfolio. They also provide regular income from the interest the bonds pay.</p>
+<p>The main thing to know: bond prices move opposite to <strong>interest rates</strong>. When rates rise, existing bonds (and bond ETFs) usually fall in value, and vice versa. Bond ETFs with longer-dated bonds (longer <strong>duration</strong>) swing more with rates; shorter-duration ones are steadier.</p>
+<p><strong>Ingredient #3: the bond ETF (the stabilizer).</strong> In a recipe, this is the ingredient that keeps the whole dish from being too intense. Too little and the portfolio swings wildly in bad years; too much and the dish loses its growth flavor entirely.</p>
+<p><strong>Important terms explained simply.</strong></p>
+<ul>
+<li><strong>Bond:</strong> a loan to a government or company that pays interest.</li>
+<li><strong>Bond ETF:</strong> a fund holding many bonds for income and stability.</li>
+<li><strong>Interest rates:</strong> the cost of borrowing; bond prices move opposite to them.</li>
+<li><strong>Duration:</strong> a measure of how sensitive a bond ETF is to rate changes.</li>
+</ul>
+<p><strong>Practical example.</strong>
+A portfolio of 100% stocks falls 30% in a bad year — stomach-churning. A portfolio of 70% stocks and 30% high-quality bond ETF might fall closer to 20% in the same year, because the bond portion holds steadier. The bonds don’t eliminate the loss, but they soften it.</p>
+<p><strong>Decision scenario — the rate seesaw.</strong>
+Interest rates are widely expected to rise over the next year. You’re choosing between a short-duration bond ETF (duration ≈ 2 years) and a long-duration bond ETF (duration ≈ 15 years) for the stable portion of your portfolio. Which absorbs a 1% rate rise better?
+A. The long-duration ETF, because longer bonds usually pay higher yields.
+B. The short-duration ETF, because a smaller duration means a smaller price drop for the same rate increase.
+<em>B — using the rough duration rule, the long-duration fund could fall roughly 15% on a 1% rate rise, versus roughly 2% for the short-duration fund. Higher yield on the long bond isn’t free; it comes with more rate sensitivity.</em></p>
+<p><strong>Mini exercise.</strong>
+A bond ETF holds a duration of about 6 years. If interest rates rise 1%, roughly how much does its price fall? <em>Answer:</em> about 6% (duration × rate change), as a rough guide.</p>
+<p><strong>Common mistakes.</strong></p>
+<ul>
+<li>Assuming bond ETFs can’t lose money; they can, especially when rates rise.</li>
+<li>Holding only long-duration bond ETFs and being surprised by their swings.</li>
+<li>Skipping bonds entirely, leaving a portfolio with no shock absorber.</li>
+</ul>
+<p><strong>Red flag.</strong>
+A bond ETF marketed as “safe” or “stable” that actually holds long-duration bonds — the label doesn’t tell you the duration; you have to check it yourself.</p>
+<p><strong>One mistake that costs money.</strong> Ignoring duration during a period of rising rates, assuming a bond ETF’s “bond” label means it can’t meaningfully drop in value.</p>
+<p><strong>Before you continue.</strong> Add “Ingredient #3: bond ETF” to your Portfolio Kitchen notes, along with a rough duration estimate, and one sentence on how much rate sensitivity that implies.</p>
+<p><strong>Key takeaways.</strong>
+Bond ETFs offer diversified income and stability and cushion stock declines. Remember the rate seesaw: when rates rise, bond prices fall, and longer duration means bigger swings.</p>
+<p><strong>Suggested simulator idea.</strong>
+A rate-sensitivity slider: set a bond ETF’s duration and a rate change, and see the estimated price impact, alongside a stocks-vs-bonds blend shock comparison.</p>
+<p><strong>Next lesson preview.</strong>
+Next, ETFs built for income from stocks: dividend ETFs.</p>
+</section>
+<section class="slide" id="slide-lesson-10-dividend-etfs" data-title="Lesson 10 — Dividend ETFs" aria-roledescription="slide" aria-label="Lesson 10 — Dividend ETFs">
+<h2 id="lesson-10-dividend-etfs">Lesson 10 — Dividend ETFs</h2>
+<p><strong>Learning goal:</strong> Understand dividend ETFs and how they provide income from a basket of stocks.</p>
+<p><strong>Why this matters.</strong>
+You need to check dividend sustainability because an unusually high yield can look like a gift when it’s actually the market pricing in a coming dividend cut — the same trap that applies to individual dividend stocks applies inside a dividend ETF too.</p>
+<p><strong>Plain-English explanation.</strong>
+A <strong>dividend ETF</strong> holds many companies that pay regular dividends — cash payments to shareholders out of profits. Instead of researching and buying individual dividend stocks, you get a diversified basket of income-payers in one fund, with the dividends pooled and passed on to you.</p>
+<p>There are two main styles. <strong>High-yield</strong> dividend ETFs focus on the biggest current payouts, which can mean more income but sometimes riskier companies. <strong>Dividend-growth</strong> ETFs focus on companies that steadily increase their dividends over time, often higher-quality businesses with a bit less current yield. Many investors prefer the growth style for its quality tilt.</p>
+<p>Dividend ETFs appeal to people who want regular cash flow (such as retirees) or who like the discipline of owning profitable, cash-generating companies. You can take the income as cash or reinvest it to compound.</p>
+<p><strong>Ingredient #4: the dividend ETF (income flavor).</strong> This ingredient adds a steady, cash-generating taste to the recipe — useful when the goal is regular income rather than pure growth.</p>
+<p><strong>Important terms explained simply.</strong></p>
+<ul>
+<li><strong>Dividend:</strong> a cash payment to shareholders from company profits.</li>
+<li><strong>Dividend ETF:</strong> a fund holding many dividend-paying companies.</li>
+<li><strong>Yield:</strong> the annual dividend as a percentage of price.</li>
+<li><strong>Dividend growth:</strong> companies steadily raising their dividends over time.</li>
+</ul>
+<p><strong>Practical example.</strong>
+A dividend ETF yields 3%. On a $20,000 holding, that’s about $600 a year in dividends. A retiree might take that as income; a younger investor might reinvest it to buy more shares, which then pay their own dividends — the compounding snowball.</p>
+<p><strong>Decision scenario.</strong>
+You’re comparing two dividend ETFs. Fund P yields 3.2% and has steadily raised its payout for 8 straight years. Fund Q yields 8.5% — much higher — but its yield jumped suddenly after a 40% price drop, and several of its top holdings recently cut their payouts. Which looks more sustainable?
+A. Fund Q — the higher yield means more income today.
+B. Fund P — steady, rising payouts over years is a healthier pattern than a yield spike caused by a price collapse and payout cuts.
+<em>B. An unusually high yield is often a symptom of trouble, not a reward — the same lesson applies whether you’re looking at one stock or a whole fund of them.</em></p>
+<p><strong>Mini exercise.</strong>
+A dividend ETF yields 3.5%. How much annual income on a $40,000 holding? <em>Answer:</em> 3.5% × $40,000 = <strong>$1,400</strong>.</p>
+<p><strong>Common mistakes.</strong></p>
+<ul>
+<li>Chasing the highest yield without checking quality; very high yields can signal trouble.</li>
+<li>Assuming dividend ETFs can’t fall in price; they’re still stock funds.</li>
+<li>Overlapping a dividend ETF heavily with a broad-market ETF you already own.</li>
+</ul>
+<p><strong>Red flag.</strong>
+A dividend ETF’s yield that has spiked mainly because its share price collapsed, rather than because payouts grew — that’s a shrinking denominator, not a generous fund.</p>
+<p><strong>One mistake that costs money.</strong> Buying overlapping ETFs — a dividend ETF whose top holdings are largely the same large, stable companies already sitting inside your broad-market core — and believing you’ve added a new, separate income stream.</p>
+<p><strong>Before you continue.</strong> Add “Ingredient #4: dividend ETF” to your Portfolio Kitchen notes, along with its yield and one honest sentence on whether that yield looks sustainable or suspiciously high.</p>
+<p><strong>Key takeaways.</strong>
+Dividend ETFs deliver diversified stock income. High-yield style maximizes current payout; dividend-growth style tilts toward quality. Reinvesting dividends compounds your returns.</p>
+<p><strong>Suggested simulator idea.</strong>
+A dividend-income tool: enter amount and yield, then compare taking cash vs. reinvesting over time.</p>
+<p><strong>Next lesson preview.</strong>
+Next we step beyond home borders: international ETFs.</p>
+<hr />
+<h3 id="checkpoint-before-you-continue-after-lesson-10">✅ Checkpoint — Before You Continue (After Lesson 10)</h3>
+<p>Before assembling everything into a portfolio, make sure you can answer these:</p>
+<ul>
+<li>Can you explain the difference between a broad-market ETF and a sector ETF in one sentence each?</li>
+<li>Can you name what protects a bond ETF investor from being surprised by rate changes (checking duration)?</li>
+<li>Can you calculate an expense ratio’s yearly dollar cost and a dividend ETF’s annual income from a yield?</li>
+<li>Can you describe what “overlap” means and why two different ETF tickers might not mean real diversification?</li>
+<li>Looking at your Portfolio Kitchen notes so far, can you name all four ingredients you’ve collected (broad-market, sector, bond, dividend) and roughly why each one is there?</li>
+</ul>
+</section>
+<section class="slide" id="slide-lesson-11-international-etfs" data-title="Lesson 11 — International ETFs" aria-roledescription="slide" aria-label="Lesson 11 — International ETFs">
+<h2 id="lesson-11-international-etfs">Lesson 11 — International ETFs</h2>
+<p><strong>Learning goal:</strong> Understand why and how to add international ETFs for global diversification.</p>
+<p><strong>Why this matters.</strong>
+You need to understand home bias because if every dollar you invest sits in companies from your own country, your entire financial future rides on one economy’s fortunes — even though the rest of the world’s markets are just as easy to access through an ETF.</p>
+<p><strong>Plain-English explanation.</strong>
+An <strong>international ETF</strong> invests in companies outside your home country. If you only own domestic stocks, your entire investment fortune rides on one country’s economy. International ETFs spread that risk across the world.</p>
+<p>There are two broad groups. <strong>Developed-market</strong> ETFs cover wealthy, stable economies (like Europe, Japan, Canada). <strong>Emerging-market</strong> ETFs cover faster-growing but more volatile economies (like India, Brazil, parts of Asia). A single “total international” ETF often blends both for simplicity.</p>
+<p>One extra factor abroad is <strong>currency risk</strong> — when your home currency strengthens or weakens against foreign currencies, it affects your returns even if the foreign stocks themselves don’t move. Over the long run, holding global stocks smooths out the ups and downs of any single country.</p>
+<p><strong>Ingredient #5: the international ETF (a different flavor from outside your home market).</strong> Your Portfolio Kitchen now has all five core ingredients: broad-market, sector, bond, dividend, and international.</p>
+<p><strong>The home-bias test.</strong> A quick gut-check: what percentage of your total stock money sits in companies from your own country versus the rest of the world? Many investors, without noticing, end up 90–100% domestic simply because it’s familiar — even though their home country may represent well under half of the world’s total stock market value. That gap between “familiar” and “the actual size of the world” is home bias.</p>
+<p><strong>Important terms explained simply.</strong></p>
+<ul>
+<li><strong>International ETF:</strong> a fund holding companies outside your home country.</li>
+<li><strong>Developed vs. emerging markets:</strong> stable wealthy economies vs. faster-growing, riskier ones.</li>
+<li><strong>Currency risk:</strong> the effect of exchange-rate changes on foreign returns.</li>
+<li><strong>Home bias:</strong> the common mistake of owning only domestic stocks.</li>
+</ul>
+<p><strong>Practical example.</strong>
+An investor holds only U.S. stocks and is surprised during a decade when international stocks outperform. A second investor holds 70% domestic and 30% total-international ETF. When the home market lags, the international portion helps — and vice versa. Neither knows which region will lead, so they own both.</p>
+<p><strong>Decision scenario — the home-bias test.</strong>
+You run the numbers on your own holdings and find you’re 100% invested in domestic stock ETFs, with 0% international. Do you:
+A. Leave it as is — your home market has done well recently, so why change it?
+B. Treat the 0% figure as a home-bias red flag and consider adding a total-international ETF, even a modest allocation, to reduce the concentration in one country’s fortunes.
+<em>B is the standard answer here. Recent good performance in one country says nothing about the next decade, and the whole point of Lessons 7–11 has been building a kitchen with more than one ingredient. A 0% figure is worth noticing and addressing deliberately, even if the final choice is to keep it modest.</em></p>
+<p><strong>Mini exercise.</strong>
+You want 30% of your $50,000 stock money international. How much is that? <em>Answer:</em> <strong>$15,000</strong>.</p>
+<p><strong>Common mistakes.</strong></p>
+<ul>
+<li>Home bias: owning zero international exposure.</li>
+<li>Overweighting volatile emerging markets without realizing the risk.</li>
+<li>Ignoring that currency moves can help or hurt returns.</li>
+</ul>
+<p><strong>Red flag.</strong>
+A portfolio with 100% domestic stock exposure and no international ETF at all, especially when the investor hasn’t consciously chosen that — it just happened by default.</p>
+<p><strong>One mistake that costs money.</strong> Assuming your home country’s recent strong performance will continue indefinitely, and skipping international diversification as a result — a bet on one country dressed up as a “simple” portfolio.</p>
+<p><strong>Before you continue.</strong> Run the home-bias test on your own real holdings (or your Portfolio Kitchen notes) and write down the actual domestic-vs-international percentage split, even if it’s rough.</p>
+<p><strong>Key takeaways.</strong>
+International ETFs diversify across the globe so your fortune isn’t tied to one country. Blend developed and emerging markets, and remember currency risk. A total-international ETF makes this easy.</p>
+<p><strong>Suggested simulator idea.</strong>
+A home-bias test: enter your domestic/international split and get a flag if international allocation is very low, plus a simulate-years-where-each-region-leads tool.</p>
+<p><strong>Next lesson preview.</strong>
+Now we assemble the pieces into a real portfolio.</p>
+</section>
+<section class="slide" id="slide-lesson-12-portfolio-construction-with-etfs" data-title="Lesson 12 — Portfolio Construction with ETFs" aria-roledescription="slide" aria-label="Lesson 12 — Portfolio Construction with ETFs">
+<h2 id="lesson-12-portfolio-construction-with-etfs">Lesson 12 — Portfolio Construction with ETFs</h2>
+<p><strong>Learning goal:</strong> Learn how to combine ETFs into a simple, balanced, low-cost portfolio.</p>
+<p><strong>Why this matters.</strong>
+You need a repeatable method for combining ETFs because five good ingredients thrown together without a recipe don’t automatically make a good dish — the proportions matter as much as the ingredients themselves.</p>
+<p><strong>Plain-English explanation.</strong>
+The beauty of ETFs is that a complete, world-spanning portfolio can be built from just a handful of funds. The key decision is your <strong>asset allocation</strong> — how you split money among stocks, bonds, and regions — which should match your goals and how long until you need the money.</p>
+<p>A classic simple design is the <strong>three-fund portfolio</strong>: a broad domestic stock ETF, a broad international stock ETF, and a broad bond ETF. Adjust the proportions to your situation: more stocks for a long horizon and higher risk tolerance, more bonds for stability and shorter horizons.</p>
+<p>Over time your winners grow and shift your mix, so <strong>rebalancing</strong> (periodically restoring your target percentages) keeps risk in check. Because ETFs are cheap and broad, this whole approach is low-cost, low-maintenance, and well-diversified — ideal for most beginners.</p>
+<p><strong>Cooking with your Portfolio Kitchen.</strong> You now have all five ingredients: broad-market, sector, bond, dividend, international. Time to cook actual recipes:</p>
+<ul>
+<li><strong>The 2-fund recipe:</strong> one broad-market ETF + one bond ETF. Simple, minimal, covers the essentials.</li>
+<li><strong>The 3-fund recipe:</strong> broad domestic stock ETF + broad international stock ETF + bond ETF. The classic, well-diversified default.</li>
+<li><strong>The goal-based recipe:</strong> the mix of ingredients shifts depending on what the money is for (Lesson 13 builds this out fully).</li>
+</ul>
+<p><strong>Tasting your combination.</strong> Once you’ve mixed ingredients, you can describe the “taste”: mostly stocks and no bonds tastes <strong>growth-oriented</strong> (and volatile); a healthy stock/bond blend tastes <strong>balanced</strong>; heavy dividend and bond weighting tastes <strong>income-focused</strong>; heavy sector or leveraged tilts taste <strong>risky</strong>; and ten overlapping funds with no clear plan taste <strong>overcomplicated</strong> — busy, but not actually more diversified.</p>
+<p><strong>Important terms explained simply.</strong></p>
+<ul>
+<li><strong>Asset allocation:</strong> how you split money across stocks, bonds, and regions.</li>
+<li><strong>Three-fund portfolio:</strong> domestic stocks + international stocks + bonds.</li>
+<li><strong>Rebalancing:</strong> restoring your target percentages periodically.</li>
+<li><strong>Risk tolerance:</strong> how much ups and downs you can handle without panicking.</li>
+</ul>
+<p><strong>Practical example.</strong>
+A long-horizon investor chooses 60% domestic stock ETF, 20% international stock ETF, 20% bond ETF. With $30,000 that’s $18,000 / $6,000 / $6,000. Each January they check the mix and rebalance back to target. Three funds, fully diversified, a few minutes a year.</p>
+<p><strong>Decision scenario.</strong>
+You’ve gathered all five ingredients from your Portfolio Kitchen notes. A friend suggests using all five in noticeable amounts, since “more ingredients means more diversified.” Do you:
+A. Use all five at roughly equal weights (20% each) because more funds feels safer.
+B. Build a simple 2- or 3-fund recipe as your core, and treat sector and dividend tilts as small, deliberate satellites — not equal partners with your core.
+<em>B. This is the “overcomplicated” taste from the tasting guide above: five ingredients at equal weight, several of them overlapping with your broad core, isn’t more diversified — it’s more complex for no real benefit. A simple 2- or 3-fund core, with small deliberate satellites, usually beats a large pile of overlapping funds.</em></p>
+<p><strong>Mini exercise.</strong>
+With $20,000 and a 50/30/20 split (domestic/international/bonds), how much goes to each? <em>Answer:</em> $10,000 / $6,000 / $4,000.</p>
+<p><strong>Common mistakes.</strong></p>
+<ul>
+<li>Owning a dozen overlapping ETFs that don’t add diversification.</li>
+<li>Never rebalancing, letting risk drift higher.</li>
+<li>Picking an allocation that doesn’t match your time horizon.</li>
+</ul>
+<p><strong>Red flag.</strong>
+A portfolio built from many funds where you can’t quickly explain, off the top of your head, why each one is there and what it adds that the others don’t.</p>
+<p><strong>One mistake that costs money.</strong> Buying overlapping ETFs across your “recipe” — several funds that each seem to add something, but that together just triple down on the same handful of large companies — and calling the result diversified because it has many tickers.</p>
+<p><strong>Before you continue.</strong> Pick one recipe (2-fund, 3-fund, or your own goal-based mix) and write it down with real percentages that total 100%. This is your first complete “dish” from the Portfolio Kitchen.</p>
+<p><strong>Key takeaways.</strong>
+A few broad ETFs can form a complete portfolio. Set an allocation to fit your goals, keep it simple (e.g., three funds), and rebalance periodically. Cheap, diversified, low-effort.</p>
+<p><strong>Suggested simulator idea.</strong>
+A 2-fund, 3-fund, and goal-based template builder with sliders that must total 100%, showing a diversification score, an overlap warning, and a sample blended return.</p>
+<p><strong>Next lesson preview.</strong>
+Next we match ETF choices to specific life goals.</p>
+</section>
+<section class="slide" id="slide-lesson-13-etf-strategies-by-goal" data-title="Lesson 13 — ETF Strategies by Goal" aria-roledescription="slide" aria-label="Lesson 13 — ETF Strategies by Goal">
+<h2 id="lesson-13-etf-strategies-by-goal">Lesson 13 — ETF Strategies by Goal</h2>
+<p><strong>Learning goal:</strong> Learn how to tailor an ETF portfolio to different goals and time horizons.</p>
+<p><strong>Why this matters.</strong>
+You need goal-based selection because the “best” ETF mix isn’t a single universal answer — a portfolio built for a 30-year retirement goal and one built for next year’s emergency fund should look nothing alike, even for the same person.</p>
+<p><strong>Plain-English explanation.</strong>
+The right ETF mix depends on <em>why</em> and <em>when</em> you’re investing. The shorter the horizon and the more you need stability, the more bonds and cash you hold; the longer the horizon, the more stocks.</p>
+<p>For a <strong>long-term goal</strong> like retirement decades away, a stock-heavy mix (with international exposure) makes sense — time lets you ride out the swings. For a <strong>medium-term goal</strong> like a home down payment in 5–8 years, a more balanced mix tempers the risk. For a <strong>short-term goal</strong> within a couple of years, volatile stock ETFs are risky; safer, shorter-duration bond ETFs or cash are more appropriate.</p>
+<p>A common pattern is a <strong>glide path</strong>: start stock-heavy and gradually shift toward bonds as the goal approaches, locking in stability when you’ll soon need the money. Automating regular contributions (<strong>dollar-cost averaging</strong>) keeps you investing steadily regardless of market mood.</p>
+<p><strong>Goal-based recipes for your Portfolio Kitchen.</strong> Five common goals, five different dishes:</p>
+<ul>
+<li><strong>Retirement (decades away):</strong> mostly broad-market + international stock ETFs, small bond slice. Tastes growth-oriented.</li>
+<li><strong>Emergency reserve (needed anytime):</strong> cash or very short-term bond ETFs. Barely a “recipe” at all — stability is the entire point.</li>
+<li><strong>Income (needed now, e.g., retirees):</strong> dividend ETFs + bond ETFs, lighter on growth stock ETFs. Tastes income-focused.</li>
+<li><strong>Long-term growth (10+ years, no specific date):</strong> heavy broad-market + international, minimal bonds. Tastes growth-oriented, higher volatility tolerated.</li>
+<li><strong>Inflation protection:</strong> broad-market stock ETFs (companies can often raise prices with inflation) plus, for some investors, inflation-linked bond ETFs; a pure cash pile quietly loses purchasing power.</li>
+</ul>
+<p><strong>Important terms explained simply.</strong></p>
+<ul>
+<li><strong>Time horizon:</strong> how long until you need the money.</li>
+<li><strong>Glide path:</strong> gradually shifting toward safer assets as a goal nears.</li>
+<li><strong>Dollar-cost averaging:</strong> investing a fixed amount on a regular schedule.</li>
+<li><strong>Balanced mix:</strong> a moderate blend of stocks and bonds.</li>
+</ul>
+<p><strong>Practical example.</strong>
+A 30-year-old saving for retirement uses 90% stock ETFs / 10% bond ETF and contributes monthly. A couple saving for a house in six years uses 50% stock / 50% bond ETFs to reduce the chance of a big drop right before they buy. Same tools, different mixes — driven by the horizon.</p>
+<p><strong>Decision scenario.</strong>
+You’re building five separate mini-portfolios in your Portfolio Kitchen notes — one for each goal above. For the “emergency reserve” goal specifically, do you:
+A. Use the same 80% stock / 20% bond mix as your retirement goal, since it’s worked well historically.
+B. Use mostly cash or very short-term, low-duration bond ETFs, prioritizing stability over growth, since this money might be needed on short notice.
+<em>B. An emergency reserve fails at its one job if it’s down 20% the exact month you need it. Goal-based selection means the “best” mix changes completely depending on what the money is actually for — this is the opposite lesson from retirement investing, on purpose.</em></p>
+<p><strong>Mini exercise.</strong>
+You need money in 18 months. Are volatile stock ETFs or short-term bond/cash ETFs more appropriate? <em>Answer:</em> <strong>short-term bond or cash</strong> — too little time to recover from a stock drop.</p>
+<p><strong>Common mistakes.</strong></p>
+<ul>
+<li>Using a one-size-fits-all mix for every goal.</li>
+<li>Keeping short-term money in volatile stock ETFs.</li>
+<li>Not shifting toward safety as a near-term goal approaches.</li>
+</ul>
+<p><strong>Red flag.</strong>
+Money needed within 1–2 years sitting mostly in stock ETFs “because it’s been growing nicely” — growth and short-term safety are different jobs, and one fund mix rarely does both well.</p>
+<p><strong>One mistake that costs money.</strong> Buying overlapping ETFs across your different goal “buckets” — for example, using the same growth-heavy fund mix for your emergency reserve as for your retirement account — and discovering the overlap only when you need the emergency money during a downturn.</p>
+<p><strong>Before you continue.</strong> Write down your own top 1–2 financial goals, their rough time horizons, and a one-line ETF mix idea for each, using the five goal-based recipes above as a starting template.</p>
+<p><strong>Key takeaways.</strong>
+Match your ETF mix to your goal and horizon: more stocks for long horizons, more bonds/cash for short ones. Consider a glide path and automate contributions.</p>
+<p><strong>Suggested simulator idea.</strong>
+A goal-based allocator: enter goal type (retirement, emergency reserve, income, long-term growth, inflation protection) and years, and it suggests a stock/bond mix and shows a projected range.</p>
+<p><strong>Next lesson preview.</strong>
+You’ve finished the free path. Lessons 14–15 are premium: full portfolio design, then advanced strategy.</p>
+<hr />
+<h3 id="checkpoint-before-you-continue-after-lesson-13">✅ Checkpoint — Before You Continue (After Lesson 13)</h3>
+<ul>
+<li>Can you name all five Portfolio Kitchen ingredients (broad-market, sector, bond, dividend, international) and one sentence on why each is included?</li>
+<li>Can you explain the difference between a 2-fund and a 3-fund recipe?</li>
+<li>Can you run a basic overlap check between two ETFs in plain language?</li>
+<li>Can you match at least two different financial goals to two different ETF mixes?</li>
+<li>Do you have a written goal, time horizon, and a rough ETF mix idea for your own situation?</li>
+</ul>
+<p>If any of these feel shaky, revisit Lessons 7–13 — Lessons 14 and 15 assume you can do all five comfortably.</p>
+</section>
+<section class="slide" id="slide-lesson-14-premium-designing-a-complete-etf-portfolio" data-title="Lesson 14 — Premium: Designing a Complete ETF Portfolio" aria-roledescription="slide" aria-label="Lesson 14 — Premium: Designing a Complete ETF Portfolio">
+<h2 id="lesson-14-premium-designing-a-complete-etf-portfolio">Lesson 14 — Premium: Designing a Complete ETF Portfolio</h2>
+<blockquote>
+<p><strong>Premium lesson.</strong> A step-by-step method to design a full, personalized ETF portfolio from scratch.</p>
+</blockquote>
+<p><strong>Learning goal:</strong> Build a complete ETF portfolio tailored to your goals, with clear rules for maintaining it.</p>
+<p><strong>Why this matters.</strong>
+You need a repeatable, top-down process — not a pile of individually appealing fund picks — because the single biggest driver of your long-term result is the overall stock/bond split you choose, not which specific fund you pick within each slice.</p>
+<p><strong>Plain-English explanation.</strong>
+Designing a portfolio is a sequence of decisions, each building on the last.</p>
+<p><strong>Step 1 — Define goals and horizon.</strong> Write down what the money is for and when you’ll need it. This single step drives everything else.</p>
+<p><strong>Step 2 — Set the stock/bond split.</strong> Choose your high-level <strong>asset allocation</strong> based on horizon and risk tolerance — for example, 80/20 stocks/bonds for a long horizon, 50/50 for a medium one. This split matters more than any individual fund choice.</p>
+<p><strong>Step 3 — Diversify within stocks.</strong> Split the stock portion between domestic and international (a common starting point is roughly 60–70% domestic, the rest international). Optionally add a small sector or theme tilt as a satellite — kept modest.</p>
+<p><strong>Step 4 — Choose specific ETFs.</strong> For each slice, pick a broad, low-cost ETF that tracks its index tightly (Lessons 5–6). Check the expense ratio and avoid heavy overlap between funds.</p>
+<p><strong>Step 5 — Write maintenance rules.</strong> Decide a rebalancing schedule (e.g., once a year), a contribution plan (automatic monthly), and a promise not to panic-sell. The rules are what keep the design working over decades.</p>
+<p><strong>Important terms explained simply.</strong></p>
+<ul>
+<li><strong>Asset allocation:</strong> your high-level split across stocks, bonds, and regions.</li>
+<li><strong>Satellite tilt:</strong> a small, optional position expressing a specific view.</li>
+<li><strong>Overlap:</strong> owning the same holdings through multiple funds.</li>
+<li><strong>Rebalancing schedule:</strong> your fixed plan for restoring target weights.</li>
+</ul>
+<p><strong>Practical example (worked).</strong>
+A 40-year-old with a long horizon designs: 75% stocks / 25% bonds. Within stocks: 65% domestic broad ETF, 35% international broad ETF. So overall — about 49% domestic stock ETF, 26% international stock ETF, 25% bond ETF. They pick three low-cost funds (each expense ratio under 0.10%), contribute $600 monthly, and rebalance every January. With $50,000 today: roughly $24,500 / $13,000 / $12,500. The whole portfolio is three funds, fully diversified, and takes minutes a year to maintain.</p>
+<p><strong>Decision scenario.</strong>
+You’ve followed Steps 1–3 and arrived at 75% stocks / 25% bonds, with the stock portion split 65% domestic / 35% international. A relative suggests skipping Steps 1–3 entirely and “just picking whichever ETF has the best 1-year return.” Do you:
+A. Follow the relative’s advice, since recent performance is easy to check.
+B. Stick with the top-down process — allocation first, specific funds last — since Step 2’s stock/bond split explains far more of your long-term outcome than which specific fund wins this year’s popularity contest.
+<em>B. This is the core lesson of Lesson 14: design order matters. Chasing last year’s winner skips the allocation decision entirely and replaces it with noise.</em></p>
+<p><strong>Mini exercise.</strong>
+You choose 70% stocks / 30% bonds, and within stocks 60% domestic / 40% international. What percent of the total is the international stock ETF? <em>Answer:</em> 70% × 40% = <strong>28%</strong>.</p>
+<p><strong>Common mistakes.</strong></p>
+<ul>
+<li>Choosing funds before setting the overall allocation.</li>
+<li>Adding so many funds that they overlap and add complexity without diversification.</li>
+<li>Skipping written maintenance rules, leaving decisions to emotion.</li>
+</ul>
+<p><strong>Red flag.</strong>
+A portfolio plan that starts with “which ETF should I buy?” instead of “what’s my stock/bond split?” — the fund choice should be the last decision, not the first.</p>
+<p><strong>One mistake that costs money.</strong> Assembling a portfolio fund by fund, without ever stepping back to check total overlap across all the pieces — ending up with five ETFs that, added together, behave almost like one giant, less diversified fund.</p>
+<p><strong>Before you continue.</strong> Write your full five-step design on paper, with real (even if invented) tickers, percentages, and expense ratios. Save it — you’ll build on this exact structure in the Final Challenge.</p>
+<p><strong>Key takeaways.</strong>
+Design top-down: goals, then stock/bond split, then diversification within stocks, then specific low-cost funds, then maintenance rules. The allocation matters more than the individual picks.</p>
+<p><strong>Suggested simulator idea.</strong>
+A guided design wizard: enter horizon and risk level, and it proposes an allocation, suggests fund slices, flags overlap risk, and prints the plan with dollar amounts.</p>
+<p><strong>Next lesson preview.</strong>
+Finally, advanced techniques to refine and run your ETF portfolio over the long haul.</p>
+</section>
+<section class="slide" id="slide-lesson-15-premium-advanced-etf-strategy-and-the-complete-portfolio-design-lab" data-title="Lesson 15 — Premium: Advanced ETF Strategy and the Complete Portfolio Design Lab" aria-roledescription="slide" aria-label="Lesson 15 — Premium: Advanced ETF Strategy and the Complete Portfolio Design Lab">
+<h2 id="lesson-15-premium-advanced-etf-strategy-and-the-complete-portfolio-design-lab">Lesson 15 — Premium: Advanced ETF Strategy and the Complete Portfolio Design Lab</h2>
+<blockquote>
+<p><strong>Premium lesson.</strong> Refinements and disciplines for running an ETF portfolio effectively over the long term, plus a complete portfolio design workflow you can reuse for any goal.</p>
+</blockquote>
+<p><strong>Learning goal:</strong> Apply advanced but practical techniques to improve and sustain an ETF portfolio, and practice the full design lab workflow end to end.</p>
+<p><strong>Why this matters.</strong>
+You need to control costs, taxes, and behavior — not chase clever predictions — because the biggest threats to a long-term ETF portfolio are almost never “picked the wrong fund.” They’re quiet fee drag, tax inefficiency, and emotional decisions during ordinary market drops.</p>
+<p><strong>Plain-English explanation.</strong>
+Once the core design is set, a few advanced practices can improve your results — mostly by controlling costs, taxes, and behavior rather than by clever predictions.</p>
+<p><strong>Tax-aware placement (asset location).</strong> If you have both taxable and tax-advantaged accounts, place tax-inefficient holdings (like some bond ETFs) in tax-advantaged accounts and tax-efficient broad stock ETFs in taxable ones. The same investments can grow faster simply by sitting in the right account.</p>
+<p><strong>Tax-loss harvesting.</strong> In taxable accounts, you can sell an ETF that’s temporarily down to capture a loss for tax purposes, then buy a similar (not identical) ETF to stay invested. This can reduce taxes without abandoning your plan.</p>
+<p><strong>Disciplined rebalancing.</strong> Rebalance on a schedule or when an allocation drifts beyond a set band (say, 5 percentage points). This mechanically sells what’s grown expensive and buys what’s cheap — without you having to predict anything.</p>
+<p><strong>Cost and behavior control.</strong> Keep using low-fee funds, avoid over-trading and performance-chasing, and review only once or twice a year. Consider a gradual <strong>glide path</strong> toward bonds as major goals approach. The biggest long-term edge is consistency, not cleverness.</p>
+<p><strong>The Complete Portfolio Design Lab.</strong> Bringing every lesson together into one guided workflow:</p>
+<ol type="1">
+<li>State your goal and horizon (Lesson 13).</li>
+<li>Set your stock/bond split (Lesson 14, Step 2).</li>
+<li>Diversify within stocks: domestic, international, and any small satellite (Lessons 7, 8, 11).</li>
+<li>Pick specific low-cost, tightly tracking ETFs for each slice (Lessons 5, 6).</li>
+<li>Run an overlap check across all chosen funds (Lesson 8).</li>
+<li>Write your maintenance rules: contribution schedule, rebalancing band, and a no-panic-selling promise (Lesson 14, Step 5).</li>
+<li>Decide account placement for tax efficiency, if relevant (this lesson).</li>
+</ol>
+<p>This is the same lab you’ll use for the Final Challenge below.</p>
+<p><strong>Important terms explained simply.</strong></p>
+<ul>
+<li><strong>Asset location:</strong> placing holdings in the most tax-efficient account type.</li>
+<li><strong>Tax-loss harvesting:</strong> selling a temporary loser to capture a tax benefit while staying invested.</li>
+<li><strong>Rebalancing band:</strong> a drift threshold that triggers rebalancing.</li>
+<li><strong>Glide path:</strong> gradually shifting toward safer assets near a goal.</li>
+</ul>
+<p><strong>Practical example (worked).</strong>
+An investor holds bond ETFs in a tax-advantaged account and broad stock ETFs in a taxable account (better tax treatment). During a market dip, they harvest a loss on one stock ETF and immediately buy a similar one, staying fully invested. They rebalance whenever any slice drifts more than 5 points from target. None of this requires forecasting the market — it just squeezes more out of the same plan.</p>
+<p><strong>Decision scenario.</strong>
+Your target for stocks is 70% but they’ve grown to 78% after a strong year, while bonds have drifted down to 22%. Your rebalancing band is 5 points. Do you:
+A. Leave it, since the drift came from stocks doing well, which feels like a good problem.
+B. Rebalance back toward 70/30, since the 8-point drift exceeds your 5-point band — trimming some stock gains into bonds, mechanically, regardless of how good the recent run felt.
+<em>B. This is the whole point of a rule-based rebalancing band: it removes the temptation to “let a good thing ride” past the risk level you originally chose.</em></p>
+<p><strong>Mini exercise.</strong>
+Your target for stocks is 70% but they’ve grown to 76%. If your rebalancing band is 5 points, do you act? <em>Answer:</em> yes — the 6-point drift exceeds the 5-point band, so you rebalance back toward 70%.</p>
+<p><strong>Common mistakes.</strong></p>
+<ul>
+<li>Letting taxes and fees quietly erode returns when simple fixes exist.</li>
+<li>Rebalancing emotionally (or never) instead of by rule.</li>
+<li>Tinkering constantly; the plan works best when largely left alone.</li>
+</ul>
+<p><strong>Red flag.</strong>
+A portfolio where the stock/bond split has silently drifted far from its original target — often after a long bull run — with no rule in place that would ever trigger a correction.</p>
+<p><strong>One mistake that costs money.</strong> Buying overlapping ETFs while “optimizing” a portfolio across taxable and tax-advantaged accounts — for example, holding two nearly identical broad-market funds in different accounts, unaware they duplicate the same core exposure and undercut the whole design lab’s overlap check.</p>
+<p><strong>Before you continue.</strong> Run your own portfolio (or your Final Challenge answer below) through the full seven-step Design Lab checklist above, one line per step.</p>
+<p><strong>Key takeaways.</strong>
+Advanced ETF strategy is about controlling costs, taxes, and behavior: smart account placement, tax-loss harvesting, rule-based rebalancing, low fees, and a glide path. The Complete Portfolio Design Lab ties every lesson in this path into one repeatable workflow. Consistency beats cleverness.</p>
+<p><strong>Suggested simulator idea.</strong>
+A rebalancing-rule simulator paired with the full Design Lab: set a target mix and a drift band, run a bumpy market, and compare rule-based rebalancing vs. doing nothing — then print a complete plan document from your goal, allocation, fund picks, and rules.</p>
+</section>
+<section class="slide" id="slide-final-challenge-build-a-3-fund-educational-portfolio-for-a-10-year-goal" data-title="Final Challenge — Build a 3-Fund Educational Portfolio for a 10-Year Goal" aria-roledescription="slide" aria-label="Final Challenge — Build a 3-Fund Educational Portfolio for a 10-Year Goal">
+<h2 id="final-challenge-build-a-3-fund-educational-portfolio-for-a-10-year-goal">Final Challenge — Build a 3-Fund Educational Portfolio for a 10-Year Goal</h2>
+<p>You’ve collected every ingredient in your ETF Portfolio Kitchen: broad-market, sector, bond, dividend, and international. Now put the Complete Portfolio Design Lab to work on a real scenario.</p>
+<p><strong>The scenario.</strong> You are 35 years old, saving for a specific goal 10 years away (for example, a partial home down payment or a mid-career sabbatical fund). You have $20,000 to invest today and can add $400 per month. You want meaningful growth but you also know 10 years is not an unlimited horizon — a severe market drop in year 9 would be a real problem.</p>
+<p><strong>Your task.</strong> Using the Design Lab steps from Lesson 15, build a 3-fund educational portfolio. Invent fresh fictional ETF tickers and expense ratios for each fund (do not use real-world tickers). For each fund, state: its role (core domestic, core international, or bond stabilizer), its ticker, its expense ratio, and its percentage of the portfolio. Then write your rebalancing rule and your rule for what you’ll do during a market drop.</p>
+<p><strong>A guided answer (compare after you’ve written your own):</strong></p>
+<p><em>Step 1 — Goal and horizon:</em> A specific goal 10 years away calls for growth, but with a real eye on protecting the money as the date approaches — a medium-term horizon, not a 30-year retirement horizon.</p>
+<p><em>Step 2 — Stock/bond split:</em> Given the 10-year horizon, a moderately growth-tilted but not aggressive split fits well: <strong>70% stocks / 30% bonds</strong>. This is more conservative than a retirement portfolio decades away, reflecting the closer deadline.</p>
+<p><em>Step 3 — Diversify within stocks:</em> Split the 70% stock allocation into 65% domestic, 35% international, matching the Lesson 14 pattern.</p>
+<p><em>Step 4 — Pick specific funds (fictional):</em></p>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Fund (fictional)</th>
+<th>Role</th>
+<th>Expense ratio</th>
+<th>% of Portfolio</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>VBRD Core Total Market ETF</strong></td>
+<td>Core domestic broad-market</td>
+<td>0.04%</td>
+<td>45.5%</td>
+</tr>
+<tr class="even">
+<td><strong>GLOX International Total Market ETF</strong></td>
+<td>Core international broad-market</td>
+<td>0.09%</td>
+<td>24.5%</td>
+</tr>
+<tr class="odd">
+<td><strong>STBI Short-to-Intermediate Bond ETF</strong></td>
+<td>Bond stabilizer</td>
+<td>0.06%</td>
+<td>30%</td>
+</tr>
+</tbody>
+</table>
+<p>(45.5% + 24.5% = 70% stocks; 30% bonds — matching Step 2 and Step 3 exactly.)</p>
+<p><em>Step 5 — Overlap check:</em> All three funds are broad and non-overlapping by design — one domestic stock index, one international stock index, one bond index. No sector or dividend “satellite” was added, keeping the recipe simple and avoiding the overcomplicated taste from Lesson 12.</p>
+<p><em>Step 6 — Maintenance rules:</em> Contribute $400 monthly, split proportionally across the three funds. Rebalance once a year every January, or immediately if any fund drifts more than 5 percentage points from its target. No selling during ordinary market drops — only rebalancing per the rule. Starting in year 8, begin a glide path: shift roughly 5 percentage points from stocks to bonds each year, so that by year 10 the mix is closer to 55% stocks / 45% bonds, reducing the chance of a severe drop right before the money is needed.</p>
+<p><em>Step 7 — Account placement:</em> If both taxable and tax-advantaged accounts are available, place STBI (the bond fund) in the tax-advantaged account where possible, and the two stock index funds in the taxable account, following the asset-location principle from Lesson 15.</p>
+<p><strong>With $20,000 today:</strong> VBRD $9,100 / GLOX $4,900 / STBI $6,000 — a complete, diversified, low-cost, three-fund portfolio built specifically for a 10-year goal, with a written glide path and rebalancing rule already in place.</p>
+</section>
+<section class="slide" id="slide-youve-completed-the-etfs-path" data-title="You’ve Completed the ETFs Path" aria-roledescription="slide" aria-label="You’ve Completed the ETFs Path">
+<h2 id="youve-completed-the-etfs-path">You’ve Completed the ETFs Path</h2>
+<p>You now understand what ETFs are, how they work and are priced, the major categories, how fees and tracking affect returns, and how to build, tailor, and run a complete low-cost ETF portfolio. You’ve built up a full <strong>ETF Portfolio Kitchen</strong> — broad-market, sector, bond, dividend, and international ingredients — learned to detect overlap, tested your own home bias, and completed a full 3-fund Design Lab exercise for a real 10-year goal.</p>
+<p><strong>Badges you’ve earned on this path:</strong> Diversification Builder · Fee Detective · NAV Checker · Overlap Spotter · Portfolio Chef · Home-Bias Tester · Goal-Based Designer (premium).</p>
+<p>The next step is practice: use the companion <a href="simulator.html"><strong>ETF Portfolio Simulator</strong></a> to test allocations and see how fees, overlap, home bias, and diversification play out.</p>
+<p><a class="lc-sim-cta" href="simulator.html">Open the ETF Portfolio Simulator →</a></p>
+<p><em>Reminder: This is educational content, not financial advice. Investing involves risk, including the possible loss of money you invest. Consider your own situation and, if needed, consult a qualified professional.</em></p>
+</section>
+</div>
+</main>
+<nav class="lc-nav" aria-label="Previous and next lesson"><div class="lc-nav-inner">
+  <button type="button" class="lc-btn prev">← Previous</button>
+  <span class="lc-hint">Use ← → keys or swipe</span>
+  <button type="button" class="lc-btn next">Next →</button>
+</div></nav>
+<script>
+(function () {
+  var track = document.querySelector('.lc-track');
+  var slides = Array.prototype.slice.call(track.querySelectorAll('.slide'));
+  var n = slides.length;
+  var dotsWrap = document.querySelector('.lc-dots');
+  var jump = document.querySelector('.lc-jump');
+  var bar = document.querySelector('.lc-progress > span');
+  var count = document.querySelector('.lc-count');
+  var prev = document.querySelector('.lc-btn.prev');
+  var next = document.querySelector('.lc-btn.next');
+  var key = 'lc:' + location.pathname;
+  var cur = 0, seen = 0;
+  try { seen = parseInt(localStorage.getItem(key + ':max') || '0', 10) || 0; } catch (e) {}
+
+  slides.forEach(function (s, i) {
+    var t = s.getAttribute('data-title');
+    var d = document.createElement('button');
+    d.className = 'lc-dot'; d.type = 'button';
+    d.setAttribute('aria-label', 'Go to ' + t); d.title = t;
+    d.addEventListener('click', function () { go(i); });
+    dotsWrap.appendChild(d);
+    var o = document.createElement('option'); o.value = i; o.textContent = t; jump.appendChild(o);
+  });
+  var dots = dotsWrap.children;
+
+  function short(t) { return t.length > 34 ? t.slice(0, 32) + '…' : t; }
+
+  function go(i, opts) {
+    i = Math.max(0, Math.min(n - 1, i));
+    cur = i; if (i > seen) seen = i;
+    track.style.transform = 'translateX(' + (-100 * i) + '%)';
+    slides.forEach(function (s, k) {
+      s.classList.toggle('active', k === i);
+      s.setAttribute('aria-hidden', k === i ? 'false' : 'true');
+      if (k === i) s.removeAttribute('inert'); else s.setAttribute('inert', '');
+    });
+    for (var k = 0; k < dots.length; k++) {
+      dots[k].classList.toggle('active', k === i);
+      dots[k].classList.toggle('done', k <= seen && k !== i);
+      dots[k].setAttribute('aria-current', k === i ? 'step' : 'false');
+    }
+    jump.value = i;
+    bar.style.width = (n > 1 ? (i / (n - 1)) * 100 : 100) + '%';
+    count.textContent = (i + 1) + ' / ' + n;
+    prev.disabled = i === 0; next.disabled = i === n - 1;
+    prev.textContent = i > 0 ? '← ' + short(slides[i - 1].getAttribute('data-title')) : '← Previous';
+    next.textContent = i < n - 1 ? short(slides[i + 1].getAttribute('data-title')) + ' →' : 'Finished ✓';
+    try { localStorage.setItem(key, i); localStorage.setItem(key + ':max', seen); } catch (e) {}
+    if (history.replaceState) history.replaceState(null, '', '#' + (i + 1));
+    if (!(opts && opts.noScroll)) window.scrollTo({ top: 0, behavior: 'auto' });
+  }
+
+  prev.addEventListener('click', function () { go(cur - 1); });
+  next.addEventListener('click', function () { go(cur + 1); });
+  jump.addEventListener('change', function () { go(parseInt(jump.value, 10)); });
+
+  document.addEventListener('keydown', function (e) {
+    var t = e.target.tagName;
+    if (t === 'INPUT' || t === 'TEXTAREA' || t === 'SELECT' || e.altKey || e.ctrlKey || e.metaKey) return;
+    if (e.key === 'ArrowRight') { e.preventDefault(); go(cur + 1); }
+    else if (e.key === 'ArrowLeft') { e.preventDefault(); go(cur - 1); }
+    else if (e.key === 'Home' && e.shiftKey) { go(0); }
+    else if (e.key === 'End' && e.shiftKey) { go(n - 1); }
+  });
+
+  // Swipe (ignored inside horizontally scrollable tables and when mostly vertical)
+  var sx = 0, sy = 0, tracking = false;
+  track.addEventListener('touchstart', function (e) {
+    if (e.touches.length !== 1) { tracking = false; return; }
+    var el = e.target.closest ? e.target.closest('table') : null;
+    tracking = !(el && el.scrollWidth > el.clientWidth);
+    sx = e.touches[0].clientX; sy = e.touches[0].clientY;
+  }, { passive: true });
+  track.addEventListener('touchend', function (e) {
+    if (!tracking) return; tracking = false;
+    var dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy;
+    if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.5) go(cur + (dx < 0 ? 1 : -1));
+  }, { passive: true });
+
+  // In-page links (e.g. "see Lesson 6") jump to the right slide
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href^="#"]');
+    if (!a) return;
+    var target = document.getElementById(decodeURIComponent(a.getAttribute('href').slice(1)));
+    var s = target && target.closest('.slide');
+    if (s) { e.preventDefault(); go(slides.indexOf(s)); if (target !== s) target.scrollIntoView(); }
+  });
+
+  // Start: URL hash > saved position > first slide
+  var start = 0;
+  var h = decodeURIComponent(location.hash.slice(1));
+  var hs = h && document.getElementById(h);
+  if (/^\d+$/.test(h)) start = parseInt(h, 10) - 1;
+  else if (hs && hs.closest('.slide')) start = slides.indexOf(hs.closest('.slide'));
+  else { try { start = parseInt(localStorage.getItem(key) || '0', 10) || 0; } catch (e) {} }
+  go(start, { noScroll: true });
+})();
+</script></body></html>

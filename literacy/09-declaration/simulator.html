@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="en" lang="en">
+<head>
+<meta charset="UTF-8">
+<!--fw:head-->
+<meta name="description" content="Financial literacy course: nine chapters, simulators and your own Money Rulebook.">
+<meta property="og:title" content="Investment Passport &amp; Declaration Builder">
+<meta property="og:description" content="Financial literacy course: nine chapters, simulators and your own Money Rulebook.">
+<meta property="og:image" content="https://edbilous.github.io/finaware-site/assets/img/og-image.png">
+<meta property="og:type" content="website">
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<!--/fw:head--><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Investment Passport &amp; Declaration Builder</title>
+<style>
+  :root{--bg:#0e1621;--panel:#182533;--panel2:#12202c;--ink:#e9eff5;--muted:#93a6b8;
+    --accent:#4fd1c5;--accent2:#f6ad55;--good:#48bb78;--bad:#fc8181;--line:#2a3b4a;--green:#48bb78;--yellow:#ecc94b;--orange:#ed8936;}
+  *{box-sizing:border-box}
+  body{margin:0;background:linear-gradient(160deg,#0a1017,#0e1621);color:var(--ink);
+    font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+  .wrap{max-width:900px;margin:0 auto;padding:24px 18px 90px}
+  h1{text-align:center;font-size:1.7rem;margin:.4em 0 .1em}
+  .sub{text-align:center;color:var(--muted);margin-bottom:20px}
+  .tabs{display:flex;gap:8px;justify-content:center;margin:18px 0 26px;flex-wrap:wrap}
+  .tab{padding:10px 18px;border-radius:999px;border:1px solid var(--line);background:var(--panel);
+    color:var(--muted);cursor:pointer;font-weight:600}
+  .tab.active{background:var(--accent);color:#08121a;border-color:var(--accent)}
+  .sim{display:none}.sim.active{display:block}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:22px 24px;margin:16px 0;
+    box-shadow:0 8px 24px rgba(0,0,0,.25)}
+  .step-head{display:flex;align-items:center;gap:10px;margin-bottom:6px}
+  .step-num{width:26px;height:26px;border-radius:50%;background:var(--accent2);color:#08121a;
+    display:flex;align-items:center;justify-content:center;font-weight:800;font-size:.85rem}
+  .card h3{margin:0;font-size:1.12rem}
+  .hint{color:var(--muted);font-size:.9rem;margin:2px 0 12px}
+  label.q{display:block;font-weight:600;margin:14px 0 6px}
+  input[type=text],input[type=number],select,textarea{width:100%;padding:10px 12px;border-radius:10px;
+    border:1px solid var(--line);background:var(--panel2);color:var(--ink);font-size:.98rem}
+  textarea{min-height:60px;resize:vertical}
+  .opts{display:flex;flex-direction:column;gap:8px;margin-top:6px}
+  .opt{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border:1px solid var(--line);
+    border-radius:10px;background:var(--panel2);cursor:pointer}
+  .opt:hover{border-color:var(--accent)}
+  .opt.sel{border-color:var(--accent);background:rgba(79,209,197,.12)}
+  .opt input{margin-top:3px}
+  .row{display:flex;gap:14px;flex-wrap:wrap}
+  .row>div{flex:1;min-width:180px}
+  .slider-row{display:flex;align-items:center;gap:12px;margin:8px 0}
+  .slider-row label{width:150px;font-weight:600}
+  .slider-row input[type=range]{flex:1}
+  .slider-val{width:52px;text-align:right;color:var(--accent2);font-weight:700}
+  .alloc-total{text-align:right;font-weight:700;margin-top:4px}
+  .alloc-total.bad{color:var(--bad)}.alloc-total.good{color:var(--good)}
+  .btn{padding:12px 22px;border-radius:12px;border:none;background:var(--accent);color:#08121a;
+    font-weight:800;cursor:pointer;font-size:1rem}
+  .btn:hover{filter:brightness(1.08)}
+  .btn.ghost{background:transparent;color:var(--accent);border:1px solid var(--accent)}
+  .btn-row{display:flex;gap:12px;flex-wrap:wrap;margin-top:20px}
+  .result{display:none}
+  .result.show{display:block;animation:fade .4s ease}
+  @keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+  .codebox{text-align:center;padding:18px;border-radius:14px;background:linear-gradient(135deg,#123,#1b3242);
+    border:1px solid var(--accent);margin:14px 0}
+  .codebox .big{font-size:2.6rem;font-weight:900;letter-spacing:6px;color:var(--accent)}
+  .codebox .lbl{color:var(--muted);font-size:.85rem;text-transform:uppercase;letter-spacing:.1em}
+  .passport{background:#0f1b26;border:1px dashed var(--accent);border-radius:14px;padding:20px}
+  .passport h4{margin:0 0 4px;color:var(--accent2)}
+  .passport .field{display:flex;justify-content:space-between;gap:12px;padding:6px 0;border-bottom:1px solid var(--line)}
+  .passport .field span:first-child{color:var(--muted)}
+  .passport .field span:last-child{font-weight:600;text-align:right}
+  .badge{display:inline-block;padding:4px 12px;border-radius:999px;font-weight:700;font-size:.85rem}
+  .meter{height:12px;border-radius:8px;background:var(--panel2);overflow:hidden;margin:6px 0}
+  .meter>div{height:100%;border-radius:8px}
+  .checklist{list-style:none;padding:0;margin:8px 0}
+  .checklist li{padding:8px 12px;margin:6px 0;background:var(--panel2);border-left:3px solid var(--accent);border-radius:8px}
+  .warn{color:var(--bad);font-size:.9rem;margin-top:6px}
+  .pill{display:inline-block;background:var(--panel2);border:1px solid var(--line);border-radius:999px;
+    padding:3px 10px;margin:3px 4px 0 0;font-size:.85rem}
+  @media print{.tabs,.btn-row,.tab,body{background:#fff!important;color:#000!important}.card{box-shadow:none}}
+</style>
+</head>
+<body>
+<!--fw:chrome--><script src="../../assets/js/chrome.js" data-root="../../" data-ctx="{&quot;section&quot;: &quot;literacy&quot;, &quot;crumbs&quot;: [[&quot;Home&quot;, &quot;index.html&quot;], [&quot;Financial Literacy&quot;, &quot;literacy/index.html&quot;], [&quot;Chapter 9: My Investment Declaration&quot;, &quot;literacy/09-declaration/lesson.html&quot;], [&quot;Simulator&quot;, null]], &quot;top&quot;: [[&quot;Back to lesson&quot;, &quot;literacy/09-declaration/lesson.html&quot;], [&quot;Open My Money Rulebook&quot;, &quot;literacy/rulebook.html&quot;]], &quot;bottom&quot;: [[&quot;Previous: My Portfolio Construction&quot;, &quot;literacy/08-portfolio/lesson.html&quot;], [&quot;Next: Investor Constitution&quot;, &quot;literacy/10-constitution/simulator.html&quot;]], &quot;subnav&quot;: [], &quot;rule&quot;: {&quot;id&quot;: &quot;declaration&quot;, &quot;title&quot;: &quot;My Investment Declaration&quot;}}"></script><!--/fw:chrome--><div class="wrap">
+  <h1>Investment Passport &amp; Declaration Builder</h1>
+  <div class="sub">Two connected learning simulators · build your own investor documents step by step</div>
+  <div class="tabs">
+    <div class="tab active" data-sim="0">① Passport Builder</div>
+    <div class="tab" data-sim="1">② Declaration Builder</div>
+  </div>
+
+  <!-- ============ SIMULATOR 1: PASSPORT ============ -->
+  <div class="sim active" id="sim0">
+    <div class="card">
+      <div class="step-head"><div class="step-num">1</div><h3>Goals</h3></div>
+      <div class="hint">What is this capital actually for?</div>
+      <label class="q">Primary goal</label>
+      <div class="opts" data-single="p_goal">
+        <label class="opt"><input type="radio" name="p_goal" value="Long-term growth"> Long-term growth of capital</label>
+        <label class="opt"><input type="radio" name="p_goal" value="Income & preservation"> Income &amp; preservation</label>
+        <label class="opt"><input type="radio" name="p_goal" value="A specific future purchase"> A specific future purchase (home, education)</label>
+        <label class="opt"><input type="radio" name="p_goal" value="Financial independence"> Financial independence / early retirement</label>
+      </div>
+      <label class="q">Target return above inflation (per year)</label>
+      <select id="p_target">
+        <option value="2">~2% real (conservative)</option>
+        <option value="4" selected>~4% real (balanced)</option>
+        <option value="6">~6% real (growth)</option>
+        <option value="8">~8% real (aggressive)</option>
+      </select>
+    </div>
+
+    <div class="card">
+      <div class="step-head"><div class="step-num">2</div><h3>Horizon</h3></div>
+      <label class="q">Investment horizon</label>
+      <div class="opts" data-single="p_horizon">
+        <label class="opt"><input type="radio" name="p_horizon" value="<3 years"> Under 3 years</label>
+        <label class="opt"><input type="radio" name="p_horizon" value="3–7 years"> 3–7 years</label>
+        <label class="opt"><input type="radio" name="p_horizon" value="7–15 years"> 7–15 years</label>
+        <label class="opt"><input type="radio" name="p_horizon" value="15+ years"> 15+ years</label>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="step-head"><div class="step-num">3</div><h3>Risk tolerance</h3></div>
+      <label class="q">Maximum drawdown you could hold through without selling</label>
+      <div class="opts" data-single="p_dd">
+        <label class="opt"><input type="radio" name="p_dd" value="10"> Up to −10% (I get very uneasy fast)</label>
+        <label class="opt"><input type="radio" name="p_dd" value="20"> Up to −20%</label>
+        <label class="opt"><input type="radio" name="p_dd" value="35"> Up to −35%</label>
+        <label class="opt"><input type="radio" name="p_dd" value="50"> −50% or more (I stay the course)</label>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="step-head"><div class="step-num">4</div><h3>Behaviour profile</h3></div>
+      <div class="hint">Be honest — this predicts how you'll act under stress.</div>
+      <label class="q">When your portfolio drops sharply, your instinct is to…</label>
+      <div class="opts" data-single="b_drop">
+        <label class="opt"><input type="radio" name="b_drop" value="panic"> Sell to stop the pain</label>
+        <label class="opt"><input type="radio" name="b_drop" value="freeze"> Freeze and avoid looking</label>
+        <label class="opt"><input type="radio" name="b_drop" value="revenge"> Add aggressively to "win it back"</label>
+        <label class="opt"><input type="radio" name="b_drop" value="calm"> Check my rules and act by plan</label>
+      </div>
+      <label class="q">When you see an asset spiking after good news, you…</label>
+      <div class="opts" data-single="b_fomo">
+        <label class="opt"><input type="radio" name="b_fomo" value="fomo"> Feel I must buy right now</label>
+        <label class="opt"><input type="radio" name="b_fomo" value="tempted"> Get tempted but hesitate</label>
+        <label class="opt"><input type="radio" name="b_fomo" value="wait"> Apply a 24-hour pause rule</label>
+        <label class="opt"><input type="radio" name="b_fomo" value="ignore"> Ignore it unless it clears my filter</label>
+      </div>
+      <label class="q">Which "element" best describes your usual decision state?</label>
+      <div class="opts" data-single="b_state">
+        <label class="opt"><input type="radio" name="b_state" value="Fire"> 🔥 Fire — impulsive, fast</label>
+        <label class="opt"><input type="radio" name="b_state" value="Air"> 💨 Air — scattered, distractible</label>
+        <label class="opt"><input type="radio" name="b_state" value="Earth"> ⛰️ Earth — stubborn, slow to change</label>
+        <label class="opt"><input type="radio" name="b_state" value="Water"> 💧 Water — calm, focused</label>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="step-head"><div class="step-num">5</div><h3>Defensive allocation</h3></div>
+      <div class="hint">Your defensive sleeve is three assets with three jobs. Set target shares — they must total 100%.</div>
+      <div class="slider-row"><label>💵 Cash (liquidity)</label><input type="range" min="0" max="100" value="34" id="a_cash"><span class="slider-val" id="v_cash">34%</span></div>
+      <div class="slider-row"><label>🏛️ Gov bonds (recession)</label><input type="range" min="0" max="100" value="33" id="a_bonds"><span class="slider-val" id="v_bonds">33%</span></div>
+      <div class="slider-row"><label>🥇 Gold (inflation)</label><input type="range" min="0" max="100" value="33" id="a_gold"><span class="slider-val" id="v_gold">33%</span></div>
+      <div class="alloc-total" id="a_total">Total: 100%</div>
+    </div>
+
+    <div class="card">
+      <div class="step-head"><div class="step-num">6</div><h3>Current macro regime</h3></div>
+      <div class="hint">Which state do you think the economy is in now? (Review quarterly.) Not sure? Our <strong>Macro Regime Switcher</strong> tool can help identify the current regime for you.</div>
+      <div class="opts" data-single="p_regime">
+        <label class="opt"><input type="radio" name="p_regime" value="1"> Regime 1 · Growth + low inflation → stocks work</label>
+        <label class="opt"><input type="radio" name="p_regime" value="2"> Regime 2 · Recession + low inflation → bonds work</label>
+        <label class="opt"><input type="radio" name="p_regime" value="3"> Regime 3 · Growth + high inflation → gold &amp; commodities work</label>
+        <label class="opt"><input type="radio" name="p_regime" value="4"> Regime 4 · Stagflation → gold &amp; TIPS work</label>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="step-head"><div class="step-num">7</div><h3>Personal restrictions</h3></div>
+      <div class="hint">Your hard vetoes. Core Anti-Ruin vetoes are pre-checked.</div>
+      <div class="opts">
+        <label class="opt sel"><input type="checkbox" class="p_veto" value="No new risk while my passport is expired" checked> No new risk while my passport is expired</label>
+        <label class="opt sel"><input type="checkbox" class="p_veto" value="No trades while afraid, euphoric, tired, or seeking revenge" checked> No trades while afraid, euphoric, tired, or seeking revenge</label>
+        <label class="opt sel"><input type="checkbox" class="p_veto" value="Never make the portfolio my emergency life fund" checked> Never make the portfolio my emergency life fund</label>
+        <label class="opt sel"><input type="checkbox" class="p_veto" value="Never break Anti-Ruin: no margin calls, cash crunches, forced closes" checked> Never break Anti-Ruin (no margin calls / forced closes)</label>
+      </div>
+      <label class="q">Your own personal veto (optional)</label>
+      <input type="text" id="p_ownveto" placeholder="e.g. No single-stock position above 8%">
+    </div>
+
+    <div class="btn-row">
+      <button class="btn" onclick="buildPassport()">Generate my Investment Passport</button>
+    </div>
+
+    <div class="result" id="p_result">
+      <div class="codebox"><div class="lbl">Learning code</div><div class="big" id="p_code">--</div><div class="hint" id="p_codehint"></div></div>
+      <div class="card">
+        <h3>Your risk summary</h3>
+        <div id="p_risk"></div>
+      </div>
+      <div class="card">
+        <h3>Your behaviour profile</h3>
+        <div id="p_behav"></div>
+      </div>
+      <div class="card passport" id="p_passport"></div>
+      <div class="btn-row">
+        <button class="btn" onclick="downloadPassport()">⬇ Download passport (.html)</button>
+        <button class="btn ghost" onclick="switchSim(1)">Continue to Declaration →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ SIMULATOR 2: DECLARATION ============ -->
+  <div class="sim" id="sim1">
+    <div class="card">
+      <div class="step-head"><div class="step-num">1</div><h3>Capital objectives</h3></div>
+      <label class="q">Benchmark to beat over a full cycle</label>
+      <select id="d_bench">
+        <option>S&amp;P 500 (SPY)</option>
+        <option>60/40 stocks-bonds</option>
+        <option>Inflation + 4%</option>
+        <option>MSCI World</option>
+      </select>
+      <label class="q">Is your life reserve kept separate from the portfolio?</label>
+      <div class="opts" data-single="d_reserve">
+        <label class="opt"><input type="radio" name="d_reserve" value="yes"> Yes — fully separate</label>
+        <label class="opt"><input type="radio" name="d_reserve" value="partly"> Partly</label>
+        <label class="opt"><input type="radio" name="d_reserve" value="no"> No — it's mixed in</label>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="step-head"><div class="step-num">2</div><h3>Investment rules (defaults)</h3></div>
+      <div class="hint">Pick the tie-breakers you commit to.</div>
+      <div class="opts">
+        <label class="opt sel"><input type="checkbox" class="d_rule" value="Long-term usually beats short-term" checked> Long-term usually beats short-term</label>
+        <label class="opt sel"><input type="checkbox" class="d_rule" value="Numbers over stories, logic over emotion" checked> Numbers over stories, logic over emotion</label>
+        <label class="opt sel"><input type="checkbox" class="d_rule" value="A repeatable system beats random action" checked> A repeatable system beats random action</label>
+        <label class="opt sel"><input type="checkbox" class="d_rule" value="First don't die, then grow (Anti-Ruin)" checked> First don't die, then grow (Anti-Ruin)</label>
+        <label class="opt"><input type="checkbox" class="d_rule" value="Reinvest income while capital is growing"> Reinvest income while capital is growing</label>
+        <label class="opt"><input type="checkbox" class="d_rule" value="Run QPTA before every trade"> Run QPTA before every trade</label>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="step-head"><div class="step-num">3</div><h3>Allowed assets</h3></div>
+      <div class="hint">Which classes are you permitted to hold?</div>
+      <div class="opts">
+        <label class="opt sel"><input type="checkbox" class="d_asset" value="GREEN core (quality compounders)" checked> GREEN core — quality compounders (≤10%)</label>
+        <label class="opt sel"><input type="checkbox" class="d_asset" value="Broad-market ETFs" checked> Broad-market ETFs (SPY/VOO/QQQ)</label>
+        <label class="opt"><input type="checkbox" class="d_asset" value="YELLOW managed ideas (≤5%)"> YELLOW — managed ideas (≤5%)</label>
+        <label class="opt"><input type="checkbox" class="d_asset" value="ORANGE tactical bets (≤1%, 3:1 asymmetry)"> ORANGE — tactical bets (≤1%)</label>
+        <label class="opt" id="d_red_wrap"><input type="checkbox" class="d_asset" value="RED (leveraged/naked options)"> RED — leverage / naked options</label>
+      </div>
+      <div class="warn" id="d_redwarn" style="display:none">⚠ RED assets are forbidden by the Code (Anti-Ruin). Selecting this will cost consistency points.</div>
+    </div>
+
+    <div class="card">
+      <div class="step-head"><div class="step-num">4</div><h3>Crisis actions</h3></div>
+      <label class="q">In a crisis, my first move is to…</label>
+      <div class="opts" data-single="d_crisis">
+        <label class="opt"><input type="radio" name="d_crisis" value="good"> Cut risk &amp; protect liquidity, then look for opportunity</label>
+        <label class="opt"><input type="radio" name="d_crisis" value="bad1"> Buy the dip aggressively immediately</label>
+        <label class="opt"><input type="radio" name="d_crisis" value="bad2"> Sell everything and leave the market</label>
+        <label class="opt"><input type="radio" name="d_crisis" value="bad3"> Wait for a tip from the news</label>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="step-head"><div class="step-num">5</div><h3>Rebalancing policy</h3></div>
+      <label class="q">How will you rebalance?</label>
+      <div class="opts" data-single="d_rebal">
+        <label class="opt"><input type="radio" name="d_rebal" value="good"> Small steps (0.5–2% at a time) — the gyroscope</label>
+        <label class="opt"><input type="radio" name="d_rebal" value="bad"> Big "all in / all out" moves when it feels right</label>
+        <label class="opt"><input type="radio" name="d_rebal" value="never"> Never — buy and forget</label>
+      </div>
+      <label class="q">After stocks surge, you first…</label>
+      <div class="opts" data-single="d_after">
+        <label class="opt"><input type="radio" name="d_after" value="good"> Rebuild the defensive reserve to target</label>
+        <label class="opt"><input type="radio" name="d_after" value="bad"> Let winners run and celebrate the gains</label>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="step-head"><div class="step-num">6</div><h3>Personal prohibitions</h3></div>
+      <div class="opts">
+        <label class="opt sel"><input type="checkbox" class="d_pro" value="No leverage without written permission" checked> No leverage without written permission</label>
+        <label class="opt sel"><input type="checkbox" class="d_pro" value="Never buy what I can't explain in 2 minutes" checked> Never buy what I can't explain in 2 minutes</label>
+        <label class="opt sel"><input type="checkbox" class="d_pro" value="No averaging down without a written plan" checked> No averaging down without a written plan</label>
+        <label class="opt"><input type="checkbox" class="d_pro" value="Check Profit Quality Index (PQI) before buying any stock"> Check Profit Quality Index (PQI) before buying any stock</label>
+      </div>
+      <label class="q">Your own prohibition (optional)</label>
+      <input type="text" id="d_ownpro" placeholder="e.g. No more than 3 new trades per month">
+    </div>
+
+    <div class="btn-row">
+      <button class="btn" onclick="buildDeclaration()">Generate my Investment Declaration</button>
+    </div>
+
+    <div class="result" id="d_result">
+      <div class="codebox"><div class="lbl">Completion code</div><div class="big" id="d_code">--</div></div>
+      <div class="card">
+        <h3>Consistency score</h3>
+        <div class="meter"><div id="d_meterbar"></div></div>
+        <div id="d_scoretext"></div>
+      </div>
+      <div class="card">
+        <h3>Your personalized action checklist</h3>
+        <ul class="checklist" id="d_checklist"></ul>
+      </div>
+      <div class="card passport" id="d_declaration"></div>
+      <div class="btn-row">
+        <button class="btn" onclick="printDeclaration()">🖨 Print / Save as PDF</button>
+        <button class="btn ghost" onclick="downloadDeclaration()">⬇ Download declaration (.html)</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+// ---------- helpers ----------
+function $(id){return document.getElementById(id);}
+function radio(name){const el=document.querySelector('input[name="'+name+'"]:checked');return el?el.value:null;}
+function checks(cls){return [...document.querySelectorAll('.'+cls+':checked')].map(e=>e.value);}
+document.querySelectorAll('.opt').forEach(o=>{
+  const inp=o.querySelector('input');if(!inp)return;
+  inp.addEventListener('change',()=>{
+    if(inp.type==='radio'){o.closest('.opts').querySelectorAll('.opt').forEach(x=>x.classList.remove('sel'));o.classList.add('sel');}
+    else{o.classList.toggle('sel',inp.checked);}
+  });
+});
+document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>switchSim(+t.dataset.sim));
+function switchSim(i){
+  document.querySelectorAll('.tab').forEach((t,j)=>t.classList.toggle('active',j===i));
+  document.querySelectorAll('.sim').forEach((s,j)=>s.classList.toggle('active',j===i));
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+// ---------- allocation sliders ----------
+['cash','bonds','gold'].forEach(k=>{
+  $('a_'+k).addEventListener('input',()=>{
+    $('v_'+k).textContent=$('a_'+k).value+'%';updateTotal();
+  });
+});
+function updateTotal(){
+  const t=+$('a_cash').value+ +$('a_bonds').value+ +$('a_gold').value;
+  const el=$('a_total');el.textContent='Total: '+t+'%';
+  el.className='alloc-total '+(t===100?'good':'bad');
+}
+updateTotal();
+
+// simple deterministic 2-digit code from a string
+function code2(str){let h=0;for(let i=0;i<str.length;i++){h=(h*31+str.charCodeAt(i))>>>0;}return String(h%100).padStart(2,'0');}
+
+// ---------- SIMULATOR 1 ----------
+let passportData=null;
+function buildPassport(){
+  const goal=radio('p_goal'), horizon=radio('p_horizon'), dd=radio('p_dd');
+  if(!goal||!horizon||!dd){alert('Please complete Goals, Horizon and Risk tolerance first.');return;}
+  const target=$('p_target').value;
+  const bDrop=radio('b_drop'), bFomo=radio('b_fomo'), bState=radio('b_state');
+  const cash=+$('a_cash').value, bonds=+$('a_bonds').value, gold=+$('a_gold').value;
+  const regime=radio('p_regime');
+  let vetoes=checks('p_veto'); if($('p_ownveto').value.trim())vetoes.push($('p_ownveto').value.trim());
+
+  // risk score: capacity vs tolerance
+  const ddNum=+dd;
+  let equityCorridor;
+  if(ddNum<=10) equityCorridor='20–35%';
+  else if(ddNum<=20) equityCorridor='35–55%';
+  else if(ddNum<=35) equityCorridor='55–75%';
+  else equityCorridor='70–90%';
+  const horizonYears={'<3 years':2,'3–7 years':5,'7–15 years':11,'15+ years':18}[horizon];
+  let mismatch='';
+  if(horizonYears<3 && ddNum>=35) mismatch='⚠ Short horizon with high drawdown tolerance — your capacity for risk may be lower than your appetite. Consider a smaller equity share.';
+  if(horizonYears>=15 && ddNum<=10) mismatch='⚠ Long horizon but very low drawdown tolerance — you may be leaving long-term growth on the table. That is a behaviour question worth revisiting.';
+
+  // behaviour profile
+  const flags=[];
+  if(bDrop==='panic')flags.push('Panic-seller');
+  if(bDrop==='revenge')flags.push('Revenge-trader');
+  if(bDrop==='freeze')flags.push('Avoidant under stress');
+  if(bFomo==='fomo')flags.push('FOMO-prone');
+  let discipline = (bDrop==='calm'?2:0)+(bFomo==='wait'||bFomo==='ignore'?2:bFomo==='tempted'?1:0)+(bState==='Water'?2:bState==='Earth'?1:0);
+  let profileName, profileColor, profileDesc;
+  if(discipline>=5){profileName='Disciplined Operator';profileColor='var(--green)';profileDesc='You default to rules over reflexes. Your main risk is complacency — keep reviewing.';}
+  else if(discipline>=3){profileName='Steady but Tempted';profileColor='var(--yellow)';profileDesc='You know the rules but feel the pull. Pre-commitment devices (pause rules, written vetoes) will protect you most.';}
+  else {profileName='Emotion-Driven';profileColor='var(--orange)';profileDesc='Under stress your instincts fight your plan. The 24-hour pause and hard vetoes are essential guardrails for you.';}
+
+  const regimeText={'1':'Regime 1 · Growth + low inflation (stocks)','2':'Regime 2 · Recession + low inflation (bonds)','3':'Regime 3 · Growth + high inflation (gold & commodities)','4':'Regime 4 · Stagflation (gold & TIPS)'}[regime]||'Not set';
+
+  const learnCode=code2(goal+horizon+dd+bState+regime+cash+bonds+gold);
+
+  passportData={goal,horizon,target,dd,equityCorridor,cash,bonds,gold,regimeText,vetoes,profileName,profileDesc,bState,learnCode,flags};
+
+  // render
+  $('p_code').textContent=learnCode;
+  $('p_codehint').textContent='Your passport fingerprint — note it to compare with future revisions.';
+
+  $('p_risk').innerHTML=
+    '<div class="field-note">Suggested equity corridor (y ≤ a ≤ x): <b style="color:var(--accent2)">'+equityCorridor+'</b></div>'+
+    '<p class="hint">Derived from a '+horizon+' horizon and a tolerance for roughly −'+dd+'% drawdown, targeting ~'+target+'% real return.</p>'+
+    (mismatch?'<p class="warn">'+mismatch+'</p>':'<p class="hint" style="color:var(--good)">✓ Horizon and drawdown tolerance are broadly consistent.</p>');
+
+  $('p_behav').innerHTML=
+    '<span class="badge" style="background:'+profileColor+';color:#08121a">'+profileName+'</span>'+
+    '<p>'+profileDesc+'</p>'+
+    '<p class="hint">Decision state: <b>'+bState+'</b>. '+(flags.length?'Watch-flags: ':'')+
+    flags.map(f=>'<span class="pill">'+f+'</span>').join('')+'</p>';
+
+  const allocOk=(cash+bonds+gold)===100;
+  $('p_passport').innerHTML=
+    '<h4>INVESTMENT PASSPORT</h4>'+
+    field('Goal',goal)+field('Target real return','~'+target+'%')+field('Horizon',horizon)+
+    field('Max drawdown','−'+dd+'%')+field('Equity corridor',equityCorridor)+
+    field('Behaviour profile',profileName)+field('Decision state',bState)+
+    field('Defensive sleeve',cash+'% cash / '+bonds+'% bonds / '+gold+'% gold'+(allocOk?'':' ⚠ not 100%'))+
+    field('Current macro regime',regimeText)+
+    '<div style="margin-top:10px"><span style="color:var(--muted)">Hard vetoes:</span><ul style="margin:6px 0">'+vetoes.map(v=>'<li>'+v+'</li>').join('')+'</ul></div>'+
+    '<p class="hint">Review at least yearly and after major life changes. If expired, update this first — then take new risk.</p>';
+
+  $('p_result').classList.add('show');
+  $('p_result').scrollIntoView({behavior:'smooth'});
+}
+function field(k,v){return '<div class="field"><span>'+k+'</span><span>'+v+'</span></div>';}
+
+function downloadPassport(){
+  if(!passportData){alert('Generate the passport first.');return;}
+  const html='<!DOCTYPE html><html><head><meta charset="utf-8"><title>Investment Passport</title>'+
+    '<style>body{font-family:Georgia,serif;max-width:640px;margin:40px auto;color:#1a2530;line-height:1.6}'+
+    'h1{color:#1f6f78} .f{display:flex;justify-content:space-between;border-bottom:1px solid #ddd;padding:6px 0}'+
+    '.f span:first-child{color:#666}.code{font-size:2rem;letter-spacing:6px;color:#1f6f78;font-weight:bold}</style></head><body>'+
+    '<h1>Investment Passport</h1><div class="code">Code '+passportData.learnCode+'</div>'+
+    fx('Goal',passportData.goal)+fx('Target real return','~'+passportData.target+'%')+fx('Horizon',passportData.horizon)+
+    fx('Max drawdown','−'+passportData.dd+'%')+fx('Equity corridor',passportData.equityCorridor)+
+    fx('Behaviour profile',passportData.profileName)+fx('Decision state',passportData.bState)+
+    fx('Defensive sleeve',passportData.cash+'% cash / '+passportData.bonds+'% bonds / '+passportData.gold+'% gold')+
+    fx('Macro regime',passportData.regimeText)+
+    '<h3>Hard vetoes</h3><ul>'+passportData.vetoes.map(v=>'<li>'+v+'</li>').join('')+'</ul>'+
+    '<p><em>Review at least yearly. If expired, update before taking new risk.</em></p></body></html>';
+  dl(html,'Investment_Passport_'+passportData.learnCode+'.html');
+}
+function fx(k,v){return '<div class="f"><span>'+k+'</span><span><b>'+v+'</b></span></div>';}
+function dl(content,name){const b=new Blob([content],{type:'text/html'});const a=document.createElement('a');
+  a.href=URL.createObjectURL(b);a.download=name;a.click();}
+
+// ---------- SIMULATOR 2 ----------
+$('d_red_wrap').querySelector('input').addEventListener('change',e=>{
+  $('d_redwarn').style.display=e.target.checked?'block':'none';
+});
+let declData=null;
+function buildDeclaration(){
+  const bench=$('d_bench').value, reserve=radio('d_reserve');
+  const rules=checks('d_rule'), assets=checks('d_asset');
+  const crisis=radio('d_crisis'), rebal=radio('d_rebal'), after=radio('d_after');
+  let pros=checks('d_pro'); if($('d_ownpro').value.trim())pros.push($('d_ownpro').value.trim());
+  if(!reserve||!crisis||!rebal||!after){alert('Please answer reserve, crisis, and both rebalancing questions.');return;}
+
+  // consistency scoring (0-100)
+  let score=0; const notes=[];
+  // reserve separate (15)
+  if(reserve==='yes'){score+=15;} else if(reserve==='partly'){score+=7;notes.push('Fully separate your life reserve from the portfolio.');}
+  else {notes.push('Your life reserve is mixed into the portfolio — separate it before anything else.');}
+  // Anti-Ruin rule present (15)
+  if(rules.includes("First don't die, then grow (Anti-Ruin)")) score+=15; else notes.push('Adopt the Anti-Ruin default — it is the unbreakable rule.');
+  // QPTA (10)
+  if(rules.includes('Run QPTA before every trade')) score+=10; else notes.push('Commit to running QPTA (Quality, Price, Timing, Allocation) before every trade.');
+  // crisis (20)
+  if(crisis==='good') score+=20; else notes.push('In a crisis, cut risk and protect liquidity FIRST — opportunity-hunting comes second.');
+  // rebalancing (15)
+  if(rebal==='good') score+=15; else if(rebal==='bad') notes.push('Rebalance in small gyroscope-style steps, not all-in/all-out swings.'); else notes.push('A never-rebalance policy lets concentration build silently — schedule small steps.');
+  // after surge (10)
+  if(after==='good') score+=10; else notes.push('After a surge, rebuild the defensive reserve to target before celebrating gains.');
+  // RED penalty (-15) + allowed GREEN core (10)
+  if(assets.includes('RED (leveraged/naked options)')){score-=15;notes.push('Remove RED assets — they are forbidden by the Code and can force liquidation.');}
+  if(assets.includes('GREEN core (quality compounders)')) score+=10;
+  // prohibitions coverage (5)
+  if(pros.length>=3) score+=5; else notes.push('Add at least three hard prohibitions to protect yourself under stress.');
+  score=Math.max(0,Math.min(100,score));
+
+  let band,bandColor;
+  if(score>=85){band='Strongly consistent';bandColor='var(--green)';}
+  else if(score>=65){band='Mostly consistent';bandColor='var(--yellow)';}
+  else if(score>=45){band='Partially consistent';bandColor='var(--orange)';}
+  else {band='Needs work';bandColor='var(--bad)';}
+
+  const compCode=code2(bench+reserve+crisis+rebal+after+rules.join()+assets.join()+score);
+  declData={bench,reserve,rules,assets,crisis,rebal,after,pros,score,band,compCode};
+
+  $('d_code').textContent=compCode;
+  const bar=$('d_meterbar');bar.style.width=score+'%';bar.style.background=bandColor;
+  $('d_scoretext').innerHTML='<span class="badge" style="background:'+bandColor+';color:#08121a">'+score+' / 100 · '+band+'</span>';
+
+  const cl=$('d_checklist');cl.innerHTML='';
+  if(notes.length===0){cl.innerHTML='<li>✓ Your declaration is internally consistent with the Code. Keep reviewing it yearly.</li>';}
+  else notes.forEach(n=>{const li=document.createElement('li');li.textContent='→ '+n;cl.appendChild(li);});
+
+  const crisisText={good:'Cut risk & protect liquidity first, then seek opportunity',bad1:'Buy the dip aggressively (⚠ inconsistent)',bad2:'Sell everything and leave (⚠ inconsistent)',bad3:'Wait for a news tip (⚠ inconsistent)'}[crisis];
+  const rebalText={good:'Small steps 0.5–2% (gyroscope)',bad:'All-in/all-out swings (⚠)',never:'Never rebalance (⚠)'}[rebal];
+  $('d_declaration').innerHTML=
+    '<h4>INVESTMENT DECLARATION</h4>'+
+    field('Benchmark',bench)+field('Life reserve separate?',reserve)+
+    '<div style="margin-top:8px"><span style="color:var(--muted)">Default principles:</span><ul>'+rules.map(r=>'<li>'+r+'</li>').join('')+'</ul></div>'+
+    '<div><span style="color:var(--muted)">Allowed assets:</span> '+assets.map(a=>'<span class="pill">'+a+'</span>').join('')+'</div>'+
+    field('Crisis action',crisisText)+field('Rebalancing',rebalText)+
+    '<div style="margin-top:8px"><span style="color:var(--muted)">Prohibitions:</span><ul>'+pros.map(p=>'<li>'+p+'</li>').join('')+'</ul></div>'+
+    field('Consistency score',score+' / 100 ('+band+')')+
+    '<p class="hint">Signed & dated on review. Revisit at least yearly and after major changes.</p>';
+
+  $('d_result').classList.add('show');
+  $('d_result').scrollIntoView({behavior:'smooth'});
+}
+function declHTML(){
+  return '<!DOCTYPE html><html><head><meta charset="utf-8"><title>Investment Declaration</title>'+
+    '<style>body{font-family:Georgia,serif;max-width:660px;margin:40px auto;color:#1a2530;line-height:1.6}'+
+    'h1{color:#1f6f78}.f{display:flex;justify-content:space-between;border-bottom:1px solid #ddd;padding:6px 0}'+
+    '.f span:first-child{color:#666}.code{font-size:2rem;letter-spacing:6px;color:#1f6f78;font-weight:bold}'+
+    'li{margin:3px 0}</style></head><body>'+
+    '<h1>Investment Declaration</h1><div class="code">Code '+declData.compCode+'</div>'+
+    fx('Benchmark',declData.bench)+fx('Life reserve separate?',declData.reserve)+
+    fx('Consistency score',declData.score+' / 100 ('+declData.band+')')+
+    '<h3>Default principles</h3><ul>'+declData.rules.map(r=>'<li>'+r+'</li>').join('')+'</ul>'+
+    '<h3>Allowed assets</h3><ul>'+declData.assets.map(a=>'<li>'+a+'</li>').join('')+'</ul>'+
+    '<h3>Crisis & rebalancing</h3><ul><li>Crisis: '+declData.crisis+'</li><li>Rebalance: '+declData.rebal+'</li><li>After surge: '+declData.after+'</li></ul>'+
+    '<h3>Prohibitions</h3><ul>'+declData.pros.map(p=>'<li>'+p+'</li>').join('')+'</ul>'+
+    '<p><em>Signature: ____________________   Date: ____ / ____ / ______</em></p>'+
+    '<p><em>Review at least yearly. Document every exception in writing.</em></p></body></html>';
+}
+function downloadDeclaration(){if(!declData){alert('Generate the declaration first.');return;}dl(declHTML(),'Investment_Declaration_'+declData.compCode+'.html');}
+function printDeclaration(){if(!declData){alert('Generate the declaration first.');return;}const w=window.open('','_blank');w.document.write(declHTML());w.document.close();w.focus();setTimeout(()=>w.print(),300);}
+</script></body>
+</html>

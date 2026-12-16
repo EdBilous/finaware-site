@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Daily brief, 18 June 2026 | Finaware</title>
+<meta charset="utf-8">
+<!--fw:head-->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Stocks bounce back, led by chips. Stocks rebounded from the Fed selloff, led by chipmakers. Intel soared 11% on a US chip plan with Apple. Jobless claims…">
+<meta property="og:title" content="Daily brief, 18 June 2026 | Finaware">
+<meta property="og:description" content="Stocks bounce back, led by chips. Stocks rebounded from the Fed selloff, led by chipmakers. Intel soared 11% on a US chip plan with Apple. Jobless claims…">
+<meta property="og:image" content="https://edbilous.github.io/finaware-site/assets/img/og-image.png">
+<meta property="og:type" content="website">
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<!--/fw:head--><style>
+@page { size: 1280px 720px; margin: 0; }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: "DejaVu Sans", sans-serif; color: #FFFFFF; }
+.slide {
+  width: 1280px; height: 720px;
+  background: #0E1A2B;
+  page-break-after: always;
+  position: relative;
+  padding: 60px 80px;
+  overflow: hidden;
+}
+.slide:last-child { page-break-after: avoid; }
+.footer-l { position: absolute; bottom: 28px; left: 80px; font-size: 14px; color: #5A6B7E; }
+.footer-r { position: absolute; bottom: 28px; right: 80px; font-size: 14px; color: #5A6B7E; }
+.kicker { font-size: 16px; letter-spacing: 4px; color: #F5A623; font-weight: bold; margin-bottom: 16px; }
+.headline { font-size: 40px; font-weight: bold; line-height: 1.15; margin-bottom: 14px; }
+.rule { width: 90px; height: 4px; background: #F5A623; margin-bottom: 26px; }
+.body { font-size: 22px; line-height: 1.55; color: #D7DEE6; max-width: 1040px; }
+.why { margin-top: 32px; border-left: 5px solid #F5A623; background: rgba(245,166,35,0.08); padding: 18px 26px; max-width: 1040px; }
+.why .wlabel { font-size: 14px; letter-spacing: 3px; color: #F5A623; font-weight: bold; margin-bottom: 7px; }
+.why .wtext { font-size: 21px; line-height: 1.4; color: #FFFFFF; }
+.pos { color: #2ECC71; } .neg { color: #E74C3C; }
+.gray { color: #9AA8B8; }
+
+/* Cover */
+.cover { padding-top: 150px; }
+.cover .brand { font-size: 20px; letter-spacing: 6px; color: #F5A623; font-weight: bold; margin-bottom: 26px; }
+.cover h1 { font-size: 78px; font-weight: bold; line-height: 1.05; margin-bottom: 24px; }
+.cover .date { font-size: 26px; color: #9AA8B8; margin-bottom: 44px; }
+.cover .mood { font-size: 30px; color: #FFFFFF; border-left: 6px solid #F5A623; padding-left: 22px; line-height: 1.3; }
+
+/* Dashboard */
+.grid { display: flex; flex-wrap: wrap; gap: 18px; margin-top: 8px; }
+.card { width: 258px; background: #16273C; border-radius: 12px; padding: 20px 22px; }
+.card .aname { font-size: 16px; color: #9AA8B8; margin-bottom: 10px; }
+.card .aval { font-size: 29px; font-weight: bold; margin-bottom: 8px; }
+.card .achg { font-size: 19px; font-weight: bold; }
+.dash-summary { margin-top: 28px; font-size: 23px; color: #FFFFFF; }
+.dash-note { margin-top: 10px; font-size: 15px; color: #5A6B7E; max-width: 1080px; }
+
+/* Number of the day */
+.num-wrap { display: flex; flex-direction: column; align-items: center; justify-content: center; height: 540px; text-align: center; }
+.num-wrap .bignum { font-size: 150px; font-weight: bold; color: #F5A623; line-height: 1; }
+.num-wrap .numctx { font-size: 28px; color: #D7DEE6; margin-top: 36px; max-width: 900px; line-height: 1.4; }
+
+/* Spotlight */
+.spot-wrap { display: flex; margin-top: 26px; }
+.spot-left { width: 440px; padding-top: 16px; }
+.spot-left .ticker { font-size: 92px; font-weight: bold; line-height: 1; }
+.spot-left .move { font-size: 56px; font-weight: bold; margin-top: 14px; }
+.spot-left .price { font-size: 23px; color: #9AA8B8; margin-top: 12px; }
+.spot-right { flex: 1; padding-left: 50px; padding-top: 10px; }
+
+/* Winners & Losers */
+.wl-wrap { display: flex; gap: 40px; margin-top: 14px; }
+.wl-col { flex: 1; }
+.wl-head { font-size: 18px; letter-spacing: 3px; font-weight: bold; margin-bottom: 16px; }
+.wl-item { background: #16273C; border-radius: 10px; padding: 16px 20px; margin-bottom: 14px; }
+.wl-row { display: flex; justify-content: space-between; align-items: baseline; }
+.wl-tkr { font-size: 26px; font-weight: bold; }
+.wl-pct { font-size: 24px; font-weight: bold; }
+.wl-rsn { font-size: 17px; color: #9AA8B8; margin-top: 5px; }
+
+/* Macro inset */
+.inset { margin-top: 28px; background: #16273C; border-radius: 12px; padding: 22px 28px; max-width: 1040px; }
+.inset .ilabel { font-size: 14px; letter-spacing: 3px; color: #F5A623; font-weight: bold; margin-bottom: 8px; }
+.inset .itext { font-size: 21px; line-height: 1.5; color: #D7DEE6; }
+.macro-callout { margin-top: 24px; font-size: 30px; font-weight: bold; color: #F5A623; }
+
+/* Sector bars */
+.sec-wrap { margin-top: 10px; }
+.sec-take { margin-top: 26px; font-size: 22px; color: #FFFFFF; }
+.sec-note { margin-top: 8px; font-size: 14px; color: #5A6B7E; }
+
+/* Watch list */
+.watch-row { display: flex; align-items: center; margin-top: 22px; }
+.chip { width: 180px; text-align: center; background: rgba(245,166,35,0.15); color: #F5A623; font-weight: bold; font-size: 16px; border-radius: 20px; padding: 9px 0; margin-right: 30px; }
+.watch-text { font-size: 23px; color: #FFFFFF; }
+
+/* Takeaways */
+.take { display: flex; margin-top: 30px; align-items: flex-start; }
+.tnum { font-size: 44px; font-weight: bold; color: #F5A623; width: 80px; }
+.ttext { font-size: 25px; line-height: 1.4; padding-top: 8px; max-width: 950px; }
+.disclaimer { position: absolute; bottom: 62px; left: 80px; font-size: 16px; color: #5A6B7E; }
+</style>
+</head>
+<body>
+<!--fw:chrome--><script src="../../assets/js/chrome.js" data-root="../../" data-ctx="{&quot;section&quot;: &quot;news&quot;, &quot;crumbs&quot;: [[&quot;Home&quot;, &quot;index.html&quot;], [&quot;Financial News&quot;, &quot;news/index.html&quot;], [&quot;Free briefs&quot;, &quot;news/index.html#free&quot;], [&quot;18 June 2026&quot;, null]], &quot;top&quot;: [], &quot;bottom&quot;: [[&quot;Newer&quot;, &quot;news/free/2026-06-19.html&quot;], [&quot;Older&quot;, &quot;news/free/2026-06-17.html&quot;]], &quot;subnav&quot;: [], &quot;rule&quot;: null}"></script><!--/fw:chrome-->
+<!-- SLIDE 1: COVER -->
+<div class="slide cover">
+  <div class="brand">OPTIVUS · DAILY</div>
+  <h1>Daily Market Brief</h1>
+  <div class="date">Thursday, June 18, 2026</div>
+  <div class="mood">Stocks bounce back,<br>led by chips.</div>
+  <div class="footer-l">Daily Market Brief · June 18, 2026</div>
+  <div class="footer-r">1/15</div>
+</div>
+
+<!-- SLIDE 2: DASHBOARD -->
+<div class="slide">
+  <div class="kicker">MARKET DASHBOARD</div>
+  <div class="headline">The day in numbers</div>
+  <div class="rule"></div>
+  <div class="grid">
+    <div class="card"><div class="aname">S&amp;P 500</div><div class="aval">+0.9%</div><div class="achg pos">▲ rebound</div></div>
+    <div class="card"><div class="aname">Nasdaq</div><div class="aval">+1.3%</div><div class="achg pos">▲ rebound</div></div>
+    <div class="card"><div class="aname">Dow Jones</div><div class="aval">+0.4%</div><div class="achg pos">▲ +198 pts</div></div>
+    <div class="card"><div class="aname">WTI oil</div><div class="aval">$74.21</div><div class="achg neg">▼ lower</div></div>
+    <div class="card"><div class="aname">Gold</div><div class="aval">~$4,300</div><div class="achg gray">≈ steady</div></div>
+    <div class="card"><div class="aname">Bitcoin</div><div class="aval">~$63,600</div><div class="achg gray">≈ mixed</div></div>
+    <div class="card"><div class="aname">10Y Treasury yield</div><div class="aval">~4.47%</div><div class="achg gray">≈ flat</div></div>
+  </div>
+  <div class="dash-summary">Wall Street rebounded from the Fed selloff as chipmakers led the way.</div>
+  <div class="dash-note">Index values show the daily % move (sourced); price levels not shown. Gold and bitcoin quotes varied across sources, so both are approximate.</div>
+  <div class="footer-l">Daily Market Brief · June 18, 2026</div>
+  <div class="footer-r">2/15</div>
+</div>
+
+<!-- SLIDE 3: STORY OF THE DAY -->
+<div class="slide">
+  <div class="kicker">STORY OF THE DAY</div>
+  <div class="headline">Wall Street bounces back</div>
+  <div class="rule"></div>
+  <div class="body">A day after the Fed spooked markets, stocks recovered. The S&amp;P 500 rose 0.9% and the tech-heavy Nasdaq climbed 1.3%. The comeback was led by chipmakers, which had been beaten down all week. Falling oil prices and steadier bond yields also helped calm nerves. It was a reminder that one rough day rarely tells the whole story.</div>
+  <div class="why"><div class="wlabel">WHY IT MATTERS</div><div class="wtext">Markets often wobble, then recover — staying calm usually beats reacting to one bad day.</div></div>
+  <div class="footer-l">Daily Market Brief · June 18, 2026</div>
+  <div class="footer-r">3/15</div>
+</div>
+
+<!-- SLIDE 4: NUMBER OF THE DAY -->
+<div class="slide">
+  <div class="kicker">NUMBER OF THE DAY</div>
+  <div class="num-wrap">
+    <div class="bignum">226,000</div>
+    <div class="numctx">Americans who filed for unemployment last week — the most since February, an early hint the hot job market may be cooling.</div>
+  </div>
+  <div class="footer-l">Daily Market Brief · June 18, 2026</div>
+  <div class="footer-r">4/15</div>
+</div>
+
+<!-- SLIDE 5: STORY 2 -->
+<div class="slide">
+  <div class="kicker">STORY #2</div>
+  <div class="headline">Intel jumps 11%</div>
+  <div class="rule"></div>
+  <div class="body">Intel was the day's big winner, soaring about 11%. The spark: President Trump said Intel would design and build computer chips inside the US alongside Apple. For a company that has fallen behind rivals for years, a high-profile partnership and "Made in America" backing is a major lift. Fellow chipmaker Micron rose nearly 10% as the whole group bounced.</div>
+  <div class="why"><div class="wlabel">WHY IT MATTERS</div><div class="wtext">A revival at Intel could reshape the US chip industry — and the tech you rely on.</div></div>
+  <div class="footer-l">Daily Market Brief · June 18, 2026</div>
+  <div class="footer-r">5/15</div>
+</div>
+
+<!-- SLIDE 6: STORY 3 -->
+<div class="slide">
+  <div class="kicker">STORY #3</div>
+  <div class="headline">Cracks in the job market</div>
+  <div class="rule"></div>
+  <div class="body">More people filed for unemployment benefits last week — 226,000, the highest since February. It's still a low number historically, but the trend is ticking up. Oddly, that helped stocks: a slightly cooler job market eases pressure on the Fed to raise rates. After Wednesday's hawkish warning, any sign of softening was welcome.</div>
+  <div class="why"><div class="wlabel">WHY IT MATTERS</div><div class="wtext">A gently cooling job market could keep the Fed's threatened rate hike at bay.</div></div>
+  <div class="footer-l">Daily Market Brief · June 18, 2026</div>
+  <div class="footer-r">6/15</div>
+</div>
+
+<!-- SLIDE 7: SPOTLIGHT -->
+<div class="slide">
+  <div class="kicker">STOCK SPOTLIGHT</div>
+  <div class="headline">Intel</div>
+  <div class="rule"></div>
+  <div class="spot-wrap">
+    <div class="spot-left">
+      <div class="ticker">INTC</div>
+      <div class="move pos">+11%</div>
+      <div class="price">back in the spotlight</div>
+    </div>
+    <div class="spot-right">
+      <div class="body">Intel stole the show. Shares jumped about 11% after President Trump announced the chipmaker would build and design chips in the US together with Apple. Intel has struggled for years, losing ground to faster rivals. A marquee partnership with Apple and "Made in America" support gives it fresh momentum — and gave the whole chip sector a reason to rally.</div>
+    </div>
+  </div>
+  <div class="footer-l">Daily Market Brief · June 18, 2026</div>
+  <div class="footer-r">7/15</div>
+</div>
+
+<!-- SLIDE 8: WINNERS & LOSERS -->
+<div class="slide">
+  <div class="kicker">WINNERS &amp; LOSERS</div>
+  <div class="headline">Who moved today</div>
+  <div class="rule"></div>
+  <div class="wl-wrap">
+    <div class="wl-col">
+      <div class="wl-head pos">▲ GAINERS</div>
+      <div class="wl-item"><div class="wl-row"><div class="wl-tkr">INTC</div><div class="wl-pct pos">+11%</div></div><div class="wl-rsn">US chip plan with Apple</div></div>
+      <div class="wl-item"><div class="wl-row"><div class="wl-tkr">MU</div><div class="wl-pct pos">+10%</div></div><div class="wl-rsn">Chip sector rebounds</div></div>
+      <div class="wl-item"><div class="wl-row"><div class="wl-tkr">Semis</div><div class="wl-pct pos">Higher</div></div><div class="wl-rsn">AI trade revives</div></div>
+    </div>
+    <div class="wl-col">
+      <div class="wl-head neg">▼ LOSERS</div>
+      <div class="wl-item"><div class="wl-row"><div class="wl-tkr">Energy</div><div class="wl-pct neg">Lower</div></div><div class="wl-rsn">Oil falls again</div></div>
+      <div class="wl-item"><div class="wl-row"><div class="wl-tkr">Real Estate</div><div class="wl-pct neg">Lower</div></div><div class="wl-rsn">Rate-sensitive</div></div>
+      <div class="wl-item"><div class="wl-row"><div class="wl-tkr">Utilities</div><div class="wl-pct neg">Lower</div></div><div class="wl-rsn">Defensives lag</div></div>
+    </div>
+  </div>
+  <div class="sec-note" style="margin-top:18px;">Day moves; MU/semis and all losers are directional, not confirmed closes.</div>
+  <div class="footer-l">Daily Market Brief · June 18, 2026</div>
+  <div class="footer-r">8/15</div>
+</div>
+
+<!-- SLIDE 9: MACRO CORNER -->
+<div class="slide">
+  <div class="kicker">MACRO CORNER</div>
+  <div class="headline">When "bad" news helps</div>
+  <div class="rule"></div>
+  <div class="body">A weaker job market sounds like bad news, but markets cheered it. Here's why: the Fed only threatens rate hikes when the economy runs too hot. A few more people out of work cools things down, easing that pressure.</div>
+  <div class="inset"><div class="ilabel">THINK OF IT THIS WAY</div><div class="itext">Think of the economy like a car engine — a little less gas can stop it from overheating, which is exactly what the Fed wants to see right now.</div></div>
+  <div class="macro-callout">226K claims — highest since February</div>
+  <div class="footer-l">Daily Market Brief · June 18, 2026</div>
+  <div class="footer-r">9/15</div>
+</div>
+
+<!-- SLIDE 10: CHART OF THE DAY -->
+<div class="slide">
+  <div class="kicker">CHART OF THE DAY</div>
+  <div class="headline">The bounce-back</div>
+  <div class="rule"></div>
+  <svg width="1060" height="400" viewBox="0 0 1060 400">
+    <!-- baseline 0% at y=350; scale 24px per 1% -->
+    <line x1="60" y1="350" x2="1020" y2="350" stroke="#3D5A80" stroke-width="2"/>
+    <text x="48" y="356" fill="#9AA8B8" font-size="15" text-anchor="end">0%</text>
+    <line x1="60" y1="230" x2="1020" y2="230" stroke="#1E2F45" stroke-width="1"/>
+    <text x="48" y="236" fill="#5A6B7E" font-size="13" text-anchor="end">+5%</text>
+    <line x1="60" y1="110" x2="1020" y2="110" stroke="#1E2F45" stroke-width="1"/>
+    <text x="48" y="116" fill="#5A6B7E" font-size="13" text-anchor="end">+10%</text>
+
+    <!-- INTC +11.2 -> h269, top y=81 (key amber) -->
+    <rect x="150" y="81" width="120" height="269" rx="5" fill="#F5A623"/>
+    <text x="210" y="67" fill="#F5A623" font-size="22" font-weight="bold" text-anchor="middle">+11.2%</text>
+    <text x="210" y="378" fill="#F5A623" font-size="19" font-weight="bold" text-anchor="middle">INTC</text>
+    <!-- Nasdaq +1.3 -> h31, top y=319 -->
+    <rect x="400" y="319" width="120" height="31" rx="5" fill="#2ECC71"/>
+    <text x="460" y="305" fill="#2ECC71" font-size="22" font-weight="bold" text-anchor="middle">+1.3%</text>
+    <text x="460" y="378" fill="#D7DEE6" font-size="19" font-weight="bold" text-anchor="middle">Nasdaq</text>
+    <!-- S&P +0.9 -> h22, top y=328 -->
+    <rect x="650" y="328" width="120" height="22" rx="5" fill="#2ECC71"/>
+    <text x="710" y="314" fill="#2ECC71" font-size="22" font-weight="bold" text-anchor="middle">+0.9%</text>
+    <text x="710" y="378" fill="#D7DEE6" font-size="19" font-weight="bold" text-anchor="middle">S&amp;P 500</text>
+    <!-- Dow +0.4 -> h10, top y=340 -->
+    <rect x="900" y="340" width="120" height="10" rx="3" fill="#2ECC71"/>
+    <text x="960" y="326" fill="#2ECC71" font-size="22" font-weight="bold" text-anchor="middle">+0.4%</text>
+    <text x="960" y="378" fill="#D7DEE6" font-size="19" font-weight="bold" text-anchor="middle">Dow</text>
+  </svg>
+  <div class="body" style="margin-top:4px; font-size:21px;">Chips led the recovery, with Intel doing the heavy lifting. <span class="gray">(single-session % move)</span></div>
+  <div class="footer-l">Daily Market Brief · June 18, 2026</div>
+  <div class="footer-r">10/15</div>
+</div>
+
+<!-- SLIDE 11: SECTOR PULSE -->
+<div class="slide">
+  <div class="kicker">SECTOR PULSE</div>
+  <div class="headline">Best and worst sectors</div>
+  <div class="rule"></div>
+  <div class="sec-wrap">
+    <svg width="1060" height="330" viewBox="0 0 1060 330">
+      <!-- center axis at x=530 -->
+      <line x1="530" y1="14" x2="530" y2="316" stroke="#3D5A80" stroke-width="2"/>
+      <!-- Best (right, green) -->
+      <text x="512" y="44" fill="#D7DEE6" font-size="20" text-anchor="end">Info Technology</text>
+      <rect x="530" y="22" width="160" height="34" rx="6" fill="#2ECC71"/>
+      <text x="702" y="44" fill="#2ECC71" font-size="19" font-weight="bold">Chips led</text>
+      <text x="512" y="94" fill="#D7DEE6" font-size="20" text-anchor="end">Consumer Disc.</text>
+      <rect x="530" y="72" width="115" height="34" rx="6" fill="#2ECC71"/>
+      <text x="657" y="94" fill="#2ECC71" font-size="19" font-weight="bold">Higher</text>
+      <text x="512" y="144" fill="#D7DEE6" font-size="20" text-anchor="end">Industrials</text>
+      <rect x="530" y="122" width="95" height="34" rx="6" fill="#2ECC71"/>
+      <text x="637" y="144" fill="#2ECC71" font-size="19" font-weight="bold">Higher</text>
+      <!-- Worst (left, red) -->
+      <text x="548" y="194" fill="#D7DEE6" font-size="20">Energy</text>
+      <rect x="380" y="172" width="150" height="34" rx="6" fill="#E74C3C"/>
+      <text x="368" y="194" fill="#E74C3C" font-size="19" font-weight="bold" text-anchor="end">Oil lower</text>
+      <text x="548" y="244" fill="#D7DEE6" font-size="20">Real Estate</text>
+      <rect x="410" y="222" width="120" height="34" rx="6" fill="#E74C3C"/>
+      <text x="398" y="244" fill="#E74C3C" font-size="19" font-weight="bold" text-anchor="end">Rate hit</text>
+      <text x="548" y="294" fill="#D7DEE6" font-size="20">Utilities</text>
+      <rect x="450" y="272" width="80" height="34" rx="6" fill="#E74C3C"/>
+      <text x="438" y="294" fill="#E74C3C" font-size="19" font-weight="bold" text-anchor="end">Lag</text>
+    </svg>
+  </div>
+  <div class="sec-take">Growth and tech led the rebound; oil and defensives lagged.</div>
+  <div class="sec-note">Directional estimates, not confirmed closing figures.</div>
+  <div class="footer-l">Daily Market Brief · June 18, 2026</div>
+  <div class="footer-r">11/15</div>
+</div>
+
+<!-- SLIDE 12: GLOBAL SNAPSHOT -->
+<div class="slide">
+  <div class="kicker">GLOBAL SNAPSHOT</div>
+  <div class="headline">Oil slides below $75</div>
+  <div class="rule"></div>
+  <div class="body">US crude fell to about $74 a barrel as the US–Iran deal moved forward. President Trump signed an interim agreement to end the conflict and reopen the Strait of Hormuz, a key shipping lane, and to lift sanctions on Iranian oil. More oil flowing into the world market keeps pushing prices down — good news for drivers and shippers everywhere.</div>
+  <div class="why"><div class="wlabel">WHY IT MATTERS</div><div class="wtext">Cheaper oil worldwide steadily eases inflation and the cost of moving goods.</div></div>
+  <div class="footer-l">Daily Market Brief · June 18, 2026</div>
+  <div class="footer-r">12/15</div>
+</div>
+
+<!-- SLIDE 13: CRYPTO & COMMODITIES -->
+<div class="slide">
+  <div class="kicker">CRYPTO &amp; COMMODITIES</div>
+  <div class="headline">Oil at fresh lows</div>
+  <div class="rule"></div>
+  <div class="grid">
+    <div class="card"><div class="aname">Bitcoin</div><div class="aval">~$63,600</div><div class="achg gray">≈ mixed</div></div>
+    <div class="card"><div class="aname">Ethereum</div><div class="aval">~$1,750</div><div class="achg neg">▼ lower</div></div>
+    <div class="card"><div class="aname">WTI oil</div><div class="aval">$74.21</div><div class="achg neg">▼ lower</div></div>
+    <div class="card"><div class="aname">Gold</div><div class="aval">~$4,300</div><div class="achg gray">≈ steady</div></div>
+  </div>
+  <div class="dash-summary">Oil hit fresh multi-month lows below $75 as the Iran deal advanced; gold steadied after Wednesday's dip.</div>
+  <div class="dash-note">Bitcoin, Ethereum and gold quotes are approximate; sources varied.</div>
+  <div class="footer-l">Daily Market Brief · June 18, 2026</div>
+  <div class="footer-r">13/15</div>
+</div>
+
+<!-- SLIDE 14: WHAT TO WATCH -->
+<div class="slide">
+  <div class="kicker">WHAT TO WATCH</div>
+  <div class="headline">The days ahead</div>
+  <div class="rule"></div>
+  <div class="watch-row"><div class="chip">Fri Jun 19</div><div class="watch-text">US markets CLOSED for Juneteenth</div></div>
+  <div class="watch-row"><div class="chip">Fri</div><div class="watch-text">US–Iran signing reported in Switzerland</div></div>
+  <div class="watch-row"><div class="chip">Mon Jun 22</div><div class="watch-text">Markets reopen</div></div>
+  <div class="watch-row"><div class="chip">Next week</div><div class="watch-text">Fed speakers and housing data</div></div>
+  <div class="footer-l">Daily Market Brief · June 18, 2026</div>
+  <div class="footer-r">14/15</div>
+</div>
+
+<!-- SLIDE 15: TAKEAWAYS -->
+<div class="slide" style="page-break-after: auto;">
+  <div class="kicker">KEY TAKEAWAYS</div>
+  <div class="headline">Three things to remember</div>
+  <div class="rule"></div>
+  <div class="take"><div class="tnum">01</div><div class="ttext">Stocks rebounded from the Fed selloff, led by chipmakers.</div></div>
+  <div class="take"><div class="tnum">02</div><div class="ttext">Intel soared 11% on a US chip plan with Apple.</div></div>
+  <div class="take"><div class="tnum">03</div><div class="ttext">Jobless claims rose; cooler jobs may ease rate-hike fears.</div></div>
+  <div class="disclaimer">Not financial advice. For information only.</div>
+  <div class="footer-l">Daily Market Brief · June 18, 2026</div>
+  <div class="footer-r">15/15</div>
+</div></body>
+</html>

@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<!--fw:head-->
+<meta name="description" content="Financial literacy course: nine chapters, simulators and your own Money Rulebook.">
+<meta property="og:title" content="Investment Passport &amp; Investment Declaration">
+<meta property="og:description" content="Financial literacy course: nine chapters, simulators and your own Money Rulebook.">
+<meta property="og:image" content="https://edbilous.github.io/finaware-site/assets/img/og-image.png">
+<meta property="og:type" content="website">
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<!--/fw:head--><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Investment Passport &amp; Investment Declaration</title>
+<style>
+  :root{
+    --bg:#0f1720; --card:#182430; --ink:#e8eef4; --muted:#9fb0c0;
+    --accent:#4fd1c5; --accent2:#f6ad55; --good:#48bb78; --bad:#fc8181;
+    --line:#2a3a48;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:linear-gradient(160deg,#0b1118,#0f1720);color:var(--ink);
+    font:16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+  .wrap{max-width:820px;margin:0 auto;padding:32px 20px 80px}
+  header.top{text-align:center;padding:24px 0 8px}
+  header.top h1{font-size:1.9rem;margin:.2em 0}
+  header.top p{color:var(--muted);margin:.3em 0}
+  .post{background:var(--card);border:1px solid var(--line);border-radius:16px;
+    padding:28px;margin:28px 0;box-shadow:0 10px 30px rgba(0,0,0,.3)}
+  .post h2{font-size:1.5rem;margin-top:0;color:var(--accent)}
+  .hook{font-style:italic;color:var(--muted);border-left:3px solid var(--accent2);
+    padding:6px 0 6px 16px;margin:16px 0 24px}
+  .post h3{font-size:1.12rem;margin:26px 0 8px;color:#fff}
+  .badge{display:inline-block;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;
+    color:#0b1118;background:var(--accent);padding:3px 10px;border-radius:999px;font-weight:700}
+  .takeaways{background:#12202b;border:1px solid var(--line);border-radius:12px;padding:16px 20px;margin:22px 0}
+  .takeaways h4{margin:.2em 0 .5em;color:var(--accent2)}
+  .takeaways ul{margin:.3em 0;padding-left:20px}
+  .transition{background:#101b24;border-radius:12px;padding:14px 18px;color:var(--muted);
+    border:1px dashed var(--line);margin-top:18px}
+  .quiz{margin-top:18px}
+  .q{margin:16px 0;padding:16px;border:1px solid var(--line);border-radius:12px;background:#13202b}
+  .q .stem{font-weight:600;margin-bottom:10px}
+  .opt{display:block;width:100%;text-align:left;margin:6px 0;padding:10px 14px;border-radius:10px;
+    border:1px solid var(--line);background:#0f1a23;color:var(--ink);cursor:pointer;transition:.15s}
+  .opt:hover{border-color:var(--accent)}
+  .opt.correct{background:rgba(72,187,120,.18);border-color:var(--good)}
+  .opt.wrong{background:rgba(252,129,129,.15);border-color:var(--bad)}
+  .exp{margin-top:8px;font-size:.92rem;color:var(--muted);display:none}
+  .exp.show{display:block}
+  .score{margin-top:16px;font-weight:700;color:var(--accent2)}
+  footer{text-align:center;color:var(--muted);font-size:.85rem;margin-top:40px}
+</style>
+</head>
+<body>
+<!--fw:chrome--><script src="../../assets/js/chrome.js" data-root="../../" data-ctx="{&quot;section&quot;: &quot;literacy&quot;, &quot;crumbs&quot;: [[&quot;Home&quot;, &quot;index.html&quot;], [&quot;Financial Literacy&quot;, &quot;literacy/index.html&quot;], [&quot;Chapter 9: My Investment Declaration&quot;, &quot;literacy/09-declaration/lesson.html&quot;], [&quot;Lesson&quot;, null]], &quot;top&quot;: [[&quot;Practice in the simulator&quot;, &quot;literacy/09-declaration/simulator.html&quot;], [&quot;Open My Money Rulebook&quot;, &quot;literacy/rulebook.html&quot;]], &quot;bottom&quot;: [[&quot;Previous: My Portfolio Construction&quot;, &quot;literacy/08-portfolio/lesson.html&quot;], [&quot;Next: Investor Constitution&quot;, &quot;literacy/10-constitution/lesson.html&quot;]], &quot;subnav&quot;: [], &quot;rule&quot;: null}"></script><!--/fw:chrome--><div class="wrap">
+  <header class="top">
+    <h1>Investment Passport &amp; Investment Declaration</h1>
+    <p>Two 5-minute reads for everyday investors · paraphrased from Appendix A</p>
+  </header>
+  <div id="app"></div>
+  <footer>Interactive study companion · answers reveal on click</footer>
+</div>
+
+<script>
+const DATA = {
+  posts: [
+    {
+      title: "Post 1 — Your Investment Passport: Know Who You Are Before You Risk a Cent",
+      hook: "Imagine boarding an international flight and realizing you left your passport at home. That sinking feeling — no entry, no journey — is exactly what happens to investors who put money to work without first knowing who they are. An Investment Passport isn't about the market. It's about you.",
+      sections: [
+        ["1. Why every investor needs a passport","A real passport answers one question: who are you, officially? An Investment Passport does the same for your money. It records who you are as an investor, how much loss you can genuinely absorb, and how you behave when the pressure is on. The rule is simple but strict: fill it out only when you're calm — the book calls this the “Water” state — and revisit it at least once a year. And here's the discipline that saves people: if your passport is out of date or no longer matches your life, you update it first, and only then take on any new discretionary risk."],
+        ["2. Your basic investor profile","Before strategy, before stock picks, comes the plain description of your situation: your goal, your time horizon, and the maximum drawdown you can live through without panicking. Think of a marathoner who first writes down the race distance and their realistic finish time before choosing a training plan. Your horizon and your tolerance for a temporary fall are the two numbers that quietly decide almost everything else."],
+        ["3. Risk tolerance and your behavioural profile","There are two very different questions here. The first is how much risk you can afford — a math question about your finances. The second is how you actually act under stress — a psychology question about you. The passport captures both. The document names your triggers in advance: fear, euphoria, fatigue, and revenge trading. When you can see your own tendencies written down in calm daylight, they lose some of their power to hijack you in the dark."],
+        ["4. Your defensive sleeve and the macro regimes","The passport asks you to design a “defensive sleeve” — three assets, each with a different job: cash for liquidity, government bonds for recession protection, and gold as insurance against inflation and extreme scenarios. Why three? Because the economy is always in one of four macro regimes: growth + low inflation (stocks), recession + low inflation (bonds), growth + high inflation (gold and commodities), and stagflation (gold and inflation-protected bonds). One defensive asset can't cover all four — 2022 proved it when bonds alone failed in an inflation shock. Re-check your regime every quarter."],
+        ["5. Your personal investment rules","The final section is a short list of hard “no's” — your personal vetoes. Don't take new risk while the passport is expired; don't open trades while afraid, euphoric, exhausted, or itching for revenge; don't let your portfolio become your emergency life fund; and never break the Anti-Ruin principle — no margin calls, no cash crunches, no forced liquidations. Then add your own vetoes. These aren't suggestions; they're the guardrails that keep a bad day from becoming a permanent loss."]
+      ],
+      quiz: [
+        ["When should you fill out or update your Investment Passport?",["Right after a big market move, to stay current","While calm — the “Water” state — at least once a year","Only when your broker requires it","Whenever you feel excited about a new idea"],1,"Calm decisions age well. Written and reviewed in the “Water” state, at least annually."],
+        ["What must you do if your passport is out of date before taking new discretionary risk?",["Nothing — old passports still count","Update the passport first, then take the risk","Take the risk, then update afterwards","Ask a friend to decide for you"],1,"The rule is sequence: refresh the passport first, only then take new risk."],
+        ["The defensive sleeve is built from which three assets?",["Stocks, crypto, and options","Cash, government bonds, and gold","Real estate, cash, and corporate bonds","Gold, silver, and platinum"],1,"Cash for liquidity, government bonds for recession, gold for inflation and tail risk."],
+        ["Why isn't one defensive asset enough?",["Because brokers charge less for three","Because each macro regime rewards a different asset","Because diversification is a legal requirement","It actually is enough in every case"],1,"Four macro regimes; no single asset wins in all — 2022 showed bonds alone failing."],
+        ["Which of these is a core Anti-Ruin veto?",["Never sell a winner","No margin calls, cash crunches, or forced liquidations","Always stay 100% in stocks","Only invest on Mondays"],1,"Anti-Ruin means never being forced out of a position — no leverage traps."]
+      ],
+      takeaways: [
+        "Your passport describes you, not the market: goal, horizon, tolerable drawdown, and behaviour under stress.",
+        "Fill it out calm, review yearly, and update before taking new risk.",
+        "A three-asset defensive sleeve covers all four macro regimes.",
+        "Hard vetoes — especially Anti-Ruin — turn good intentions into real guardrails."
+      ],
+      transition: "You now know who you are as an investor. But knowing yourself isn't the same as knowing your rules. In the next post, we turn that self-knowledge into a written Investment Declaration — the code that keeps the market from rewriting your decisions the moment stress hits."
+    },
+    {
+      title: "Post 2 — Your Investment Declaration: When Rules Beat Emotions",
+      hook: "A ship's captain doesn't decide how to handle a storm during the storm. The response is written into the ship's standing orders long before the first wave hits. Your Investment Declaration is that standing order for your money — not a list of hopes, but a list of rules, designed to lower the price your emotions charge you.",
+      sections: [
+        ["1. Why rules beat emotions","The Declaration exists for one reason: to stop the market from changing your decisions at the worst possible moment. Emotions aren't free — fear and euphoria quietly tax every impulsive trade. By deciding your rules in advance, in a calm state, you pay that tax down to almost nothing. The document isn't about what you want; it's about how you act."],
+        ["2. Your capital objectives","First you set the basic parameters of your capital: what it's for, over what horizon, and the benchmark you want to beat over a full market cycle. Crucially, your life reserve is kept separate from your investment portfolio — the portfolio is never the thing you dip into for rent. Every later decision then has a yardstick: does this move serve the objective, or just my mood?"],
+        ["3. Default investing principles","These are the tie-breakers for unclear situations. Long-term usually beats short-term, except in special conditions. Productive business assets usually beat debt assets, unless you're in a clear stress regime. Numbers matter more than stories; logic more than emotion. A repeatable system beats random action and beautiful narratives. And above all: first don't die, then grow — Anti-Ruin. A portfolio should survive all four macro regimes, not one flattering scenario."],
+        ["4. Portfolio management rules","Before every trade you run the QPTA test — Quality, Price, Timing, Allocation — and a single “no” means no trade. You size positions in parts, like a gyroscope, never one emotional lunge. You diversify real ideas, not illusions — eight to twenty weakly correlated ideas that genuinely improve risk/reward. Never buy what you can't explain in two minutes, never average down without a written plan, never buy RED assets. And check earnings quality — the Profit Quality Index — before buying any stock."],
+        ["5. Crisis and rebalancing discipline","In a crisis the order is fixed: cut risk and protect liquidity first, hunt for opportunities second. Rebalance in small steps — the gyroscope again — not sudden “all in / all out” swings. After stocks surge, rebuild your defensive reserve to target before celebrating gains. And every exception must be written down: what happened, which rule you bent, and how you'll return to normal. If it isn't written down, it wasn't an exception — it was a lapse in discipline."]
+      ],
+      quiz: [
+        ["What is the core purpose of an Investment Declaration?",["To predict the market","To stop the market from changing your decisions under stress","To maximize trading frequency","To impress your broker"],1,"It lowers the price of emotions by fixing your rules in advance, calmly."],
+        ["What do the letters in the QPTA test stand for?",["Quick, Profitable, Timely, Aggressive","Quality, Price, Timing, Allocation","Quiet, Patient, Thorough, Analytical","Quota, Position, Trade, Amount"],1,"Quality, Price, Timing, Allocation — one “no” blocks the trade."],
+        ["In a crisis, what comes first?",["Buy the dip aggressively","Cut risk and protect liquidity, then look for opportunities","Sell everything and leave the market","Wait for a tip from the news"],1,"Reduce risk and protect liquidity first; opportunity-hunting comes after."],
+        ["How should you rebalance the portfolio?",["All in or all out, decisively","In small steps, like a gyroscope","Only once a decade","Whenever the news feels scary"],1,"Small, gradual steps keep you stable; sudden swings are emotional."],
+        ["What must you do with every exception you allow?",["Keep it secret to avoid second-guessing","Write it down: what happened, which rule bent, and how you'll return to normal","Repeat it next time automatically","Nothing — exceptions don't matter"],1,"An unwritten exception is just a discipline lapse."]
+      ],
+      takeaways: [
+        "The Declaration is about your rules, not your wishes — it lowers the price of emotions.",
+        "Keep your life reserve separate; beat a benchmark over a full cycle.",
+        "Run QPTA before every trade; size positions gradually like a gyroscope.",
+        "In crises, protect liquidity first; document every exception in writing."
+      ],
+      transition: "Passport and Declaration together answer “who am I” and “by what rules do I act.” The natural next step is the Investor Constitution — the operating code for how you actually move in the market, decision by decision. That's where Appendix B picks up."
+    }
+  ]
+};
+
+function el(tag, cls, html){const e=document.createElement(tag);if(cls)e.className=cls;if(html!=null)e.innerHTML=html;return e;}
+
+const app=document.getElementById('app');
+DATA.posts.forEach((post,pi)=>{
+  const card=el('div','post');
+  card.appendChild(el('h2',null,post.title));
+  card.appendChild(el('p','hook',post.hook));
+  post.sections.forEach(([h,b])=>{
+    card.appendChild(el('h3',null,h));
+    card.appendChild(el('p',null,b));
+  });
+  // quiz
+  card.appendChild(el('h3',null,'<span class="badge">Mini quiz</span>'));
+  const quiz=el('div','quiz');
+  let score={correct:0,answered:0};
+  const scoreEl=el('div','score','');
+  post.quiz.forEach(([stem,opts,ans,exp],qi)=>{
+    const q=el('div','q');
+    q.appendChild(el('div','stem',(qi+1)+'. '+stem));
+    const expEl=el('div','exp',exp);
+    let done=false;
+    opts.forEach((o,oi)=>{
+      const b=el('button','opt',o);
+      b.onclick=()=>{
+        if(done)return;done=true;score.answered++;
+        if(oi===ans){b.classList.add('correct');score.correct++;}
+        else{b.classList.add('wrong');q.querySelectorAll('.opt')[ans].classList.add('correct');}
+        expEl.classList.add('show');
+        scoreEl.textContent='Score: '+score.correct+' / '+post.quiz.length+
+          (score.answered===post.quiz.length?'  ·  quiz complete!':'');
+      };
+      q.appendChild(b);
+    });
+    q.appendChild(expEl);
+    quiz.appendChild(q);
+  });
+  quiz.appendChild(scoreEl);
+  card.appendChild(quiz);
+  // takeaways
+  const t=el('div','takeaways');
+  t.appendChild(el('h4',null,'Key takeaways'));
+  const ul=el('ul');post.takeaways.forEach(x=>ul.appendChild(el('li',null,x)));
+  t.appendChild(ul);card.appendChild(t);
+  // transition
+  card.appendChild(el('div','transition','<strong>Up next:</strong> '+post.transition));
+  app.appendChild(card);
+});
+</script></body>
+</html>

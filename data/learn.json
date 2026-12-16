@@ -1,0 +1,51 @@
+[
+ {
+  "id": "stocks",
+  "name": "Stocks",
+  "description": "Owning a slice of a company: price, earnings, dividends.",
+  "lessons": "learn/stocks/index.html",
+  "simulator": "learn/stocks/simulator.html"
+ },
+ {
+  "id": "bonds",
+  "name": "Bonds",
+  "description": "Lending money for interest: yield, duration, credit risk.",
+  "lessons": "learn/bonds/index.html",
+  "simulator": "learn/bonds/simulator.html"
+ },
+ {
+  "id": "etfs",
+  "name": "ETFs",
+  "description": "One fund, many holdings: indexing, costs, tracking.",
+  "lessons": "learn/etfs/index.html",
+  "simulator": "learn/etfs/simulator.html"
+ },
+ {
+  "id": "options",
+  "name": "Options",
+  "description": "The right, not the obligation: calls, puts, premiums.",
+  "lessons": "learn/options/index.html",
+  "simulator": "learn/options/simulator.html"
+ },
+ {
+  "id": "futures",
+  "name": "Futures",
+  "description": "Agreeing a price today for delivery later: margin and leverage.",
+  "lessons": "learn/futures/index.html",
+  "simulator": "learn/futures/simulator.html"
+ },
+ {
+  "id": "crypto",
+  "name": "Crypto",
+  "description": "Digital assets: blockchains, custody, volatility.",
+  "lessons": "learn/crypto/index.html",
+  "simulator": "learn/crypto/simulator.html"
+ },
+ {
+  "id": "real-estate",
+  "name": "Real Estate",
+  "description": "Property and REITs: rent, leverage, cycles.",
+  "lessons": "learn/real-estate/index.html",
+  "simulator": "learn/real-estate/simulator.html"
+ }
+]

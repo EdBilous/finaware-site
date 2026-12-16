@@ -1,0 +1,867 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+<!--fw:head-->
+<meta name="description" content="Financial literacy course: nine chapters, simulators and your own Money Rulebook.">
+<meta property="og:title" content="Investment Accumulation Simulator">
+<meta property="og:description" content="Financial literacy course: nine chapters, simulators and your own Money Rulebook.">
+<meta property="og:image" content="https://edbilous.github.io/finaware-site/assets/img/og-image.png">
+<meta property="og:type" content="website">
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<!--/fw:head-->  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Investment Accumulation Simulator</title>
+  <style>
+    :root {
+      --bg: #f4f7f6;
+      --card: #ffffff;
+      --text: #172124;
+      --muted: #647174;
+      --accent: #0f8b8d;
+      --accent-dark: #09686a;
+      --soft-accent: #e4f4f4;
+      --border: #dce7e6;
+      --warning: #b45309;
+      --shadow: 0 16px 40px rgba(15, 139, 141, 0.11);
+      --radius: 22px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background:
+        radial-gradient(circle at top left, rgba(15, 139, 141, 0.16), transparent 34rem),
+        linear-gradient(135deg, #f8fbfb 0%, var(--bg) 100%);
+      color: var(--text);
+      min-height: 100vh;
+    }
+
+    .page {
+      width: min(1180px, calc(100% - 32px));
+      margin: 0 auto;
+      padding: 32px 0 48px;
+    }
+
+    header {
+      margin-bottom: 24px;
+      display: grid;
+      gap: 10px;
+    }
+
+    .eyebrow {
+      color: var(--accent);
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      font-size: 0.76rem;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(2rem, 5vw, 4rem);
+      line-height: 1.02;
+      letter-spacing: -0.055em;
+      max-width: 850px;
+    }
+
+    .intro {
+      margin: 0;
+      color: var(--muted);
+      max-width: 760px;
+      font-size: 1.05rem;
+      line-height: 1.65;
+    }
+
+    .app-shell {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 22px;
+      align-items: start;
+    }
+
+    .panel {
+      background: rgba(255, 255, 255, 0.88);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      backdrop-filter: blur(12px);
+    }
+
+    .panel-header {
+      padding: 22px 24px 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .panel-header h2 {
+      margin: 0 0 6px;
+      font-size: 1.18rem;
+      letter-spacing: -0.02em;
+    }
+
+    .panel-header p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.94rem;
+      line-height: 1.5;
+    }
+
+    .controls {
+      padding: 18px 24px 24px;
+      display: grid;
+      gap: 20px;
+    }
+
+    .control {
+      display: grid;
+      gap: 9px;
+    }
+
+    .label-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 14px;
+    }
+
+    label {
+      font-weight: 760;
+      font-size: 0.95rem;
+    }
+
+    .value-badge {
+      color: var(--accent-dark);
+      background: var(--soft-accent);
+      border: 1px solid #c9eaea;
+      border-radius: 999px;
+      padding: 5px 10px;
+      font-size: 0.86rem;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--accent);
+    }
+
+    .range-meta {
+      display: flex;
+      justify-content: space-between;
+      color: var(--muted);
+      font-size: 0.78rem;
+      margin-top: -3px;
+    }
+
+    select {
+      width: 100%;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      border-radius: 14px;
+      padding: 12px 13px;
+      font: inherit;
+      font-weight: 650;
+    }
+
+    .frequency-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
+    .switch-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      background: #f7fbfb;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px;
+    }
+
+    .switch-row span {
+      font-weight: 760;
+    }
+
+    .switch-row small {
+      display: block;
+      color: var(--muted);
+      font-weight: 500;
+      margin-top: 3px;
+      line-height: 1.4;
+    }
+
+    .switch {
+      position: relative;
+      width: 54px;
+      height: 30px;
+      flex: 0 0 auto;
+    }
+
+    .switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+
+    .slider-toggle {
+      position: absolute;
+      cursor: pointer;
+      inset: 0;
+      background: #ccd8d7;
+      border-radius: 999px;
+      transition: 0.2s;
+    }
+
+    .slider-toggle:before {
+      content: "";
+      position: absolute;
+      height: 24px;
+      width: 24px;
+      left: 3px;
+      top: 3px;
+      background: white;
+      border-radius: 50%;
+      transition: 0.2s;
+      box-shadow: 0 3px 9px rgba(0, 0, 0, 0.18);
+    }
+
+    .switch input:checked + .slider-toggle {
+      background: var(--accent);
+    }
+
+    .switch input:checked + .slider-toggle:before {
+      transform: translateX(24px);
+    }
+
+    .button-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 3px;
+    }
+
+    button {
+      border: 0;
+      border-radius: 15px;
+      padding: 13px 16px;
+      font: inherit;
+      font-weight: 800;
+      cursor: pointer;
+      transition: transform 0.12s ease, box-shadow 0.12s ease, background 0.12s ease;
+    }
+
+    button:hover {
+      transform: translateY(-1px);
+    }
+
+    .primary {
+      color: white;
+      background: var(--accent);
+      box-shadow: 0 12px 24px rgba(15, 139, 141, 0.26);
+    }
+
+    .primary:hover {
+      background: var(--accent-dark);
+    }
+
+    .secondary {
+      color: var(--accent-dark);
+      background: var(--soft-accent);
+      border: 1px solid #c5e6e6;
+    }
+
+    .results {
+      padding: 18px 24px 24px;
+      display: grid;
+      gap: 18px;
+    }
+
+    .hero-result {
+      background:
+        linear-gradient(135deg, rgba(15, 139, 141, 0.96), rgba(6, 95, 99, 0.96)),
+        radial-gradient(circle at top right, rgba(255, 255, 255, 0.3), transparent 18rem);
+      color: white;
+      border-radius: 20px;
+      padding: 22px;
+      display: grid;
+      gap: 8px;
+    }
+
+    .hero-result span {
+      opacity: 0.85;
+      font-weight: 700;
+      font-size: 0.9rem;
+    }
+
+    .hero-result strong {
+      font-size: clamp(2rem, 5vw, 3.3rem);
+      letter-spacing: -0.06em;
+      line-height: 1;
+    }
+
+    .hero-result small {
+      opacity: 0.82;
+      line-height: 1.45;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+
+    .result-card {
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 17px;
+      background: #fff;
+      display: grid;
+      gap: 8px;
+    }
+
+    .result-card h3 {
+      margin: 0;
+      font-size: 0.96rem;
+    }
+
+    .result-card .amount {
+      font-size: 1.55rem;
+      font-weight: 900;
+      color: var(--accent-dark);
+      letter-spacing: -0.04em;
+    }
+
+    .result-card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.84rem;
+      line-height: 1.42;
+    }
+
+    .metrics {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+    }
+
+    .metric {
+      background: #f8fbfb;
+      border: 1px solid var(--border);
+      border-radius: 15px;
+      padding: 13px;
+    }
+
+    .metric span {
+      color: var(--muted);
+      font-size: 0.76rem;
+      font-weight: 700;
+      display: block;
+      margin-bottom: 5px;
+    }
+
+    .metric strong {
+      font-size: 1rem;
+      letter-spacing: -0.02em;
+    }
+
+    .notes {
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      color: #4b3b12;
+      border-radius: 17px;
+      padding: 15px 16px;
+      font-size: 0.88rem;
+      line-height: 1.55;
+    }
+
+    .notes strong {
+      color: var(--warning);
+    }
+
+    .error {
+      display: none;
+      background: #fef2f2;
+      color: #991b1b;
+      border: 1px solid #fecaca;
+      border-radius: 15px;
+      padding: 12px 14px;
+      font-weight: 700;
+      font-size: 0.9rem;
+    }
+
+    .formula {
+      color: var(--muted);
+      font-size: 0.8rem;
+      line-height: 1.5;
+      padding: 0 24px 22px;
+    }
+
+    @media (max-width: 900px) {
+      .app-shell {
+        grid-template-columns: 1fr;
+      }
+
+      .page {
+        width: min(100% - 24px, 720px);
+        padding-top: 24px;
+      }
+
+      .panel-header,
+      .controls,
+      .results,
+      .formula {
+        padding-left: 18px;
+        padding-right: 18px;
+      }
+
+      .metrics {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 560px) {
+      .cards {
+        grid-template-columns: 1fr;
+      }
+
+      .button-row {
+        grid-template-columns: 1fr;
+      }
+
+      .metrics {
+        grid-template-columns: 1fr;
+      }
+
+      .label-row {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 6px;
+      }
+
+      h1 {
+        font-size: 2.25rem;
+      }
+    }
+  </style>
+</head>
+<body>
+<!--fw:chrome--><script src="../../assets/js/chrome.js" data-root="../../" data-ctx="{&quot;section&quot;: &quot;literacy&quot;, &quot;crumbs&quot;: [[&quot;Home&quot;, &quot;index.html&quot;], [&quot;Financial Literacy&quot;, &quot;literacy/index.html&quot;], [&quot;Chapter 2: My Starting Discipline&quot;, &quot;literacy/02-discipline/lesson.html&quot;], [&quot;Simulator&quot;, null]], &quot;top&quot;: [[&quot;Back to lesson&quot;, &quot;literacy/02-discipline/lesson.html&quot;], [&quot;Open My Money Rulebook&quot;, &quot;literacy/rulebook.html&quot;]], &quot;bottom&quot;: [[&quot;Previous: My Foundation&quot;, &quot;literacy/01-foundation/simulator.html&quot;], [&quot;Next: My Investor Identity&quot;, &quot;literacy/03-identity/simulator.html&quot;]], &quot;subnav&quot;: [], &quot;rule&quot;: {&quot;id&quot;: &quot;discipline&quot;, &quot;title&quot;: &quot;My Starting Discipline&quot;}}"></script><!--/fw:chrome-->  <main class="page">
+    <header>
+      <div class="eyebrow">Financial Literacy Simulator</div>
+      <h1>Investment Accumulation Calculator</h1>
+      <p class="intro">
+        Estimate how much money could accumulate over time using deposits, withdrawals,
+        trading-day compounding, and inflation-adjusted purchasing power.
+      </p>
+    </header>
+
+    <section class="app-shell">
+      <article class="panel">
+        <div class="panel-header">
+          <h2>Simulation settings</h2>
+          <p>Use the sliders to set your investment horizon, starting capital, deposits, and withdrawals.</p>
+        </div>
+
+        <form class="controls" id="simForm">
+          <div class="error" id="errorBox"></div>
+
+          <div class="control">
+            <div class="label-row">
+              <label for="years">Investment time horizon</label>
+              <span class="value-badge" id="yearsValue">10 years</span>
+            </div>
+            <input id="years" type="range" min="0.5" max="65" step="0.5" value="10" />
+            <div class="range-meta"><span>0.5 years</span><span>65 years</span></div>
+          </div>
+
+          <div class="control">
+            <div class="label-row">
+              <label for="initial">Base investment</label>
+              <span class="value-badge" id="initialValue">$10,000</span>
+            </div>
+            <input id="initial" type="range" min="0" max="500000" step="1000" value="10000" />
+            <div class="range-meta"><span>$0</span><span>$500,000</span></div>
+          </div>
+
+          <div class="frequency-grid">
+            <div class="control">
+              <label for="depositFreq">Deposit option</label>
+              <select id="depositFreq">
+                <option value="none">None</option>
+                <option value="monthly" selected>Monthly</option>
+                <option value="quarterly">Quarterly</option>
+                <option value="halfYearly">Half-yearly</option>
+                <option value="annually">Annually</option>
+              </select>
+            </div>
+
+            <div class="control">
+              <div class="label-row">
+                <label for="depositAmount">Deposit amount</label>
+                <span class="value-badge" id="depositValue">$500</span>
+              </div>
+              <input id="depositAmount" type="range" min="0" max="10000" step="50" value="500" />
+              <div class="range-meta"><span>$0</span><span>$10,000</span></div>
+            </div>
+          </div>
+
+          <div class="frequency-grid">
+            <div class="control">
+              <label for="withdrawalFreq">Withdrawal option</label>
+              <select id="withdrawalFreq">
+                <option value="none" selected>None</option>
+                <option value="monthly">Monthly</option>
+                <option value="quarterly">Quarterly</option>
+                <option value="halfYearly">Half-yearly</option>
+                <option value="annually">Annually</option>
+              </select>
+            </div>
+
+            <div class="control">
+              <div class="label-row">
+                <label for="withdrawalAmount">Withdrawal amount</label>
+                <span class="value-badge" id="withdrawalValue">$0</span>
+              </div>
+              <input id="withdrawalAmount" type="range" min="0" max="10000" step="50" value="0" />
+              <div class="range-meta"><span>$0</span><span>$10,000</span></div>
+            </div>
+          </div>
+
+          <div class="switch-row">
+            <div>
+              <span>Show inflation-adjusted values</span>
+              <small>Uses a fixed 3% annual inflation assumption.</small>
+            </div>
+            <label class="switch" aria-label="Show inflation-adjusted values">
+              <input id="inflationToggle" type="checkbox" checked />
+              <span class="slider-toggle"></span>
+            </label>
+          </div>
+
+          <div class="button-row">
+            <button class="primary" type="submit">Calculate</button>
+            <button class="secondary" type="button" id="resetBtn">Reset</button>
+          </div>
+        </form>
+
+        <div class="formula">
+          Assumptions: 8% annual investment return, 3% annual inflation, and about 252 U.S. market trading days per year.
+          Deposits and withdrawals use approximate trading-day intervals: monthly 21, quarterly 63, half-yearly 126, annually 252.
+        </div>
+      </article>
+
+      <article class="panel">
+        <div class="panel-header">
+          <h2>Results</h2>
+          <p>Compare simple accumulation with compound growth, both before and after inflation.</p>
+        </div>
+
+        <div class="results">
+          <div class="hero-result">
+            <span>Final amount with compound effect</span>
+            <strong id="heroAmount">$0</strong>
+            <small id="heroSubtitle">Nominal value before inflation adjustment.</small>
+          </div>
+
+          <div class="cards">
+            <div class="result-card">
+              <h3>Simple, nominal</h3>
+              <div class="amount" id="simpleNominal">$0</div>
+              <p>No compound effect. Only initial investment, deposits, and withdrawals.</p>
+            </div>
+
+            <div class="result-card">
+              <h3>Simple, inflation-adjusted</h3>
+              <div class="amount" id="simpleReal">$0</div>
+              <p>Simple ending value converted into today’s purchasing power.</p>
+            </div>
+
+            <div class="result-card">
+              <h3>Compound, nominal</h3>
+              <div class="amount" id="compoundNominal">$0</div>
+              <p>Includes daily trading-day compounding at 8% annual return.</p>
+            </div>
+
+            <div class="result-card">
+              <h3>Compound, inflation-adjusted</h3>
+              <div class="amount" id="compoundReal">$0</div>
+              <p>Compound ending value converted into today’s purchasing power.</p>
+            </div>
+          </div>
+
+          <div class="metrics">
+            <div class="metric">
+              <span>Total deposits</span>
+              <strong id="totalDeposits">$0</strong>
+            </div>
+            <div class="metric">
+              <span>Total withdrawals</span>
+              <strong id="totalWithdrawals">$0</strong>
+            </div>
+            <div class="metric">
+              <span>Compound benefit</span>
+              <strong id="compoundBenefit">$0</strong>
+            </div>
+            <div class="metric">
+              <span>Trading days</span>
+              <strong id="tradingDays">0</strong>
+            </div>
+          </div>
+
+          <div class="notes">
+            <strong>Educational note:</strong>
+            Compound growth means returns are earned not only on the initial investment, but also on previous returns and future deposits.
+            This simulation is for education only. Actual returns, inflation, taxes, fees, timing, and market conditions may differ.
+          </div>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <script>
+    // Core annual assumptions.
+    const annualReturn = 0.08;
+    const annualInflation = 0.03;
+    const tradingDaysPerYear = 252;
+
+    // Trading-day frequency mapping.
+    // 21 trading days is approximately one market month.
+    const frequencyMap = {
+      none: null,
+      monthly: 21,
+      quarterly: 63,
+      halfYearly: 126,
+      annually: 252
+    };
+
+    const els = {
+      form: document.getElementById("simForm"),
+      errorBox: document.getElementById("errorBox"),
+
+      years: document.getElementById("years"),
+      initial: document.getElementById("initial"),
+      depositFreq: document.getElementById("depositFreq"),
+      depositAmount: document.getElementById("depositAmount"),
+      withdrawalFreq: document.getElementById("withdrawalFreq"),
+      withdrawalAmount: document.getElementById("withdrawalAmount"),
+      inflationToggle: document.getElementById("inflationToggle"),
+      resetBtn: document.getElementById("resetBtn"),
+
+      yearsValue: document.getElementById("yearsValue"),
+      initialValue: document.getElementById("initialValue"),
+      depositValue: document.getElementById("depositValue"),
+      withdrawalValue: document.getElementById("withdrawalValue"),
+
+      heroAmount: document.getElementById("heroAmount"),
+      heroSubtitle: document.getElementById("heroSubtitle"),
+      simpleNominal: document.getElementById("simpleNominal"),
+      simpleReal: document.getElementById("simpleReal"),
+      compoundNominal: document.getElementById("compoundNominal"),
+      compoundReal: document.getElementById("compoundReal"),
+      totalDeposits: document.getElementById("totalDeposits"),
+      totalWithdrawals: document.getElementById("totalWithdrawals"),
+      compoundBenefit: document.getElementById("compoundBenefit"),
+      tradingDays: document.getElementById("tradingDays")
+    };
+
+    function formatCurrency(value) {
+      return new Intl.NumberFormat("en-US", {
+        style: "currency",
+        currency: "USD",
+        maximumFractionDigits: 0
+      }).format(value);
+    }
+
+    function formatYears(value) {
+      const number = Number(value);
+      return `${number.toLocaleString("en-US", { maximumFractionDigits: 1 })} ${number === 1 ? "year" : "years"}`;
+    }
+
+    function updateSliderLabels() {
+      els.yearsValue.textContent = formatYears(els.years.value);
+      els.initialValue.textContent = formatCurrency(Number(els.initial.value));
+      els.depositValue.textContent = formatCurrency(Number(els.depositAmount.value));
+      els.withdrawalValue.textContent = formatCurrency(Number(els.withdrawalAmount.value));
+
+      const depositsDisabled = els.depositFreq.value === "none";
+      const withdrawalsDisabled = els.withdrawalFreq.value === "none";
+
+      els.depositAmount.disabled = depositsDisabled;
+      els.withdrawalAmount.disabled = withdrawalsDisabled;
+
+      els.depositAmount.style.opacity = depositsDisabled ? "0.45" : "1";
+      els.withdrawalAmount.style.opacity = withdrawalsDisabled ? "0.45" : "1";
+    }
+
+    function getInputValues() {
+      return {
+        years: Number(els.years.value),
+        initial: Number(els.initial.value),
+        depositFrequency: els.depositFreq.value,
+        depositAmount: Number(els.depositAmount.value),
+        withdrawalFrequency: els.withdrawalFreq.value,
+        withdrawalAmount: Number(els.withdrawalAmount.value),
+        showInflation: els.inflationToggle.checked
+      };
+    }
+
+    function validateInputs(input) {
+      if (!Number.isFinite(input.years) || input.years <= 0) {
+        return "Please enter an investment horizon greater than 0.";
+      }
+      if (!Number.isFinite(input.initial) || input.initial < 0) {
+        return "Initial investment cannot be negative.";
+      }
+      if (!Number.isFinite(input.depositAmount) || input.depositAmount < 0) {
+        return "Deposit amount cannot be negative.";
+      }
+      if (!Number.isFinite(input.withdrawalAmount) || input.withdrawalAmount < 0) {
+        return "Withdrawal amount cannot be negative.";
+      }
+      return "";
+    }
+
+    function shouldApplyCashFlow(day, frequency) {
+      const interval = frequencyMap[frequency];
+      // Day 0 is the starting investment day. We begin recurring deposits/withdrawals after the first interval.
+      return interval !== null && day > 0 && day % interval === 0;
+    }
+
+    function applyCashFlows(balance, day, input, totals) {
+      if (shouldApplyCashFlow(day, input.depositFrequency)) {
+        balance += input.depositAmount;
+        totals.deposits += input.depositAmount;
+      }
+
+      if (shouldApplyCashFlow(day, input.withdrawalFrequency)) {
+        const withdrawal = Math.min(balance, input.withdrawalAmount);
+        balance -= withdrawal;
+        totals.withdrawals += withdrawal;
+      }
+
+      return balance;
+    }
+
+    function simulateSimple(input, tradingDays) {
+      let balance = input.initial;
+      const totals = { deposits: 0, withdrawals: 0 };
+
+      // Simple simulation: no investment return, only cash flows.
+      for (let day = 1; day <= tradingDays; day++) {
+        balance = applyCashFlows(balance, day, input, totals);
+      }
+
+      return { balance, totals };
+    }
+
+    function simulateCompound(input, tradingDays) {
+      let balance = input.initial;
+      const totals = { deposits: 0, withdrawals: 0 };
+
+      // Convert annual return into a daily trading-day compound return.
+      const dailyReturn = Math.pow(1 + annualReturn, 1 / tradingDaysPerYear) - 1;
+
+      for (let day = 1; day <= tradingDays; day++) {
+        balance = applyCashFlows(balance, day, input, totals);
+
+        // Trading-day compounding: portfolio grows on each simulated market day.
+        balance *= 1 + dailyReturn;
+      }
+
+      return { balance, totals };
+    }
+
+    function adjustForInflation(nominalValue, years) {
+      // Converts future nominal money into today's purchasing power.
+      const inflationFactor = Math.pow(1 + annualInflation, years);
+      return nominalValue / inflationFactor;
+    }
+
+    function renderResults(input, results) {
+      const { simple, compound, tradingDays } = results;
+      const simpleReal = adjustForInflation(simple.balance, input.years);
+      const compoundReal = adjustForInflation(compound.balance, input.years);
+      const compoundBenefit = compound.balance - simple.balance;
+
+      els.heroAmount.textContent = formatCurrency(compound.balance);
+      els.heroSubtitle.textContent = input.showInflation
+        ? `Inflation-adjusted purchasing power: ${formatCurrency(compoundReal)}.`
+        : "Nominal value before inflation adjustment.";
+
+      els.simpleNominal.textContent = formatCurrency(simple.balance);
+      els.simpleReal.textContent = input.showInflation ? formatCurrency(simpleReal) : "Turn on toggle";
+      els.compoundNominal.textContent = formatCurrency(compound.balance);
+      els.compoundReal.textContent = input.showInflation ? formatCurrency(compoundReal) : "Turn on toggle";
+
+      // Cash-flow totals should match both simple and compound simulations because the same schedule is used.
+      els.totalDeposits.textContent = formatCurrency(simple.totals.deposits);
+      els.totalWithdrawals.textContent = formatCurrency(simple.totals.withdrawals);
+      els.compoundBenefit.textContent = formatCurrency(compoundBenefit);
+      els.tradingDays.textContent = tradingDays.toLocaleString("en-US");
+    }
+
+    function calculate() {
+      updateSliderLabels();
+
+      const input = getInputValues();
+      const error = validateInputs(input);
+
+      if (error) {
+        els.errorBox.textContent = error;
+        els.errorBox.style.display = "block";
+        return;
+      }
+
+      els.errorBox.style.display = "none";
+
+      // Uses approximate U.S. market trading days.
+      // For a production-grade market calendar, use an exchange holiday calendar.
+      const tradingDays = Math.round(input.years * tradingDaysPerYear);
+
+      const simple = simulateSimple(input, tradingDays);
+      const compound = simulateCompound(input, tradingDays);
+
+      renderResults(input, { simple, compound, tradingDays });
+    }
+
+    function resetForm() {
+      els.years.value = 10;
+      els.initial.value = 10000;
+      els.depositFreq.value = "monthly";
+      els.depositAmount.value = 500;
+      els.withdrawalFreq.value = "none";
+      els.withdrawalAmount.value = 0;
+      els.inflationToggle.checked = true;
+      calculate();
+    }
+
+    [
+      els.years,
+      els.initial,
+      els.depositAmount,
+      els.withdrawalAmount,
+      els.depositFreq,
+      els.withdrawalFreq,
+      els.inflationToggle
+    ].forEach((el) => {
+      el.addEventListener("input", calculate);
+      el.addEventListener("change", calculate);
+    });
+
+    els.form.addEventListener("submit", (event) => {
+      event.preventDefault();
+      calculate();
+    });
+
+    els.resetBtn.addEventListener("click", resetForm);
+
+    calculate();
+  </script></body>
+</html>

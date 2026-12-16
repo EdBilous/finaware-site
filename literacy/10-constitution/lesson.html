@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<!--fw:head-->
+<meta name="description" content="Financial literacy course: nine chapters, simulators and your own Money Rulebook.">
+<meta property="og:title" content="Investor Constitution — Code &amp; Operational Framework">
+<meta property="og:description" content="Financial literacy course: nine chapters, simulators and your own Money Rulebook.">
+<meta property="og:image" content="https://edbilous.github.io/finaware-site/assets/img/og-image.png">
+<meta property="og:type" content="website">
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<!--/fw:head--><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Investor Constitution — Code &amp; Operational Framework</title>
+<style>
+  :root{--bg:#0f1720;--card:#182430;--ink:#e8eef4;--muted:#9fb0c0;--accent:#4fd1c5;--accent2:#f6ad55;--good:#48bb78;--bad:#fc8181;--line:#2a3a48;}
+  *{box-sizing:border-box}
+  body{margin:0;background:linear-gradient(160deg,#0b1118,#0f1720);color:var(--ink);font:16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+  .wrap{max-width:820px;margin:0 auto;padding:32px 20px 80px}
+  header.top{text-align:center;padding:24px 0 8px}
+  header.top h1{font-size:1.8rem;margin:.2em 0}
+  header.top p{color:var(--muted);margin:.3em 0}
+  .post{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:28px;margin:28px 0;box-shadow:0 10px 30px rgba(0,0,0,.3)}
+  .post h2{font-size:1.45rem;margin-top:0;color:var(--accent)}
+  .hook{font-style:italic;color:var(--muted);border-left:3px solid var(--accent2);padding:6px 0 6px 16px;margin:16px 0 24px}
+  .post h3{font-size:1.12rem;margin:26px 0 8px;color:#fff}
+  .badge{display:inline-block;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:#0b1118;background:var(--accent);padding:3px 10px;border-radius:999px;font-weight:700}
+  .takeaways{background:#12202b;border:1px solid var(--line);border-radius:12px;padding:16px 20px;margin:22px 0}
+  .takeaways h4{margin:.2em 0 .5em;color:var(--accent2)}
+  .takeaways ul{margin:.3em 0;padding-left:20px}
+  .transition{background:#101b24;border-radius:12px;padding:14px 18px;color:var(--muted);border:1px dashed var(--line);margin-top:18px}
+  .q{margin:16px 0;padding:16px;border:1px solid var(--line);border-radius:12px;background:#13202b}
+  .q .stem{font-weight:600;margin-bottom:10px}
+  .opt{display:block;width:100%;text-align:left;margin:6px 0;padding:10px 14px;border-radius:10px;border:1px solid var(--line);background:#0f1a23;color:var(--ink);cursor:pointer;transition:.15s}
+  .opt:hover{border-color:var(--accent)}
+  .opt.correct{background:rgba(72,187,120,.18);border-color:var(--good)}
+  .opt.wrong{background:rgba(252,129,129,.15);border-color:var(--bad)}
+  .exp{margin-top:8px;font-size:.92rem;color:var(--muted);display:none}
+  .exp.show{display:block}
+  .score{margin-top:16px;font-weight:700;color:var(--accent2)}
+  footer{text-align:center;color:var(--muted);font-size:.85rem;margin-top:40px}
+</style>
+</head>
+<body>
+<!--fw:chrome--><script src="../../assets/js/chrome.js" data-root="../../" data-ctx="{&quot;section&quot;: &quot;literacy&quot;, &quot;crumbs&quot;: [[&quot;Home&quot;, &quot;index.html&quot;], [&quot;Financial Literacy&quot;, &quot;literacy/index.html&quot;], [&quot;Bonus: Investor Constitution&quot;, &quot;literacy/10-constitution/lesson.html&quot;], [&quot;Lesson&quot;, null]], &quot;top&quot;: [[&quot;Practice in the simulator&quot;, &quot;literacy/10-constitution/simulator.html&quot;]], &quot;bottom&quot;: [[&quot;Previous: My Investment Declaration&quot;, &quot;literacy/09-declaration/lesson.html&quot;]], &quot;subnav&quot;: [], &quot;rule&quot;: null}"></script><!--/fw:chrome--><div class="wrap">
+  <header class="top">
+    <h1>Investor Constitution — Code &amp; Operational Framework</h1>
+    <p>Two educational reads · paraphrased from Appendix B · "Eureka Score" → <strong>Profit Quality Index (PQI)</strong></p>
+  </header>
+  <div id="app"></div>
+  <footer>Interactive study companion · answers reveal on click</footer>
+</div>
+<script>
+const DATA={posts:[
+{
+ title:"Post 1 — The Short Investor Code: Twelve Articles That Keep You in the Game",
+ hook:"Every serious institution has a constitution — first principles that don't bend when the mood in the room changes. Your money deserves the same. The Short Investor Code decides who you are as an investor long before any single trade shows up.",
+ sections:[
+  ["1. Your investor mission","The Code opens with your reason for being in the market: preserve and grow capital over the long run, never take on ruin risk — the kind that can force you out of a position against your will — and keep your living reserve completely separate from your portfolio. That first rule, Anti-Ruin, is the unbreakable one. If a decision could ever let a broker, lender, or regulator force your hand, it fails on contact."],
+  ["2. Your definition of success","Success isn't a lucky year. It's returns that beat inflation and your benchmark across a full market cycle, the ability to sit through drawdowns without your system breaking, and — the quiet one — sleeping well. Two investors, same return: one white-knuckled, one slept fine. The Code says the second one won."],
+  ["3. What to buy","Three filters decide what's eligible. Buy only assets you can explain in two minutes — the Quality test, the “Q” of QPTA. Buy only ideas where you know the driver, the main risk, and what would prove you wrong. Buy only liquid instruments you can exit without a trap. If you can't explain why it makes money, it's not an investment — it's a hope."],
+  ["4. Your risk rules","Risk is sized before the trade, never discovered after: Position% = min(class limit, allowable risk ÷ distance to stop). If you can't calculate the risk, you can't open the position. No single asset may become the one thing that destroys the whole portfolio. The farther your stop, the smaller your position — a governor on your own enthusiasm."],
+  ["5. Portfolio construction","Every idea is sorted by colour. GREEN is the long-term core (up to ~10% per asset). YELLOW is a managed idea (up to ~5%). ORANGE is tactical, asymmetric bets (up to ~1%). RED is forbidden. Weight can grow through profit, but breaching limits triggers small-step rebalancing — a gyroscope making gentle corrections, not a switch flipped on to off. The portfolio is built from the owner's constraints, not a favourite stock."]
+ ],
+ quiz:[
+  ["Which principle does the Code call the unbreakable one?",["Buy low, sell high","Anti-Ruin — never risk being forced out of a position","Always stay fully invested","Diversify across 50 stocks"],1,"Anti-Ruin: no margin calls, cash crunches, or forced liquidations."],
+  ["How does the Code define success?",["The single best year you ever have","Beating inflation and your benchmark over a full cycle, surviving drawdowns, and sleeping well","Never having a losing trade","Owning the most popular stocks"],1,"Calm, repeatable outperformance beats a bright but random win."],
+  ["What is the “two-minute” rule about?",["Holding every trade for two minutes","Only buying assets you can explain in two minutes","Checking prices every two minutes","Rebalancing in two minutes"],1,"The Quality test (Q in QPTA): explain the return or don't buy."],
+  ["What does the position-sizing formula require above all?",["Buying as much as the broker allows","That risk is calculable — no calculation, no position","Equal weight in every asset","Always risking 10% per trade"],1,"Position% = min(class limit, allowable risk ÷ distance to stop)."],
+  ["In the colour system, which class is forbidden?",["GREEN","YELLOW","ORANGE","RED"],3,"RED — naked options, heavy leverage, forced-close structures — is off-limits."]
+ ],
+ takeaways:[
+  "Anti-Ruin is the one rule that never bends: never let anyone force you out.",
+  "Success = beating your benchmark over a cycle, surviving drawdowns, and sleeping well.",
+  "Buy only what you understand, with a known driver, risk, and error criterion — and that's liquid.",
+  "Size risk before the trade; sort ideas GREEN/YELLOW/ORANGE with RED forbidden."
+ ],
+ transition:"The Code tells you who you are and what you'll allow. But a code without an operating manual is just a poster on the wall. Next: the Operational Framework — the machinery you run every time a real decision lands."
+},
+{
+ title:"Post 2 — The Operational Framework: How the Code Actually Runs",
+ hook:"Principles are easy to admire and easy to forget the moment a chart lights up. The Operational Framework exists so your emotions can't quietly rewrite the rulebook while you're deciding — the checklist you run when it's time to act, limit risk, or deliberately do nothing.",
+ sections:[
+  ["1. The QPTA decision filter","Before every trade, four questions — one “no” anywhere means no trade. Quality: do I understand this and can I name its three biggest risks? Price: does it offer acceptable asymmetry (≥2:1 for YELLOW, ≥3:1 for ORANGE)? Timing: does the current regime not actively fight this entry? Allocation: does it fit my class and portfolio limits? QPTA turns “I have a feeling” into “it clears all four.”"],
+  ["2. Asset classes and limits","The colour system governs daily allocation. A broad-market ETF (SPY, VOO, QQQ) can be a large slice within a mandate — but never cancels regime, concentration, and behaviour checks. RED is defined precisely: naked options, systematic premium selling, leverage beyond 1.5:1, leveraged ETFs held over a day, anything that can force a close. Not a moral judgment — math: those structures destroy capital faster than a human can react."],
+  ["3. Position sizing","Sizing is mechanical: Position% = min(class limit, allowable risk ÷ distance to stop). A YELLOW idea, 5% class limit, 1% risk, stop 15% below entry → min(5%, 6.67%) = 5% (class limit binds). Stop 30% below → min(5%, 3.33%) = 3.33% (calculated risk binds). The farther the stop, the smaller the position — Kelly in a simplified, practical dress."],
+  ["4. Portfolio review","A weekly check-up. What regime — Risk On, Neutral, Risk Off? Has the trend changed? What's your total directional “heat”? Has one asset, sector, country, or theme become a bet on the whole result? Where do winners need trimming, and where has a thesis stopped working? Which ideas cleared QPTA and wait in the pipeline? Weekly, calm, boring — exactly the point."],
+  ["5. AI as a second opinion","A “3+1 Committee”: three independent AI models analyse in parallel — business snapshot, valuation, risks — while a fourth “judge” collects disagreements and hunts for weak spots. AI is a co-pilot, not the pilot: it can auto-check QPTA, digest a quarterly report against ten pillars, or run a first-pass snapshot, but the buy button stays under your finger. Its edge over a human committee: it doesn't catch fear. If the models sound too smooth, go back to the raw filings."],
+  ["6. The crisis protocol","Drawdowns have a script so panic doesn't get a vote. Down ~10%: don't accelerate or seek revenge — check whether you've already broken your rules. Around 20%: pause new directional heat; re-examine correlations in case positions merged into one bet. At 25%+: audit for permanent loss vs temporary drawdown, cut risk, and return to new ideas only after a full review — via GREEN assets and reserve cash. Every exception is written down, or it wasn't an exception — it was a discipline breach."]
+ ],
+ quiz:[
+  ["In the QPTA filter, how many “no” answers does it take to block a trade?",["All four","Three","Two","Just one"],3,"A single “no” on Quality, Price, Timing, or Allocation kills the trade."],
+  ["Why are RED-class structures forbidden?",["They're morally wrong","It's math — they can destroy capital faster than you can react","They're taxed too heavily","Brokers don't allow them"],1,"Naked options, heavy leverage, forced-close structures wipe capital before you react."],
+  ["With a 5% class limit, 1% risk, and a stop 30% below entry, what's the position size?",["5%","3.33%","1%","6.67%"],1,"min(5%, 1%/30%) = 3.33% — calculated risk binds when the stop is far."],
+  ["What is the role of the fourth member in the “3+1 Committee”?",["To place the trade","To act as judge — collect disagreements and find weak spots","To pick the stock","To set the price target"],1,"Three analyse; the fourth judges and stress-tests. You still press buy."],
+  ["At a drawdown of 25% or deeper, what does the protocol require?",["Sell everything immediately","Audit for permanent loss, cut risk, and return to new ideas only after a full review","Double down aggressively","Ignore it and wait"],1,"Distinguish permanent loss from temporary drawdown; re-enter via GREEN assets and reserve cash."]
+ ],
+ takeaways:[
+  "QPTA is the gate: one “no” on Quality, Price, Timing, or Allocation blocks the trade.",
+  "RED assets are banned by math, not morality; ETFs still need regime and concentration checks.",
+  "Position sizing is mechanical — the farther the stop, the smaller the position.",
+  "Use AI as a fear-free second opinion, run a weekly check-up, follow the crisis script in writing."
+ ],
+ transition:"You've seen the whole chain: Passport and Declaration (who you are and why), and the Constitution's Code and Framework (how you act). The last step is to practice it — which is exactly what the simulators are for."
+}
+]};
+function el(t,c,h){const e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e;}
+const app=document.getElementById('app');
+DATA.posts.forEach(post=>{
+  const card=el('div','post');
+  card.appendChild(el('h2',null,post.title));
+  card.appendChild(el('p','hook',post.hook));
+  post.sections.forEach(([h,b])=>{card.appendChild(el('h3',null,h));card.appendChild(el('p',null,b));});
+  card.appendChild(el('h3',null,'<span class="badge">Mini quiz</span>'));
+  const quiz=el('div','quiz');let score={correct:0,answered:0};const scoreEl=el('div','score','');
+  post.quiz.forEach(([stem,opts,ans,exp],qi)=>{
+    const q=el('div','q');q.appendChild(el('div','stem',(qi+1)+'. '+stem));
+    const expEl=el('div','exp',exp);let done=false;
+    opts.forEach((o,oi)=>{const b=el('button','opt',o);
+      b.onclick=()=>{if(done)return;done=true;score.answered++;
+        if(oi===ans){b.classList.add('correct');score.correct++;}
+        else{b.classList.add('wrong');q.querySelectorAll('.opt')[ans].classList.add('correct');}
+        expEl.classList.add('show');
+        scoreEl.textContent='Score: '+score.correct+' / '+post.quiz.length+(score.answered===post.quiz.length?'  ·  quiz complete!':'');};
+      q.appendChild(b);});
+    q.appendChild(expEl);quiz.appendChild(q);});
+  quiz.appendChild(scoreEl);card.appendChild(quiz);
+  const t=el('div','takeaways');t.appendChild(el('h4',null,'Key takeaways'));
+  const ul=el('ul');post.takeaways.forEach(x=>ul.appendChild(el('li',null,x)));t.appendChild(ul);card.appendChild(t);
+  card.appendChild(el('div','transition','<strong>Up next:</strong> '+post.transition));
+  app.appendChild(card);
+});
+</script></body>
+</html>

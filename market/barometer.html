@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<!--fw:head-->
+<meta name="description" content="Market&#x27;s Barometer, weekly sector reports and COT positioning from Finaware.">
+<meta property="og:title" content="Market&#x27;s Barometer V3 — Financial Stress Integral Indicator">
+<meta property="og:description" content="Market&#x27;s Barometer, weekly sector reports and COT positioning from Finaware.">
+<meta property="og:image" content="https://edbilous.github.io/finaware-site/assets/img/og-image.png">
+<meta property="og:type" content="website">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<!--/fw:head--><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Market's Barometer V3 — Financial Stress Integral Indicator</title>
+<style>
+  :root{
+    --bg:#0b0e14; --panel:#121722; --panel2:#161d2b; --border:#232c3d;
+    --text:#e8ecf4; --muted:#8a93a6; --accent:#4f8dfd;
+    --low:#2fbf71; --mid:#f2b134; --high:#ef4444;
+    --lowbg:rgba(47,191,113,0.12); --midbg:rgba(242,177,52,0.12); --highbg:rgba(239,68,68,0.12);
+  }
+  *{box-sizing:border-box;}
+  body{margin:0;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;
+       background:var(--bg); color:var(--text); line-height:1.45;}
+  .wrap{max-width:1200px;margin:0 auto;padding:24px 20px 80px;}
+  header.top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:16px;margin-bottom:20px;}
+  h1{font-size:22px;margin:0 0 4px;font-weight:700;letter-spacing:.2px;}
+  .sub{color:var(--muted);font-size:13px;}
+  .badges{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;}
+  .badge{font-size:11px;padding:4px 10px;border-radius:20px;background:var(--panel2);border:1px solid var(--border);color:var(--muted);}
+  nav.tabs{display:flex;gap:6px;margin:18px 0 20px;border-bottom:1px solid var(--border);}
+  nav.tabs button{background:none;border:none;color:var(--muted);padding:10px 16px;font-size:14px;cursor:pointer;border-bottom:2px solid transparent;font-weight:600;}
+  nav.tabs button.active{color:var(--text);border-bottom-color:var(--accent);}
+  .toggle{display:inline-flex;background:var(--panel2);border:1px solid var(--border);border-radius:8px;padding:3px;gap:2px;}
+  .toggle button{background:none;border:none;color:var(--muted);padding:6px 16px;border-radius:6px;font-size:13px;cursor:pointer;font-weight:600;}
+  .toggle button.active{background:var(--accent);color:#fff;}
+  .view{display:none;} .view.active{display:block;}
+  .grid{display:grid;grid-template-columns:repeat(12,1fr);gap:16px;}
+  .card{background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:18px;}
+  .col-4{grid-column:span 4;} .col-5{grid-column:span 5;} .col-6{grid-column:span 6;} .col-7{grid-column:span 7;}
+  .col-8{grid-column:span 8;} .col-12{grid-column:span 12;} .col-3{grid-column:span 3;}
+  @media (max-width:900px){ .col-4,.col-5,.col-6,.col-7,.col-8,.col-3{grid-column:span 12;} }
+  .card h3{margin:0 0 14px;font-size:13px;text-transform:uppercase;letter-spacing:.6px;color:var(--muted);font-weight:700;}
+  .score-hero{display:flex;align-items:center;gap:26px;}
+  .gauge{position:relative;width:170px;height:170px;flex:none;}
+  .gauge svg{transform:rotate(-90deg);}
+  .gauge .num{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;}
+  .gauge .num .val{font-size:38px;font-weight:800;}
+  .gauge .num .lbl{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;}
+  .regime-pill{display:inline-block;padding:6px 14px;border-radius:20px;font-weight:700;font-size:13px;margin-top:6px;}
+  .hero-meta{color:var(--muted);font-size:13px;margin-top:10px;}
+  .hero-meta b{color:var(--text);}
+  .classbar-row{display:flex;align-items:center;gap:10px;margin-bottom:10px;}
+  .classbar-row .name{width:220px;font-size:12.5px;color:var(--text);flex:none;}
+  .classbar-track{flex:1;height:10px;background:var(--panel2);border-radius:6px;overflow:hidden;position:relative;}
+  .classbar-fill{height:100%;border-radius:6px;}
+  .classbar-row .pct{width:46px;text-align:right;font-size:12px;color:var(--muted);flex:none;}
+  .classbar-row .active-n{width:38px;text-align:right;font-size:11px;color:var(--muted);flex:none;}
+  table{width:100%;border-collapse:collapse;font-size:12.5px;}
+  th{text-align:left;color:var(--muted);font-weight:600;font-size:11px;text-transform:uppercase;letter-spacing:.4px;
+     padding:8px 10px;border-bottom:1px solid var(--border);position:sticky;top:0;background:var(--panel);}
+  td{padding:8px 10px;border-bottom:1px solid var(--border);vertical-align:top;}
+  tr.class-header td{background:var(--panel2);font-weight:700;color:var(--accent);font-size:12px;padding-top:14px;}
+  .pill{display:inline-block;padding:2px 9px;border-radius:12px;font-size:11px;font-weight:700;}
+  .pill.Low{background:var(--lowbg);color:var(--low);}
+  .pill.Middle{background:var(--midbg);color:var(--mid);}
+  .pill.High{background:var(--highbg);color:var(--high);}
+  .pill.NA{background:var(--panel2);color:var(--muted);}
+  .dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;}
+  .dot.on{background:var(--accent);} .dot.off{background:var(--border);}
+  .infobtn{cursor:pointer;color:var(--accent);border:1px solid var(--accent);border-radius:50%;width:16px;height:16px;
+           display:inline-flex;align-items:center;justify-content:center;font-size:10px;margin-left:5px;font-weight:700;
+           background:rgba(79,141,253,0.12);}
+  .infobtn:hover, .infobtn.open{background:var(--accent);color:#fff;}
+  .info-popover{position:fixed;max-width:320px;background:#1a2233;border:1px solid var(--accent);border-radius:10px;
+      padding:12px 14px;font-size:12.5px;color:var(--text);box-shadow:0 8px 24px rgba(0,0,0,.45);z-index:1000;display:none;}
+  .info-popover .close-x{position:absolute;top:6px;right:9px;cursor:pointer;color:var(--muted);font-size:13px;}
+  .info-popover.show{display:block;}
+  .muted{color:var(--muted);}
+  .warnbox{background:rgba(242,177,52,.08);border:1px solid rgba(242,177,52,.35);border-radius:10px;padding:14px 16px;font-size:12.5px;color:#f2c14e;}
+  .warnbox ul{margin:8px 0 0;padding-left:18px;}
+  .quad-grid{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:10px;height:280px;}
+  .quad{border-radius:10px;border:1px solid var(--border);padding:14px;display:flex;flex-direction:column;justify-content:space-between;background:var(--panel2);opacity:.45;transition:all .2s;}
+  .quad.current{opacity:1;box-shadow:0 0 0 2px var(--accent) inset;background:rgba(79,141,253,0.12);}
+  .quad .qtitle{font-weight:800;font-size:14px;}
+  .quad .qsub{font-size:11px;color:var(--muted);}
+  .axis-label{font-size:10px;color:var(--muted);text-align:center;text-transform:uppercase;letter-spacing:.5px;}
+  .metric-row{display:flex;justify-content:space-between;margin-top:8px;font-size:13px;}
+  .metric-row b{font-size:16px;}
+  .footer-notes{font-size:12px;color:var(--muted);}
+  .footer-notes li{margin-bottom:6px;}
+  .legend{display:flex;gap:14px;font-size:11px;color:var(--muted);margin-top:10px;flex-wrap:wrap;}
+  .legend span{display:inline-flex;align-items:center;gap:5px;}
+  .filter-row{display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap;align-items:center;}
+  .filter-row select, .filter-row input{background:var(--panel2);border:1px solid var(--border);color:var(--text);
+      padding:6px 10px;border-radius:6px;font-size:12.5px;}
+  .tablewrap{max-height:640px;overflow:auto;border:1px solid var(--border);border-radius:10px;}
+  .splv-flag{font-weight:800;font-size:20px;padding:8px 16px;border-radius:8px;display:inline-block;}
+  .splv-flag.RiskOn{background:var(--lowbg);color:var(--low);}
+  .splv-flag.Neutral{background:var(--midbg);color:var(--mid);}
+  .splv-flag.RiskOff{background:var(--highbg);color:var(--high);}
+  code{background:var(--panel2);padding:1px 5px;border-radius:4px;font-size:11px;}
+  html[data-theme="light"]{
+    --bg:#f5f7fb; --panel:#ffffff; --panel2:#eef1f7; --border:#d9dfea;
+    --text:#141a26; --muted:#5d667a; --accent:#2f6fe4;
+    --low:#1f9d5b; --mid:#c98a0e; --high:#d93636;
+    --lowbg:rgba(31,157,91,0.12); --midbg:rgba(201,138,14,0.14); --highbg:rgba(217,54,54,0.12);
+  }
+  html[data-theme="light"] .info-popover{background:#ffffff;box-shadow:0 8px 24px rgba(0,0,0,.15);}
+  html[data-theme="light"] .warnbox{color:#8a5a00;}
+  .gauge-track{stroke:var(--panel2);}
+  .head-controls{display:flex;flex-direction:column;gap:8px;align-items:flex-end;}
+</style>
+</head>
+<body>
+<!--fw:chrome--><script src="../assets/js/chrome.js" data-root="../" data-ctx="{&quot;section&quot;: &quot;market&quot;, &quot;crumbs&quot;: [[&quot;Home&quot;, &quot;index.html&quot;], [&quot;Market Overview&quot;, &quot;market/index.html&quot;], [&quot;Market&#x27;s Barometer&quot;, null]], &quot;top&quot;: [], &quot;bottom&quot;: [], &quot;subnav&quot;: [], &quot;rule&quot;: null}"></script><!--/fw:chrome--><div class="wrap">
+
+  <header class="top">
+    <div>
+      <h1>Market's Barometer — Financial Stress Integral Indicator</h1>
+      <div class="sub">40+ sensors across 10 equal-weighted classes · normalized 0&ndash;100 stress score · recalculated every evening</div>
+      <div class="badges" id="topBadges"></div>
+    </div>
+    <div class="head-controls">
+      <div class="toggle" id="horizonToggle">
+        <button data-h="1Y" class="active">1-Year Horizon</button>
+        <button data-h="10Y">10-Year Horizon</button>
+      </div>
+    </div>
+  </header>
+
+  <nav class="tabs">
+    <button data-view="main" class="active">Market's Barometer</button>
+    <button data-view="regime">Macro Regime Switcher</button>
+    <button data-view="methodology">Methodology &amp; Data Notes</button>
+  </nav>
+
+  <!-- ===================== MAIN VIEW ===================== -->
+  <div id="view-main" class="view active">
+    <div class="grid">
+
+      <div class="card col-4">
+        <h3>Market's Barometer Score</h3>
+        <div class="score-hero">
+          <div class="gauge">
+            <svg width="170" height="170" viewBox="0 0 170 170">
+              <circle class="gauge-track" cx="85" cy="85" r="72" fill="none" stroke-width="14"/>
+              <circle id="gaugeArc" cx="85" cy="85" r="72" fill="none" stroke="var(--accent)" stroke-width="14"
+                      stroke-linecap="round" stroke-dasharray="452.4" stroke-dashoffset="452.4"/>
+            </svg>
+            <div class="num"><div class="val" id="scoreVal">--</div><div class="lbl">/ 100</div></div>
+          </div>
+          <div>
+            <div class="regime-pill" id="regimePill">--</div>
+            <div class="hero-meta">As of <b id="asOfMain">--</b><br>Data vintage: <b id="vintageMain">--</b></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card col-4">
+        <h3>SPLV / SPHB Risk-Regime Filter <span class="infobtn" data-info="Rising SPLV/SPHB = defensive low-vol stocks leading = risk-off. Falling = high-beta leading = risk-on. (Section 12.1)">i</span></h3>
+        <div id="splvFlag" class="splv-flag Neutral">--</div>
+        <div class="metric-row"><span class="muted">Raw ratio (SPLV/SPHB)</span><b id="splvRatio">--</b></div>
+        <div class="metric-row"><span class="muted">20-day ratio momentum</span><b id="splvRs20">--</b></div>
+        <div class="metric-row"><span class="muted">Stress score</span><b id="splvScore">--</b></div>
+        <div class="metric-row"><span class="muted">Last update</span><b id="splvDate">--</b></div>
+      </div>
+
+      <div class="card col-4">
+        <h3>Regime Scale</h3>
+        <div class="legend" style="flex-direction:column;gap:8px;">
+          <span><span class="dot" style="background:#2fbf71"></span>0&ndash;20 Calm / Risk-On</span>
+          <span><span class="dot" style="background:#57c98a"></span>20&ndash;40 Normal</span>
+          <span><span class="dot" style="background:#f2b134"></span>40&ndash;60 Watch Zone</span>
+          <span><span class="dot" style="background:#f2793a"></span>60&ndash;80 High Stress</span>
+          <span><span class="dot" style="background:#ef4444"></span>80&ndash;100 Crisis</span>
+        </div>
+      </div>
+
+
+      <div class="card col-5">
+        <h3>Class Scores (equal 10% weight each)</h3>
+        <div id="classBars"></div>
+      </div>
+
+      <div class="card col-7">
+        <h3>1-Year Trend — Market's Barometer Score</h3>
+        <svg id="trendSvg" width="100%" height="180" viewBox="0 0 640 180" preserveAspectRatio="none"></svg>
+        <div class="muted" style="font-size:11px;margin-top:6px;">Trailing ~6 months, sampled every 3rd trading session (1-Year horizon methodology)</div>
+      </div>
+
+      <div class="card col-12">
+        <h3>Indicator-Level Detail</h3>
+        <div class="filter-row">
+          <select id="classFilter"><option value="">All classes</option></select>
+          <select id="activeFilter">
+            <option value="">All sensors</option>
+            <option value="active">Active only</option>
+            <option value="inactive">Inactive only</option>
+          </select>
+          <span class="muted" id="sensorCount" style="margin-left:auto;font-size:12px;"></span>
+        </div>
+        <div class="tablewrap">
+        <table>
+          <thead><tr>
+            <th>Sensor</th><th>Direction</th><th>Freq</th><th>Raw Value</th><th>Stress %</th>
+            <th>Range</th><th>Active</th><th>Last Update</th><th>Source</th>
+          </tr></thead>
+          <tbody id="sensorTbody"></tbody>
+        </table>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ===================== REGIME SWITCHER VIEW ===================== -->
+  <div id="view-regime" class="view">
+    <div class="card col-12" style="margin-bottom:16px;">
+      <h3>Four-Quadrant Macro Regime Switcher <span class="infobtn" data-info="Independent product of the Market's Barometer system — pure derivative of Class 4, 5, 8 and 9 scores, no new sensors. (Section 24 / 26.6)">i</span></h3>
+      <div class="sub" style="margin-bottom:14px;">Growth (Boom / Decline) &times; Inflation (Low / High) — current live reading, shown independently of the main 0&ndash;100 stress score.</div>
+    </div>
+    <div class="grid">
+      <div class="card col-7">
+        <div class="quad-grid" id="quadGrid">
+          <div class="quad" data-q="Q1"><div><div class="qtitle">Q1 · Goldilocks</div><div class="qsub">Boom + Low Inflation</div></div><div class="qsub">Strong growth, contained inflation — most benign backdrop</div></div>
+          <div class="quad" data-q="Q3"><div><div class="qtitle">Q3 · Reflation / Overheating</div><div class="qsub">Boom + High Inflation</div></div><div class="qsub">Strong growth, rising prices — late-cycle overheating risk</div></div>
+          <div class="quad" data-q="Q2"><div><div class="qtitle">Q2 · Deflationary Slowdown</div><div class="qsub">Decline + Low Inflation</div></div><div class="qsub">Weak growth, falling inflation — disinflationary bust risk</div></div>
+          <div class="quad" data-q="Q4"><div><div class="qtitle">Q4 · Stagflation</div><div class="qsub">Decline + High Inflation</div></div><div class="qsub">Weak growth, high inflation — most adverse backdrop</div></div>
+        </div>
+      </div>
+      <div class="card col-5">
+        <h3>Current Reading — <span id="regimeHorizonLabel">1-Year</span></h3>
+        <div class="metric-row"><span class="muted">Quadrant</span><b id="quadLabel">--</b></div>
+        <div class="metric-row"><span class="muted">Growth Score</span><b id="growthScore">--</b></div>
+        <div class="metric-row"><span class="muted">Growth Regime</span><b id="growthRegime">--</b></div>
+        <div class="metric-row"><span class="muted">Inflation Score</span><b id="inflationScore">--</b></div>
+        <div class="metric-row"><span class="muted">Inflation Regime</span><b id="inflationRegime">--</b></div>
+        <div class="metric-row"><span class="muted">Last updated</span><b id="regimeAsOf">--</b></div>
+        <hr style="border-color:var(--border);margin:16px 0;">
+        <div class="muted" style="font-size:12px;">Growth Score = 100 &minus; mean(Class 4 Labor Market, Class 5 Momentum, Class 9 Breadth).<br>Inflation Score = Class 8 Inflation score. Threshold: 50 on each axis.</div>
+      </div>
+      <div class="card col-12">
+        <h3>Both Horizons Compared</h3>
+        <table>
+          <thead><tr><th>Horizon</th><th>Growth Score</th><th>Growth Regime</th><th>Inflation Score</th><th>Inflation Regime</th><th>Quadrant</th></tr></thead>
+          <tbody id="regimeBothTbody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== METHODOLOGY VIEW ===================== -->
+  <div id="view-methodology" class="view">
+    <div class="grid">
+      <div class="card col-7">
+        <h3>Methodology Notes</h3>
+        <ul class="footer-notes" id="methList"></ul>
+      </div>
+      <div class="card col-5">
+        <h3>Gold-Reserve Ratio Denominator</h3>
+        <div class="metric-row"><span class="muted">Denominator basis</span><b id="goldDenom">--</b></div>
+        <div class="metric-row"><span class="muted">Cadence</span><b id="goldCadence">--</b></div>
+        <p class="muted" style="font-size:12px;margin-top:12px;">Official U.S. Treasury gold reserves (fine troy ounces, summed across all facilities/forms per record date), sourced monthly from Treasury FiscalData and forward-filled to the daily calendar. Total reserves have been essentially flat (~261.5M oz) across the full window, so almost all variation in the two Class 6 gold ratios comes from the numerator, not the denominator.</p>
+        <h3 style="margin-top:20px;">Scoring Rules</h3>
+        <p class="muted" style="font-size:12px;">Stimulator: stress = 100 &times; percentile. Destimulator: stress = 100 &times; (1 &minus; percentile). Activation: sensor counts toward its class only if stress &gt; 50; inactive sensors contribute 0. Class score = sum(active scores) / total sensors in class. Final score = mean of the 10 class scores, clipped to [0,100].</p>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<div class="info-popover" id="infoPopover"><span class="close-x" id="infoPopoverClose">&times;</span><div id="infoPopoverBody"></div></div>
+
+<script>
+const DATA = {"versions": {"1Y": {"as_of_date": "2026-12-11", "horizon": "1Y", "final_score": 52.176587301587304, "regime_label": "Watch Zone", "classes": [{"class_id": 1, "class_name": "Early Risk Indicators", "n_sensors": 4, "n_active": 4, "class_score": 87.40079365079364}, {"class_id": 2, "class_name": "Debt Load", "n_sensors": 3, "n_active": 3, "class_score": 97.4867724867725}, {"class_id": 3, "class_name": "Interest Rates", "n_sensors": 4, "n_active": 4, "class_score": 96.62698412698413}, {"class_id": 4, "class_name": "Labor Market", "n_sensors": 5, "n_active": 0, "class_score": 0.0}, {"class_id": 5, "class_name": "Market Momentum", "n_sensors": 3, "n_active": 3, "class_score": 78.90211640211639}, {"class_id": 6, "class_name": "Market Liquidity", "n_sensors": 6, "n_active": 2, "class_score": 20.436507936507937}, {"class_id": 7, "class_name": "Volatility & Risk-Regime Filter", "n_sensors": 4, "n_active": 4, "class_score": 79.36507936507937}, {"class_id": 8, "class_name": "Inflation", "n_sensors": 5, "n_active": 2, "class_score": 28.412698412698415}, {"class_id": 9, "class_name": "Market Breadth", "n_sensors": 4, "n_active": 0, "class_score": 0.0}, {"class_id": 10, "class_name": "Energy", "n_sensors": 3, "n_active": 1, "class_score": 33.13492063492064}], "sensors": [{"class_id": 1, "class_name": "Early Risk Indicators", "sensor_id": "1.1", "indicator_name": "Risk z-score based on HYG", "direction": "destimulator", "frequency": "daily", "units": "USD", "transformation": "Rolling z-score of HYG adjusted close (window-matched to horizon); raw value shows HYG adjusted close", "info_definition": "Measures how far high-yield bonds deviate from normal. A sharp negative move means investors are dumping risky corporate debt.", "source_name": "Yahoo Finance / Stooq - HYG", "raw_value": 76.12000274658203, "raw_pct": 0.013888888888888888, "stress_score": 98.61111111111111, "range_label": "High", "is_active": true, "active_score": 98.61111111111111, "n_obs": 252, "data_quality": "OK", "last_observation_date": "2026-12-11", "z_score": -1.2327293612345354}, {"class_id": 1, "class_name": "Early Risk Indicators", "sensor_id": "1.2", "indicator_name": "Market Liquidity Score", "direction": "destimulator", "frequency": "weekly", "units": "USD", "transformation": "Rolling z-score of WALCL (Fed total assets), forward-filled daily; raw value shows WALCL level", "info_definition": "Measures whether the Federal Reserve's balance sheet is expanding or contracting relative to its own recent history. A sharply negative WALCL z-score signals central-bank liquidity withdrawal (QT) and rising systemic funding stress.", "source_name": "FRED - WALCL", "raw_value": 6743107.0, "raw_pct": 0.3392857142857143, "stress_score": 66.07142857142857, "range_label": "Middle", "is_active": true, "active_score": 66.07142857142857, "n_obs": 252, "data_quality": "OK", "last_observation_date": "2026-12-09", "z_score": 0.7665748732206094}, {"class_id": 1, "class_name": "Early Risk Indicators", "sensor_id": "1.3", "indicator_name": "HYG-TLT RS20", "direction": "destimulator", "frequency": "daily", "units": "%", "transformation": "20-day relative strength (rate of change) of HYG/TLT", "info_definition": "Compares junk bonds with long Treasury bonds. Falling ratio means investors are moving from credit risk into safe assets.", "source_name": "Yahoo Finance / Stooq - HYG, TLT", "raw_value": -3.494805004738455, "raw_pct": 0.057539682539682536, "stress_score": 94.24603174603175, "range_label": "High", "is_active": true, "active_score": 94.24603174603175, "n_obs": 252, "data_quality": "OK", "last_observation_date": "2026-12-11"}, {"class_id": 1, "class_name": "Early Risk Indicators", "sensor_id": "1.4", "indicator_name": "LQD-TLT RS20", "direction": "destimulator", "frequency": "daily", "units": "%", "transformation": "20-day relative strength (rate of change) of LQD/TLT", "info_definition": "Compares investment-grade credit with long Treasury bonds. Weakness signals fear spreading into higher-quality corporate debt.", "source_name": "Yahoo Finance / Stooq - LQD, TLT", "raw_value": -1.7957563550688782, "raw_pct": 0.09325396825396826, "stress_score": 90.67460317460318, "range_label": "High", "is_active": true, "active_score": 90.67460317460318, "n_obs": 252, "data_quality": "OK", "last_observation_date": "2026-12-11"}, {"class_id": 2, "class_name": "Debt Load", "sensor_id": "2.1", "indicator_name": "HY OAS", "direction": "stimulator", "frequency": "daily", "units": "%", "transformation": "Percentile of ICE BofA HY option-adjusted spread", "info_definition": "Measures extra yield demanded for junk bonds over Treasuries. Wider spreads mean higher default and refinancing stress.", "source_name": "FRED - BAMLH0A0HYM2", "raw_value": 3.76, "raw_pct": 0.9900793650793651, "stress_score": 99.0079365079365, "range_label": "High", "is_active": true, "active_score": 99.0079365079365, "n_obs": 252, "data_quality": "OK", "last_observation_date": "2026-12-10"}, {"class_id": 2, "class_name": "Debt Load", "sensor_id": "2.2", "indicator_name": "HY 30d", "direction": "stimulator", "frequency": "daily", "units": "pp", "transformation": "21-session (~30-day) change in HY OAS, percentage points", "info_definition": "Measures instability in high-yield credit. Rapid moves increase pressure on leveraged borrowers.", "source_name": "FRED - BAMLH0A0HYM2", "raw_value": 0.45999999999999996, "raw_pct": 0.9384920634920635, "stress_score": 93.84920634920636, "range_label": "High", "is_active": true, "active_score": 93.84920634920636, "n_obs": 252, "data_quality": "OK", "last_observation_date": "2026-12-10"}, {"class_id": 2, "class_name": "Debt Load", "sensor_id": "2.3", "indicator_name": "HY-IG delta", "direction": "stimulator", "frequency": "daily", "units": "%", "transformation": "HY OAS minus IG OAS", "info_definition": "Measures whether weak borrowers are being punished more than strong borrowers. A widening gap signals tightening credit conditions.", "source_name": "FRED - BAMLH0A0HYM2, BAMLC0A0CM", "raw_value": 2.79, "raw_pct": 0.996031746031746, "stress_score": 99.60317460317461, "range_label": "High", "is_active": true, "active_score": 99.60317460317461, "n_obs": 252, "data_quality": "OK", "last_observation_date": "2026-12-10"}, {"class_id": 3, "class_name": "Interest Rates", "sensor_id": "3.1", "indicator_name": "10Y OAS", "direction": "stimulator", "frequency": "daily", "units": "%", "transformation": "Percentile of BBB corporate OAS (credit spread proxy)", "info_definition": "Measures private-sector borrowing premium over government rates. Higher values mean higher cost of capital.", "source_name": "FRED - BAMLC0A4CBBB", "raw_value": 1.21, "raw_pct": 0.9761904761904762, "stress_score": 97.61904761904762, "range_label": "High", "is_active": true, "active_score": 97.61904761904762, "n_obs": 252, "data_quality": "OK", "last_observation_date": "2026-12-10"}, {"class_id": 3, "class_name": "Interest Rates", "sensor_id": "3.2", "indicator_name": "HY 30d delta", "direction": "stimulator", "frequency": "daily", "units": "%", "transformation": "21-session (~30-day) rate of change in HY OAS, %", "info_definition": "Captures sudden funding-cost shocks for weaker firms.", "source_name": "FRED - BAMLH0A0HYM2", "raw_value": 13.939393939393941, "raw_pct": 0.8968253968253969, "stress_score": 89.68253968253968, "range_label": "High", "is_active": true, "active_score": 89.68253968253968, "n_obs": 252, "data_quality": "OK", "last_observation_date": "2026-12-10"}, {"class_id": 3, "class_name": "Interest Rates", "sensor_id": "3.3", "indicator_name": "2s10y", "direction": "destimulator", "frequency": "daily", "units": "%", "transformation": "10Y yield minus 2Y yield", "info_definition": "Measures yield-curve slope. Lower or inverted values indicate recession and bank-lending pressure.", "source_name": "FRED - T10Y2Y", "raw_value": 0.14, "raw_pct": 0.003968253968253968, "stress_score": 99.60317460317461, "range_label": "High", "is_active": true, "active_score": 99.60317460317461, "n_obs": 252, "data_quality": "OK", "last_observation_date": "2026-12-11"}, {"class_id": 3, "class_name": "Interest Rates", "sensor_id": "3.4", "indicator_name": "HY-IG delta", "direction": "stimulator", "frequency": "daily", "units": "%", "transformation": "HY OAS minus IG OAS", "info_definition": "Tracks whether rate pressure is harming weaker borrowers disproportionately.", "source_name": "FRED - BAMLH0A0HYM2, BAMLC0A0CM", "raw_value": 2.79, "raw_pct": 0.996031746031746, "stress_score": 99.60317460317461, "range_label": "High", "is_active": true, "active_score": 99.60317460317461, "n_obs": 252, "data_quality": "OK", "last_observation_date": "2026-12-10"}, {"class_id": 4, "class_name": "Labor Market", "sensor_id": "4.1", "indicator_name": "Unemployment delta", "direction": "stimulator", "frequency": "monthly", "units": "pp", "transformation": "MoM change in unemployment rate", "info_definition": "Measures the speed of labor-market deterioration. Rising unemployment is a recessionary signal.", "source_name": "BLS - UNRATE", "raw_value": -0.09999999999999964, "raw_pct": 0.44246031746031744, "stress_score": 44.24603174603175, "range_label": "Middle", "is_active": false, "active_score": 0.0, "n_obs": 252, "data_quality": "OK", "last_observation_date": "2026-11-01"}, {"class_id": 4, "class_name": "Labor Market", "sensor_id": "4.2", "indicator_name": "Sahm", "direction": "stimulator", "frequency": "monthly", "units": "pp", "transformation": "Sahm Rule real-time indicator", "info_definition": "Measures whether unemployment has risen enough from its cycle low to indicate recession feedback risk.", "source_name": "FRED - SAHMREALTIME", "raw_value": -0.03, "raw_pct": 0.1349206349206349, "stress_score": 13.492063492063492, "range_label": "Low", "is_active": false, "active_score": 0.0, "n_obs": 252, "data_quality": "OK", "last_observation_date": "2026-11-01"}, {"class_id": 4, "class_name": "Labor Market", "sensor_id": "4.3", "indicator_name": "Initial Claims", "direction": "stimulator", "frequency": "weekly", "units": "persons", "transformation": "Weekly initial jobless claims", "info_definition": "Measures new layoffs in near real time.", "source_name": "DOL / FRED - ICSA", "raw_value": 193000.0, "raw_pct": 0.0992063492063492, "stress_score": 9.920634920634921, "range_label": "Low", "is_active": false, "active_score": 0.0, "n_obs": 252, "data_quality": "OK", "last_observation_date": "2026-12-05"}, {"class_id": 4, "class_name": "Labor Market", "sensor_id": "4.4", "indicator_name": "Claims 4w delta", "direction": "stimulator", "frequency": "weekly", "units": "persons", "transformation": "Week-over-week change in the 4-week moving average of claims", "info_definition": "Smooths noisy weekly claims to identify the underlying layoff trend.", "source_name": "DOL / FRED - IC4WSA", "raw_value": -2250.0, "raw_pct": 0.2896825396825397, "stress_score": 28.968253968253972, "range_label": "Low", "is_active": false, "active_score": 0.0, "n_obs": 252, "data_quality": "OK", "last_observation_date": "2026-12-05"}, {"class_id": 4, "class_name": "Labor Market", "sensor_id": "4.5", "indicator_name": "Continuing Claims", "direction": "stimulator", "frequency": "weekly", "units": "persons", "transformation": "Continuing jobless claims", "info_definition": "Measures whether unemployed workers are struggling to find new jobs.", "source_name": "DOL / FRED - CCSA", "raw_value": 1661000.0, "raw_pct": 0.003968253968253968, "stress_score": 0.3968253968253968, "range_label": "Low", "is_active": false, "active_score": 0.0, "n_obs": 252, "data_quality": "OK", "last_observation_date": "2026-11-28"}, {"class_id": 5, "class_name": "Market Momentum", "sensor_id": "5.1", "indicator_name": "QQQ drawdown", "direction": "stimulator", "frequency": "daily", "units": "%", "transformation": "Absolute drawdown from peak", "info_definition": "Measures damage in Nasdaq 100 / technology leadership. Deeper drawdown means higher market stress.", "source_name": "Yahoo Finance / Stooq - QQQ", "raw_value": 15.676746179919466, "raw_pct": 0.9821428571428571, "stress_score": 98.21428571428571, "range_label": "High", "is_active": true, "active_score": 98.21428571428571, "n_obs": 252, "data_quality": "OK", "last_observation_date": "2026-12-11"}, {"class_id": 5, "class_name": "Market Momentum", "sensor_id": "5.2", "indicator_name": "QQQ/SPY", "direction": "destimulator", "frequency": "daily", "units": "ratio", "transformation": "Relative performance ratio, QQQ/SPY", "info_definition": "Measures whether technology/growth leadership is outperforming the broad market. Falling ratio signals leadership failure.", "source_name": "Yahoo Finance / Stooq - QQQ, SPY", "raw_value": 0.9082363669988008, "raw_pct": 0.4027777777777778, "stress_score": 59.72222222222222, "range_label": "Middle", "is_active": true, "active_score": 59.72222222222222, "n_obs": 252, "data_quality": "OK", "last_observation_date": "2026-12-11"}, {"class_id": 5, "class_name": "Market Momentum", "sensor_id": "5.3", "indicator_name": "Momentum", "direction": "destimulator", "frequency": "daily", "units": "index", "transformation": "14-day RSI of QQQ", "info_definition": "Measures trend strength. Weak or negative momentum indicates buyer exhaustion.", "source_name": "Yahoo Finance / Stooq - QQQ", "raw_value": 43.017435493345175, "raw_pct": 0.2123015873015873, "stress_score": 78.76984126984127, "range_label": "High", "is_active": true, "active_score": 78.76984126984127, "n_obs": 252, "data_quality": "OK", "last_observation_date": "2026-12-11"}, {"class_id": 6, "class_name": "Market Liquidity", "sensor_id": "6.1", "indicator_name": "NetLiq", "direction": "destimulator", "frequency": "weekly", "units": "USD mn", "transformation": "Fed balance sheet minus TGA minus RRP", "info_definition": "Measures central-bank liquidity available to support markets. Falling liquidity increases asset-market stress.", "source_name": "FRED - WALCL, WTREGEN, RRPONTSYD", "raw_value": 5875212.0, "raw_pct": 0.8472222222222222, "stress_score": 15.277777777777779, "range_label": "Low", "is_active": false, "active_score": 0.0, "n_obs": 252, "data_quality": "OK", "last_observation_date": "2026-12-09"}, {"class_id": 6, "class_name": "Market Liquidity", "sensor_id": "6.2", "indicator_name": "Reserves", "direction": "destimulator", "frequency": "weekly", "units": "USD mn", "transformation": "Bank reserves at the Fed", "info_definition": "Measures cash available in the banking system. Falling reserves can create funding stress.", "source_name": "FRED - WRESBAL", "raw_value": 2992295.0, "raw_pct": 0.5555555555555556, "stress_score": 44.44444444444444, "range_label": "Middle", "is_active": false, "active_score": 0.0, "n_obs": 252, "data_quality": "OK", "last_observation_date": "2026-12-09"}, {"class_id": 6, "class_name": "Market Liquidity", "sensor_id": "6.3", "indicator_name": "SOFR-IORB", "direction": "stimulator", "frequency": "daily", "units": "%", "transformation": "SOFR minus IORB (FRED daily rates)", "info_definition": "Measures overnight funding stress. SOFR above IORB suggests cash scarcity.", "source_name": "FRED - SOFR, IORB", "raw_value": 0.0, "raw_pct": 0.5892857142857143, "stress_score": 58.92857142857143, "range_label": "Middle", "is_active": true, "active_score": 58.92857142857143, "n_obs": 252, "data_quality": "OK", "last_observation_date": "2026-12-10"}, {"class_id": 6, "class_name": "Market Liquidity", "sensor_id": "6.4", "indicator_name": "TGA delta 4w", "direction": "stimulator", "frequency": "weekly", "units": "USD mn", "transformation": "4-week change in Treasury General Account", "info_definition": "Rising TGA drains cash from the private sector and can reduce market liquidity.", "source_name": "FRED - WTREGEN", "raw_value": -46851.0, "raw_pct": 0.3611111111111111, "stress_score": 36.11111111111111, "range_label": "Middle", "is_active": false, "active_score": 0.0, "n_obs": 252, "data_quality": "OK", "last_observation_date": "2026-12-09"}, {"class_id": 6, "class_name": "Market Liquidity", "sensor_id": "6.5", "indicator_name": "US Monetary Base / Monthly Gold Reserves", "direction": "stimulator", "frequency": "mixed", "units": "USD/oz", "transformation": "US monetary base (USD) / official gold reserves (fine troy oz)", "info_definition": "Measures fiat monetary-base expansion relative to official gold reserves. A rising ratio means more dollar liquidity is supported by the same hard-asset reserve base, indicating monetary dilution or liquidity excess risk.", "source_name": "FRED - BOGMBASE; US Treasury FiscalData gold_reserve (local file: Data/monthly/gold_reserve_fin.csv)", "raw_value": 20880.391665424373, "raw_pct": 0.6369047619047619, "stress_score": 63.69047619047619, "range_label": "Middle", "is_active": true, "active_score": 63.69047619047619, "n_obs": 252, "data_quality": "OK", "last_observation_date": "2026-10-01"}, {"class_id": 6, "class_name": "Market Liquidity", "sensor_id": "6.6", "indicator_name": "S&P 500 / Monthly Gold Reserves", "direction": "stimulator", "frequency": "mixed", "units": "index/Moz", "transformation": "S&P 500 close / (official gold reserves in fine troy oz / 1,000,000)", "info_definition": "Measures the equity-market price level relative to official gold reserves. A rising ratio indicates equities are becoming more expensive relative to the hard-asset reserve anchor, which may signal liquidity-driven valuation stress.", "source_name": "FRED - SP500 (^GSPC before Dec 2016); US Treasury FiscalData gold_reserve (local file: Data/monthly/gold_reserve_fin.csv)", "raw_value": 27.021793556000098, "raw_pct": 0.3551587301587302, "stress_score": 35.51587301587302, "range_label": "Middle", "is_active": false, "active_score": 0.0, "n_obs": 252, "data_quality": "OK", "last_observation_date": "2026-11-30"}, {"class_id": 7, "class_name": "Volatility & Risk-Regime Filter", "sensor_id": "7.1", "indicator_name": "VIX", "direction": "stimulator", "frequency": "daily", "units": "index", "transformation": "VIX percentile", "info_definition": "Measures 30-day expected S&P 500 volatility. Higher values indicate stronger demand for protection.", "source_name": "CBOE - ^VIX close", "raw_value": 23.25, "raw_pct": 0.8591269841269841, "stress_score": 85.9126984126984, "range_label": "High", "is_active": true, "active_score": 85.9126984126984, "n_obs": 252, "data_quality": "OK", "last_observation_date": "2026-12-11"}, {"class_id": 7, "class_name": "Volatility & Risk-Regime Filter", "sensor_id": "7.2", "indicator_name": "VIX delta 5d", "direction": "stimulator", "frequency": "daily", "units": "index", "transformation": "5-day change in VIX", "info_definition": "Measures speed of fear increase. Sudden spikes often trigger forced selling.", "source_name": "CBOE - ^VIX close", "raw_value": 1.5799999237060547, "raw_pct": 0.7757936507936508, "stress_score": 77.57936507936508, "range_label": "High", "is_active": true, "active_score": 77.57936507936508, "n_obs": 252, "data_quality": "OK", "last_observation_date": "2026-12-11"}, {"class_id": 7, "class_name": "Volatility & Risk-Regime Filter", "sensor_id": "7.3", "indicator_name": "VIX-VIX3M", "direction": "stimulator", "frequency": "daily", "units": "index", "transformation": "VIX minus VIX3M", "info_definition": "Measures volatility term-structure inversion. Positive spread signals immediate panic.", "source_name": "CBOE - ^VIX, ^VIX3M close", "raw_value": -0.9699993133544886, "raw_pct": 0.8234126984126984, "stress_score": 82.34126984126983, "range_label": "High", "is_active": true, "active_score": 82.34126984126983, "n_obs": 252, "data_quality": "OK", "last_observation_date": "2026-12-11"}, {"class_id": 7, "class_name": "Volatility & Risk-Regime Filter", "sensor_id": "7.4", "indicator_name": "SPLV/SPHB", "direction": "stimulator", "frequency": "daily", "units": "%", "transformation": "20-day rate of change of SPLV/SPHB adjusted close ratio (1Y); raw ratio percentile (10Y)", "info_definition": "Measures defensive low-volatility equity leadership versus aggressive high-beta leadership. A rising ratio means investors prefer defensive stocks over high-beta stocks, indicating risk-off rotation.", "source_name": "Yahoo Finance / Stooq - SPLV, SPHB", "raw_value": 3.614361434509483, "raw_pct": 0.7162698412698413, "stress_score": 71.62698412698413, "range_label": "High", "is_active": true, "active_score": 71.62698412698413, "n_obs": 252, "data_quality": "OK", "last_observation_date": "2026-12-11"}, {"class_id": 8, "class_name": "Inflation", "sensor_id": "8.1", "indicator_name": "CPI MoM", "direction": "stimulator", "frequency": "monthly", "units": "%", "transformation": "Monthly CPI change", "info_definition": "Measures immediate inflation pressure. Higher monthly inflation increases policy risk.", "source_name": "BLS - CPIAUCSL", "raw_value": -0.08296886297098904, "raw_pct": 0.08928571428571429, "stress_score": 8.928571428571429, "range_label": "Low", "is_active": false, "active_score": 0.0, "n_obs": 252, "data_quality": "OK", "last_observation_date": "2026-11-01"}, {"class_id": 8, "class_name": "Inflation", "sensor_id": "8.2", "indicator_name": "CPI YoY", "direction": "stimulator", "frequency": "monthly", "units": "%", "transformation": "Year-over-year CPI change", "info_definition": "Measures headline inflation pressure affecting consumers and market expectations.", "source_name": "BLS - CPIAUCSL", "raw_value": 3.7325072370586687, "raw_pct": 0.6726190476190477, "stress_score": 67.26190476190477, "range_label": "High", "is_active": true, "active_score": 67.26190476190477, "n_obs": 252, "data_quality": "OK", "last_observation_date": "2026-11-01"}, {"class_id": 8, "class_name": "Inflation", "sensor_id": "8.3", "indicator_name": "Core CPI", "direction": "stimulator", "frequency": "monthly", "units": "%", "transformation": "Core CPI (ex food & energy), year-over-year", "info_definition": "Measures sticky inflation that strongly influences central-bank policy.", "source_name": "BLS - CPILFESL", "raw_value": 2.926810112281486, "raw_pct": 0.748015873015873, "stress_score": 74.8015873015873, "range_label": "High", "is_active": true, "active_score": 74.8015873015873, "n_obs": 252, "data_quality": "OK", "last_observation_date": "2026-11-01"}, {"class_id": 8, "class_name": "Inflation", "sensor_id": "8.4", "indicator_name": "5Y5Y BE", "direction": "stimulator", "frequency": "daily", "units": "%", "transformation": "5-year, 5-year forward inflation expectation", "info_definition": "Measures long-term inflation expectations. Rising values suggest reduced confidence in inflation control.", "source_name": "FRED - T5YIFR", "raw_value": 2.09, "raw_pct": 0.021825396825396824, "stress_score": 2.1825396825396823, "range_label": "Low", "is_active": false, "active_score": 0.0, "n_obs": 252, "data_quality": "OK", "last_observation_date": "2026-12-11"}, {"class_id": 8, "class_name": "Inflation", "sensor_id": "8.5", "indicator_name": "PPI MoM", "direction": "stimulator", "frequency": "monthly", "units": "%", "transformation": "Monthly producer-price change", "info_definition": "Measures wholesale cost pressure. Rising PPI can compress corporate margins.", "source_name": "BLS - PPIACO", "raw_value": -0.18745351865876447, "raw_pct": 0.2996031746031746, "stress_score": 29.96031746031746, "range_label": "Low", "is_active": false, "active_score": 0.0, "n_obs": 252, "data_quality": "OK", "last_observation_date": "2026-10-01"}, {"class_id": 9, "class_name": "Market Breadth", "sensor_id": "9.1", "indicator_name": ">200 DMA", "direction": "destimulator", "frequency": "daily", "units": "%", "transformation": "% of S&P 500 constituents above own 200-day SMA", "info_definition": "Measures long-term market breadth. Falling participation signals structural weakness.", "source_name": "Requires S&P 500 constituent files (not in Data folder)", "raw_value": null, "raw_pct": null, "stress_score": null, "range_label": "N/A", "is_active": false, "active_score": 0.0, "n_obs": 0, "data_quality": "OK", "last_observation_date": null}, {"class_id": 9, "class_name": "Market Breadth", "sensor_id": "9.2", "indicator_name": ">50 DMA", "direction": "destimulator", "frequency": "daily", "units": "%", "transformation": "% of S&P 500 constituents above own 50-day SMA", "info_definition": "Measures medium-term breadth. Falling values show weakening trend participation.", "source_name": "Requires S&P 500 constituent files (not in Data folder)", "raw_value": null, "raw_pct": null, "stress_score": null, "range_label": "N/A", "is_active": false, "active_score": 0.0, "n_obs": 0, "data_quality": "OK", "last_observation_date": null}, {"class_id": 9, "class_name": "Market Breadth", "sensor_id": "9.3", "indicator_name": ">20 DMA", "direction": "destimulator", "frequency": "daily", "units": "%", "transformation": "% of S&P 500 constituents above own 20-day SMA", "info_definition": "Measures short-term breadth. Falling values show near-term swing weakness.", "source_name": "Requires S&P 500 constituent files (not in Data folder)", "raw_value": null, "raw_pct": null, "stress_score": null, "range_label": "N/A", "is_active": false, "active_score": 0.0, "n_obs": 0, "data_quality": "OK", "last_observation_date": null}, {"class_id": 9, "class_name": "Market Breadth", "sensor_id": "9.4", "indicator_name": "NH-NL", "direction": "destimulator", "frequency": "daily", "units": "count", "transformation": "252-trading-day new highs minus new lows", "info_definition": "Measures internal market health. More new lows than highs indicates deterioration beneath the index surface.", "source_name": "Requires S&P 500 constituent files (not in Data folder)", "raw_value": null, "raw_pct": null, "stress_score": null, "range_label": "N/A", "is_active": false, "active_score": 0.0, "n_obs": 0, "data_quality": "OK", "last_observation_date": null}, {"class_id": 10, "class_name": "Energy", "sensor_id": "10.1", "indicator_name": "WTI/SPY", "direction": "stimulator", "frequency": "daily", "units": "ratio", "transformation": "Crude oil price (WTI) / SPY", "info_definition": "Measures energy stress relative to equities. Rising oil versus stocks signals stagflationary pressure.", "source_name": "FRED - DCOILWTICO; SPY", "raw_value": 0.1193976982850807, "raw_pct": 0.49007936507936506, "stress_score": 49.007936507936506, "range_label": "Middle", "is_active": false, "active_score": 0.0, "n_obs": 252, "data_quality": "OK", "last_observation_date": "2026-12-08"}, {"class_id": 10, "class_name": "Energy", "sensor_id": "10.2", "indicator_name": "US Commercial Crude Oil Inventories (excl. SPR)", "direction": "destimulator", "frequency": "weekly", "units": "kbbl", "transformation": "EIA weekly series PET.WCESTUS1.W", "info_definition": "Measures the private-sector oil supply cushion. Falling commercial inventories increase vulnerability to energy-price shocks.", "source_name": "EIA - PET.WCESTUS1.W", "raw_value": 424555.0, "raw_pct": 0.5376984126984127, "stress_score": 46.230158730158735, "range_label": "Middle", "is_active": false, "active_score": 0.0, "n_obs": 252, "data_quality": "OK", "last_observation_date": "2026-12-04"}, {"class_id": 10, "class_name": "Energy", "sensor_id": "10.3", "indicator_name": "Strategic Petroleum Reserve", "direction": "destimulator", "frequency": "weekly", "units": "kbbl", "transformation": "EIA weekly series PET.WCSSTUS1.W", "info_definition": "Measures the government's emergency oil buffer. A falling SPR level reduces the country's capacity to absorb a supply shock.", "source_name": "EIA - PET.WCSSTUS1.W", "raw_value": 267072.0, "raw_pct": 0.005952380952380952, "stress_score": 99.40476190476191, "range_label": "High", "is_active": true, "active_score": 99.40476190476191, "n_obs": 252, "data_quality": "OK", "last_observation_date": "2026-12-04"}], "splv_sphb": {"ratio": 0.593317451405854, "rs20": 3.614361434509483, "stress_score": 71.62698412698413, "regime_filter": "Risk-Off"}, "macro_regime": {"growth_score": 73.69929453262787, "inflation_score": 28.412698412698415, "growth_regime": "Boom", "inflation_regime": "Low Inflation", "quadrant_id": "Q1", "quadrant_label": "Goldilocks"}}, "10Y": {"as_of_date": "2026-12-11", "horizon": "10Y", "final_score": 50.43124672066539, "regime_label": "Watch Zone", "classes": [{"class_id": 1, "class_name": "Early Risk Indicators", "n_sensors": 4, "n_active": 4, "class_score": 72.3856485394947}, {"class_id": 2, "class_name": "Debt Load", "n_sensors": 3, "n_active": 3, "class_score": 96.1978134819556}, {"class_id": 3, "class_name": "Interest Rates", "n_sensors": 4, "n_active": 4, "class_score": 86.83129795416305}, {"class_id": 4, "class_name": "Labor Market", "n_sensors": 5, "n_active": 0, "class_score": 0.0}, {"class_id": 5, "class_name": "Market Momentum", "n_sensors": 3, "n_active": 2, "class_score": 57.18253968253968}, {"class_id": 6, "class_name": "Market Liquidity", "n_sensors": 6, "n_active": 4, "class_score": 48.44003527336861}, {"class_id": 7, "class_name": "Volatility & Risk-Regime Filter", "n_sensors": 4, "n_active": 3, "class_score": 60.15873015873016}, {"class_id": 8, "class_name": "Inflation", "n_sensors": 5, "n_active": 2, "class_score": 26.03968253968254}, {"class_id": 9, "class_name": "Market Breadth", "n_sensors": 4, "n_active": 0, "class_score": 0.0}, {"class_id": 10, "class_name": "Energy", "n_sensors": 3, "n_active": 2, "class_score": 57.076719576719576}], "sensors": [{"class_id": 1, "class_name": "Early Risk Indicators", "sensor_id": "1.1", "indicator_name": "Risk z-score based on HYG", "direction": "destimulator", "frequency": "daily", "units": "USD", "transformation": "Rolling z-score of HYG adjusted close (window-matched to horizon); raw value shows HYG adjusted close", "info_definition": "Measures how far high-yield bonds deviate from normal. A sharp negative move means investors are dumping risky corporate debt.", "source_name": "Yahoo Finance / Stooq - HYG", "raw_value": 76.12000274658203, "raw_pct": 0.4993660185967878, "stress_score": 50.06339814032121, "range_label": "Middle", "is_active": true, "active_score": 50.06339814032121, "n_obs": 2366, "data_quality": "OK", "last_observation_date": "2026-12-11", "z_score": 1.7760396467117767}, {"class_id": 1, "class_name": "Early Risk Indicators", "sensor_id": "1.2", "indicator_name": "Market Liquidity Score", "direction": "destimulator", "frequency": "weekly", "units": "USD", "transformation": "Rolling z-score of WALCL (Fed total assets), forward-filled daily; raw value shows WALCL level", "info_definition": "Measures whether the Federal Reserve's balance sheet is expanding or contracting relative to its own recent history. A sharply negative WALCL z-score signals central-bank liquidity withdrawal (QT) and rising systemic funding stress.", "source_name": "FRED - WALCL", "raw_value": 6743107.0, "raw_pct": 0.34171597633136097, "stress_score": 65.8284023668639, "range_label": "Middle", "is_active": true, "active_score": 65.8284023668639, "n_obs": 2366, "data_quality": "OK", "last_observation_date": "2026-12-09", "z_score": 0.1638185490156588}, {"class_id": 1, "class_name": "Early Risk Indicators", "sensor_id": "1.3", "indicator_name": "HYG-TLT RS20", "direction": "destimulator", "frequency": "daily", "units": "%", "transformation": "20-day relative strength (rate of change) of HYG/TLT", "info_definition": "Compares junk bonds with long Treasury bonds. Falling ratio means investors are moving from credit risk into safe assets.", "source_name": "Yahoo Finance / Stooq - HYG, TLT", "raw_value": -3.494805004738455, "raw_pct": 0.10734126984126983, "stress_score": 89.26587301587303, "range_label": "High", "is_active": true, "active_score": 89.26587301587303, "n_obs": 2520, "data_quality": "OK", "last_observation_date": "2026-12-11"}, {"class_id": 1, "class_name": "Early Risk Indicators", "sensor_id": "1.4", "indicator_name": "LQD-TLT RS20", "direction": "destimulator", "frequency": "daily", "units": "%", "transformation": "20-day relative strength (rate of change) of LQD/TLT", "info_definition": "Compares investment-grade credit with long Treasury bonds. Weakness signals fear spreading into higher-quality corporate debt.", "source_name": "Yahoo Finance / Stooq - LQD, TLT", "raw_value": -1.7957563550688782, "raw_pct": 0.15615079365079365, "stress_score": 84.38492063492063, "range_label": "High", "is_active": true, "active_score": 84.38492063492063, "n_obs": 2520, "data_quality": "OK", "last_observation_date": "2026-12-11"}, {"class_id": 2, "class_name": "Debt Load", "sensor_id": "2.1", "indicator_name": "HY OAS", "direction": "stimulator", "frequency": "daily", "units": "%", "transformation": "Percentile of ICE BofA HY option-adjusted spread", "info_definition": "Measures extra yield demanded for junk bonds over Treasuries. Wider spreads mean higher default and refinancing stress.", "source_name": "FRED - BAMLH0A0HYM2", "raw_value": 3.76, "raw_pct": 0.9734395750332006, "stress_score": 97.34395750332006, "range_label": "High", "is_active": true, "active_score": 97.34395750332006, "n_obs": 753, "data_quality": "OK", "last_observation_date": "2026-12-10"}, {"class_id": 2, "class_name": "Debt Load", "sensor_id": "2.2", "indicator_name": "HY 30d", "direction": "stimulator", "frequency": "daily", "units": "pp", "transformation": "21-session (~30-day) change in HY OAS, percentage points", "info_definition": "Measures instability in high-yield credit. Rapid moves increase pressure on leveraged borrowers.", "source_name": "FRED - BAMLH0A0HYM2", "raw_value": 0.45999999999999996, "raw_pct": 0.9337431693989071, "stress_score": 93.37431693989072, "range_label": "High", "is_active": true, "active_score": 93.37431693989072, "n_obs": 732, "data_quality": "OK", "last_observation_date": "2026-12-10"}, {"class_id": 2, "class_name": "Debt Load", "sensor_id": "2.3", "indicator_name": "HY-IG delta", "direction": "stimulator", "frequency": "daily", "units": "%", "transformation": "HY OAS minus IG OAS", "info_definition": "Measures whether weak borrowers are being punished more than strong borrowers. A widening gap signals tightening credit conditions.", "source_name": "FRED - BAMLH0A0HYM2, BAMLC0A0CM", "raw_value": 2.79, "raw_pct": 0.9787516600265604, "stress_score": 97.87516600265604, "range_label": "High", "is_active": true, "active_score": 97.87516600265604, "n_obs": 753, "data_quality": "OK", "last_observation_date": "2026-12-10"}, {"class_id": 3, "class_name": "Interest Rates", "sensor_id": "3.1", "indicator_name": "10Y OAS", "direction": "stimulator", "frequency": "daily", "units": "%", "transformation": "Percentile of BBB corporate OAS (credit spread proxy)", "info_definition": "Measures private-sector borrowing premium over government rates. Higher values mean higher cost of capital.", "source_name": "FRED - BAMLC0A4CBBB", "raw_value": 1.21, "raw_pct": 0.852589641434263, "stress_score": 85.2589641434263, "range_label": "High", "is_active": true, "active_score": 85.2589641434263, "n_obs": 753, "data_quality": "OK", "last_observation_date": "2026-12-10"}, {"class_id": 3, "class_name": "Interest Rates", "sensor_id": "3.2", "indicator_name": "HY 30d delta", "direction": "stimulator", "frequency": "daily", "units": "%", "transformation": "21-session (~30-day) rate of change in HY OAS, %", "info_definition": "Captures sudden funding-cost shocks for weaker firms.", "source_name": "FRED - BAMLH0A0HYM2", "raw_value": 13.939393939393941, "raw_pct": 0.9139344262295082, "stress_score": 91.39344262295081, "range_label": "High", "is_active": true, "active_score": 91.39344262295081, "n_obs": 732, "data_quality": "OK", "last_observation_date": "2026-12-10"}, {"class_id": 3, "class_name": "Interest Rates", "sensor_id": "3.3", "indicator_name": "2s10y", "direction": "destimulator", "frequency": "daily", "units": "%", "transformation": "10Y yield minus 2Y yield", "info_definition": "Measures yield-curve slope. Lower or inverted values indicate recession and bank-lending pressure.", "source_name": "FRED - T10Y2Y", "raw_value": 0.14, "raw_pct": 0.2720238095238095, "stress_score": 72.79761904761905, "range_label": "High", "is_active": true, "active_score": 72.79761904761905, "n_obs": 2520, "data_quality": "OK", "last_observation_date": "2026-12-11"}, {"class_id": 3, "class_name": "Interest Rates", "sensor_id": "3.4", "indicator_name": "HY-IG delta", "direction": "stimulator", "frequency": "daily", "units": "%", "transformation": "HY OAS minus IG OAS", "info_definition": "Tracks whether rate pressure is harming weaker borrowers disproportionately.", "source_name": "FRED - BAMLH0A0HYM2, BAMLC0A0CM", "raw_value": 2.79, "raw_pct": 0.9787516600265604, "stress_score": 97.87516600265604, "range_label": "High", "is_active": true, "active_score": 97.87516600265604, "n_obs": 753, "data_quality": "OK", "last_observation_date": "2026-12-10"}, {"class_id": 4, "class_name": "Labor Market", "sensor_id": "4.1", "indicator_name": "Unemployment delta", "direction": "stimulator", "frequency": "monthly", "units": "pp", "transformation": "MoM change in unemployment rate", "info_definition": "Measures the speed of labor-market deterioration. Rising unemployment is a recessionary signal.", "source_name": "BLS - UNRATE", "raw_value": -0.09999999999999964, "raw_pct": 0.4311507936507937, "stress_score": 43.11507936507937, "range_label": "Middle", "is_active": false, "active_score": 0.0, "n_obs": 2520, "data_quality": "OK", "last_observation_date": "2026-11-01"}, {"class_id": 4, "class_name": "Labor Market", "sensor_id": "4.2", "indicator_name": "Sahm", "direction": "stimulator", "frequency": "monthly", "units": "pp", "transformation": "Sahm Rule real-time indicator", "info_definition": "Measures whether unemployment has risen enough from its cycle low to indicate recession feedback risk.", "source_name": "FRED - SAHMREALTIME", "raw_value": -0.03, "raw_pct": 0.26924603174603173, "stress_score": 26.924603174603174, "range_label": "Low", "is_active": false, "active_score": 0.0, "n_obs": 2520, "data_quality": "OK", "last_observation_date": "2026-11-01"}, {"class_id": 4, "class_name": "Labor Market", "sensor_id": "4.3", "indicator_name": "Initial Claims", "direction": "stimulator", "frequency": "weekly", "units": "persons", "transformation": "Weekly initial jobless claims", "info_definition": "Measures new layoffs in near real time.", "source_name": "DOL / FRED - ICSA", "raw_value": 193000.0, "raw_pct": 0.011904761904761904, "stress_score": 1.1904761904761905, "range_label": "Low", "is_active": false, "active_score": 0.0, "n_obs": 2520, "data_quality": "OK", "last_observation_date": "2026-12-05"}, {"class_id": 4, "class_name": "Labor Market", "sensor_id": "4.4", "indicator_name": "Claims 4w delta", "direction": "stimulator", "frequency": "weekly", "units": "persons", "transformation": "Week-over-week change in the 4-week moving average of claims", "info_definition": "Smooths noisy weekly claims to identify the underlying layoff trend.", "source_name": "DOL / FRED - IC4WSA", "raw_value": -2250.0, "raw_pct": 0.3533730158730159, "stress_score": 35.33730158730159, "range_label": "Middle", "is_active": false, "active_score": 0.0, "n_obs": 2520, "data_quality": "OK", "last_observation_date": "2026-12-05"}, {"class_id": 4, "class_name": "Labor Market", "sensor_id": "4.5", "indicator_name": "Continuing Claims", "direction": "stimulator", "frequency": "weekly", "units": "persons", "transformation": "Continuing jobless claims", "info_definition": "Measures whether unemployed workers are struggling to find new jobs.", "source_name": "DOL / FRED - CCSA", "raw_value": 1661000.0, "raw_pct": 0.19325396825396826, "stress_score": 19.325396825396826, "range_label": "Low", "is_active": false, "active_score": 0.0, "n_obs": 2520, "data_quality": "OK", "last_observation_date": "2026-11-28"}, {"class_id": 5, "class_name": "Market Momentum", "sensor_id": "5.1", "indicator_name": "QQQ drawdown", "direction": "stimulator", "frequency": "daily", "units": "%", "transformation": "Absolute drawdown from peak", "info_definition": "Measures damage in Nasdaq 100 / technology leadership. Deeper drawdown means higher market stress.", "source_name": "Yahoo Finance / Stooq - QQQ", "raw_value": 15.676746179919466, "raw_pct": 0.868452380952381, "stress_score": 86.8452380952381, "range_label": "High", "is_active": true, "active_score": 86.8452380952381, "n_obs": 2520, "data_quality": "OK", "last_observation_date": "2026-12-11"}, {"class_id": 5, "class_name": "Market Momentum", "sensor_id": "5.2", "indicator_name": "QQQ/SPY", "direction": "destimulator", "frequency": "daily", "units": "ratio", "transformation": "Relative performance ratio, QQQ/SPY", "info_definition": "Measures whether technology/growth leadership is outperforming the broad market. Falling ratio signals leadership failure.", "source_name": "Yahoo Finance / Stooq - QQQ, SPY", "raw_value": 0.9082363669988008, "raw_pct": 0.9204365079365079, "stress_score": 7.956349206349211, "range_label": "Low", "is_active": false, "active_score": 0.0, "n_obs": 2520, "data_quality": "OK", "last_observation_date": "2026-12-11"}, {"class_id": 5, "class_name": "Market Momentum", "sensor_id": "5.3", "indicator_name": "Momentum", "direction": "destimulator", "frequency": "daily", "units": "index", "transformation": "14-day RSI of QQQ", "info_definition": "Measures trend strength. Weak or negative momentum indicates buyer exhaustion.", "source_name": "Yahoo Finance / Stooq - QQQ", "raw_value": 43.017435493345175, "raw_pct": 0.1529761904761905, "stress_score": 84.70238095238095, "range_label": "High", "is_active": true, "active_score": 84.70238095238095, "n_obs": 2520, "data_quality": "OK", "last_observation_date": "2026-12-11"}, {"class_id": 6, "class_name": "Market Liquidity", "sensor_id": "6.1", "indicator_name": "NetLiq", "direction": "destimulator", "frequency": "weekly", "units": "USD mn", "transformation": "Fed balance sheet minus TGA minus RRP", "info_definition": "Measures central-bank liquidity available to support markets. Falling liquidity increases asset-market stress.", "source_name": "FRED - WALCL, WTREGEN, RRPONTSYD", "raw_value": 5875212.0, "raw_pct": 0.5517857142857143, "stress_score": 44.82142857142857, "range_label": "Middle", "is_active": false, "active_score": 0.0, "n_obs": 2520, "data_quality": "OK", "last_observation_date": "2026-12-09"}, {"class_id": 6, "class_name": "Market Liquidity", "sensor_id": "6.2", "indicator_name": "Reserves", "direction": "destimulator", "frequency": "weekly", "units": "USD mn", "transformation": "Bank reserves at the Fed", "info_definition": "Measures cash available in the banking system. Falling reserves can create funding stress.", "source_name": "FRED - WRESBAL", "raw_value": 2992295.0, "raw_pct": 0.45555555555555555, "stress_score": 54.44444444444445, "range_label": "Middle", "is_active": true, "active_score": 54.44444444444445, "n_obs": 2520, "data_quality": "OK", "last_observation_date": "2026-12-09"}, {"class_id": 6, "class_name": "Market Liquidity", "sensor_id": "6.3", "indicator_name": "SOFR-IORB", "direction": "stimulator", "frequency": "daily", "units": "%", "transformation": "SOFR minus IORB (FRED daily rates)", "info_definition": "Measures overnight funding stress. SOFR above IORB suggests cash scarcity.", "source_name": "FRED - SOFR, IORB", "raw_value": 0.0, "raw_pct": 0.8714814814814815, "stress_score": 87.14814814814815, "range_label": "High", "is_active": true, "active_score": 87.14814814814815, "n_obs": 1350, "data_quality": "OK", "last_observation_date": "2026-12-10"}, {"class_id": 6, "class_name": "Market Liquidity", "sensor_id": "6.4", "indicator_name": "TGA delta 4w", "direction": "stimulator", "frequency": "weekly", "units": "USD mn", "transformation": "4-week change in Treasury General Account", "info_definition": "Rising TGA drains cash from the private sector and can reduce market liquidity.", "source_name": "FRED - WTREGEN", "raw_value": -46851.0, "raw_pct": 0.3392857142857143, "stress_score": 33.92857142857143, "range_label": "Middle", "is_active": false, "active_score": 0.0, "n_obs": 2520, "data_quality": "OK", "last_observation_date": "2026-12-09"}, {"class_id": 6, "class_name": "Market Liquidity", "sensor_id": "6.5", "indicator_name": "US Monetary Base / Monthly Gold Reserves", "direction": "stimulator", "frequency": "mixed", "units": "USD/oz", "transformation": "US monetary base (USD) / official gold reserves (fine troy oz)", "info_definition": "Measures fiat monetary-base expansion relative to official gold reserves. A rising ratio means more dollar liquidity is supported by the same hard-asset reserve base, indicating monetary dilution or liquidity excess risk.", "source_name": "FRED - BOGMBASE; US Treasury FiscalData gold_reserve (local file: Data/monthly/gold_reserve_fin.csv)", "raw_value": 20880.391665424373, "raw_pct": 0.5549603174603175, "stress_score": 55.49603174603175, "range_label": "Middle", "is_active": true, "active_score": 55.49603174603175, "n_obs": 2520, "data_quality": "OK", "last_observation_date": "2026-10-01"}, {"class_id": 6, "class_name": "Market Liquidity", "sensor_id": "6.6", "indicator_name": "S&P 500 / Monthly Gold Reserves", "direction": "stimulator", "frequency": "mixed", "units": "index/Moz", "transformation": "S&P 500 close / (official gold reserves in fine troy oz / 1,000,000)", "info_definition": "Measures the equity-market price level relative to official gold reserves. A rising ratio indicates equities are becoming more expensive relative to the hard-asset reserve anchor, which may signal liquidity-driven valuation stress.", "source_name": "FRED - SP500 (^GSPC before Dec 2016); US Treasury FiscalData gold_reserve (local file: Data/monthly/gold_reserve_fin.csv)", "raw_value": 27.021793556000098, "raw_pct": 0.935515873015873, "stress_score": 93.5515873015873, "range_label": "High", "is_active": true, "active_score": 93.5515873015873, "n_obs": 2520, "data_quality": "OK", "last_observation_date": "2026-11-30"}, {"class_id": 7, "class_name": "Volatility & Risk-Regime Filter", "sensor_id": "7.1", "indicator_name": "VIX", "direction": "stimulator", "frequency": "daily", "units": "index", "transformation": "VIX percentile", "info_definition": "Measures 30-day expected S&P 500 volatility. Higher values indicate stronger demand for protection.", "source_name": "CBOE - ^VIX close", "raw_value": 23.25, "raw_pct": 0.8081349206349207, "stress_score": 80.81349206349206, "range_label": "High", "is_active": true, "active_score": 80.81349206349206, "n_obs": 2520, "data_quality": "OK", "last_observation_date": "2026-12-11"}, {"class_id": 7, "class_name": "Volatility & Risk-Regime Filter", "sensor_id": "7.2", "indicator_name": "VIX delta 5d", "direction": "stimulator", "frequency": "daily", "units": "index", "transformation": "5-day change in VIX", "info_definition": "Measures speed of fear increase. Sudden spikes often trigger forced selling.", "source_name": "CBOE - ^VIX close", "raw_value": 1.5799999237060547, "raw_pct": 0.7869047619047619, "stress_score": 78.69047619047619, "range_label": "High", "is_active": true, "active_score": 78.69047619047619, "n_obs": 2520, "data_quality": "OK", "last_observation_date": "2026-12-11"}, {"class_id": 7, "class_name": "Volatility & Risk-Regime Filter", "sensor_id": "7.3", "indicator_name": "VIX-VIX3M", "direction": "stimulator", "frequency": "daily", "units": "index", "transformation": "VIX minus VIX3M", "info_definition": "Measures volatility term-structure inversion. Positive spread signals immediate panic.", "source_name": "CBOE - ^VIX, ^VIX3M close", "raw_value": -0.9699993133544886, "raw_pct": 0.8113095238095238, "stress_score": 81.13095238095238, "range_label": "High", "is_active": true, "active_score": 81.13095238095238, "n_obs": 2520, "data_quality": "OK", "last_observation_date": "2026-12-11"}, {"class_id": 7, "class_name": "Volatility & Risk-Regime Filter", "sensor_id": "7.4", "indicator_name": "SPLV/SPHB", "direction": "stimulator", "frequency": "daily", "units": "%", "transformation": "20-day rate of change of SPLV/SPHB adjusted close ratio (1Y); raw ratio percentile (10Y)", "info_definition": "Measures defensive low-volatility equity leadership versus aggressive high-beta leadership. A rising ratio means investors prefer defensive stocks over high-beta stocks, indicating risk-off rotation.", "source_name": "Yahoo Finance / Stooq - SPLV, SPHB", "raw_value": 0.593317451405854, "raw_pct": 0.07242063492063493, "stress_score": 7.242063492063493, "range_label": "Low", "is_active": false, "active_score": 0.0, "n_obs": 2520, "data_quality": "OK", "last_observation_date": "2026-12-11"}, {"class_id": 8, "class_name": "Inflation", "sensor_id": "8.1", "indicator_name": "CPI MoM", "direction": "stimulator", "frequency": "monthly", "units": "%", "transformation": "Monthly CPI change", "info_definition": "Measures immediate inflation pressure. Higher monthly inflation increases policy risk.", "source_name": "BLS - CPIAUCSL", "raw_value": -0.08296886297098904, "raw_pct": 0.033928571428571426, "stress_score": 3.392857142857143, "range_label": "Low", "is_active": false, "active_score": 0.0, "n_obs": 2520, "data_quality": "OK", "last_observation_date": "2026-11-01"}, {"class_id": 8, "class_name": "Inflation", "sensor_id": "8.2", "indicator_name": "CPI YoY", "direction": "stimulator", "frequency": "monthly", "units": "%", "transformation": "Year-over-year CPI change", "info_definition": "Measures headline inflation pressure affecting consumers and market expectations.", "source_name": "BLS - CPIAUCSL", "raw_value": 3.7325072370586687, "raw_pct": 0.7513888888888889, "stress_score": 75.13888888888889, "range_label": "High", "is_active": true, "active_score": 75.13888888888889, "n_obs": 2520, "data_quality": "OK", "last_observation_date": "2026-11-01"}, {"class_id": 8, "class_name": "Inflation", "sensor_id": "8.3", "indicator_name": "Core CPI", "direction": "stimulator", "frequency": "monthly", "units": "%", "transformation": "Core CPI (ex food & energy), year-over-year", "info_definition": "Measures sticky inflation that strongly influences central-bank policy.", "source_name": "BLS - CPILFESL", "raw_value": 2.926810112281486, "raw_pct": 0.5505952380952381, "stress_score": 55.05952380952381, "range_label": "Middle", "is_active": true, "active_score": 55.05952380952381, "n_obs": 2520, "data_quality": "OK", "last_observation_date": "2026-11-01"}, {"class_id": 8, "class_name": "Inflation", "sensor_id": "8.4", "indicator_name": "5Y5Y BE", "direction": "stimulator", "frequency": "daily", "units": "%", "transformation": "5-year, 5-year forward inflation expectation", "info_definition": "Measures long-term inflation expectations. Rising values suggest reduced confidence in inflation control.", "source_name": "FRED - T5YIFR", "raw_value": 2.09, "raw_pct": 0.32202380952380955, "stress_score": 32.202380952380956, "range_label": "Low", "is_active": false, "active_score": 0.0, "n_obs": 2520, "data_quality": "OK", "last_observation_date": "2026-12-11"}, {"class_id": 8, "class_name": "Inflation", "sensor_id": "8.5", "indicator_name": "PPI MoM", "direction": "stimulator", "frequency": "monthly", "units": "%", "transformation": "Monthly producer-price change", "info_definition": "Measures wholesale cost pressure. Rising PPI can compress corporate margins.", "source_name": "BLS - PPIACO", "raw_value": -0.18745351865876447, "raw_pct": 0.2759920634920635, "stress_score": 27.59920634920635, "range_label": "Low", "is_active": false, "active_score": 0.0, "n_obs": 2520, "data_quality": "OK", "last_observation_date": "2026-10-01"}, {"class_id": 9, "class_name": "Market Breadth", "sensor_id": "9.1", "indicator_name": ">200 DMA", "direction": "destimulator", "frequency": "daily", "units": "%", "transformation": "% of S&P 500 constituents above own 200-day SMA", "info_definition": "Measures long-term market breadth. Falling participation signals structural weakness.", "source_name": "Requires S&P 500 constituent files (not in Data folder)", "raw_value": null, "raw_pct": null, "stress_score": null, "range_label": "N/A", "is_active": false, "active_score": 0.0, "n_obs": 0, "data_quality": "OK", "last_observation_date": null}, {"class_id": 9, "class_name": "Market Breadth", "sensor_id": "9.2", "indicator_name": ">50 DMA", "direction": "destimulator", "frequency": "daily", "units": "%", "transformation": "% of S&P 500 constituents above own 50-day SMA", "info_definition": "Measures medium-term breadth. Falling values show weakening trend participation.", "source_name": "Requires S&P 500 constituent files (not in Data folder)", "raw_value": null, "raw_pct": null, "stress_score": null, "range_label": "N/A", "is_active": false, "active_score": 0.0, "n_obs": 0, "data_quality": "OK", "last_observation_date": null}, {"class_id": 9, "class_name": "Market Breadth", "sensor_id": "9.3", "indicator_name": ">20 DMA", "direction": "destimulator", "frequency": "daily", "units": "%", "transformation": "% of S&P 500 constituents above own 20-day SMA", "info_definition": "Measures short-term breadth. Falling values show near-term swing weakness.", "source_name": "Requires S&P 500 constituent files (not in Data folder)", "raw_value": null, "raw_pct": null, "stress_score": null, "range_label": "N/A", "is_active": false, "active_score": 0.0, "n_obs": 0, "data_quality": "OK", "last_observation_date": null}, {"class_id": 9, "class_name": "Market Breadth", "sensor_id": "9.4", "indicator_name": "NH-NL", "direction": "destimulator", "frequency": "daily", "units": "count", "transformation": "252-trading-day new highs minus new lows", "info_definition": "Measures internal market health. More new lows than highs indicates deterioration beneath the index surface.", "source_name": "Requires S&P 500 constituent files (not in Data folder)", "raw_value": null, "raw_pct": null, "stress_score": null, "range_label": "N/A", "is_active": false, "active_score": 0.0, "n_obs": 0, "data_quality": "OK", "last_observation_date": null}, {"class_id": 10, "class_name": "Energy", "sensor_id": "10.1", "indicator_name": "WTI/SPY", "direction": "stimulator", "frequency": "daily", "units": "ratio", "transformation": "Crude oil price (WTI) / SPY", "info_definition": "Measures energy stress relative to equities. Rising oil versus stocks signals stagflationary pressure.", "source_name": "FRED - DCOILWTICO; SPY", "raw_value": 0.1193976982850807, "raw_pct": 0.14345238095238094, "stress_score": 14.345238095238095, "range_label": "Low", "is_active": false, "active_score": 0.0, "n_obs": 2520, "data_quality": "OK", "last_observation_date": "2026-12-08"}, {"class_id": 10, "class_name": "Energy", "sensor_id": "10.2", "indicator_name": "US Commercial Crude Oil Inventories (excl. SPR)", "direction": "destimulator", "frequency": "weekly", "units": "kbbl", "transformation": "EIA weekly series PET.WCESTUS1.W", "info_definition": "Measures the private-sector oil supply cushion. Falling commercial inventories increase vulnerability to energy-price shocks.", "source_name": "EIA - PET.WCESTUS1.W", "raw_value": 424555.0, "raw_pct": 0.2871031746031746, "stress_score": 71.28968253968254, "range_label": "High", "is_active": true, "active_score": 71.28968253968254, "n_obs": 2520, "data_quality": "OK", "last_observation_date": "2026-12-04"}, {"class_id": 10, "class_name": "Energy", "sensor_id": "10.3", "indicator_name": "Strategic Petroleum Reserve", "direction": "destimulator", "frequency": "weekly", "units": "kbbl", "transformation": "EIA weekly series PET.WCSSTUS1.W", "info_definition": "Measures the government's emergency oil buffer. A falling SPR level reduces the country's capacity to absorb a supply shock.", "source_name": "EIA - PET.WCSSTUS1.W", "raw_value": 267072.0, "raw_pct": 0.0005952380952380953, "stress_score": 99.94047619047619, "range_label": "High", "is_active": true, "active_score": 99.94047619047619, "n_obs": 2520, "data_quality": "OK", "last_observation_date": "2026-12-04"}], "splv_sphb": {"ratio": 0.593317451405854, "rs20": 3.614361434509483, "stress_score": 7.242063492063493, "regime_filter": "Risk-On"}, "macro_regime": {"growth_score": 80.93915343915344, "inflation_score": 26.03968253968254, "growth_regime": "Boom", "inflation_regime": "Low Inflation", "quadrant_id": "Q1", "quadrant_label": "Goldilocks"}}}, "trend_1y": [{"date": "2026-06-09", "score": 43.4593253968254}, {"date": "2026-06-12", "score": 33.517195767195766}, {"date": "2026-06-17", "score": 38.49007936507936}, {"date": "2026-06-23", "score": 42.80257936507936}, {"date": "2026-06-26", "score": 46.113095238095234}, {"date": "2026-07-01", "score": 39.93419312169313}, {"date": "2026-07-07", "score": 26.92195767195767}, {"date": "2026-07-10", "score": 25.465608465608472}, {"date": "2026-07-15", "score": 28.0978835978836}, {"date": "2026-07-20", "score": 36.47453703703703}, {"date": "2026-07-23", "score": 37.67427248677249}, {"date": "2026-07-28", "score": 38.70899470899471}, {"date": "2026-07-31", "score": 35.26818783068783}, {"date": "2026-08-05", "score": 24.950396825396826}, {"date": "2026-08-10", "score": 26.0406746031746}, {"date": "2026-08-13", "score": 21.354828042328045}, {"date": "2026-08-18", "score": 31.80191798941799}, {"date": "2026-08-21", "score": 27.20337301587302}, {"date": "2026-08-26", "score": 27.9265873015873}, {"date": "2026-08-31", "score": 28.623677248677247}, {"date": "2026-09-03", "score": 30.022156084656086}, {"date": "2026-09-09", "score": 39.31911375661376}, {"date": "2026-09-14", "score": 39.251653439153436}, {"date": "2026-09-17", "score": 29.761243386243386}, {"date": "2026-09-22", "score": 27.851851851851855}, {"date": "2026-09-25", "score": 35.025462962962955}, {"date": "2026-09-30", "score": 41.6246693121693}, {"date": "2026-10-05", "score": 36.95304232804232}, {"date": "2026-10-08", "score": 38.36805555555555}, {"date": "2026-10-13", "score": 42.03736772486773}, {"date": "2026-10-16", "score": 62.13988095238095}, {"date": "2026-10-21", "score": 56.37202380952381}, {"date": "2026-10-26", "score": 60.87863756613757}, {"date": "2026-10-29", "score": 61.422288359788354}, {"date": "2026-11-03", "score": 68.19411375661375}, {"date": "2026-11-06", "score": 65.2251984126984}, {"date": "2026-11-11", "score": 58.838624338624335}, {"date": "2026-11-16", "score": 61.257275132275126}, {"date": "2026-11-19", "score": 59.95502645502646}, {"date": "2026-11-24", "score": 60.03207671957673}, {"date": "2026-11-30", "score": 54.79861111111111}, {"date": "2026-12-03", "score": 50.79695767195768}, {"date": "2026-12-08", "score": 55.960317460317455}, {"date": "2026-12-11", "score": 52.176587301587304}], "as_of_date": "2026-12-11", "generated_at": "2026-12-13T20:21:45", "data_vintage_mode": "Latest-Revised", "gold_reserve_denominator": "fine_troy_ounces", "gold_reserve_cadence": "monthly (US Treasury FiscalData, forward-filled)", "gold_reserve_source_file": "Data/monthly/gold_reserve_fin.csv", "warnings": [], "methodology_notes": ["Daily calendar built from SPY trading sessions, 2016-07-18 to 2026-12-11.", "Weekly series forward-filled after their release lag: WALCL, WRESBAL, WTREGEN +1 day; ICSA, IC4WSA, EIA petroleum +5 days; CCSA +12 days.", "Monthly series forward-filled after an assumed release lag from the reference month start (UNRATE, Sahm +35d; CPI, Core CPI +42d; PPI, Monetary Base +45d; gold reserves +30d after record date). Any observation already in the files is treated as released by the as-of date.", "Percentile rank = share of the window below the current value plus half the ties. 1Y and 10Y windows use 252 / 2520 daily-calendar observations for every sensor, including weekly and monthly ones (Section 26.1 convention).", "US Treasury gold reserves (fine troy ounces, summed across all facilities/forms) from `Data/monthly/gold_reserve_fin.csv`.", "SOFR-IORB (6.3) is now active, using FRED SOFR (`sofr_fred_daily.csv`) and IORB; the ETF-style `sofr_daily.csv` file is not used.", "Class 3 sensor 3.1 ('10Y OAS') uses ICE BofA BBB US Corporate OAS (BAMLC0A4CBBB) as the credit-spread proxy.", "SPLV/SPHB (7.4) uses the 20-day rate of change on the 1Y horizon and the raw ratio percentile on the 10Y horizon (Section 14.3).", "Class 9 Market Breadth excluded (constituent price files not supplied); counted as 0 per the activation rule, total sensors per class unchanged.", "Validation: run on 2026-07-16 data, this pipeline reproduces the sample dashboard's 1Y score (30.6)."]};
+
+let currentHorizon = "1Y";
+
+function fmtNum(v, d=2){ if(v===null||v===undefined||Number.isNaN(v)) return "N/A"; return Number(v).toLocaleString(undefined,{maximumFractionDigits:d, minimumFractionDigits:0}); }
+function scoreColor(s){ if(s===null) return "#8a93a6"; if(s<33.33) return "var(--low)"; if(s<66.67) return "var(--mid)"; return "var(--high)"; }
+function regimeColor(label){
+  return {"Calm / Risk-On":"#2fbf71","Normal":"#57c98a","Watch Zone":"#f2b134","High Stress":"#f2793a","Crisis":"#ef4444"}[label] || "#8a93a6";
+}
+
+function renderTopBadges(){
+  const el = document.getElementById('topBadges');
+  el.innerHTML = `
+    <span class="badge">As of ${DATA.as_of_date}</span>
+    <span class="badge">Data vintage: ${DATA.data_vintage_mode}</span>
+    <span class="badge">Generated ${new Date(DATA.generated_at).toLocaleString()}</span>
+  `;
+}
+
+function renderMain(){
+  const v = DATA.versions[currentHorizon];
+  document.getElementById('scoreVal').textContent = fmtNum(v.final_score,1);
+  document.getElementById('asOfMain').textContent = v.as_of_date;
+  document.getElementById('vintageMain').textContent = DATA.data_vintage_mode;
+  const pill = document.getElementById('regimePill');
+  pill.textContent = v.regime_label;
+  pill.style.background = regimeColor(v.regime_label) + "22";
+  pill.style.color = regimeColor(v.regime_label);
+
+  const circumference = 2*Math.PI*72;
+  const arc = document.getElementById('gaugeArc');
+  arc.setAttribute('stroke-dasharray', circumference.toFixed(1));
+  const offset = circumference * (1 - v.final_score/100);
+  arc.setAttribute('stroke-dashoffset', offset.toFixed(1));
+  arc.setAttribute('stroke', regimeColor(v.regime_label));
+
+  // SPLV/SPHB
+  const sp = v.splv_sphb;
+  const flagClass = sp.regime_filter === "Risk-On" ? "RiskOn" : sp.regime_filter === "Risk-Off" ? "RiskOff" : "Neutral";
+  const flagEl = document.getElementById('splvFlag');
+  flagEl.textContent = sp.regime_filter;
+  flagEl.className = "splv-flag " + flagClass;
+  document.getElementById('splvRatio').textContent = fmtNum(sp.ratio,4);
+  document.getElementById('splvRs20').textContent = sp.rs20!==null ? fmtNum(sp.rs20,2)+"%" : "N/A";
+  document.getElementById('splvScore').textContent = fmtNum(sp.stress_score,1);
+  document.getElementById('splvDate').textContent = v.as_of_date;
+
+
+  // class bars
+  const cb = document.getElementById('classBars');
+  cb.innerHTML = v.classes.map(c=>{
+    const color = scoreColor(c.class_score);
+    return `<div class="classbar-row">
+      <div class="name">${c.class_id}. ${c.class_name}</div>
+      <div class="classbar-track"><div class="classbar-fill" style="width:${c.class_score}%;background:${color};"></div></div>
+      <div class="pct">${fmtNum(c.class_score,1)}</div>
+      <div class="active-n">${c.n_active}/${c.n_sensors}</div>
+    </div>`;
+  }).join('');
+
+  renderClassFilter(v);
+  renderSensorTable(v);
+  renderTrend();
+}
+
+function renderClassFilter(v){
+  const sel = document.getElementById('classFilter');
+  const cur = sel.value;
+  sel.innerHTML = '<option value="">All classes</option>' + v.classes.map(c=>`<option value="${c.class_id}">${c.class_id}. ${c.class_name}</option>`).join('');
+  sel.value = cur;
+}
+
+function renderSensorTable(v){
+  const classFilter = document.getElementById('classFilter').value;
+  const activeFilter = document.getElementById('activeFilter').value;
+  let rows = v.sensors;
+  if(classFilter) rows = rows.filter(r=>String(r.class_id)===classFilter);
+  if(activeFilter==='active') rows = rows.filter(r=>r.is_active);
+  if(activeFilter==='inactive') rows = rows.filter(r=>!r.is_active);
+
+  document.getElementById('sensorCount').textContent = `${rows.length} of ${v.sensors.length} sensors`;
+
+  let html = '';
+  let lastClass = null;
+  rows.forEach(r=>{
+    if(r.class_id !== lastClass){
+      html += `<tr class="class-header"><td colspan="9">${r.class_id}. ${r.class_name}</td></tr>`;
+      lastClass = r.class_id;
+    }
+    const rl = r.range_label === 'N/A' ? 'NA' : r.range_label;
+    const infoText = `${r.info_definition||''} — Transformation: ${r.transformation||''}`;
+    html += `<tr>
+      <td>${r.sensor_id} ${r.indicator_name} <span class="infobtn" data-info="${infoText.replace(/"/g,'&quot;')}">i</span>
+          ${r.data_quality && r.data_quality!=='OK' ? '<div class="muted" style="font-size:10.5px;">'+r.data_quality+'</div>' : ''}</td>
+      <td class="muted">${r.direction}</td>
+      <td class="muted">${r.frequency}</td>
+      <td>${r.raw_value===null?'N/A':fmtNum(r.raw_value,4)} <span class="muted">${r.units||''}</span></td>
+      <td>${r.stress_score===null?'N/A':fmtNum(r.stress_score,1)}</td>
+      <td><span class="pill ${rl}">${r.range_label}</span></td>
+      <td><span class="dot ${r.is_active?'on':'off'}"></span>${r.is_active?'Active':'Inactive'}</td>
+      <td class="muted">${r.last_observation_date||'N/A'}</td>
+      <td class="muted">${r.source_name}</td>
+    </tr>`;
+  });
+  document.getElementById('sensorTbody').innerHTML = html;
+}
+
+function renderTrend(){
+  const pts = DATA.trend_1y;
+  const svg = document.getElementById('trendSvg');
+  const W=640,H=180,pad=10;
+  const xs = pts.map((p,i)=> pad + i*(W-2*pad)/(pts.length-1));
+  const ys = pts.map(p=> H-pad - (p.score/100)*(H-2*pad));
+  let path = xs.map((x,i)=>`${i===0?'M':'L'}${x.toFixed(1)},${ys[i].toFixed(1)}`).join(' ');
+  let area = path + ` L${xs[xs.length-1].toFixed(1)},${H-pad} L${xs[0].toFixed(1)},${H-pad} Z`;
+  svg.innerHTML = `
+    <line x1="${pad}" y1="${H-pad-(H-2*pad)*0.5}" x2="${W-pad}" y2="${H-pad-(H-2*pad)*0.5}" stroke="var(--border)" stroke-dasharray="4 4"/>
+    <path d="${area}" fill="rgba(79,141,253,0.12)" stroke="none"/>
+    <path d="${path}" fill="none" stroke="var(--accent)" stroke-width="2"/>
+  `;
+}
+
+function renderRegime(){
+  const v1 = DATA.versions["1Y"], v10 = DATA.versions["10Y"];
+  const v = DATA.versions[currentHorizon];
+  const mr = v.macro_regime;
+  document.getElementById('regimeHorizonLabel').textContent = currentHorizon === "1Y" ? "1-Year Horizon" : "10-Year Horizon";
+  document.querySelectorAll('.quad').forEach(q=>{
+    q.classList.toggle('current', q.dataset.q === mr.quadrant_id);
+  });
+  document.getElementById('quadLabel').textContent = `${mr.quadrant_id} · ${mr.quadrant_label}`;
+  document.getElementById('growthScore').textContent = fmtNum(mr.growth_score,1);
+  document.getElementById('growthRegime').textContent = mr.growth_regime;
+  document.getElementById('inflationScore').textContent = fmtNum(mr.inflation_score,1);
+  document.getElementById('inflationRegime').textContent = mr.inflation_regime;
+  document.getElementById('regimeAsOf').textContent = v.as_of_date;
+
+  document.getElementById('regimeBothTbody').innerHTML = [["1Y",v1],["10Y",v10]].map(([label,vv])=>{
+    const m = vv.macro_regime;
+    return `<tr><td><b>${label}</b></td><td>${fmtNum(m.growth_score,1)}</td><td>${m.growth_regime}</td>
+      <td>${fmtNum(m.inflation_score,1)}</td><td>${m.inflation_regime}</td><td>${m.quadrant_id} · ${m.quadrant_label}</td></tr>`;
+  }).join('');
+}
+
+function renderMethodology(){
+  document.getElementById('methList').innerHTML = DATA.methodology_notes.map(n=>`<li>${n}</li>`).join('');
+  document.getElementById('goldDenom').textContent = DATA.gold_reserve_denominator;
+  document.getElementById('goldCadence').textContent = DATA.gold_reserve_cadence;
+}
+
+// events
+document.getElementById('horizonToggle').addEventListener('click', e=>{
+  const btn = e.target.closest('button'); if(!btn) return;
+  currentHorizon = btn.dataset.h;
+  document.querySelectorAll('#horizonToggle button').forEach(b=>b.classList.toggle('active', b===btn));
+  renderMain(); renderRegime();
+});
+
+document.querySelectorAll('nav.tabs button').forEach(btn=>{
+  btn.addEventListener('click', ()=>{
+    document.querySelectorAll('nav.tabs button').forEach(b=>b.classList.remove('active'));
+    btn.classList.add('active');
+    document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));
+    document.getElementById('view-'+btn.dataset.view).classList.add('active');
+  });
+});
+
+document.getElementById('classFilter').addEventListener('change', ()=>renderSensorTable(DATA.versions[currentHorizon]));
+document.getElementById('activeFilter').addEventListener('change', ()=>renderSensorTable(DATA.versions[currentHorizon]));
+
+// Info popover (click-to-open, since hover titles don't work reliably on touch devices
+// or inside a scrolling table). Delegated listener so it works for rows re-rendered later.
+const popover = document.getElementById('infoPopover');
+const popoverBody = document.getElementById('infoPopoverBody');
+let openBtn = null;
+
+function closePopover(){
+  popover.classList.remove('show');
+  if(openBtn) openBtn.classList.remove('open');
+  openBtn = null;
+}
+
+function openPopoverFor(btn){
+  const text = btn.getAttribute('data-info') || 'No definition available.';
+  popoverBody.textContent = text;
+  popover.classList.add('show');
+  if(openBtn) openBtn.classList.remove('open');
+  btn.classList.add('open');
+  openBtn = btn;
+
+  // position near the button, keeping it on-screen
+  const r = btn.getBoundingClientRect();
+  const pw = 320, margin = 10;
+  let left = r.left;
+  if(left + pw + margin > window.innerWidth) left = window.innerWidth - pw - margin;
+  if(left < margin) left = margin;
+  let top = r.bottom + 8;
+  popover.style.left = left + 'px';
+  popover.style.top = top + 'px';
+  // if popover would run off the bottom, place it above the button instead
+  const raf = window.requestAnimationFrame || function(cb){ return setTimeout(cb, 16); };
+  raf(()=>{
+    const ph = popover.offsetHeight;
+    if(top + ph > window.innerHeight - margin){
+      popover.style.top = Math.max(margin, r.top - ph - 8) + 'px';
+    }
+  });
+}
+
+document.body.addEventListener('click', e=>{
+  const btn = e.target.closest('.infobtn');
+  if(btn){
+    e.preventDefault();
+    e.stopPropagation();
+    if(openBtn === btn){ closePopover(); } else { openPopoverFor(btn); }
+    return;
+  }
+  if(e.target.closest('#infoPopover')) return; // clicks inside popover (e.g. close-x handled separately)
+  closePopover();
+});
+document.getElementById('infoPopoverClose').addEventListener('click', closePopover);
+window.addEventListener('scroll', closePopover, true);
+window.addEventListener('resize', closePopover);
+
+/* Finaware: the theme follows the site's own light/dark switch (key "finaware-theme").
+   Inside the Market Overview iframe the storage event carries the change across. */
+function applyTheme(t){ document.documentElement.setAttribute('data-theme', t === 'light' ? 'light' : 'dark'); }
+function siteTheme(){ try{ return localStorage.getItem('finaware-theme') || 'dark'; }catch(e){ return 'dark'; } }
+applyTheme(siteTheme());
+window.addEventListener('storage', e=>{ if(e.key === 'finaware-theme') applyTheme(siteTheme()); });
+
+renderTopBadges();
+renderMain();
+renderRegime();
+renderMethodology();
+</script></body>
+</html>

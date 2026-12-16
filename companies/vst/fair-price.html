@@ -1,0 +1,530 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<!--fw:head-->
+<meta name="description" content="Vistra (VST): Fair Price Valuation. Quote $138.37 (Oct 30 close) | Base $41.05 | Confidence 40/100">
+<meta property="og:title" content="Vistra (VST) - Fair Price Report">
+<meta property="og:description" content="Vistra (VST): Fair Price Valuation. Quote $138.37 (Oct 30 close) | Base $41.05 | Confidence 40/100">
+<meta property="og:image" content="https://edbilous.github.io/finaware-site/assets/img/og-image.png">
+<meta property="og:type" content="website">
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<!--/fw:head--><meta name="viewport" content="width=device-width,initial-scale=1"><title>Vistra (VST) - Fair Price Report</title><style>
+  :root {
+    --navy:#12213b; --navy2:#1c3358; --ink:#1a1f2b; --muted:#5b6472;
+    --red:#c0392b; --red-bg:#fdecea; --yellow:#a9740a; --yellow-bg:#fff6df;
+    --green:#1e7e46; --green-bg:#e9f8ef; --blue:#1a5fb4; --blue-bg:#eaf2fd;
+    --card-bd:#e2e5ea; --page-bg:#fbfbfc;
+  }
+  * { box-sizing: border-box; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; color: var(--ink); background: var(--page-bg); margin:0; line-height:1.55; }
+  .wrap { max-width: 980px; margin: 0 auto; padding: 32px 24px 80px; }
+  header.hero { background: linear-gradient(135deg, var(--navy), var(--navy2)); color:#fff; padding: 36px 32px; border-radius: 14px; margin-bottom: 28px; }
+  header.hero h1 { margin:0 0 6px; font-size: 26px; }
+  header.hero p { margin:4px 0 0; opacity:.85; font-size:14px; }
+  .badge { display:inline-block; padding:4px 12px; border-radius:999px; font-weight:700; font-size:13px; letter-spacing:.02em; }
+  .badge.expensive { background:#fff; color:var(--red); }
+  h2.section-title { font-size: 22px; border-bottom: 3px solid var(--navy); padding-bottom:8px; margin-top:44px; }
+  h3 { font-size:17px; margin-top:28px; }
+  table { border-collapse: collapse; width:100%; margin: 14px 0 22px; font-size: 14px; }
+  th, td { border: 1px solid var(--card-bd); padding: 8px 10px; text-align: left; }
+  th { background:#f1f3f7; font-weight:700; }
+  td.num, th.num { text-align:right; font-variant-numeric: tabular-nums; }
+  .callout { border-left: 5px solid var(--navy); background:#f4f6fa; padding: 14px 18px; border-radius:6px; margin: 16px 0; }
+  .takeaway { border-left: 5px solid var(--blue); background: var(--blue-bg); padding: 10px 16px; border-radius:6px; margin-top:8px; font-size:14px; }
+  .takeaway b { color: var(--blue); }
+  .glossary dt { font-weight:700; margin-top:10px; }
+  .glossary dd { margin:2px 0 0 0; color:var(--muted); }
+
+  /* Thermometer */
+  .thermo-track { position:relative; height:54px; background: linear-gradient(90deg,#dff1e2,#fff6df,#fdecea); border-radius:10px; margin: 18px 0 34px; border:1px solid var(--card-bd); }
+  .thermo-mark { position:absolute; top:-22px; transform: translateX(-50%); font-size:12px; font-weight:700; text-align:center; white-space:nowrap; }
+  .thermo-mark .dot { width:10px; height:10px; border-radius:50%; background:var(--navy); margin:0 auto 4px; }
+  .thermo-mark.price { top:-30px; color:var(--red); }
+  .thermo-mark.price .pin { font-size:22px; line-height:1; }
+
+  /* Scenario cards */
+  .cards { display:grid; grid-template-columns: repeat(3, 1fr); gap:14px; margin: 16px 0 8px; }
+  .card { border:1px solid var(--card-bd); border-radius:12px; padding:16px; background:#fff; }
+  .card h4 { margin:0 0 6px; font-size:15px; }
+  .card .fv { font-size:26px; font-weight:800; color:var(--navy); margin:4px 0 10px; }
+  .card ul { margin:6px 0; padding-left:18px; font-size:13px; color:var(--muted); }
+  .card p.meaning { font-size:13px; margin-top:8px; }
+  .card.bear { border-top:5px solid var(--red); }
+  .card.base { border-top:5px solid var(--yellow); }
+  .card.bull { border-top:5px solid var(--green); }
+
+  /* Gauge */
+  .gauge-track { display:flex; height:34px; border-radius:8px; overflow:hidden; margin:16px 0; border:1px solid var(--card-bd);}
+  .gauge-seg { flex:1; display:flex; align-items:center; justify-content:center; font-size:12px; font-weight:700; color:#fff; }
+  .gauge-seg.none { background:#8a8f98; }
+  .gauge-seg.weak { background:#d9a441; }
+  .gauge-seg.moderate { background:#4c9a5c; }
+  .gauge-seg.strong { background:#1e7e46; }
+  .gauge-current { font-size:13px; font-weight:700; color:var(--red); }
+
+  /* Traffic lights */
+  .light-row { display:flex; align-items:center; gap:10px; padding:8px 0; border-bottom:1px solid var(--card-bd); }
+  .light { width:16px; height:16px; border-radius:50%; flex:none; }
+  .light.red { background:var(--red); } .light.yellow { background:#d9a441; } .light.green { background:var(--green); }
+  .light-label { font-weight:700; width:170px; flex:none; font-size:14px; }
+  .light-reason { font-size:13px; color:var(--muted); }
+
+  /* Heatmap */
+  .heat-cell { text-align:center; font-variant-numeric: tabular-nums; }
+  .heat-lo { background:#e9f8ef; } .heat-mid { background:#fff6df; } .heat-hi { background:#fdecea; }
+
+  /* Risk map */
+  .risk-neg { color: var(--red); font-weight:700; }
+  .risk-pos { color: var(--green); font-weight:700; }
+
+  .footer-note { margin-top: 50px; padding-top:16px; border-top:1px solid var(--card-bd); font-size:12px; color:var(--muted); }
+  .toc { columns: 2; font-size:14px; }
+  .toc a { color: var(--navy2); text-decoration:none; }
+  @media print {
+    body { background:#fff; }
+    header.hero { background: var(--navy) !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .card, .callout, .takeaway { break-inside: avoid; }
+    h2.section-title { break-after: avoid; }
+  }
+
+:root {color-scheme:light;} .figure {margin:14px 0;break-inside:avoid;} .figure svg {display:block;width:100%;height:auto;border:1px solid #e2e5ea;border-radius:8px;} p,li,td {overflow-wrap:anywhere;} h4 {font-size:15px;color:#1c3358;break-after:avoid;} .table-wrap {overflow-x:auto;} .source-line {font-size:12px;} @media(max-width:600px){.wrap{padding:16px 12px 40px;}header.hero{padding:24px 18px;}header.hero h1{font-size:23px;}table{font-size:12px;}th,td{padding:6px;} .figure{min-width:0;} h2.section-title{font-size:20px;}} @media print {@page{size:A4;margin:15mm 14mm 18mm;} body{font-size:10pt;} .wrap{max-width:none;padding:0;}header.hero{padding:22px 24px;}header.hero h1{font-size:22px;}h2.section-title{font-size:19px;margin-top:30px;}h3{font-size:15px;margin-top:22px;break-after:avoid;}p{orphans:3;widows:3;}table{font-size:9.2pt;margin:10px 0 16px;}th,td{padding:6px 7px;}tr{break-inside:avoid;}thead{display:table-header-group;}.figure{break-inside:avoid;} .table-wrap{overflow:visible;} .figure svg{max-height:245px;} .takeaway{break-inside:avoid;} }
+</style></head><body>
+<!--fw:chrome--><script src="../../assets/js/chrome.js" data-root="../../" data-ctx="{&quot;section&quot;: &quot;companies&quot;, &quot;crumbs&quot;: [[&quot;Home&quot;, &quot;index.html&quot;], [&quot;Company Analysis&quot;, &quot;companies/index.html&quot;], [&quot;VST&quot;, &quot;companies/vst/index.html&quot;], [&quot;Fair Price Valuation&quot;, null]], &quot;top&quot;: [[&quot;All companies&quot;, &quot;companies/index.html&quot;]], &quot;bottom&quot;: [], &quot;subnav&quot;: [[&quot;Full Analysis&quot;, &quot;companies/vst/full-analysis.html&quot;, false], [&quot;Fair Price&quot;, &quot;companies/vst/fair-price.html&quot;, true], [&quot;12 Questions&quot;, &quot;companies/vst/12-questions.html&quot;, false]], &quot;rule&quot;: null}"></script><!--/fw:chrome--><div class="wrap">
+<header class="hero"><span class="badge expensive">EXPENSIVE - conditional estimate</span><h1>Vistra Corp. (NYSE: VST)</h1><p>Independent Fair Price Report | November 1, 2026</p><p>Quote $138.37 (Oct 30 close) | Base $41.05 | Confidence 40/100</p><p>Company filings and named objective sources. No analyst target prices used.</p></header>
+<h2 class="section-title">Ordinary Investor Summary</h2>
+<h3>1. Final view</h3>
+<p class="">Vistra appears EXPENSIVE at $138.37 (October 30, 2026 close) under this model. The estimate is conditional and confidence is LOW.</p>
+<h3>2. Fair value range</h3>
+<div class="table-wrap"><table><thead><tr><th>Bear</th><th>Base</th><th>Bull</th><th>Market price</th></tr></thead><tbody>
+<tr><td>$0.00</td><td>$41.05</td><td>$105.78</td><td>$138.37</td></tr>
+</tbody></table></div>
+<h3>3. Simple interpretation</h3>
+<p class="">The base estimate is $41.05 per common share. The gap from market price to base value is -70.3%. This is no margin of safety. The bear case leaves no modeled value for common shares; it is not a prediction of bankruptcy.</p>
+<h3>4. Main reason to buy</h3>
+<p class="">Rising power demand and acquired gas plants could increase cash generation. Better contracts, reliable plants and lower borrowing needs could support more value.</p>
+<h3>5. Main reason to avoid</h3>
+<p class="">The quoted price requires stronger cash generation than this model supports. Debt, preferred claims, plant spending and possible legal losses reduce what common owners receive.</p>
+<h3>6. What must improve for the bull case</h3>
+<p class="">Plants must run reliably, Cogentrix must integrate well, and cash growth must outpace reinvestment. A lower required return must also remain reasonable.</p>
+<h3>7. What would break the thesis</h3>
+<p class="">Weaker power prices, major outages, larger cleanup claims, or disappointing acquisitions would reduce value. Higher financing costs would make future cash worth less today.</p>
+<h3>8. Price-zone decision map</h3>
+<div class="table-wrap"><table><thead><tr><th>Price zone</th><th>Plain interpretation</th></tr></thead><tbody>
+<tr><td>Below $0.00</td><td>No positive price zone: bear equity is floored at zero.</td></tr>
+<tr><td>$0.00 to $41.05</td><td>Conditional value zone; the model supplies no positive bear protection.</td></tr>
+<tr><td>$41.05 to $105.78</td><td>Limited price cushion; increasingly relies on strong outcomes.</td></tr>
+<tr><td>Above $105.78</td><td>Expensive unless cash generation exceeds the bull assumptions.</td></tr>
+</tbody></table></div>
+<h3>9. Confidence</h3>
+<p class="">Confidence: 40/100 (LOW). The latest supplied balance sheet is June 2026. Later transaction terms are partly verified, but cash, debt and dilution remain incomplete. Peers cannot independently confirm this estimate.</p>
+<h2 class="section-title">Key Terms in Plain English</h2>
+<p class="">WACC (required return): WACC (Weighted Average Cost of Capital) = the minimum yearly return the company needs to earn to satisfy both shareholders and lenders - its hurdle rate, used to convert future cash into today&#x27;s dollars. A higher WACC lowers fair value; a lower WACC raises fair value.</p>
+<p class="">DCF: Discounted cash flow estimates what future business cash is worth today.</p>
+<p class="">EBITDA and EBIT: EBITDA is profit before interest, taxes, depreciation and amortization. EBIT also charges for asset wear; adjusted EBITDA can exclude further costs.</p>
+<p class="">D&amp;A, CapEx and SBC: D&amp;A charges past asset spending over time. CapEx buys or replaces assets; SBC pays employees with stock and remains an economic cost here.</p>
+<p class="">UFCF and NWC: Unlevered free cash flow is cash after operating taxes and reinvestment, before financing payments. Net working capital is cash tied up in day-to-day operations.</p>
+<p class="">Enterprise value and net claims: Enterprise value is the operating business value for all capital providers. Debt and other senior claims, less usable cash, are deducted to find common-share value.</p>
+<p class="">Terminal value and growth: Terminal value estimates business cash after the detailed forecast. Terminal growth is the assumed lasting yearly growth of that cash.</p>
+<p class="">Peer multiple: A peer multiple compares a market business value with revenue or profit. Missing comparable data prevents its use here.</p>
+<p class="">Margin of safety: This report measures the percentage gain or loss from market price to base value. A negative result means no price cushion under the model.</p>
+<p class="">ROE and DuPont: Return on equity compares profit with accounting equity. DuPont separates that result into profit margin, asset use and borrowing effects.</p>
+<p class="">Triangulation and quality score: Triangulation combines valuation views. The quality score rates business and financial risks; a model overlay does not create new independent evidence.</p>
+<p class="">Beta, ERP and risk-free rate: Beta measures how much a stock has moved with the market. The equity risk premium is extra return for stock risk; the Treasury rate is the low-risk starting point.</p>
+<p class="">ARO, NDT, leases and preferred stock: ARO covers future retirement or cleanup duties; NDT is a restricted nuclear cleanup trust. Leases and preferred stock can create claims ahead of common owners.</p>
+<p class="">45U and basis points: 45U is a U.S. nuclear electricity tax credit with rules and limits. A hundred basis points means one percentage point.</p>
+<p class="">Proxy and normalized: A proxy is an explicitly imperfect substitute for missing data. Normalized profit removes identified accounting swings while retaining recurring costs.</p>
+<h2 class="section-title">Investor Infographics</h2>
+<h3>A. Where does the market price sit?</h3>
+<p class="">How to read: Read left to right; all values are dollars per common share.</p>
+<div class="figure" role="img" aria-label="A. Where does the market price sit?"><svg xmlns="http://www.w3.org/2000/svg" width="900" height="185" viewBox="0 0 900 185"><rect width="900" height="185" fill="#ffffff"/><rect x="30" y="90" width="820" height="32" rx="5" fill="#fff6df"/><line x1="30.0" y1="72" x2="30.0" y2="136" stroke="#c0392b" stroke-width="3"/><text x="80" y="52" font-family="Arial,Helvetica,sans-serif" font-size="16" fill="#c0392b" text-anchor="middle" font-weight="700">Bear $0.00</text><line x1="255.23179818970547" y1="72" x2="255.23179818970547" y2="136" stroke="#a9740a" stroke-width="3"/><text x="255.23179818970547" y="150" font-family="Arial,Helvetica,sans-serif" font-size="16" fill="#a9740a" text-anchor="middle" font-weight="700">Base $41.05</text><line x1="610.4442370754981" y1="72" x2="610.4442370754981" y2="136" stroke="#1e7e46" stroke-width="3"/><text x="610.4442370754981" y="52" font-family="Arial,Helvetica,sans-serif" font-size="16" fill="#1e7e46" text-anchor="middle" font-weight="700">Bull $105.78</text><line x1="789.2592592592592" y1="72" x2="789.2592592592592" y2="136" stroke="#c0392b" stroke-width="3"/><text x="789.2592592592592" y="150" font-family="Arial,Helvetica,sans-serif" font-size="16" fill="#c0392b" text-anchor="middle" font-weight="700">Market $138.37</text></svg></div>
+<div class="table-wrap"><table><thead><tr><th>Bear</th><th>Base</th><th>Bull</th><th>Market</th></tr></thead><tbody>
+<tr><td>$0.00</td><td>$41.05</td><td>$105.78</td><td>$138.37</td></tr>
+</tbody></table></div>
+<p class="takeaway">Investor takeaway: The market price is above the bull case. The bear model has no positive equity cushion.</p>
+<h3>B. Three possible business paths</h3>
+<p class="">How to read: The cases are alternative assumptions, not assigned probabilities.</p>
+<div class="figure" role="img" aria-label="B. Three possible business paths"><svg xmlns="http://www.w3.org/2000/svg" width="900" height="225" viewBox="0 0 900 225"><rect width="900" height="225" fill="#ffffff"/><rect x="10" y="8" width="280" height="205" rx="5" fill="#f8f9fb"/><rect x="10" y="8" width="280" height="6" rx="5" fill="#c0392b"/><text x="28" y="43" font-family="Arial,Helvetica,sans-serif" font-size="19" fill="#c0392b" text-anchor="start" font-weight="700">Bear</text><text x="28" y="82" font-family="Arial,Helvetica,sans-serif" font-size="34" fill="#12213b" text-anchor="start" font-weight="700">$0.00</text><text x="28" y="115" font-family="Arial,Helvetica,sans-serif" font-size="14" fill="#12213b" text-anchor="start" font-weight="400">2027 core EBITDA 7,400m</text><text x="28" y="144" font-family="Arial,Helvetica,sans-serif" font-size="14" fill="#12213b" text-anchor="start" font-weight="400">Required return 10.9%</text><text x="28" y="173" font-family="Arial,Helvetica,sans-serif" font-size="14" fill="#12213b" text-anchor="start" font-weight="400">Long-run growth 1.0%</text><rect x="310" y="8" width="280" height="205" rx="5" fill="#f8f9fb"/><rect x="310" y="8" width="280" height="6" rx="5" fill="#a9740a"/><text x="328" y="43" font-family="Arial,Helvetica,sans-serif" font-size="19" fill="#a9740a" text-anchor="start" font-weight="700">Base</text><text x="328" y="82" font-family="Arial,Helvetica,sans-serif" font-size="34" fill="#12213b" text-anchor="start" font-weight="700">$41.05</text><text x="328" y="115" font-family="Arial,Helvetica,sans-serif" font-size="14" fill="#12213b" text-anchor="start" font-weight="400">2027 core EBITDA 7,600m</text><text x="328" y="144" font-family="Arial,Helvetica,sans-serif" font-size="14" fill="#12213b" text-anchor="start" font-weight="400">Required return 9.4%</text><text x="328" y="173" font-family="Arial,Helvetica,sans-serif" font-size="14" fill="#12213b" text-anchor="start" font-weight="400">Long-run growth 2.0%</text><rect x="610" y="8" width="280" height="205" rx="5" fill="#f8f9fb"/><rect x="610" y="8" width="280" height="6" rx="5" fill="#1e7e46"/><text x="628" y="43" font-family="Arial,Helvetica,sans-serif" font-size="19" fill="#1e7e46" text-anchor="start" font-weight="700">Bull</text><text x="628" y="82" font-family="Arial,Helvetica,sans-serif" font-size="34" fill="#12213b" text-anchor="start" font-weight="700">$105.78</text><text x="628" y="115" font-family="Arial,Helvetica,sans-serif" font-size="14" fill="#12213b" text-anchor="start" font-weight="400">2027 core EBITDA 7,800m</text><text x="628" y="144" font-family="Arial,Helvetica,sans-serif" font-size="14" fill="#12213b" text-anchor="start" font-weight="400">Required return 8.4%</text><text x="628" y="173" font-family="Arial,Helvetica,sans-serif" font-size="14" fill="#12213b" text-anchor="start" font-weight="400">Long-run growth 2.5%</text></svg></div>
+<div class="table-wrap"><table><thead><tr><th>Case</th><th>Value/share</th><th>2027 core EBITDA, m</th><th>Required return</th><th>Terminal growth</th></tr></thead><tbody>
+<tr><td>Bear</td><td>$0.00</td><td>7,400</td><td>10.9%</td><td>1.0%</td></tr>
+<tr><td>Base</td><td>$41.05</td><td>7,600</td><td>9.4%</td><td>2.0%</td></tr>
+<tr><td>Bull</td><td>$105.78</td><td>7,800</td><td>8.4%</td><td>2.5%</td></tr>
+</tbody></table></div>
+<p class="takeaway">Investor takeaway: Even the stronger case requires better results and a lower required return.</p>
+<h3>C. Is there a price cushion?</h3>
+<p class="">How to read: The required formula is (base value - market price) / market price.</p>
+<div class="figure" role="img" aria-label="C. Is there a price cushion?"><svg xmlns="http://www.w3.org/2000/svg" width="900" height="185" viewBox="0 0 900 185"><rect width="900" height="185" fill="#ffffff"/><rect x="20" y="35" width="210" height="45" rx="5" fill="#c0392b"/><text x="125" y="63" font-family="Arial,Helvetica,sans-serif" font-size="17" fill="white" text-anchor="middle" font-weight="700">None</text><rect x="235" y="35" width="210" height="45" rx="5" fill="#a9740a"/><text x="340" y="63" font-family="Arial,Helvetica,sans-serif" font-size="17" fill="white" text-anchor="middle" font-weight="700">Weak</text><rect x="450" y="35" width="210" height="45" rx="5" fill="#1e7e46"/><text x="555" y="63" font-family="Arial,Helvetica,sans-serif" font-size="17" fill="white" text-anchor="middle" font-weight="700">Moderate</text><rect x="665" y="35" width="210" height="45" rx="5" fill="#145830"/><text x="770" y="63" font-family="Arial,Helvetica,sans-serif" font-size="17" fill="white" text-anchor="middle" font-weight="700">Strong</text><text x="25" y="120" font-family="Arial,Helvetica,sans-serif" font-size="24" fill="#c0392b" text-anchor="start" font-weight="700">Current model: -70.3% upside/downside to base</text><text x="25" y="155" font-family="Arial,Helvetica,sans-serif" font-size="17" fill="#12213b" text-anchor="start" font-weight="400">No margin of safety at the quoted market price.</text></svg></div>
+<div class="table-wrap"><table><thead><tr><th>Calculation</th><th>Result</th><th>Label</th></tr></thead><tbody>
+<tr><td>($41.05 - $138.37) / $138.37</td><td>-70.3%</td><td>None</td></tr>
+</tbody></table></div>
+<p class="takeaway">Investor takeaway: The model offers no margin of safety at $138.37.</p>
+<h3>D. What contributes to the final value?</h3>
+<p class="">How to read: Bar lengths are each row value multiplied by its weight.</p>
+<div class="figure" role="img" aria-label="D. What contributes to the final value?"><svg xmlns="http://www.w3.org/2000/svg" width="900" height="215" viewBox="0 0 900 215"><rect width="900" height="215" fill="#ffffff"/><text x="12" y="41" font-family="Arial,Helvetica,sans-serif" font-size="14" fill="#12213b" text-anchor="start" font-weight="400">DCF (75%)</text><rect x="285" y="25" width="450" height="24" rx="5" fill="#f1f3f7"/><rect x="285" y="25" width="350.00926087341577" height="24" rx="5" fill="#12213b"/><text x="750" y="42" font-family="Arial,Helvetica,sans-serif" font-size="14" fill="#12213b" text-anchor="start" font-weight="400">31.11/share</text><text x="12" y="86" font-family="Arial,Helvetica,sans-serif" font-size="14" fill="#12213b" text-anchor="start" font-weight="400">Peers (0%)</text><rect x="285" y="70" width="450" height="24" rx="5" fill="#f1f3f7"/><text x="300" y="87" font-family="Arial,Helvetica,sans-serif" font-size="13" fill="#5b6472" text-anchor="start" font-weight="400">Unavailable - no valid comparison</text><text x="12" y="131" font-family="Arial,Helvetica,sans-serif" font-size="14" fill="#12213b" text-anchor="start" font-weight="400">Quality overlay (15%)</text><rect x="285" y="115" width="450" height="24" rx="5" fill="#f1f3f7"/><rect x="285" y="115" width="66.50175956594899" height="24" rx="5" fill="#a9740a"/><text x="750" y="132" font-family="Arial,Helvetica,sans-serif" font-size="14" fill="#12213b" text-anchor="start" font-weight="400">5.91/share</text><text x="12" y="176" font-family="Arial,Helvetica,sans-serif" font-size="14" fill="#12213b" text-anchor="start" font-weight="400">DuPont overlay (10%)</text><rect x="285" y="160" width="450" height="24" rx="5" fill="#f1f3f7"/><rect x="285" y="160" width="45.267864406295104" height="24" rx="5" fill="#1a5fb4"/><text x="750" y="177" font-family="Arial,Helvetica,sans-serif" font-size="14" fill="#12213b" text-anchor="start" font-weight="400">4.02/share</text></svg></div>
+<div class="table-wrap"><table><thead><tr><th>Component</th><th>Value/share</th><th>Weight</th><th>Weighted contribution</th></tr></thead><tbody>
+<tr><td>DCF</td><td>$41.48</td><td>75%</td><td>$31.11</td></tr>
+<tr><td>Peer multiples</td><td>Unavailable</td><td>0%</td><td>$0.00 (excluded)</td></tr>
+<tr><td>Quality-adjusted DCF</td><td>$39.41</td><td>15%</td><td>$5.91</td></tr>
+<tr><td>DuPont-adjusted DCF</td><td>$40.24</td><td>10%</td><td>$4.02</td></tr>
+</tbody></table></div>
+<p class="takeaway">Investor takeaway: All contributing rows depend on one cash-flow model; they are not three independent confirmations.</p>
+<h3>E. What changes the estimate most?</h3>
+<p class="">How to read: Move down for a higher required return; move right for faster lasting growth.</p>
+<div class="figure" role="img" aria-label="E. What changes the estimate most?"><svg xmlns="http://www.w3.org/2000/svg" width="900" height="235" viewBox="0 0 900 235"><rect width="900" height="235" fill="#ffffff"/><text x="25" y="30" font-family="Arial,Helvetica,sans-serif" font-size="16" fill="#12213b" text-anchor="start" font-weight="700">Required return</text><text x="245" y="30" font-family="Arial,Helvetica,sans-serif" font-size="16" fill="#12213b" text-anchor="start" font-weight="700">1% growth</text><text x="465" y="30" font-family="Arial,Helvetica,sans-serif" font-size="16" fill="#12213b" text-anchor="start" font-weight="700">2% growth</text><text x="685" y="30" font-family="Arial,Helvetica,sans-serif" font-size="16" fill="#12213b" text-anchor="start" font-weight="700">3% growth</text><text x="25" y="85" font-family="Arial,Helvetica,sans-serif" font-size="18" fill="#12213b" text-anchor="start" font-weight="400">8.4%</text><rect x="230" y="52" width="205" height="45" rx="5" fill="#e9f8ef"/><text x="330" y="81" font-family="Arial,Helvetica,sans-serif" font-size="19" fill="#12213b" text-anchor="middle" font-weight="700">$46.99</text><rect x="450" y="52" width="205" height="45" rx="5" fill="#e9f8ef"/><text x="550" y="81" font-family="Arial,Helvetica,sans-serif" font-size="19" fill="#12213b" text-anchor="middle" font-weight="700">$59.93</text><rect x="670" y="52" width="205" height="45" rx="5" fill="#e9f8ef"/><text x="770" y="81" font-family="Arial,Helvetica,sans-serif" font-size="19" fill="#12213b" text-anchor="middle" font-weight="700">$77.67</text><text x="25" y="140" font-family="Arial,Helvetica,sans-serif" font-size="18" fill="#12213b" text-anchor="start" font-weight="400">9.4%</text><rect x="230" y="107" width="205" height="45" rx="5" fill="#fff6df"/><text x="330" y="136" font-family="Arial,Helvetica,sans-serif" font-size="19" fill="#12213b" text-anchor="middle" font-weight="700">$31.73</text><rect x="450" y="107" width="205" height="45" rx="5" fill="#fff6df"/><text x="550" y="136" font-family="Arial,Helvetica,sans-serif" font-size="19" fill="#12213b" text-anchor="middle" font-weight="700">$41.05</text><rect x="670" y="107" width="205" height="45" rx="5" fill="#fff6df"/><text x="770" y="136" font-family="Arial,Helvetica,sans-serif" font-size="19" fill="#12213b" text-anchor="middle" font-weight="700">$53.28</text><text x="25" y="195" font-family="Arial,Helvetica,sans-serif" font-size="18" fill="#12213b" text-anchor="start" font-weight="400">10.4%</text><rect x="230" y="162" width="205" height="45" rx="5" fill="#fdecea"/><text x="330" y="191" font-family="Arial,Helvetica,sans-serif" font-size="19" fill="#12213b" text-anchor="middle" font-weight="700">$19.71</text><rect x="450" y="162" width="205" height="45" rx="5" fill="#fdecea"/><text x="550" y="191" font-family="Arial,Helvetica,sans-serif" font-size="19" fill="#12213b" text-anchor="middle" font-weight="700">$26.65</text><rect x="670" y="162" width="205" height="45" rx="5" fill="#fdecea"/><text x="770" y="191" font-family="Arial,Helvetica,sans-serif" font-size="19" fill="#12213b" text-anchor="middle" font-weight="700">$35.46</text></svg></div>
+<div class="table-wrap"><table><thead><tr><th>Required return</th><th>1% lasting growth</th><th>2% lasting growth</th><th>3% lasting growth</th></tr></thead><tbody>
+<tr><td>8.4%</td><td>$46.99</td><td>$59.93</td><td>$77.67</td></tr>
+<tr><td>9.4%</td><td>$31.73</td><td>$41.05</td><td>$53.28</td></tr>
+<tr><td>10.4%</td><td>$19.71</td><td>$26.65</td><td>$35.46</td></tr>
+</tbody></table></div>
+<p class="takeaway">Investor takeaway: Small changes in long-run assumptions create large changes in common-share value.</p>
+<h3>F. Where can risks hit shareholders?</h3>
+<p class="">How to read: Each row identifies the part of the model a risk can damage.</p>
+<div class="figure" role="img" aria-label="F. Where can risks hit shareholders?"><svg xmlns="http://www.w3.org/2000/svg" width="900" height="310" viewBox="0 0 900 310"><rect width="900" height="310" fill="#ffffff"/><rect x="12" y="10" width="875" height="34" rx="5" fill="#f1f3f7"/><text x="25" y="33" font-family="Arial,Helvetica,sans-serif" font-size="14" fill="#12213b" text-anchor="start" font-weight="700">Power spreads and hedges</text><text x="450" y="33" font-family="Arial,Helvetica,sans-serif" font-size="14" fill="#c0392b" text-anchor="start" font-weight="400">Revenue / profit</text><rect x="12" y="52" width="875" height="34" rx="5" fill="#fff6df"/><text x="25" y="75" font-family="Arial,Helvetica,sans-serif" font-size="14" fill="#12213b" text-anchor="start" font-weight="700">Plant spending and outages</text><text x="450" y="75" font-family="Arial,Helvetica,sans-serif" font-size="14" fill="#c0392b" text-anchor="start" font-weight="400">Cash / profit</text><rect x="12" y="94" width="875" height="34" rx="5" fill="#f1f3f7"/><text x="25" y="117" font-family="Arial,Helvetica,sans-serif" font-size="14" fill="#12213b" text-anchor="start" font-weight="700">Debt and other claims</text><text x="450" y="117" font-family="Arial,Helvetica,sans-serif" font-size="14" fill="#c0392b" text-anchor="start" font-weight="400">Liabilities / required return</text><rect x="12" y="136" width="875" height="34" rx="5" fill="#fff6df"/><text x="25" y="159" font-family="Arial,Helvetica,sans-serif" font-size="14" fill="#12213b" text-anchor="start" font-weight="700">Moss Landing and other claims</text><text x="450" y="159" font-family="Arial,Helvetica,sans-serif" font-size="14" fill="#c0392b" text-anchor="start" font-weight="400">Liabilities</text><rect x="12" y="178" width="875" height="34" rx="5" fill="#f1f3f7"/><text x="25" y="201" font-family="Arial,Helvetica,sans-serif" font-size="14" fill="#12213b" text-anchor="start" font-weight="700">Acquisition and divestitures</text><text x="450" y="201" font-family="Arial,Helvetica,sans-serif" font-size="14" fill="#c0392b" text-anchor="start" font-weight="400">Profit / liabilities</text><rect x="12" y="220" width="875" height="34" rx="5" fill="#fff6df"/><text x="25" y="243" font-family="Arial,Helvetica,sans-serif" font-size="14" fill="#12213b" text-anchor="start" font-weight="700">Nuclear tax support ending</text><text x="450" y="243" font-family="Arial,Helvetica,sans-serif" font-size="14" fill="#c0392b" text-anchor="start" font-weight="400">Long-term value</text><rect x="12" y="262" width="875" height="34" rx="5" fill="#f1f3f7"/><text x="25" y="285" font-family="Arial,Helvetica,sans-serif" font-size="14" fill="#12213b" text-anchor="start" font-weight="700">Growth and terminal value</text><text x="450" y="285" font-family="Arial,Helvetica,sans-serif" font-size="14" fill="#c0392b" text-anchor="start" font-weight="400">Long-term value</text></svg></div>
+<div class="table-wrap"><table><thead><tr><th>Risk</th><th>Model channel</th><th>Why it matters</th></tr></thead><tbody>
+<tr><td>Power spreads and hedges</td><td>Revenue / profit</td><td>Lower selling prices or higher fuel costs reduce cash. Hedges defer rather than remove exposure.</td></tr>
+<tr><td>Plant spending and outages</td><td>Cash / profit</td><td>Repairs, fuel purchases and outages can absorb more cash than this model allows.</td></tr>
+<tr><td>Debt and other claims</td><td>Liabilities / required return</td><td>Lenders and preferred holders rank ahead of common owners. Post-June balances are incomplete.</td></tr>
+<tr><td>Moss Landing and other claims</td><td>Liabilities</td><td>The $85 m cleanup reserve excludes unquantified litigation losses.</td></tr>
+<tr><td>Acquisition and divestitures</td><td>Profit / liabilities</td><td>Cogentrix proceeds, closing adjustments and lost plant profit are not fully known.</td></tr>
+<tr><td>Nuclear tax support ending</td><td>Long-term value</td><td>45U ends after 2032. The cash loss depends on power prices and actual eligibility.</td></tr>
+<tr><td>Growth and terminal value</td><td>Long-term value</td><td>A large part of business value comes from cash after 2033; that cash is uncertain.</td></tr>
+</tbody></table></div>
+<p class="takeaway">Investor takeaway: Debt, spending and power-market conditions can amplify each other.</p>
+<h3>G. What changes between the cases?</h3>
+<p class="">How to read: Read each card as one complete set of assumptions.</p>
+<div class="figure" role="img" aria-label="G. What changes between the cases?"><svg xmlns="http://www.w3.org/2000/svg" width="900" height="245" viewBox="0 0 900 245"><rect width="900" height="245" fill="#ffffff"/><rect x="12" y="10" width="280" height="220" rx="5" fill="#f4f6fa"/><text x="30" y="40" font-family="Arial,Helvetica,sans-serif" font-size="20" fill="#c0392b" text-anchor="start" font-weight="700">Bear</text><text x="30" y="76" font-family="Arial,Helvetica,sans-serif" font-size="15" fill="#12213b" text-anchor="start" font-weight="400">2027 EBIT margin 23.9%</text><text x="30" y="110" font-family="Arial,Helvetica,sans-serif" font-size="15" fill="#12213b" text-anchor="start" font-weight="400">2027 CapEx 3,700m</text><text x="30" y="144" font-family="Arial,Helvetica,sans-serif" font-size="13" fill="#12213b" text-anchor="start" font-weight="400">2033 EBIT-equivalent loss 400m</text><text x="30" y="178" font-family="Arial,Helvetica,sans-serif" font-size="15" fill="#12213b" text-anchor="start" font-weight="400">Terminal growth 1.0%</text><text x="30" y="212" font-family="Arial,Helvetica,sans-serif" font-size="15" fill="#12213b" text-anchor="start" font-weight="400">Net claims 27,685m</text><rect x="310" y="10" width="280" height="220" rx="5" fill="#f4f6fa"/><text x="328" y="40" font-family="Arial,Helvetica,sans-serif" font-size="20" fill="#a9740a" text-anchor="start" font-weight="700">Base</text><text x="328" y="76" font-family="Arial,Helvetica,sans-serif" font-size="15" fill="#12213b" text-anchor="start" font-weight="400">2027 EBIT margin 25.3%</text><text x="328" y="110" font-family="Arial,Helvetica,sans-serif" font-size="15" fill="#12213b" text-anchor="start" font-weight="400">2027 CapEx 3,400m</text><text x="328" y="144" font-family="Arial,Helvetica,sans-serif" font-size="13" fill="#12213b" text-anchor="start" font-weight="400">2033 EBIT-equivalent loss 250m</text><text x="328" y="178" font-family="Arial,Helvetica,sans-serif" font-size="15" fill="#12213b" text-anchor="start" font-weight="400">Terminal growth 2.0%</text><text x="328" y="212" font-family="Arial,Helvetica,sans-serif" font-size="15" fill="#12213b" text-anchor="start" font-weight="400">Net claims 27,685m</text><rect x="608" y="10" width="280" height="220" rx="5" fill="#f4f6fa"/><text x="626" y="40" font-family="Arial,Helvetica,sans-serif" font-size="20" fill="#1e7e46" text-anchor="start" font-weight="700">Bull</text><text x="626" y="76" font-family="Arial,Helvetica,sans-serif" font-size="15" fill="#12213b" text-anchor="start" font-weight="400">2027 EBIT margin 26.6%</text><text x="626" y="110" font-family="Arial,Helvetica,sans-serif" font-size="15" fill="#12213b" text-anchor="start" font-weight="400">2027 CapEx 3,200m</text><text x="626" y="144" font-family="Arial,Helvetica,sans-serif" font-size="13" fill="#12213b" text-anchor="start" font-weight="400">2033 EBIT-equivalent loss 100m</text><text x="626" y="178" font-family="Arial,Helvetica,sans-serif" font-size="15" fill="#12213b" text-anchor="start" font-weight="400">Terminal growth 2.5%</text><text x="626" y="212" font-family="Arial,Helvetica,sans-serif" font-size="15" fill="#12213b" text-anchor="start" font-weight="400">Net claims 27,685m</text></svg></div>
+<div class="table-wrap"><table><thead><tr><th>Assumption</th><th>Bear</th><th>Base</th><th>Bull</th></tr></thead><tbody>
+<tr><td>2027 revenue, m</td><td>20,826</td><td>21,202</td><td>21,479</td></tr>
+<tr><td>2027 normalized EBIT margin</td><td>23.9%</td><td>25.3%</td><td>26.6%</td></tr>
+<tr><td>2027 CapEx, m</td><td>3,700</td><td>3,400</td><td>3,200</td></tr>
+<tr><td>Required return</td><td>10.9%</td><td>9.4%</td><td>8.4%</td></tr>
+<tr><td>Terminal growth</td><td>1.0%</td><td>2.0%</td><td>2.5%</td></tr>
+<tr><td>2033 EBIT-equivalent stress, m</td><td>400</td><td>250</td><td>100</td></tr>
+<tr><td>Net claims, m</td><td>27,685</td><td>27,685</td><td>27,685</td></tr>
+</tbody></table></div>
+<p class="takeaway">Investor takeaway: The same claims proxy applies to all cases; operating cash and return assumptions drive the range.</p>
+<h3>H. How is the required return built?</h3>
+<p class="">How to read: The equity and debt costs are blended using their funding weights; preferred stock is included separately.</p>
+<div class="figure" role="img" aria-label="H. How is the required return built?"><svg xmlns="http://www.w3.org/2000/svg" width="900" height="305" viewBox="0 0 900 305"><rect width="900" height="305" fill="#ffffff"/><text x="12" y="41" font-family="Arial,Helvetica,sans-serif" font-size="14" fill="#12213b" text-anchor="start" font-weight="400">Risk-free Treasury</text><rect x="285" y="25" width="450" height="24" rx="5" fill="#f1f3f7"/><rect x="285" y="25" width="172.3846153846154" height="24" rx="5" fill="#1a5fb4"/><text x="750" y="42" font-family="Arial,Helvetica,sans-serif" font-size="14" fill="#12213b" text-anchor="start" font-weight="400">4.98%</text><text x="12" y="86" font-family="Arial,Helvetica,sans-serif" font-size="14" fill="#12213b" text-anchor="start" font-weight="400">Beta x stock-risk premium</text><rect x="285" y="70" width="450" height="24" rx="5" fill="#f1f3f7"/><rect x="285" y="70" width="238.8461538461538" height="24" rx="5" fill="#a9740a"/><text x="750" y="87" font-family="Arial,Helvetica,sans-serif" font-size="14" fill="#12213b" text-anchor="start" font-weight="400">6.90%</text><text x="12" y="131" font-family="Arial,Helvetica,sans-serif" font-size="14" fill="#12213b" text-anchor="start" font-weight="400">Cost of equity</text><rect x="285" y="115" width="450" height="24" rx="5" fill="#f1f3f7"/><rect x="285" y="115" width="411.2307692307692" height="24" rx="5" fill="#12213b"/><text x="750" y="132" font-family="Arial,Helvetica,sans-serif" font-size="14" fill="#12213b" text-anchor="start" font-weight="400">11.88%</text><text x="12" y="176" font-family="Arial,Helvetica,sans-serif" font-size="14" fill="#12213b" text-anchor="start" font-weight="400">After-tax debt cost</text><rect x="285" y="160" width="450" height="24" rx="5" fill="#f1f3f7"/><rect x="285" y="160" width="166.5" height="24" rx="5" fill="#1e7e46"/><text x="750" y="177" font-family="Arial,Helvetica,sans-serif" font-size="14" fill="#12213b" text-anchor="start" font-weight="400">4.81%</text><text x="12" y="221" font-family="Arial,Helvetica,sans-serif" font-size="14" fill="#12213b" text-anchor="start" font-weight="400">Preferred cost (no tax shield)</text><rect x="285" y="205" width="450" height="24" rx="5" fill="#f1f3f7"/><rect x="285" y="205" width="263.2411559731478" height="24" rx="5" fill="#1a5fb4"/><text x="750" y="222" font-family="Arial,Helvetica,sans-serif" font-size="14" fill="#12213b" text-anchor="start" font-weight="400">7.60%</text><text x="12" y="266" font-family="Arial,Helvetica,sans-serif" font-size="14" fill="#12213b" text-anchor="start" font-weight="400">Blended required return</text><rect x="285" y="250" width="450" height="24" rx="5" fill="#f1f3f7"/><rect x="285" y="250" width="325.3056421505128" height="24" rx="5" fill="#12213b"/><text x="750" y="267" font-family="Arial,Helvetica,sans-serif" font-size="14" fill="#12213b" text-anchor="start" font-weight="400">9.40%</text></svg></div>
+<p class="">WACC (Weighted Average Cost of Capital) = the minimum yearly return the company needs to earn to satisfy both shareholders and lenders - its hurdle rate, used to convert future cash into today&#x27;s dollars. A higher WACC lowers fair value; a lower WACC raises fair value.</p>
+<div class="table-wrap"><table><thead><tr><th>Building block</th><th>Input</th><th>Evidence/type</th></tr></thead><tbody>
+<tr><td>Treasury rate</td><td>5.0%</td><td>Fed H15, Oct 29 [FED]</td></tr>
+<tr><td>Beta</td><td>1.38</td><td>Vendor five-year monthly, not recalculated [VYAHOO]</td></tr>
+<tr><td>Equity risk premium</td><td>5.0%</td><td>PROXY_ASSUMPTION; sensitivity 4-6%</td></tr>
+<tr><td>Cost of equity</td><td>11.9%</td><td>Calculated: Treasury + beta x premium</td></tr>
+<tr><td>Debt cost before / after tax</td><td>6.5% / 4.8%</td><td>PROXY_ASSUMPTION;5.5-7.5% stress</td></tr>
+<tr><td>Preferred cost</td><td>7.6%</td><td>Current B/C coupon-weighted proxy; no tax shield [DIV,Q226]</td></tr>
+<tr><td>Equity / debt / preferred weights</td><td>64.1% / 33.9% / 2.0%</td><td>Calculated financing proxies</td></tr>
+<tr><td>Blended required return</td><td>9.4%</td><td>LOW reliability; sensitivity shown</td></tr>
+</tbody></table></div>
+<p class="takeaway">Investor takeaway: The Treasury rate is sourced, but risk premiums and funding costs require explicit assumptions.</p>
+<h3>I. How strong is the business foundation?</h3>
+<p class="">How to read: Each row includes a written signal and a score.</p>
+<div class="figure" role="img" aria-label="I. How strong is the business foundation?"><svg xmlns="http://www.w3.org/2000/svg" width="900" height="295" viewBox="0 0 900 295"><rect width="900" height="295" fill="#ffffff"/><circle cx="28" cy="28" r="9" fill="#a9740a"/><text x="50" y="34" font-family="Arial,Helvetica,sans-serif" font-size="15" fill="#12213b" text-anchor="start" font-weight="700">Profitability</text><text x="300" y="34" font-family="Arial,Helvetica,sans-serif" font-size="15" fill="#a9740a" text-anchor="start" font-weight="400">YELLOW  60.00/100</text><circle cx="28" cy="67" r="9" fill="#a9740a"/><text x="50" y="73" font-family="Arial,Helvetica,sans-serif" font-size="15" fill="#12213b" text-anchor="start" font-weight="700">Cash conversion</text><text x="300" y="73" font-family="Arial,Helvetica,sans-serif" font-size="15" fill="#a9740a" text-anchor="start" font-weight="400">YELLOW  65.00/100</text><circle cx="28" cy="106" r="9" fill="#a9740a"/><text x="50" y="112" font-family="Arial,Helvetica,sans-serif" font-size="15" fill="#12213b" text-anchor="start" font-weight="700">Asset quality</text><text x="300" y="112" font-family="Arial,Helvetica,sans-serif" font-size="15" fill="#a9740a" text-anchor="start" font-weight="400">YELLOW  65.00/100</text><circle cx="28" cy="145" r="9" fill="#c0392b"/><text x="50" y="151" font-family="Arial,Helvetica,sans-serif" font-size="15" fill="#12213b" text-anchor="start" font-weight="700">Balance sheet</text><text x="300" y="151" font-family="Arial,Helvetica,sans-serif" font-size="15" fill="#c0392b" text-anchor="start" font-weight="400">RED  40.00/100</text><circle cx="28" cy="184" r="9" fill="#a9740a"/><text x="50" y="190" font-family="Arial,Helvetica,sans-serif" font-size="15" fill="#12213b" text-anchor="start" font-weight="700">Capital allocation</text><text x="300" y="190" font-family="Arial,Helvetica,sans-serif" font-size="15" fill="#a9740a" text-anchor="start" font-weight="400">YELLOW  60.00/100</text><circle cx="28" cy="223" r="9" fill="#c0392b"/><text x="50" y="229" font-family="Arial,Helvetica,sans-serif" font-size="15" fill="#12213b" text-anchor="start" font-weight="700">Legal/regulatory risk</text><text x="300" y="229" font-family="Arial,Helvetica,sans-serif" font-size="15" fill="#c0392b" text-anchor="start" font-weight="400">RED  45.00/100</text><circle cx="28" cy="262" r="9" fill="#a9740a"/><text x="50" y="268" font-family="Arial,Helvetica,sans-serif" font-size="15" fill="#12213b" text-anchor="start" font-weight="700">Overall quality</text><text x="300" y="268" font-family="Arial,Helvetica,sans-serif" font-size="15" fill="#a9740a" text-anchor="start" font-weight="400">YELLOW  56.25/100</text></svg></div>
+<div class="table-wrap"><table><thead><tr><th>Category</th><th>Signal</th><th>Score</th><th>Plain reason</th></tr></thead><tbody>
+<tr><td>Profitability</td><td>YELLOW</td><td>60.00</td><td>Hedge marks and adjusted costs affect profit.</td></tr>
+<tr><td>Cash conversion</td><td>YELLOW</td><td>65.00</td><td>Cash is positive, but plant spending absorbs much of it.</td></tr>
+<tr><td>Asset quality</td><td>YELLOW</td><td>65.00</td><td>Plants and fuel require continuous investment.</td></tr>
+<tr><td>Balance sheet</td><td>RED</td><td>40.00</td><td>Debt and preferred claims rank ahead of common owners.</td></tr>
+<tr><td>Capital allocation</td><td>YELLOW</td><td>60.00</td><td>Payouts and acquisitions can compete with debt reduction.</td></tr>
+<tr><td>Legal/regulatory risk</td><td>RED</td><td>45.00</td><td>Cleanup, litigation and regulation can cost more.</td></tr>
+<tr><td>Overall quality</td><td>YELLOW</td><td>56.25</td><td>Cash-producing assets, with meaningful financial risks.</td></tr>
+</tbody></table></div>
+<p class="takeaway">Investor takeaway: The overall score is mixed, with red signals for leverage and legal/regulatory risk.</p>
+<h3>J. Can peers validate the price?</h3>
+<p class="">How to read: Unavailable means no synchronized market value and comparable profit pair was established.</p>
+<div class="figure" role="img" aria-label="J. Can peers validate the price?"><svg xmlns="http://www.w3.org/2000/svg" width="900" height="260" viewBox="0 0 900 260"><rect width="900" height="260" fill="#ffffff"/><text x="12" y="41" font-family="Arial,Helvetica,sans-serif" font-size="14" fill="#12213b" text-anchor="start" font-weight="400">VST applied peer multiple</text><rect x="285" y="25" width="450" height="24" rx="5" fill="#f1f3f7"/><text x="300" y="42" font-family="Arial,Helvetica,sans-serif" font-size="13" fill="#5b6472" text-anchor="start" font-weight="400">Unavailable - no valid comparison</text><text x="12" y="86" font-family="Arial,Helvetica,sans-serif" font-size="14" fill="#12213b" text-anchor="start" font-weight="400">NRG FY2025</text><rect x="285" y="70" width="450" height="24" rx="5" fill="#f1f3f7"/><text x="300" y="87" font-family="Arial,Helvetica,sans-serif" font-size="13" fill="#5b6472" text-anchor="start" font-weight="400">Unavailable - no valid comparison</text><text x="12" y="131" font-family="Arial,Helvetica,sans-serif" font-size="14" fill="#12213b" text-anchor="start" font-weight="400">Constellation FY2025</text><rect x="285" y="115" width="450" height="24" rx="5" fill="#f1f3f7"/><text x="300" y="132" font-family="Arial,Helvetica,sans-serif" font-size="13" fill="#5b6472" text-anchor="start" font-weight="400">Unavailable - no valid comparison</text><text x="12" y="176" font-family="Arial,Helvetica,sans-serif" font-size="14" fill="#12213b" text-anchor="start" font-weight="400">Talen FY2025</text><rect x="285" y="160" width="450" height="24" rx="5" fill="#f1f3f7"/><text x="300" y="177" font-family="Arial,Helvetica,sans-serif" font-size="13" fill="#5b6472" text-anchor="start" font-weight="400">Unavailable - no valid comparison</text><text x="12" y="221" font-family="Arial,Helvetica,sans-serif" font-size="14" fill="#12213b" text-anchor="start" font-weight="400">Peer median</text><rect x="285" y="205" width="450" height="24" rx="5" fill="#f1f3f7"/><text x="300" y="222" font-family="Arial,Helvetica,sans-serif" font-size="13" fill="#5b6472" text-anchor="start" font-weight="400">Unavailable - no valid comparison</text></svg></div>
+<div class="table-wrap"><table><thead><tr><th>Company / statistic</th><th>EV/EBITDA</th><th>Applied value/share</th><th>Weight / reason</th></tr></thead><tbody>
+<tr><td>Vistra applied peer multiple</td><td>Unavailable</td><td>Unavailable</td><td>0%; no calibrated multiple</td></tr>
+<tr><td>NRG FY2025</td><td>Unavailable</td><td>Unavailable</td><td>Missing synchronized EV/profit pair</td></tr>
+<tr><td>Constellation FY2025</td><td>Unavailable</td><td>Unavailable</td><td>Missing synchronized EV/profit pair</td></tr>
+<tr><td>Talen FY2025</td><td>Unavailable</td><td>Unavailable</td><td>Missing synchronized EV/profit pair</td></tr>
+<tr><td>Median / range</td><td>Unavailable</td><td>Unavailable</td><td>No valid sample; no premium/discount claim</td></tr>
+</tbody></table></div>
+<p class="takeaway">Investor takeaway: Peer valuation receives zero weight. No discount or premium to peers can be claimed.</p>
+<h3>K. What comes ahead of common shareholders?</h3>
+<p class="">How to read: Bars show magnitude; the cash offset is subtracted, not added.</p>
+<div class="figure" role="img" aria-label="K. What comes ahead of common shareholders?"><svg xmlns="http://www.w3.org/2000/svg" width="900" height="395" viewBox="0 0 900 395"><rect width="900" height="395" fill="#ffffff"/><text x="12" y="41" font-family="Arial,Helvetica,sans-serif" font-size="14" fill="#12213b" text-anchor="start" font-weight="400">June debt + AR financing</text><rect x="285" y="25" width="450" height="24" rx="5" fill="#f1f3f7"/><rect x="285" y="25" width="447.6375" height="24" rx="5" fill="#12213b"/><text x="750" y="42" font-family="Arial,Helvetica,sans-serif" font-size="14" fill="#12213b" text-anchor="start" font-weight="400">19,895.00m</text><text x="12" y="86" font-family="Arial,Helvetica,sans-serif" font-size="14" fill="#12213b" text-anchor="start" font-weight="400">Remaining preferred</text><rect x="285" y="70" width="450" height="24" rx="5" fill="#f1f3f7"/><rect x="285" y="70" width="33.21" height="24" rx="5" fill="#1a5fb4"/><text x="750" y="87" font-family="Arial,Helvetica,sans-serif" font-size="14" fill="#12213b" text-anchor="start" font-weight="400">1,476.00m</text><text x="12" y="131" font-family="Arial,Helvetica,sans-serif" font-size="14" fill="#12213b" text-anchor="start" font-weight="400">Junior notes issued</text><rect x="285" y="115" width="450" height="24" rx="5" fill="#f1f3f7"/><rect x="285" y="115" width="33.75" height="24" rx="5" fill="#12213b"/><text x="750" y="132" font-family="Arial,Helvetica,sans-serif" font-size="14" fill="#12213b" text-anchor="start" font-weight="400">1,500.00m</text><text x="12" y="176" font-family="Arial,Helvetica,sans-serif" font-size="14" fill="#12213b" text-anchor="start" font-weight="400">Cogentrix cash + assumed debt</text><rect x="285" y="160" width="450" height="24" rx="5" fill="#f1f3f7"/><rect x="285" y="160" width="85.5" height="24" rx="5" fill="#c0392b"/><text x="750" y="177" font-family="Arial,Helvetica,sans-serif" font-size="14" fill="#12213b" text-anchor="start" font-weight="400">3,800.00m</text><text x="12" y="221" font-family="Arial,Helvetica,sans-serif" font-size="14" fill="#12213b" text-anchor="start" font-weight="400">Finance leases + pensions/OPEB</text><rect x="285" y="205" width="450" height="24" rx="5" fill="#f1f3f7"/><rect x="285" y="205" width="9.2475" height="24" rx="5" fill="#a9740a"/><text x="750" y="222" font-family="Arial,Helvetica,sans-serif" font-size="14" fill="#12213b" text-anchor="start" font-weight="400">411.00m</text><text x="12" y="266" font-family="Arial,Helvetica,sans-serif" font-size="14" fill="#12213b" text-anchor="start" font-weight="400">Closure + cleanup + NCI</text><rect x="285" y="250" width="450" height="24" rx="5" fill="#f1f3f7"/><rect x="285" y="250" width="20.475" height="24" rx="5" fill="#a9740a"/><text x="750" y="267" font-family="Arial,Helvetica,sans-serif" font-size="14" fill="#12213b" text-anchor="start" font-weight="400">910.00m</text><text x="12" y="311" font-family="Arial,Helvetica,sans-serif" font-size="14" fill="#12213b" text-anchor="start" font-weight="400">Forward repurchase</text><rect x="285" y="295" width="450" height="24" rx="5" fill="#f1f3f7"/><rect x="285" y="295" width="13.7925" height="24" rx="5" fill="#1a5fb4"/><text x="750" y="312" font-family="Arial,Helvetica,sans-serif" font-size="14" fill="#12213b" text-anchor="start" font-weight="400">613.00m</text><text x="12" y="356" font-family="Arial,Helvetica,sans-serif" font-size="14" fill="#12213b" text-anchor="start" font-weight="400">Cash offset incl retained proceeds</text><rect x="285" y="340" width="450" height="24" rx="5" fill="#f1f3f7"/><rect x="285" y="340" width="20.7" height="24" rx="5" fill="#1e7e46"/><text x="750" y="357" font-family="Arial,Helvetica,sans-serif" font-size="14" fill="#12213b" text-anchor="start" font-weight="400">-920.00m</text></svg></div>
+<div class="table-wrap"><table><thead><tr><th>Component</th><th>Deduction / (offset), m</th></tr></thead><tbody>
+<tr><td>June debt + AR financing</td><td>19,895</td></tr>
+<tr><td>Remaining preferred</td><td>1,476</td></tr>
+<tr><td>Junior notes issued</td><td>1,500</td></tr>
+<tr><td>Cogentrix cash + assumed debt</td><td>3,800</td></tr>
+<tr><td>Finance leases + pensions/OPEB</td><td>411</td></tr>
+<tr><td>Closure + cleanup + NCI</td><td>910</td></tr>
+<tr><td>Forward repurchase</td><td>613</td></tr>
+<tr><td>Cash offset incl retained proceeds</td><td>-920</td></tr>
+<tr><td>Net claims proxy</td><td>27,685</td></tr>
+</tbody></table></div>
+<p class="takeaway">Investor takeaway: Financial debt drives most of the net claims deduction.</p>
+<h2 class="section-title">Technical Appendix</h2>
+<p class="">All monetary amounts below are USD million unless marked per share. Source IDs identify the source register. RAW values come from filings; CALCULATED values use shown formulas; ESTIMATED_SCENARIO and PROXY_ASSUMPTION values are analytical assumptions, not verified future facts.</p>
+<h3>1. DCF model and UFCF forecast</h3>
+<p class="">UFCF = normalized EBIT x (1 - tax rate) + D&amp;A including nuclear fuel - plant/fuel/LTSA CapEx - incremental working capital - incremental allowance inventory cash. The headline inventory-build assumption is zero; allowance consumption remains an operating cost in EBITDA. Recurring stock compensation remains an economic cost.</p>
+<h4>Bear cash-flow forecast (estimated)</h4>
+<div class="table-wrap"><table><thead><tr><th>Year</th><th>Revenue</th><th>EBIT</th><th>D&amp;A incl fuel</th><th>CapEx</th><th>Change NWC</th><th>UFCF</th></tr></thead><tbody>
+<tr><td>2027</td><td>20,826</td><td>4,973</td><td>2,700</td><td>3,700</td><td>9</td><td>2,672</td></tr>
+<tr><td>2028</td><td>20,989</td><td>4,747</td><td>2,781</td><td>3,811</td><td>10</td><td>2,473</td></tr>
+<tr><td>2029</td><td>21,158</td><td>4,667</td><td>2,864</td><td>3,925</td><td>10</td><td>2,383</td></tr>
+<tr><td>2030</td><td>21,331</td><td>4,657</td><td>2,950</td><td>4,043</td><td>10</td><td>2,343</td></tr>
+<tr><td>2031</td><td>21,510</td><td>4,644</td><td>3,039</td><td>4,164</td><td>11</td><td>2,301</td></tr>
+<tr><td>2032</td><td>21,725</td><td>4,691</td><td>3,069</td><td>4,206</td><td>13</td><td>2,322</td></tr>
+<tr><td>2033</td><td>21,942</td><td>4,338</td><td>3,100</td><td>4,248</td><td>13</td><td>2,049</td></tr>
+</tbody></table></div>
+<p class="">Bear terminal 2034 UFCF: 2,069; tax rate 26%. Terminal growth 1.0%. Required return 10.9%.</p>
+<h4>Base cash-flow forecast (estimated)</h4>
+<div class="table-wrap"><table><thead><tr><th>Year</th><th>Revenue</th><th>EBIT</th><th>D&amp;A incl fuel</th><th>CapEx</th><th>Change NWC</th><th>UFCF</th></tr></thead><tbody>
+<tr><td>2027</td><td>21,202</td><td>5,371</td><td>2,600</td><td>3,400</td><td>20</td><td>3,155</td></tr>
+<tr><td>2028</td><td>21,750</td><td>5,543</td><td>2,665</td><td>3,485</td><td>22</td><td>3,260</td></tr>
+<tr><td>2029</td><td>22,315</td><td>5,721</td><td>2,732</td><td>3,572</td><td>23</td><td>3,370</td></tr>
+<tr><td>2030</td><td>22,899</td><td>5,864</td><td>2,800</td><td>3,661</td><td>23</td><td>3,454</td></tr>
+<tr><td>2031</td><td>23,501</td><td>6,010</td><td>2,870</td><td>3,753</td><td>24</td><td>3,540</td></tr>
+<tr><td>2032</td><td>23,971</td><td>6,130</td><td>2,927</td><td>3,828</td><td>19</td><td>3,617</td></tr>
+<tr><td>2033</td><td>24,451</td><td>6,003</td><td>2,986</td><td>3,905</td><td>19</td><td>3,504</td></tr>
+</tbody></table></div>
+<p class="">Base terminal 2034 UFCF: 3,574; tax rate 26%. Terminal growth 2.0%. Required return 9.4%.</p>
+<h4>Bull cash-flow forecast (estimated)</h4>
+<div class="table-wrap"><table><thead><tr><th>Year</th><th>Revenue</th><th>EBIT</th><th>D&amp;A incl fuel</th><th>CapEx</th><th>Change NWC</th><th>UFCF</th></tr></thead><tbody>
+<tr><td>2027</td><td>21,479</td><td>5,706</td><td>2,500</td><td>3,200</td><td>27</td><td>3,496</td></tr>
+<tr><td>2028</td><td>22,470</td><td>6,049</td><td>2,562</td><td>3,280</td><td>30</td><td>3,729</td></tr>
+<tr><td>2029</td><td>23,513</td><td>6,410</td><td>2,627</td><td>3,362</td><td>31</td><td>3,977</td></tr>
+<tr><td>2030</td><td>24,610</td><td>6,705</td><td>2,692</td><td>3,446</td><td>33</td><td>4,175</td></tr>
+<tr><td>2031</td><td>25,763</td><td>6,967</td><td>2,760</td><td>3,532</td><td>35</td><td>4,348</td></tr>
+<tr><td>2032</td><td>26,407</td><td>7,141</td><td>2,829</td><td>3,621</td><td>19</td><td>4,473</td></tr>
+<tr><td>2033</td><td>27,067</td><td>7,220</td><td>2,899</td><td>3,711</td><td>20</td><td>4,511</td></tr>
+</tbody></table></div>
+<p class="">Bull terminal 2034 UFCF: 4,624; tax rate 26%. Terminal growth 2.5%. Required return 8.4%.</p>
+<h4>1a. Forecast construction and segment bridge</h4>
+<p class="">2027 core adjusted EBITDA 7,400/7,600/7,800 is anchored to management&#x27;s 7,400-7,800 opportunity range, which excludes Cogentrix and Meta [VQ2]. Cogentrix 2027 EBITDA is approximately 4,000/7.25=551.72 before scenario haircuts 20%/5%/0% [COGTERMS]. It is an announced transaction-derived estimate, not audited acquired earnings. A5% base haircut approximates integration/divestiture uncertainty; exact lost earnings and sale proceeds are unavailable [DOJ]. The bull case does not add an unverified Meta contract premium.</p>
+<div class="table-wrap"><table><thead><tr><th>Segment revenue, base m</th><th>2027</th><th>2028</th><th>2029</th><th>2030</th><th>2031</th></tr></thead><tbody>
+<tr><td>Retail</td><td>15,920</td><td>16,318</td><td>16,726</td><td>17,144</td><td>17,573</td></tr>
+<tr><td>Texas</td><td>5,943</td><td>6,091</td><td>6,244</td><td>6,400</td><td>6,560</td></tr>
+<tr><td>East</td><td>6,921</td><td>7,163</td><td>7,414</td><td>7,674</td><td>7,942</td></tr>
+<tr><td>West</td><td>352</td><td>352</td><td>352</td><td>352</td><td>352</td></tr>
+<tr><td>Asset Closure</td><td>64</td><td>51</td><td>41</td><td>33</td><td>26</td></tr>
+<tr><td>Eliminations/Corporate</td><td>-9,495</td><td>-9,761</td><td>-10,034</td><td>-10,315</td><td>-10,604</td></tr>
+<tr><td>Cogentrix</td><td>1,498</td><td>1,535</td><td>1,573</td><td>1,613</td><td>1,653</td></tr>
+</tbody></table></div>
+<p class="">Segment sales include internal transactions, so the negative elimination row is essential. Segment revenue does not mechanically set EBITDA: the core EBITDA opportunity is allocated by the FY2025 segment mix, then grown by scenario assumptions [04 model]. Revenue decomposition into volume, price and acquisition effects is incomplete; no artificial split is used.</p>
+<div class="table-wrap"><table><thead><tr><th>Core EBITDA growth after 2027</th><th>2028</th><th>2029</th><th>2030</th><th>2031</th></tr></thead><tbody>
+<tr><td>Bear</td><td>-2.0%</td><td>0.0%</td><td>1.0%</td><td>1.0%</td></tr>
+<tr><td>Base</td><td>3.0%</td><td>3.0%</td><td>2.5%</td><td>2.5%</td></tr>
+<tr><td>Bull</td><td>5.0%</td><td>5.0%</td><td>4.0%</td><td>3.5%</td></tr>
+</tbody></table></div>
+<p class="">Base segment revenue growth is 2.5% Retail,2.5% Texas,3.5% East and 0% West; core EBITDA growth is 3%,3%,2.5%,2.5%. These are explicit scenario assumptions within power-demand and capacity constraints, not market consensus. Base D&amp;A starts 2,600 and CapEx 3,400, including fuel. Both grow 2.5% through 2031. SBC starts at an estimated 150 scaled with revenue and is deducted. Working capital uses 4% of incremental revenue. Gross margin, forecast EPS and net income are unavailable because the supplied financials do not support a clean gross-profit or financing forecast.</p>
+<h4>1b. Data normalization and model overrides</h4>
+<div class="table-wrap"><table><thead><tr><th>Item</th><th>Evidence / treatment</th></tr></thead><tbody>
+<tr><td>FY2025 GAAP EBIT vs adjusted EBITDA</td><td>1,906 vs 5,838 [K25]; do not equate adjusted EBITDA with cash.</td></tr>
+<tr><td>FY2025 D&amp;A definitions</td><td>Income statement 1,986; EBITDA reconciliation 2,473 including 487 fuel; cash-flow D&amp;A 2,950 [K25].</td></tr>
+<tr><td>FY2025 cash and reinvestment</td><td>CFO 4,070; total CapEx 2,752; non-growth 2,104 [K25].</td></tr>
+<tr><td>Stage 4 allowance deduction override</td><td>Remove recurring 180 m base cash deduction, growing with time; use zero incremental inventory build. Consumption stays in EBITDA; stress 0/180/300 m.</td></tr>
+<tr><td>45U transition</td><td>Statute ends after 2032 [45U,IRS]. Base 250 m EBIT-equivalent stress reduces annual 2033 cash 185 m after tax; amount is not disclosed credit guidance.</td></tr>
+<tr><td>Legacy claims</td><td>No second forecast payment for bridge-deducted closure, cleanup, pension deficit, forward-settlement and finance-lease principal.</td></tr>
+<tr><td>Valuation timing</td><td>November 1 2026. First year cash is discounted 1.167years; terminal 7.167years. No remaining 2026 cash in headline; stub sensitivity shown.</td></tr>
+</tbody></table></div>
+<h3>2. WACC calculation</h3>
+<p class="">WACC = equity weight x cost of equity + debt weight x debt cost x (1 - tax) + preferred weight x preferred cost. Cost of equity = Treasury + beta x equity risk premium. Preferred dividends do not receive a debt tax shield.</p>
+<div class="table-wrap"><table><thead><tr><th>Capital source</th><th>Amount, m</th><th>Weight</th><th>Return input</th><th>Weighted contribution</th></tr></thead><tbody>
+<tr><td>Common equity market proxy</td><td>47,631</td><td>64.1%</td><td>11.9%</td><td>7.6%</td></tr>
+<tr><td>Gross debt funding proxy</td><td>25,195</td><td>33.9%</td><td>4.8% after tax</td><td>1.6%</td></tr>
+<tr><td>Remaining B/C preferred face</td><td>1,476</td><td>2.0%</td><td>7.6%</td><td>0.2%</td></tr>
+<tr><td>Total</td><td>74,302</td><td>100%</td><td>9.4%</td><td>9.4%</td></tr>
+</tbody></table></div>
+<p class="">Gross debt proxy 25,195 = June financial debt 19,895 + junior notes 1,500 + assumed Cogentrix debt 1,500 + assumed debt financing of cash consideration 2,300. This financing assumption affects WACC weights only; the net claims bridge includes cash consideration once, whatever its funding form. Equity market proxy =138.37 x 344.230976 m shares. Current exact market capitalization and financing mix remain unverified. The 6.5% debt cost is a conservative proxy between earlier senior issue coupons and the newer 7-7.25% junior coupons; it is not a quoted market yield [Q226,JUNIOR,PROSPECTUS]. Preferred input uses B7% and C8.875% coupons; future resets could change it [DIV,Q226].</p>
+<h3>3. Terminal value methods</h3>
+<p class="">The headline uses perpetuity growth because no clean peer multiple sample exists. Terminal value at end 2033 =2034 UFCF / (WACC - lasting growth). The 2034 cash estimate follows the 2033 credit-expiry stress and includes ongoing fuel and plant reinvestment. The base plant/fuel CapEx path is about 1.31xD&amp;A, not an independently verified maintenance need. Sensitivity tests 1.0/1.15/1.3x from 2032 onward.</p>
+<div class="table-wrap"><table><thead><tr><th>Scenario</th><th>PV explicit cash</th><th>PV terminal</th><th>Enterprise value</th><th>Terminal share of EV</th></tr></thead><tbody>
+<tr><td>Bear</td><td>11,135</td><td>9,962</td><td>21,097</td><td>47.2%</td></tr>
+<tr><td>Base</td><td>16,582</td><td>25,383</td><td>41,965</td><td>60.5%</td></tr>
+<tr><td>Bull</td><td>20,495</td><td>43,990</td><td>64,485</td><td>68.2%</td></tr>
+</tbody></table></div>
+<p class="">Exit multiples 7.25x/9x/11x are alternative stress cases, not peer-calibrated fair values.7.25x refers to a single acquisition after expected tax benefits, not a transferable trading median [COGTERMS]. Applied here to normalized 2033 EBITDA, the values show model risk only. The announced 700 m transaction tax-benefit NPV is excluded in the headline; adding it in full is shown separately.</p>
+<h3>4. Enterprise-to-equity bridge</h3>
+<div class="table-wrap"><table><thead><tr><th>Claim or offset</th><th>Amount, m</th><th>Period / source / status</th></tr></thead><tbody>
+<tr><td>June financial debt incl AR financing</td><td>19,895</td><td>June 30 2026 [Q226], RAW</td></tr>
+<tr><td>June preferred liquidation proxy</td><td>2,476</td><td>June 30 2026 [Q226 Note 17], rounded RAW</td></tr>
+<tr><td>Finance leases</td><td>222</td><td>FY2025 [K25], stale proxy</td></tr>
+<tr><td>Pension / OPEB deficits</td><td>189</td><td>FY2025 [K25], stale proxy</td></tr>
+<tr><td>Forward repurchase claim</td><td>613</td><td>June 30 [Q226], RAW</td></tr>
+<tr><td>Non-nuclear retirement duties</td><td>813</td><td>June 30 [Q226], RAW</td></tr>
+<tr><td>Remaining Moss cleanup</td><td>85</td><td>June 30 [Q226], RAW; litigation unknown</td></tr>
+<tr><td>Noncontrolling interest book proxy</td><td>12</td><td>June 30 [Q226], not market value</td></tr>
+<tr><td>June cash offset</td><td>-435</td><td>June 30 [Q226]; assumes all usable</td></tr>
+<tr><td>June known net claims</td><td>23,870</td><td>CALCULATED; stage 3</td></tr>
+<tr><td>Cogentrix cash consideration</td><td>2,300</td><td>Announced terms [COGTERMS], final adjustments unknown</td></tr>
+<tr><td>Cogentrix assumed debt</td><td>1,500</td><td>Announced terms [COGTERMS]</td></tr>
+<tr><td>New junior debt</td><td>1,500</td><td>Sept 24 completion [JUNIOR]</td></tr>
+<tr><td>Note proceeds before other expenses</td><td>-1,485</td><td>Prospectus cover [PROSPECTUS]</td></tr>
+<tr><td>Series A preferred removed</td><td>-1,000</td><td>Oct 15 redeemed [REDEEM]</td></tr>
+<tr><td>Matching redemption cash outflow</td><td>1,000</td><td>Oct 15 [REDEEM]</td></tr>
+<tr><td>Final net claims proxy</td><td>27,685</td><td>CALCULATED; incomplete post-June rollforward</td></tr>
+</tbody></table></div>
+<p class="">The note issue and preferred redemption add only 15 m to net claims before unverified other expenses: debt 1,500 less proceeds 1,485, with preferred 1,000 removed and cash 1,000 spent. Retained note proceeds 485 m are offset in the model; an assumed loss or spending of these proceeds is captured in the claims sensitivity. Other post-June operations, buybacks, maturities, closing adjustments and divestiture proceeds remain unresolved. This is not a reconstructed audited October balance sheet.</p>
+<div class="table-wrap"><table><thead><tr><th>Scenario</th><th>Enterprise value</th><th>Less net claims</th><th>Raw common equity</th><th>Diluted shares, m</th><th>DCF/share before overlays</th></tr></thead><tbody>
+<tr><td>Bear</td><td>21,097</td><td>27,685</td><td>-6,588</td><td>344.23</td><td>$0.00</td></tr>
+<tr><td>Base</td><td>41,965</td><td>27,685</td><td>14,280</td><td>344.23</td><td>$41.48</td></tr>
+<tr><td>Bull</td><td>64,485</td><td>27,685</td><td>36,800</td><td>344.23</td><td>$106.90</td></tr>
+</tbody></table></div>
+<p class="">Bear raw equity/share is $-19.14; final common equity is floored at zero. A floor is a limited-liability modeling convention, not evidence that the stock has no market value or that bankruptcy is inevitable.</p>
+<p class="">The 344.230976 m valuation proxy equals 339.230976 m Q2 weighted-average diluted shares plus 5 m announced acquisition shares. It is not a verified October diluted count. Future repurchases are not assumed. Restricted NDT securities 5,246 offset nuclear ARO 3,456 as a book funding proxy; no 1,790 surplus is treated as common cash. Operating leases 105 are not deducted again because rent remains in profit. Matched affiliate collateral financing 438 and posted collateral 438 net to zero if recoverable [K25,Q226]. Purchase commitments already represented in operating costs are not deducted again.</p>
+<h3>5. Peer multiple valuation</h3>
+<div class="table-wrap"><table><thead><tr><th>Method</th><th>Peer median</th><th>Implied common value/share</th><th>Decision</th></tr></thead><tbody>
+<tr><td>EV/Sales</td><td>Unavailable</td><td>Unavailable</td><td>Unavailable;0% weight</td></tr>
+<tr><td>EV/EBITDA</td><td>Unavailable</td><td>Unavailable</td><td>Unavailable;0% weight</td></tr>
+<tr><td>EV/EBIT</td><td>Unavailable</td><td>Unavailable</td><td>Unavailable;0% weight</td></tr>
+<tr><td>P/E</td><td>Unavailable</td><td>Unavailable</td><td>Unavailable;0% weight</td></tr>
+<tr><td>P/FCF</td><td>Unavailable</td><td>Unavailable</td><td>Unavailable;0% weight</td></tr>
+</tbody></table></div>
+<p class="">NRG, Constellation and Talen financial releases were attempted [NRG,CEG,TLN]. No clean synchronized EV/earnings pair was established in the upstream dataset. No mean, quartile, median or relative premium is invented. This is a data-completeness limitation, not proof that comparable data does not exist. Historical market multiple history is also incomplete; statement-based quality ratios remain usable.</p>
+<h3>6. Quality and DuPont adjustments</h3>
+<p class="">The quality score 56.25/100 supports a 5% discount to the DCF view, weighted 15%. DuPont concerns support a 3% discount, weighted 10%. The unadjusted DCF carries 75%; peers 0%. The result is 0.9895 x DCF/share. These are transparent judgment overlays, not standalone valuations. Core risks are already represented in forecasts and required returns, so small overlay weights limit duplicate penalties. No premium is awarded for leverage-driven ROE.</p>
+<div class="table-wrap"><table><thead><tr><th>Historical observation</th><th>Value / meaning</th></tr></thead><tbody>
+<tr><td>FY2025 consolidated ROE</td><td>17.66%; leverage and accounting swings matter [03].</td></tr>
+<tr><td>FY2025 common ROE</td><td>26.32%; common equity base amplifies the ratio [03].</td></tr>
+<tr><td>FY2025 payouts vs levered FCF</td><td>Dividends/buybacks 1,526 vsFCF1,318, a 208 gap [02].</td></tr>
+<tr><td>Overall quality</td><td>56.25/100 YELLOW; balance sheet and legal/regulatory RED [03].</td></tr>
+</tbody></table></div>
+<h3>7. Triangulation Table</h3>
+<p class="">Populated reconciliation of every method into the final scenario range. Totals use unrounded figures; displayed contributions may differ by a cent. Peer value is unavailable and contributes zero. Quality and DuPont columns are discounted versions of the same DCF, so this table is not independent market confirmation.</p>
+<div class="table-wrap"><table><thead><tr><th>Component</th><th>Weight</th><th>Bear value/share</th><th>Base value/share</th><th>Bull value/share</th></tr></thead><tbody>
+<tr><td>DCF</td><td>75%</td><td>$0.00</td><td>$41.48</td><td>$106.90</td></tr>
+<tr><td>Peer multiples</td><td>0%</td><td>Unavailable</td><td>Unavailable</td><td>Unavailable</td></tr>
+<tr><td>Quality-adjusted DCF</td><td>15%</td><td>$0.00</td><td>$39.41</td><td>$101.56</td></tr>
+<tr><td>DuPont-adjusted DCF</td><td>10%</td><td>$0.00</td><td>$40.24</td><td>$103.70</td></tr>
+<tr><td>Final weighted fair value</td><td>100%</td><td>$0.00</td><td>$41.05</td><td>$105.78</td></tr>
+</tbody></table></div>
+<div class="table-wrap"><table><thead><tr><th>Weighted contribution</th><th>Bear</th><th>Base</th><th>Bull</th></tr></thead><tbody>
+<tr><td>DCF x 75%</td><td>$0.00</td><td>$31.11</td><td>$80.18</td></tr>
+<tr><td>Peers x 0%</td><td>$0.00</td><td>$0.00</td><td>$0.00</td></tr>
+<tr><td>Quality value x 15%</td><td>$0.00</td><td>$5.91</td><td>$15.23</td></tr>
+<tr><td>DuPont value x 10%</td><td>$0.00</td><td>$4.02</td><td>$10.37</td></tr>
+<tr><td>Sum / final value</td><td>$0.00</td><td>$41.05</td><td>$105.78</td></tr>
+</tbody></table></div>
+<h3>8. Sensitivity analysis</h3>
+<p class="">Each test changes one input while retaining the other base assumptions and the same overlays. The inventory test assumes a recurring annual build starting in 2027 and growing at 2%; it is not a one-time purchase. It is not a probability range. Growth sensitivity changes yearly revenue by the stated additional growth and preserves the base operating margin before the separate margin adjustment. D&amp;A and plant investment stay fixed in that test, while working capital follows incremental sales. Terminal growth changes the growth of cash after 2033 only.</p>
+<div class="table-wrap"><table><thead><tr><th>Required return</th><th>Base fair value/share</th></tr></thead><tbody>
+<tr><td>7.4%</td><td>$85.80</td></tr>
+<tr><td>8.4%</td><td>$59.93</td></tr>
+<tr><td>9.4%</td><td>$41.05</td></tr>
+<tr><td>10.4%</td><td>$26.65</td></tr>
+<tr><td>11.4%</td><td>$15.31</td></tr>
+</tbody></table></div>
+<div class="table-wrap"><table><thead><tr><th>Lasting cash growth</th><th>Base fair value/share</th></tr></thead><tbody>
+<tr><td>1.0%</td><td>$31.73</td></tr>
+<tr><td>1.5%</td><td>$36.09</td></tr>
+<tr><td>2.0%</td><td>$41.05</td></tr>
+<tr><td>2.5%</td><td>$46.72</td></tr>
+<tr><td>3.0%</td><td>$53.28</td></tr>
+</tbody></table></div>
+<div class="table-wrap"><table><thead><tr><th>Exit EV/EBITDA stress</th><th>Base fair value/share</th></tr></thead><tbody>
+<tr><td>7.25x</td><td>$66.50</td></tr>
+<tr><td>9.00x</td><td>$90.25</td></tr>
+<tr><td>11.00x</td><td>$117.40</td></tr>
+</tbody></table></div>
+<div class="table-wrap"><table><thead><tr><th>EBIT margin change</th><th>Base fair value/share</th></tr></thead><tbody>
+<tr><td>-2 percentage points</td><td>$28.79</td></tr>
+<tr><td>-1 percentage points</td><td>$34.92</td></tr>
+<tr><td>+0 percentage points</td><td>$41.05</td></tr>
+<tr><td>+1 percentage points</td><td>$47.17</td></tr>
+<tr><td>+2 percentage points</td><td>$53.30</td></tr>
+</tbody></table></div>
+<div class="table-wrap"><table><thead><tr><th>All plant/fuel CapEx</th><th>Base fair value/share</th></tr></thead><tbody>
+<tr><td>0.90x base</td><td>$54.28</td></tr>
+<tr><td>1.00x base</td><td>$41.05</td></tr>
+<tr><td>1.10x base</td><td>$27.82</td></tr>
+</tbody></table></div>
+<div class="table-wrap"><table><thead><tr><th>2032+ CapEx / D&amp;A</th><th>Base fair value/share</th></tr></thead><tbody>
+<tr><td>1.00x</td><td>$63.05</td></tr>
+<tr><td>1.15x</td><td>$52.32</td></tr>
+<tr><td>1.30x</td><td>$41.60</td></tr>
+</tbody></table></div>
+<div class="table-wrap"><table><thead><tr><th>Revenue growth change</th><th>Base fair value/share</th></tr></thead><tbody>
+<tr><td>-2 percentage points</td><td>$28.47</td></tr>
+<tr><td>-1 percentage points</td><td>$34.64</td></tr>
+<tr><td>+0 percentage points</td><td>$41.05</td></tr>
+<tr><td>+1 percentage points</td><td>$47.70</td></tr>
+<tr><td>+2 percentage points</td><td>$54.60</td></tr>
+</tbody></table></div>
+<div class="table-wrap"><table><thead><tr><th>Net claims, m</th><th>Base fair value/share</th></tr></thead><tbody>
+<tr><td>25,185</td><td>$48.23</td></tr>
+<tr><td>27,685</td><td>$41.05</td></tr>
+<tr><td>30,185</td><td>$33.86</td></tr>
+</tbody></table></div>
+<div class="table-wrap"><table><thead><tr><th>Diluted share proxy, m</th><th>Base fair value/share</th></tr></thead><tbody>
+<tr><td>334.23</td><td>$42.28</td></tr>
+<tr><td>344.23</td><td>$41.05</td></tr>
+<tr><td>354.23</td><td>$39.89</td></tr>
+</tbody></table></div>
+<div class="table-wrap"><table><thead><tr><th>Remaining 2026 cash, m</th><th>Base fair value/share</th></tr></thead><tbody>
+<tr><td>0</td><td>$41.05</td></tr>
+<tr><td>500</td><td>$42.46</td></tr>
+<tr><td>1,000</td><td>$43.88</td></tr>
+</tbody></table></div>
+<div class="table-wrap"><table><thead><tr><th>2033 EBIT-equivalent loss, m</th><th>Base fair value/share</th></tr></thead><tbody>
+<tr><td>0</td><td>$45.18</td></tr>
+<tr><td>250</td><td>$41.05</td></tr>
+<tr><td>500</td><td>$36.92</td></tr>
+</tbody></table></div>
+<div class="table-wrap"><table><thead><tr><th>Yearly inventory build from 2027, m</th><th>Base fair value/share</th></tr></thead><tbody>
+<tr><td>0</td><td>$41.05</td></tr>
+<tr><td>180</td><td>$34.16</td></tr>
+<tr><td>300</td><td>$29.56</td></tr>
+</tbody></table></div>
+<div class="table-wrap"><table><thead><tr><th>June cash offset, m</th><th>Base fair value/share</th></tr></thead><tbody>
+<tr><td>0</td><td>$39.80</td></tr>
+<tr><td>435</td><td>$41.05</td></tr>
+</tbody></table></div>
+<div class="table-wrap"><table><thead><tr><th>Equity risk premium</th><th>Base fair value/share</th></tr></thead><tbody>
+<tr><td>4.0%</td><td>$57.46</td></tr>
+<tr><td>5.0%</td><td>$41.05</td></tr>
+<tr><td>6.0%</td><td>$28.13</td></tr>
+</tbody></table></div>
+<div class="table-wrap"><table><thead><tr><th>Pretax borrowing cost</th><th>Base fair value/share</th></tr></thead><tbody>
+<tr><td>5.5%</td><td>$45.29</td></tr>
+<tr><td>6.5%</td><td>$41.05</td></tr>
+<tr><td>7.5%</td><td>$37.08</td></tr>
+</tbody></table></div>
+<div class="table-wrap"><table><thead><tr><th>Beta</th><th>Base fair value/share</th></tr></thead><tbody>
+<tr><td>1.10</td><td>$57.73</td></tr>
+<tr><td>1.38</td><td>$41.05</td></tr>
+<tr><td>1.60</td><td>$30.53</td></tr>
+</tbody></table></div>
+<div class="table-wrap"><table><thead><tr><th>Cogentrix tax benefit credited, m</th><th>Base fair value/share</th></tr></thead><tbody>
+<tr><td>0</td><td>$41.05</td></tr>
+<tr><td>700</td><td>$43.06</td></tr>
+</tbody></table></div>
+<p class="">Sensitivity limits: terminal CapEx below D&amp;A is not used. No unquantified litigation amount is set to zero as a verified fact; the claim stress merely illustrates possible additional deductions. A2,500 m rise in net claims is about 7.19 per share after overlays. Exact cash taxes, tax-credit receipts, preferred resets, future equity issuance and divestitures could create outcomes outside these tests.</p>
+<h3>9. Source register and data-quality warnings</h3>
+<p class="">Important source conventions: [K25] FY2025 filing; [Q226] June 2026 filing; [01-04] sequential pipeline files in this folder; [MODEL] explicit calculations/assumptions in the rebuild script. Forecast inputs not labeled RAW are estimates. The source register preserves the official source and fiscal period where available. No analyst targets or recommendations are valuation inputs.</p>
+<p class="source-line">[VQ2] Vistra Q2 2026 results | <a href="https://investor.vistracorp.com/2026-08-07-Vistra-Reports-Second-Quarter-2026-Results">https://investor.vistracorp.com/2026-08-07-Vistra-Reports-Second-Quarter-2026-Results</a></p>
+<p class="source-line">[VSEC] Vistra June 2026 10-Q | <a href="https://www.sec.gov/Archives/edgar/data/1692819/000169281926000019/vistra-20260630.htm">https://www.sec.gov/Archives/edgar/data/1692819/000169281926000019/vistra-20260630.htm</a></p>
+<p class="source-line">[COG] Vistra Cogentrix closing October 30 2026 | <a href="https://investor.vistracorp.com/2026-10-30-Vistra-Completes-Acquisition-of-Cogentrix-Energy%2C-Expanding-Diverse-Generation-Fleet">https://investor.vistracorp.com/2026-10-30-Vistra-Completes-Acquisition-of-Cogentrix-Energy%2C-Expanding-Diverse-Generation-Fleet</a></p>
+<p class="source-line">[COGTERMS] Vistra acquisition announcement Jan5 2026 | <a href="https://investor.vistracorp.com/2026-01-05-Vistra-Adds-to-its-Industry-Leading-Generation-Portfolio-with-Acquisition-of-Cogentrix">https://investor.vistracorp.com/2026-01-05-Vistra-Adds-to-its-Industry-Leading-Generation-Portfolio-with-Acquisition-of-Cogentrix</a></p>
+<p class="source-line">[VPRICE] S&amp;P Global price history via StockAnalysis | <a href="https://stockanalysis.com/stocks/vst/history/">https://stockanalysis.com/stocks/vst/history/</a></p>
+<p class="source-line">[VYAHOO] Yahoo Finance market quote | <a href="https://finance.yahoo.com/quote/VST/">https://finance.yahoo.com/quote/VST/</a></p>
+<p class="source-line">[FED] Federal Reserve H15 10Y constant maturity | <a href="https://www.federalreserve.gov/datadownload/Preview.aspx?pi=400&amp;preview=H15%2FH15%2FRIFLGFCY10_N.B&amp;rel=H15">https://www.federalreserve.gov/datadownload/Preview.aspx?pi=400&amp;preview=H15%2FH15%2FRIFLGFCY10_N.B&amp;rel=H15</a></p>
+<p class="source-line">[GDP] BEA Q3 2026 advance GDP | <a href="https://www.bea.gov/index.php/news/2026/gdp-advance-estimate-3rd-quarter-2026">https://www.bea.gov/index.php/news/2026/gdp-advance-estimate-3rd-quarter-2026</a></p>
+<p class="source-line">[CPI] BLS September 2026 CPI | <a href="https://www.bls.gov/news.release/cpi.nr0.htm">https://www.bls.gov/news.release/cpi.nr0.htm</a></p>
+<p class="source-line">[EIA] EIA October 2026 STEO | <a href="https://www.eia.gov/outlooks/steo/report/electricity.php">https://www.eia.gov/outlooks/steo/report/electricity.php</a></p>
+<p class="source-line">[EIAGAS] EIA September 2026 STEO press release | <a href="https://www.eia.gov/pressroom/releases/press592.php">https://www.eia.gov/pressroom/releases/press592.php</a></p>
+<p class="source-line">[NRG] NRG FY2025 results | <a href="https://investors.nrg.com/news-releases/news-release-details/nrg-energy-inc-reports-full-year-2025-financial-results">https://investors.nrg.com/news-releases/news-release-details/nrg-energy-inc-reports-full-year-2025-financial-results</a></p>
+<p class="source-line">[CEG] Constellation FY2025 results | <a href="https://investors.constellationenergy.com/news-releases/news-release-details/constellation-reports-fourth-quarter-and-full-year-2025-results">https://investors.constellationenergy.com/news-releases/news-release-details/constellation-reports-fourth-quarter-and-full-year-2025-results</a></p>
+<p class="source-line">[TLN] Talen FY2025 results | <a href="https://ir.talenenergy.com/news-releases/news-release-details/talen-energy-reports-fourth-quarter-and-full-year-2025-results">https://ir.talenenergy.com/news-releases/news-release-details/talen-energy-reports-fourth-quarter-and-full-year-2025-results</a></p>
+<p class="source-line">[JUNIOR] Vistra September24 2026 8-K, Item1.01 (completed note issuance) | <a href="https://www.sec.gov/Archives/edgar/data/1692819/000114036126037577/ef20082680_8k.htm">https://www.sec.gov/Archives/edgar/data/1692819/000114036126037577/ef20082680_8k.htm</a></p>
+<p class="source-line">[PROSPECTUS] September2026 junior notes prospectus, cover and use of proceeds | <a href="https://www.sec.gov/Archives/edgar/data/1746576/000114036126036415/ny20081693x3_424b2.htm">https://www.sec.gov/Archives/edgar/data/1746576/000114036126036415/ny20081693x3_424b2.htm</a></p>
+<p class="source-line">[REDEEM] Vistra October15 2026 SeriesA preferred redemption | <a href="https://investor.vistracorp.com/2026-10-15-Vistra-Announces-Redemption-of-All-Outstanding-Series-A-Preferred-Stock">https://investor.vistracorp.com/2026-10-15-Vistra-Announces-Redemption-of-All-Outstanding-Series-A-Preferred-Stock</a></p>
+<p class="source-line">[DIV] Vistra October29 2026 dividends on common, B and C preferred | <a href="https://investor.vistracorp.com/2026-10-29-Vistra-Declares-Dividend-on-Common-Stock,-Series-B-Preferred-Stock,-and-Series-C-Preferred-Stock">https://investor.vistracorp.com/2026-10-29-Vistra-Declares-Dividend-on-Common-Stock,-Series-B-Preferred-Stock,-and-Series-C-Preferred-Stock</a></p>
+<p class="source-line">[45U] 26USC45U(e), does not apply to taxable years beginning after December31,2032 | <a href="https://uscode.house.gov/view.xhtml?edition=prelim&amp;num=0&amp;req=granuleid%3AUSC-prelim-title26-section45U">https://uscode.house.gov/view.xhtml?edition=prelim&amp;num=0&amp;req=granuleid%3AUSC-prelim-title26-section45U</a></p>
+<p class="source-line">[IRS] IRS Bulletin2024-32, example credit through taxable year2032 | <a href="https://www.irs.gov/irb/2024-32_IRB">https://www.irs.gov/irb/2024-32_IRB</a></p>
+<p class="source-line">[DOJ] DOJ October30 2026 Cogentrix investigation/divestitures statement | <a href="https://www.justice.gov/opa/pr/justice-departments-statement-its-investigation-vistras-acquisition-cogentrix">https://www.justice.gov/opa/pr/justice-departments-statement-its-investigation-vistras-acquisition-cogentrix</a></p>
+<p class="source-line">[K25] Supplied Vistra FY2025 Form 10-K, statements/MD&amp;A/Notes 12,16,17,21 | ../10-K_output/2025-10-K.md</p>
+<p class="source-line">[Q226] Supplied June 2026 Form 10-Q, statements/Notes 9,11,14,15,17,18,19 | ../10-Q_output/2026-2-10-Q.md</p>
+<p class="source-line">[MODEL] Analytical scenario assumptions and calculations, this report and _build_final_report.py | _build_final_report.py</p>
+<h4>Data weaknesses that can materially change value</h4>
+<ul><li>CONDITIONAL VALUATION: post-June cash, debt, repurchases, divestitures and exact diluted shares are not fully reconciled. Net claims 27685 m are a matched-event proxy, not an audited October balance.</li><li>No clean peer EV/earnings pairs; peer weight 0%. Quality and DuPont values are correlated DCF overlays, not independent evidence. This is limited triangulation.</li><li>WACC reliability LOW: ERP5%, debt cost 6.5%, preferred cost at current coupons and gross acquisition funding are proxies. Vendor beta 1.38 is not independently recalculated.</li><li>Forecasts are analytical estimates, not company guidance. Gross segment sales include intercompany transactions; eliminations are included.</li><li>Terminal plant/fuel CapEx follows a conservative path, about 1.31xD&amp;A in the base terminal year. It is not a verified maintenance requirement.</li><li>A separate recurring environmental allowance purchase deduction is removed from stage 4: EBITDA already includes allowance consumption. Headline assumes no incremental inventory build; cash-build stress is shown.</li><li>The 2033 45U stress is 250 m EBIT-equivalent, hence 185 m after-tax cash in base. It is not a disclosed tax-credit estimate or a claim that a tax credit is taxable operating income.</li><li>November 1 valuation discounts 2027 cash at 1.167years. Remaining 2026 cash is omitted conservatively; separate 0/500/1000 m stub sensitivity quantifies this omission.</li><li>The 700 m announced Cogentrix tax-benefit NPV is excluded from headline value, with a separate full-benefit sensitivity. Announced EBITDA contribution 4000/7.25 is approximate.</li><li>Operating rent remains in profit, so no second operating-lease PV deduction. Legacy claim settlements deducted in the bridge are excluded from forecast cash.</li><li>Nuclear trust investments 5246 m offset nuclear ARO 3456 m only as a restricted book funding proxy. The 1790 m surplus is never added to cash. Trust/ARO values and legal access can change.</li><li>Future dividends and buybacks are not added to DCF. Share count is held fixed; unknown post-June repurchases are not credited without matching cash outflow.</li><li>Equity is floored at 0 in the bear case. Negative raw modeled equity is disclosed; this does not establish a positive downside floor.</li><li>Historical coverage is FY2023-2025 and available interims through June 2026, not 2011 onward. Missing data remains null. No analyst targets, recommendations or consensus values used.</li></ul>
+<h4>Investment interpretation and thesis checks</h4>
+<div class="table-wrap"><table><thead><tr><th>What to watch</th><th>Evidence that helps</th><th>Evidence that hurts</th></tr></thead><tbody>
+<tr><td>Operating cash</td><td>Cash grows after plant/fuel reinvestment</td><td>Adjusted profit rises without cash</td></tr>
+<tr><td>Acquisition</td><td>Verified earnings and disciplined integration</td><td>Lower profit or more debt than modeled</td></tr>
+<tr><td>Financial claims</td><td>Lower net debt with matching cash evidence</td><td>Unfunded litigation, pension or closure costs</td></tr>
+<tr><td>Long-term economics</td><td>Contracts support post 2032 cash</td><td>Credit expiry, plant aging or weak spreads erode cash</td></tr>
+</tbody></table></div>
+<p class="">Conditional final view: EXPENSIVE at $138.37 under a $0.00 / $41.05 / $105.78 bear/base/bull model. Confidence 40/100. These estimates are an independent valuation interpretation, not a trading instruction. Better verified post-close data should replace the claims and financing proxies before using a narrow point estimate.</p>
+<div class="footer-note">Five sequential stages completed. Sources, calculations and model limitations are retained in the accompanying JSON files and rebuild scripts.</div></div></body></html>

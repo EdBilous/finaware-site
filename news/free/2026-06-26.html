@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Daily brief, 26 June 2026 | Finaware</title>
+<meta charset="utf-8">
+<!--fw:head-->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="The chip rally fizzles on AI cost worries. The chip rally faded as investors counted AI&#x27;s costs. OpenAI reportedly delayed its IPO, adding to AI jitters.…">
+<meta property="og:title" content="Daily brief, 26 June 2026 | Finaware">
+<meta property="og:description" content="The chip rally fizzles on AI cost worries. The chip rally faded as investors counted AI&#x27;s costs. OpenAI reportedly delayed its IPO, adding to AI jitters.…">
+<meta property="og:image" content="https://edbilous.github.io/finaware-site/assets/img/og-image.png">
+<meta property="og:type" content="website">
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<!--/fw:head--><style>
+@page { size: 1280px 720px; margin: 0; }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: "DejaVu Sans", sans-serif; color: #FFFFFF; }
+.slide {
+  width: 1280px; height: 720px;
+  background: #0E1A2B;
+  page-break-after: always;
+  position: relative;
+  padding: 60px 80px;
+  overflow: hidden;
+}
+.slide:last-child { page-break-after: avoid; }
+.footer-l { position: absolute; bottom: 28px; left: 80px; font-size: 14px; color: #5A6B7E; }
+.footer-r { position: absolute; bottom: 28px; right: 80px; font-size: 14px; color: #5A6B7E; }
+.kicker { font-size: 16px; letter-spacing: 4px; color: #F5A623; font-weight: bold; margin-bottom: 16px; }
+.headline { font-size: 40px; font-weight: bold; line-height: 1.15; margin-bottom: 14px; }
+.rule { width: 90px; height: 4px; background: #F5A623; margin-bottom: 26px; }
+.body { font-size: 22px; line-height: 1.55; color: #D7DEE6; max-width: 1040px; }
+.why { margin-top: 30px; border-left: 5px solid #F5A623; background: rgba(245,166,35,0.08); padding: 18px 26px; max-width: 1040px; }
+.why .wlabel { font-size: 14px; letter-spacing: 3px; color: #F5A623; font-weight: bold; margin-bottom: 7px; }
+.why .wtext { font-size: 21px; line-height: 1.4; color: #FFFFFF; }
+.pos { color: #2ECC71; } .neg { color: #E74C3C; }
+.gray { color: #9AA8B8; }
+
+/* Cover */
+.cover { padding-top: 150px; }
+.cover .brand { font-size: 20px; letter-spacing: 6px; color: #F5A623; font-weight: bold; margin-bottom: 26px; }
+.cover h1 { font-size: 78px; font-weight: bold; line-height: 1.05; margin-bottom: 24px; }
+.cover .date { font-size: 26px; color: #9AA8B8; margin-bottom: 44px; }
+.cover .mood { font-size: 30px; color: #FFFFFF; border-left: 6px solid #F5A623; padding-left: 22px; line-height: 1.3; }
+
+/* Dashboard */
+.grid { display: flex; flex-wrap: wrap; gap: 18px; margin-top: 8px; }
+.card { width: 258px; background: #16273C; border-radius: 12px; padding: 20px 22px; }
+.card .aname { font-size: 16px; color: #9AA8B8; margin-bottom: 10px; }
+.card .aval { font-size: 29px; font-weight: bold; margin-bottom: 8px; }
+.card .achg { font-size: 19px; font-weight: bold; }
+.dash-summary { margin-top: 28px; font-size: 23px; color: #FFFFFF; }
+.dash-note { margin-top: 10px; font-size: 15px; color: #5A6B7E; max-width: 1080px; }
+
+/* Number of the day */
+.num-wrap { display: flex; flex-direction: column; align-items: center; justify-content: center; height: 540px; text-align: center; }
+.num-wrap .bignum { font-size: 220px; font-weight: bold; color: #F5A623; line-height: 1; }
+.num-wrap .numctx { font-size: 28px; color: #D7DEE6; margin-top: 30px; max-width: 900px; line-height: 1.4; }
+
+/* Spotlight */
+.spot-wrap { display: flex; margin-top: 26px; }
+.spot-left { width: 440px; padding-top: 16px; }
+.spot-left .ticker { font-size: 92px; font-weight: bold; line-height: 1; }
+.spot-left .move { font-size: 50px; font-weight: bold; margin-top: 16px; color: #E74C3C; }
+.spot-left .price { font-size: 22px; color: #9AA8B8; margin-top: 14px; }
+.spot-right { flex: 1; padding-left: 50px; padding-top: 10px; }
+
+/* Winners & Losers */
+.wl-wrap { display: flex; gap: 40px; margin-top: 14px; }
+.wl-col { flex: 1; }
+.wl-head { font-size: 18px; letter-spacing: 3px; font-weight: bold; margin-bottom: 16px; }
+.wl-item { background: #16273C; border-radius: 10px; padding: 16px 20px; margin-bottom: 14px; }
+.wl-row { display: flex; justify-content: space-between; align-items: baseline; }
+.wl-tkr { font-size: 24px; font-weight: bold; }
+.wl-pct { font-size: 21px; font-weight: bold; }
+.wl-rsn { font-size: 17px; color: #9AA8B8; margin-top: 5px; }
+
+/* Macro inset */
+.inset { margin-top: 28px; background: #16273C; border-radius: 12px; padding: 22px 28px; max-width: 1040px; }
+.inset .ilabel { font-size: 14px; letter-spacing: 3px; color: #F5A623; font-weight: bold; margin-bottom: 8px; }
+.inset .itext { font-size: 21px; line-height: 1.5; color: #D7DEE6; }
+.macro-callout { margin-top: 24px; font-size: 30px; font-weight: bold; color: #F5A623; }
+
+/* Sector bars */
+.sec-wrap { margin-top: 10px; }
+.sec-take { margin-top: 26px; font-size: 22px; color: #FFFFFF; }
+.sec-note { margin-top: 8px; font-size: 14px; color: #5A6B7E; }
+
+/* Watch list */
+.watch-row { display: flex; align-items: center; margin-top: 22px; }
+.chip { width: 150px; text-align: center; background: rgba(245,166,35,0.15); color: #F5A623; font-weight: bold; font-size: 16px; border-radius: 20px; padding: 9px 0; margin-right: 30px; }
+.watch-text { font-size: 23px; color: #FFFFFF; }
+
+/* Takeaways */
+.take { display: flex; margin-top: 30px; align-items: flex-start; }
+.tnum { font-size: 44px; font-weight: bold; color: #F5A623; width: 80px; }
+.ttext { font-size: 25px; line-height: 1.4; padding-top: 8px; max-width: 950px; }
+.disclaimer { position: absolute; bottom: 62px; left: 80px; font-size: 16px; color: #5A6B7E; }
+</style>
+</head>
+<body>
+<!--fw:chrome--><script src="../../assets/js/chrome.js" data-root="../../" data-ctx="{&quot;section&quot;: &quot;news&quot;, &quot;crumbs&quot;: [[&quot;Home&quot;, &quot;index.html&quot;], [&quot;Financial News&quot;, &quot;news/index.html&quot;], [&quot;Free briefs&quot;, &quot;news/index.html#free&quot;], [&quot;26 June 2026&quot;, null]], &quot;top&quot;: [], &quot;bottom&quot;: [[&quot;Newer&quot;, &quot;news/free/2026-06-27.html&quot;], [&quot;Older&quot;, &quot;news/free/2026-06-25.html&quot;]], &quot;subnav&quot;: [], &quot;rule&quot;: null}"></script><!--/fw:chrome-->
+<!-- SLIDE 1: COVER -->
+<div class="slide cover">
+  <div class="brand">OPTIVUS · DAILY</div>
+  <h1>Daily Market Brief</h1>
+  <div class="date">Friday, June 26, 2026</div>
+  <div class="mood">The chip rally fizzles<br>on AI cost worries.</div>
+  <div class="footer-l">Daily Market Brief · June 26, 2026</div>
+  <div class="footer-r">1/15</div>
+</div>
+
+<!-- SLIDE 2: DASHBOARD -->
+<div class="slide">
+  <div class="kicker">MARKET DASHBOARD</div>
+  <div class="headline">The day in numbers</div>
+  <div class="rule"></div>
+  <div class="grid">
+    <div class="card"><div class="aname">Dow Jones</div><div class="aval">~flat</div><div class="achg gray">≈ steady</div></div>
+    <div class="card"><div class="aname">S&amp;P 500</div><div class="aval">−0.5%</div><div class="achg neg">▼ lower</div></div>
+    <div class="card"><div class="aname">Nasdaq</div><div class="aval">−0.7%</div><div class="achg neg">▼ tech sells off</div></div>
+    <div class="card"><div class="aname">WTI oil</div><div class="aval">~$69</div><div class="achg gray">≈ near lows</div></div>
+    <div class="card"><div class="aname">Gold</div><div class="aval">~$3,990</div><div class="achg gray">≈ below $4,000</div></div>
+    <div class="card"><div class="aname">Bitcoin</div><div class="aval">~$60,000</div><div class="achg gray">≈ steady</div></div>
+    <div class="card"><div class="aname">10Y Treasury yield</div><div class="aval">~4.5%</div><div class="achg gray">≈ steady</div></div>
+  </div>
+  <div class="dash-summary">Yesterday's chip euphoria faded as investors fretted over the cost of AI.</div>
+  <div class="dash-note">The S&amp;P headed for a losing week. Commodities and bitcoin are carried from Thursday and approximate.</div>
+  <div class="footer-l">Daily Market Brief · June 26, 2026</div>
+  <div class="footer-r">2/15</div>
+</div>
+
+<!-- SLIDE 3: STORY OF THE DAY -->
+<div class="slide">
+  <div class="kicker">STORY OF THE DAY</div>
+  <div class="headline">The chip rally fizzles</div>
+  <div class="rule"></div>
+  <div class="body">One day after Micron sparked a global chip surge, the mood flipped. Tech stocks sold off worldwide as investors zeroed in on a nagging question: how much will the AI boom cost? Building AI takes vast spending on data centers, electricity and memory chips — and the payoff is uncertain. The Nasdaq fell about 0.7%, chip stocks gave back gains, and the S&amp;P headed for a losing week.</div>
+  <div class="why"><div class="wlabel">WHY IT MATTERS</div><div class="wtext">Even a booming trend gets re-examined when investors start counting the bill.</div></div>
+  <div class="footer-l">Daily Market Brief · June 26, 2026</div>
+  <div class="footer-r">3/15</div>
+</div>
+
+<!-- SLIDE 4: NUMBER OF THE DAY -->
+<div class="slide">
+  <div class="kicker">NUMBER OF THE DAY</div>
+  <div class="num-wrap">
+    <div class="bignum">49.5</div>
+    <div class="numctx">June's consumer-sentiment reading — up 10.5% from May's record low as cheaper gas eased budgets, but still near historic lows.</div>
+  </div>
+  <div class="footer-l">Daily Market Brief · June 26, 2026</div>
+  <div class="footer-r">4/15</div>
+</div>
+
+<!-- SLIDE 5: STORY 2 -->
+<div class="slide">
+  <div class="kicker">STORY #2</div>
+  <div class="headline">OpenAI delays its IPO</div>
+  <div class="rule"></div>
+  <div class="body">OpenAI, the company behind ChatGPT, is reportedly leaning toward waiting until next year to go public, according to The New York Times. Just weeks after SpaceX's record-breaking debut, the delay hints that even AI's biggest names are wary of facing public investors — who are increasingly asking when all that AI spending will turn into profit.</div>
+  <div class="why"><div class="wlabel">WHY IT MATTERS</div><div class="wtext">When a flagship like OpenAI hesitates, the whole AI trade pauses to reconsider.</div></div>
+  <div class="footer-l">Daily Market Brief · June 26, 2026</div>
+  <div class="footer-r">5/15</div>
+</div>
+
+<!-- SLIDE 6: STORY 3 -->
+<div class="slide">
+  <div class="kicker">STORY #3</div>
+  <div class="headline">Cheaper gas lifts spirits</div>
+  <div class="rule"></div>
+  <div class="body">There was a bright spot. Americans feel a little better about the economy: a closely watched mood survey rose 10.5% in June, helped mainly by falling gas prices. People also grew more hopeful about the next five years as fears over the Iran conflict faded. Still, the mood remains near record lows — relief, not celebration.</div>
+  <div class="why"><div class="wlabel">WHY IT MATTERS</div><div class="wtext">When gas gets cheaper, families feel it fast — and may spend a bit more freely.</div></div>
+  <div class="footer-l">Daily Market Brief · June 26, 2026</div>
+  <div class="footer-r">6/15</div>
+</div>
+
+<!-- SLIDE 7: SPOTLIGHT -->
+<div class="slide">
+  <div class="kicker">STOCK SPOTLIGHT</div>
+  <div class="headline">Apple</div>
+  <div class="rule"></div>
+  <div class="spot-wrap">
+    <div class="spot-left">
+      <div class="ticker">AAPL</div>
+      <div class="move">Lower</div>
+      <div class="price">caught in the memory squeeze</div>
+    </div>
+    <div class="spot-right">
+      <div class="body">Apple slipped again, and the reason ties the week together. Micron's memory chips are sold out, which pushes up prices for the memory inside phones and consoles. Apple responded by raising iPhone prices — and Microsoft raised Xbox prices too. Investors worried pricier gadgets could dent demand. Because Apple is so huge, its slide helped drag the whole Nasdaq lower.</div>
+    </div>
+  </div>
+  <div class="footer-l">Daily Market Brief · June 26, 2026</div>
+  <div class="footer-r">7/15</div>
+</div>
+
+<!-- SLIDE 8: WINNERS & LOSERS -->
+<div class="slide">
+  <div class="kicker">WINNERS &amp; LOSERS</div>
+  <div class="headline">Who moved today</div>
+  <div class="rule"></div>
+  <div class="wl-wrap">
+    <div class="wl-col">
+      <div class="wl-head pos">▲ GAINERS</div>
+      <div class="wl-item"><div class="wl-row"><div class="wl-tkr">Utilities</div><div class="wl-pct pos">Higher</div></div><div class="wl-rsn">Defensive safe harbor</div></div>
+      <div class="wl-item"><div class="wl-row"><div class="wl-tkr">Staples</div><div class="wl-pct pos">Higher</div></div><div class="wl-rsn">Steady demand</div></div>
+      <div class="wl-item"><div class="wl-row"><div class="wl-tkr">Energy</div><div class="wl-pct pos">Steadier</div></div><div class="wl-rsn">After oil's slide</div></div>
+    </div>
+    <div class="wl-col">
+      <div class="wl-head neg">▼ LOSERS</div>
+      <div class="wl-item"><div class="wl-row"><div class="wl-tkr">Chip stocks</div><div class="wl-pct neg">Lower</div></div><div class="wl-rsn">Gave back gains</div></div>
+      <div class="wl-item"><div class="wl-row"><div class="wl-tkr">AAPL / MSFT</div><div class="wl-pct neg">Lower</div></div><div class="wl-rsn">Price hikes bite</div></div>
+      <div class="wl-item"><div class="wl-row"><div class="wl-tkr">AI names</div><div class="wl-pct neg">Lower</div></div><div class="wl-rsn">Cost worries spread</div></div>
+    </div>
+  </div>
+  <div class="sec-note" style="margin-top:18px;">Day moves are directional (broad tech weakness); exact single-stock figures not confirmed.</div>
+  <div class="footer-l">Daily Market Brief · June 26, 2026</div>
+  <div class="footer-r">8/15</div>
+</div>
+
+<!-- SLIDE 9: MACRO CORNER -->
+<div class="slide">
+  <div class="kicker">MACRO CORNER</div>
+  <div class="headline">What does AI actually cost?</div>
+  <div class="rule"></div>
+  <div class="body">AI doesn't run on magic — it runs on enormous spending. Companies are pouring billions into data centers, electricity and memory chips, betting the payoff comes later. Lately, investors have started asking "how much, and for how long?"</div>
+  <div class="inset"><div class="ilabel">THINK OF IT THIS WAY</div><div class="itext">It's like building a giant factory before a single product is sold — thrilling, but expensive, and patience eventually runs thin.</div></div>
+  <div class="macro-callout">Rising memory costs are already lifting gadget prices</div>
+  <div class="footer-l">Daily Market Brief · June 26, 2026</div>
+  <div class="footer-r">9/15</div>
+</div>
+
+<!-- SLIDE 10: CHART OF THE DAY -->
+<div class="slide">
+  <div class="kicker">CHART OF THE DAY</div>
+  <div class="headline">Consumer mood: up, but still low</div>
+  <div class="rule"></div>
+  <svg width="1060" height="400" viewBox="0 0 1060 400">
+    <!-- truncated axis baseline 40 at y=350; scale 14px per point -->
+    <line x1="150" y1="350" x2="980" y2="350" stroke="#3D5A80" stroke-width="2"/>
+    <text x="138" y="356" fill="#9AA8B8" font-size="15" text-anchor="end">40</text>
+    <line x1="150" y1="210" x2="980" y2="210" stroke="#1E2F45" stroke-width="1"/>
+    <text x="138" y="216" fill="#5A6B7E" font-size="13" text-anchor="end">50</text>
+    <line x1="150" y1="70" x2="980" y2="70" stroke="#1E2F45" stroke-width="1"/>
+    <text x="138" y="76" fill="#5A6B7E" font-size="13" text-anchor="end">60</text>
+
+    <!-- Jun 2025 60.7 -> h290, top y=60 -->
+    <rect x="240" y="60" width="160" height="290" rx="5" fill="#5A6B7E"/>
+    <text x="320" y="46" fill="#D7DEE6" font-size="24" font-weight="bold" text-anchor="middle">60.7</text>
+    <text x="320" y="378" fill="#9AA8B8" font-size="19" text-anchor="middle">Jun 2025</text>
+    <!-- May 2026 44.8 -> h67, top y=283 (record low, red) -->
+    <rect x="490" y="283" width="160" height="67" rx="5" fill="#E74C3C"/>
+    <text x="570" y="269" fill="#E74C3C" font-size="24" font-weight="bold" text-anchor="middle">44.8</text>
+    <text x="570" y="378" fill="#9AA8B8" font-size="19" text-anchor="middle">May 2026</text>
+    <!-- Jun 2026 49.5 -> h133, top y=217 (amber latest) -->
+    <rect x="740" y="217" width="160" height="133" rx="5" fill="#F5A623"/>
+    <text x="820" y="203" fill="#F5A623" font-size="24" font-weight="bold" text-anchor="middle">49.5</text>
+    <text x="820" y="378" fill="#F5A623" font-size="19" text-anchor="middle">Jun 2026</text>
+  </svg>
+  <div class="body" style="margin-top:4px; font-size:21px;">Cheaper gas lifted spirits in June, but confidence sits far below a year ago. <span class="gray">(consumer sentiment index; axis starts at 40)</span></div>
+  <div class="footer-l">Daily Market Brief · June 26, 2026</div>
+  <div class="footer-r">10/15</div>
+</div>
+
+<!-- SLIDE 11: SECTOR PULSE -->
+<div class="slide">
+  <div class="kicker">SECTOR PULSE</div>
+  <div class="headline">Best and worst sectors</div>
+  <div class="rule"></div>
+  <div class="sec-wrap">
+    <svg width="1060" height="330" viewBox="0 0 1060 330">
+      <line x1="530" y1="14" x2="530" y2="316" stroke="#3D5A80" stroke-width="2"/>
+      <!-- Best (right, green) -->
+      <text x="512" y="44" fill="#D7DEE6" font-size="20" text-anchor="end">Utilities</text>
+      <rect x="530" y="22" width="130" height="34" rx="6" fill="#2ECC71"/>
+      <text x="672" y="44" fill="#2ECC71" font-size="19" font-weight="bold">Higher</text>
+      <text x="512" y="94" fill="#D7DEE6" font-size="20" text-anchor="end">Consumer Staples</text>
+      <rect x="530" y="72" width="105" height="34" rx="6" fill="#2ECC71"/>
+      <text x="647" y="94" fill="#2ECC71" font-size="19" font-weight="bold">Higher</text>
+      <text x="512" y="144" fill="#D7DEE6" font-size="20" text-anchor="end">Energy</text>
+      <rect x="530" y="122" width="80" height="34" rx="6" fill="#2ECC71"/>
+      <text x="622" y="144" fill="#2ECC71" font-size="19" font-weight="bold">Steadier</text>
+      <!-- Worst (left, red) -->
+      <text x="548" y="194" fill="#D7DEE6" font-size="20">Info Technology</text>
+      <rect x="370" y="172" width="160" height="34" rx="6" fill="#E74C3C"/>
+      <text x="358" y="194" fill="#E74C3C" font-size="19" font-weight="bold" text-anchor="end">Chips gave back</text>
+      <text x="548" y="244" fill="#D7DEE6" font-size="20">Comm. Services</text>
+      <rect x="410" y="222" width="120" height="34" rx="6" fill="#E74C3C"/>
+      <text x="398" y="244" fill="#E74C3C" font-size="19" font-weight="bold" text-anchor="end">Lower</text>
+      <text x="548" y="294" fill="#D7DEE6" font-size="20">Consumer Disc.</text>
+      <rect x="450" y="272" width="80" height="34" rx="6" fill="#E74C3C"/>
+      <text x="438" y="294" fill="#E74C3C" font-size="19" font-weight="bold" text-anchor="end">Lower</text>
+    </svg>
+  </div>
+  <div class="sec-take">Money rotated from tech back into safe, steady sectors.</div>
+  <div class="sec-note">Directional estimates, not confirmed closing figures.</div>
+  <div class="footer-l">Daily Market Brief · June 26, 2026</div>
+  <div class="footer-r">11/15</div>
+</div>
+
+<!-- SLIDE 12: GLOBAL SNAPSHOT -->
+<div class="slide">
+  <div class="kicker">GLOBAL SNAPSHOT</div>
+  <div class="headline">A worldwide tech wobble</div>
+  <div class="rule"></div>
+  <div class="body">The pullback wasn't just American. Tech shares slipped across Asia and Europe too, as the same question — what will AI really cost? — cooled Thursday's chip euphoria everywhere. There was a silver lining for households: oil stayed near its post-war lows around $69 a barrel, keeping fuel cheap across the globe.</div>
+  <div class="why"><div class="wlabel">WHY IT MATTERS</div><div class="wtext">Markets share moods as well as money — worries travel fast across borders.</div></div>
+  <div class="footer-l">Daily Market Brief · June 26, 2026</div>
+  <div class="footer-r">12/15</div>
+</div>
+
+<!-- SLIDE 13: CRYPTO & COMMODITIES -->
+<div class="slide">
+  <div class="kicker">CRYPTO &amp; COMMODITIES</div>
+  <div class="headline">Oil and gold settle lower</div>
+  <div class="rule"></div>
+  <div class="grid">
+    <div class="card"><div class="aname">Bitcoin</div><div class="aval">~$60,000</div><div class="achg gray">≈ steady</div></div>
+    <div class="card"><div class="aname">Ethereum</div><div class="aval">~$1,700</div><div class="achg gray">≈ steady</div></div>
+    <div class="card"><div class="aname">WTI oil</div><div class="aval">~$69</div><div class="achg gray">≈ near lows</div></div>
+    <div class="card"><div class="aname">Gold</div><div class="aval">~$3,990</div><div class="achg neg">▼ below $4,000</div></div>
+  </div>
+  <div class="dash-summary">Oil and gold held at their new, lower levels after this week's big slide — the war premium is gone, and gold sits under $4,000.</div>
+  <div class="dash-note">Prices carried from Thursday and approximate; markets little changed today.</div>
+  <div class="footer-l">Daily Market Brief · June 26, 2026</div>
+  <div class="footer-r">13/15</div>
+</div>
+
+<!-- SLIDE 14: WHAT TO WATCH NEXT WEEK -->
+<div class="slide">
+  <div class="kicker">WHAT TO WATCH NEXT WEEK</div>
+  <div class="headline">The week ahead</div>
+  <div class="rule"></div>
+  <div class="watch-row"><div class="chip">Mon</div><div class="watch-text">Quarter-end: end of Q2 rebalancing</div></div>
+  <div class="watch-row"><div class="chip">Next week</div><div class="watch-text">June jobs report and factory data</div></div>
+  <div class="watch-row"><div class="chip">Ongoing</div><div class="watch-text">Fed speakers continue on rates</div></div>
+  <div class="watch-row"><div class="chip">Key</div><div class="watch-text">Does tech steady or slide?</div></div>
+  <div class="footer-l">Daily Market Brief · June 26, 2026</div>
+  <div class="footer-r">14/15</div>
+</div>
+
+<!-- SLIDE 15: TAKEAWAYS -->
+<div class="slide" style="page-break-after: auto;">
+  <div class="kicker">KEY TAKEAWAYS</div>
+  <div class="headline">Three things to remember</div>
+  <div class="rule"></div>
+  <div class="take"><div class="tnum">01</div><div class="ttext">The chip rally faded as investors counted AI's costs.</div></div>
+  <div class="take"><div class="tnum">02</div><div class="ttext">OpenAI reportedly delayed its IPO, adding to AI jitters.</div></div>
+  <div class="take"><div class="tnum">03</div><div class="ttext">Cheaper gas lifted consumer mood off its record low.</div></div>
+  <div class="disclaimer">Not financial advice. For information only.</div>
+  <div class="footer-l">Daily Market Brief · June 26, 2026</div>
+  <div class="footer-r">15/15</div>
+</div></body>
+</html>

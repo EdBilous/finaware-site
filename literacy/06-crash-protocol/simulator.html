@@ -1,0 +1,808 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<!--fw:head-->
+<meta name="description" content="Financial literacy course: nine chapters, simulators and your own Money Rulebook.">
+<meta property="og:title" content="How to Fall Right — Investor Crash-Prevention Simulator">
+<meta property="og:description" content="Financial literacy course: nine chapters, simulators and your own Money Rulebook.">
+<meta property="og:image" content="https://edbilous.github.io/finaware-site/assets/img/og-image.png">
+<meta property="og:type" content="website">
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<!--/fw:head--><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>How to Fall Right — Investor Crash-Prevention Simulator</title>
+<style>
+  :root{
+    --bg:#f5f7fa; --card:#ffffff; --ink:#1f2d3d; --muted:#637085;
+    --line:#e2e8f0; --accent:#2f6f5f; --accent2:#3a86a8;
+    --green:#2e9e6b; --yellow:#e0a32e; --orange:#e07a2e; --red:#d8453b;
+    --shadow:0 4px 18px rgba(31,45,61,.08);
+    --radius:16px;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    background:var(--bg); color:var(--ink); line-height:1.55; -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:680px; margin:0 auto; padding:18px 16px 60px}
+  header.app{
+    text-align:center; padding:8px 0 4px;
+  }
+  header.app h1{font-size:1.35rem; margin:.2rem 0; color:var(--accent)}
+  header.app p.sub{color:var(--muted); font-size:.9rem; margin:.2rem 0 0}
+  .progress{
+    display:flex; align-items:center; gap:6px; margin:16px 0; justify-content:center; flex-wrap:wrap;
+  }
+  .dot{width:26px;height:26px;border-radius:50%;background:var(--line);color:var(--muted);
+    display:flex;align-items:center;justify-content:center;font-size:.78rem;font-weight:600;transition:.2s}
+  .dot.active{background:var(--accent);color:#fff}
+  .dot.done{background:#bfe3d4;color:var(--accent)}
+  .progress small{width:100%;text-align:center;color:var(--muted);font-size:.78rem;margin-top:2px}
+  .card{
+    background:var(--card); border-radius:var(--radius); box-shadow:var(--shadow);
+    padding:22px; margin-bottom:18px; border:1px solid var(--line);
+  }
+  .screen{display:none; animation:fade .25s ease}
+  .screen.active{display:block}
+  @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+  h2{font-size:1.15rem;margin:.1rem 0 .6rem;color:var(--ink)}
+  h3{font-size:1rem;margin:1.1rem 0 .4rem}
+  p{margin:.5rem 0}
+  .muted{color:var(--muted);font-size:.9rem}
+  label.field{display:block;margin:14px 0 4px;font-weight:600;font-size:.92rem}
+  .hint{font-weight:400;color:var(--muted);font-size:.82rem;display:block;margin-top:2px}
+  input[type=number]{
+    width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:10px;font-size:1rem;background:#fbfdff
+  }
+  input[type=text]{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:10px;font-size:1rem;background:#fbfdff}
+  textarea{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:10px;font-size:1rem;min-height:70px;background:#fbfdff;font-family:inherit}
+  select{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:10px;font-size:1rem;background:#fbfdff}
+  input[type=range]{width:100%;accent-color:var(--accent)}
+  .rangeRow{display:flex;justify-content:space-between;align-items:center;font-size:.85rem;color:var(--muted)}
+  .rangeVal{font-weight:700;color:var(--accent);font-size:.95rem}
+  .toggle{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;margin-top:6px}
+  .toggle button{
+    border:none;background:#fbfdff;padding:9px 16px;font-size:.9rem;cursor:pointer;color:var(--muted);transition:.15s
+  }
+  .toggle button.sel{background:var(--accent);color:#fff;font-weight:600}
+  .nav{display:flex;justify-content:space-between;gap:10px;margin-top:8px}
+  button.btn{
+    border:none;border-radius:12px;padding:13px 20px;font-size:.98rem;font-weight:600;cursor:pointer;transition:.15s
+  }
+  .btn.primary{background:var(--accent);color:#fff}
+  .btn.primary:hover{background:#27604f}
+  .btn.ghost{background:#eef2f6;color:var(--ink)}
+  .btn.ghost:hover{background:#e2e8f0}
+  .btn.wide{width:100%}
+  .disclaimer{
+    background:#fff7e6;border:1px solid #f0dca8;color:#6b5616;border-radius:12px;
+    padding:11px 14px;font-size:.83rem;margin:14px 0
+  }
+  .result-big{font-size:2rem;font-weight:800;margin:.2rem 0}
+  .ddbar{height:14px;border-radius:8px;background:linear-gradient(90deg,var(--green),var(--yellow),var(--orange),var(--red));position:relative;margin:14px 0 6px}
+  .ddmark{position:absolute;top:-5px;width:4px;height:24px;background:#1f2d3d;border-radius:2px}
+  .opt{display:block;width:100%;text-align:left;border:1px solid var(--line);background:#fbfdff;border-radius:12px;padding:13px 15px;margin:8px 0;cursor:pointer;font-size:.95rem;transition:.15s}
+  .opt:hover{border-color:var(--accent)}
+  .opt.correct{background:#e4f6ec;border-color:var(--green)}
+  .opt.wrong{background:#fbe7e6;border-color:var(--red)}
+  .feedback{margin-top:10px;padding:11px 14px;border-radius:10px;font-size:.9rem;display:none}
+  .feedback.show{display:block}
+  .feedback.ok{background:#e4f6ec;color:#1d6b46}
+  .feedback.no{background:#fbe7e6;color:#8f2b25}
+  .scen-card{border:1px solid var(--line);border-radius:12px;padding:12px;margin:10px 0}
+  .scen-card.sel{border-color:var(--accent);background:#eef6f3}
+  .scen-card h4{margin:.1rem 0;font-size:.98rem}
+  .badge{display:inline-block;padding:3px 10px;border-radius:20px;font-size:.74rem;font-weight:700;color:#fff}
+  .ladder{list-style:none;padding:0;margin:10px 0}
+  .ladder li{display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:10px;margin:5px 0;background:#fbfdff;border:1px solid var(--line);font-size:.9rem}
+  .ladder li.here{border-color:var(--accent);background:#eef6f3;font-weight:600}
+  .ladder .num{width:24px;height:24px;border-radius:50%;background:var(--line);display:flex;align-items:center;justify-content:center;font-size:.78rem;font-weight:700;flex-shrink:0}
+  .ladder li.here .num{background:var(--accent);color:#fff}
+  .actioncard{background:linear-gradient(160deg,#f0f7f4,#fbfdff);border:1px solid #cfe6dd;border-radius:14px;padding:18px}
+  .actioncard .row{margin:11px 0;padding-bottom:11px;border-bottom:1px dashed #d7e3dd}
+  .actioncard .row:last-child{border:none}
+  .actioncard .lbl{font-size:.76rem;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);font-weight:700}
+  .actioncard .val{font-size:1rem;margin-top:2px}
+  .pill{display:inline-block;background:#eef2f6;border-radius:8px;padding:2px 9px;font-size:.8rem;margin:3px 4px 0 0}
+  .err{color:var(--red);font-size:.85rem;margin-top:6px;display:none}
+  .err.show{display:block}
+  .checklist{padding-left:18px}
+  .checklist li{margin:5px 0}
+  .scorebox{text-align:center;background:#eef6f3;border-radius:12px;padding:14px;margin:10px 0}
+  .tooltip{cursor:help;border-bottom:1px dotted var(--muted)}
+  footer{text-align:center;color:var(--muted);font-size:.78rem;margin-top:24px}
+  .miniquiz{background:#f0f5fb;border:1px solid #d4e3f2;border-radius:12px;padding:14px;margin-top:16px}
+  .miniquiz h4{margin:.1rem 0 .5rem;font-size:.92rem;color:var(--accent2)}
+</style>
+</head>
+<body>
+<!--fw:chrome--><script src="../../assets/js/chrome.js" data-root="../../" data-ctx="{&quot;section&quot;: &quot;literacy&quot;, &quot;crumbs&quot;: [[&quot;Home&quot;, &quot;index.html&quot;], [&quot;Financial Literacy&quot;, &quot;literacy/index.html&quot;], [&quot;Chapter 6: My Crash Protocol&quot;, &quot;literacy/06-crash-protocol/lesson.html&quot;], [&quot;Simulator&quot;, null]], &quot;top&quot;: [[&quot;Back to lesson&quot;, &quot;literacy/06-crash-protocol/lesson.html&quot;], [&quot;Open My Money Rulebook&quot;, &quot;literacy/rulebook.html&quot;]], &quot;bottom&quot;: [[&quot;Previous: What I Will Never Do&quot;, &quot;literacy/05-never-do/simulator.html&quot;], [&quot;Next: My Emotional Guardrails&quot;, &quot;literacy/07-emotional-guardrails/simulator.html&quot;]], &quot;subnav&quot;: [], &quot;rule&quot;: {&quot;id&quot;: &quot;crash_protocol&quot;, &quot;title&quot;: &quot;My Crash Protocol&quot;}}"></script><!--/fw:chrome--><div class="wrap">
+  <header class="app">
+    <h1>How to Fall Right</h1>
+    <p class="sub">Investor Crash-Prevention Simulator</p>
+  </header>
+
+  <div class="progress" id="progress"></div>
+
+  <!-- SCREEN 1 -->
+  <section class="screen active card" data-screen="1">
+    <h2>Learn to fall before you learn to throw</h2>
+    <p>In judo, beginners don't start with throws. The very first thing they learn is how to <strong>fall</strong> — hands ready, chin tucked, body relaxed — so a fall never becomes a career-ending injury.</p>
+    <p>Investing works the same way. Before you learn to win, you learn to survive: corrections, bear markets, and your own mistakes. The goal is <strong>not to avoid every loss</strong>, but to avoid the injury that ends the game.</p>
+    <p class="muted">This simulator helps you respond to a portfolio fall with a calm, pre-planned protocol instead of panic — and shows you where your current setup would land you.</p>
+    <div class="disclaimer">This simulator is for education only. It does not provide personalized financial advice and does not tell you what to buy or sell.</div>
+    <button class="btn primary wide" onclick="go(2)">Start Simulator</button>
+  </section>
+
+  <!-- SCREEN 2 -->
+  <section class="screen card" data-screen="2">
+    <h2>Step 1 — Your portfolio setup</h2>
+    <p class="muted">Rough numbers are fine. Nothing is stored or sent anywhere.</p>
+
+    <label class="field">Portfolio peak value
+      <span class="hint">The highest recent value your portfolio reached.</span></label>
+    <input type="number" id="peak" min="0" placeholder="e.g. 100000" inputmode="decimal">
+
+    <label class="field">Current portfolio value
+      <span class="hint">What it's worth right now.</span></label>
+    <input type="number" id="current" min="0" placeholder="e.g. 82000" inputmode="decimal">
+    <div class="err" id="setupErr">Please enter a peak value greater than 0, and a current value that isn't above the peak.</div>
+
+    <label class="field">Cash share <span class="rangeVal" id="cashVal">10%</span>
+      <span class="hint">Portion held in cash or cash-like instruments (0–50%).</span></label>
+    <input type="range" id="cash" min="0" max="50" value="10">
+
+    <label class="field">Stock / risk-asset share <span class="rangeVal" id="stockVal">70%</span>
+      <span class="hint">Portion in stocks and other risk assets (0–100%).</span></label>
+    <input type="range" id="stock" min="0" max="100" value="70">
+
+    <label class="field">Speculative-asset share <span class="rangeVal" id="specVal">5%</span>
+      <span class="hint">Short-term / speculative positions (0–30%).</span></label>
+    <input type="range" id="spec" min="0" max="30" value="5">
+
+    <label class="field">Leverage used? <span class="hint">Borrowed money or margin.</span></label>
+    <div class="toggle" id="leverage" data-val="no">
+      <button type="button" class="sel" data-v="no">No</button>
+      <button type="button" data-v="yes">Yes</button>
+    </div>
+
+    <label class="field">Any red / dangerous assets? <span class="hint">e.g. leveraged ETFs, naked options, unclear products.</span></label>
+    <div class="toggle" id="red" data-val="no">
+      <button type="button" class="sel" data-v="no">No</button>
+      <button type="button" data-v="yes">Yes</button>
+      <button type="button" data-v="notsure">Not sure</button>
+    </div>
+
+    <label class="field">Emergency savings outside the portfolio?</label>
+    <select id="savings">
+      <option value="none">None</option>
+      <option value="lt3">Less than 3 months</option>
+      <option value="3to6" selected>3–6 months</option>
+      <option value="gt6">More than 6 months</option>
+    </select>
+
+    <label class="field">Written investment protocol? <span class="hint">A plan you wrote in advance for how to act in a fall.</span></label>
+    <div class="toggle" id="protocol" data-val="no">
+      <button type="button" class="sel" data-v="no">No</button>
+      <button type="button" data-v="yes">Yes</button>
+    </div>
+
+    <label class="field">Can you clearly explain what creates long-term value for your main holdings?</label>
+    <div class="toggle" id="understand" data-val="yes">
+      <button type="button" class="sel" data-v="yes">Yes</button>
+      <button type="button" data-v="partly">Partly</button>
+      <button type="button" data-v="no">No</button>
+    </div>
+
+    <label class="field">Is your portfolio diversified across different types of assets?</label>
+    <div class="toggle" id="diversified" data-val="yes">
+      <button type="button" class="sel" data-v="yes">Yes</button>
+      <button type="button" data-v="no">No</button>
+    </div>
+
+    <div class="nav">
+      <button class="btn ghost" onclick="go(1)">Back</button>
+      <button class="btn primary" onclick="computeDrawdown()">Calculate</button>
+    </div>
+  </section>
+
+  <!-- SCREEN 3 -->
+  <section class="screen card" data-screen="3">
+    <h2>Step 2 — Your drawdown &amp; scenario</h2>
+    <p class="result-big" id="ddText">You are down 0% from your peak.</p>
+    <div class="ddbar"><div class="ddmark" id="ddmark" style="left:0%"></div></div>
+    <div class="rangeRow"><span>0%</span><span>-10%</span><span>-20%</span><span>-35%</span><span>worse</span></div>
+    <p class="muted" id="ddNote"></p>
+
+    <h3>Choose a scenario to practice</h3>
+    <p class="muted">We've highlighted the one matching your drawdown. You can test any of them.</p>
+    <div id="scenarios"></div>
+
+    <div class="nav">
+      <button class="btn ghost" onclick="go(2)">Back</button>
+      <button class="btn primary" onclick="openScenario()">See action protocol</button>
+    </div>
+  </section>
+
+  <!-- SCREEN 4 -->
+  <section class="screen card" data-screen="4">
+    <h2>Step 3 — Action protocol</h2>
+    <span class="badge" id="scenBadge" style="background:var(--green)"></span>
+    <h3 id="scenTitle"></h3>
+    <p id="scenMsg" style="font-style:italic"></p>
+    <h3>Recommended educational actions</h3>
+    <ul class="checklist" id="scenActions"></ul>
+
+    <div class="miniquiz">
+      <h4 id="taskQ"></h4>
+      <div id="taskOpts"></div>
+      <div class="feedback" id="taskFb"></div>
+    </div>
+
+    <div class="nav">
+      <button class="btn ghost" onclick="go(3)">Back</button>
+      <button class="btn primary" onclick="go(5)">Next</button>
+    </div>
+  </section>
+
+  <!-- SCREEN 5 -->
+  <section class="screen card" data-screen="5">
+    <h2>Step 4 — The main quality-investment test</h2>
+    <p>Pick one asset you own or are considering, and answer honestly.</p>
+    <p style="font-weight:600">"If this asset falls 20% right after you buy it, would you want to buy more, hold, reduce, or sell?"</p>
+
+    <label class="field">Asset name or ticker</label>
+    <input type="text" id="qiName" placeholder="e.g. broad-market ETF, ACME Corp...">
+
+    <label class="field">Asset type</label>
+    <select id="qiType">
+      <option value="broad">Broad market ETF</option>
+      <option value="sector">Sector ETF</option>
+      <option value="stock">Individual stock</option>
+      <option value="bond">Bond</option>
+      <option value="commodity">Commodity / gold</option>
+      <option value="realestate">Real estate</option>
+      <option value="crypto">Crypto / token</option>
+      <option value="option">Option</option>
+      <option value="leveraged">Leveraged ETF</option>
+      <option value="inverse">Inverse ETF</option>
+      <option value="startup">Startup / private company</option>
+      <option value="unknown">Unknown / other</option>
+    </select>
+
+    <label class="field">Your planned action after a -20% fall</label>
+    <select id="qiAction">
+      <option value="buy">Buy more</option>
+      <option value="hold">Hold</option>
+      <option value="reduce">Reduce</option>
+      <option value="sell">Sell</option>
+      <option value="idk">I don't know</option>
+    </select>
+
+    <label class="field">Why would you take that action?</label>
+    <textarea id="qiWhy" placeholder="In your own words..."></textarea>
+
+    <label class="field">Do you understand what creates long-term value for this asset?</label>
+    <select id="qiUnderstand">
+      <option value="yes">Yes</option>
+      <option value="partly">Partly</option>
+      <option value="no">No</option>
+    </select>
+
+    <label class="field">Is the original reason for owning it broken, or only the price lower?</label>
+    <select id="qiThesis">
+      <option value="intact">Thesis intact (only price lower)</option>
+      <option value="broken">Thesis broken</option>
+      <option value="notsure">Not sure</option>
+    </select>
+
+    <label class="field">Is this meant as a short-term trade with a stop-loss / exit rule?</label>
+    <div class="toggle" id="qiSpec" data-val="no">
+      <button type="button" class="sel" data-v="no">No (long-term)</button>
+      <button type="button" data-v="yes">Yes (short-term)</button>
+    </div>
+
+    <div class="nav">
+      <button class="btn ghost" onclick="go(4)">Back</button>
+      <button class="btn primary" onclick="runQualityTest()">Get result</button>
+    </div>
+
+    <div id="qiResult" style="margin-top:16px"></div>
+  </section>
+
+  <!-- SCREEN 6 -->
+  <section class="screen card" data-screen="6">
+    <h2>Step 5 — Your fall-ladder step</h2>
+    <p class="muted">Where your current setup would likely land you in a serious crash — from ruin (1) to antifragile (6).</p>
+    <div class="scorebox" id="scoreBox"></div>
+    <ul class="ladder" id="ladder"></ul>
+    <h3>Why you got this result</h3>
+    <p id="ladderWhy"></p>
+    <h3>3 actions to climb one step higher</h3>
+    <ul class="checklist" id="ladderActions"></ul>
+    <div class="nav">
+      <button class="btn ghost" onclick="go(5)">Back</button>
+      <button class="btn primary" onclick="buildActionCard()">My action card</button>
+    </div>
+  </section>
+
+  <!-- SCREEN 7 -->
+  <section class="screen card" data-screen="7">
+    <h2>Step 6 — Your personalized action card</h2>
+    <p class="muted">An educational summary — not financial advice.</p>
+    <div class="actioncard" id="actionCard"></div>
+
+    <div class="miniquiz">
+      <h4>Quick recap quiz (5 questions)</h4>
+      <div id="recapQuiz"></div>
+      <div class="feedback" id="recapFb"></div>
+    </div>
+
+    <div class="card" style="background:#f0f7f4;border-color:#cfe6dd;margin-top:18px">
+      <p style="font-style:italic;margin:0">"Falling is part of investing. Ruin is not. The investor's job is to build a structure that survives ordinary corrections, protects against severe crashes, and keeps enough clarity and cash to use crises wisely."</p>
+    </div>
+
+    <div class="disclaimer">Education only — no buy/sell recommendations, no promised returns, no encouragement to use leverage. This tool teaches decision structure, not prediction.</div>
+    <button class="btn primary wide" onclick="restart()">Restart Simulator</button>
+  </section>
+
+  <footer>How to Fall Right · Investor Crash-Prevention Simulator · For educational use only</footer>
+</div>
+
+<script>
+"use strict";
+
+// ---------- State ----------
+var TOTAL = 7;
+var cur = 1;
+var data = {};
+var chosenScenario = null;
+
+// ---------- Navigation ----------
+function go(n){
+  cur = n;
+  document.querySelectorAll('.screen').forEach(function(s){
+    s.classList.toggle('active', +s.dataset.screen === n);
+  });
+  renderProgress();
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function renderProgress(){
+  var p = document.getElementById('progress');
+  var html = '';
+  for(var i=1;i<=TOTAL;i++){
+    var cls = 'dot';
+    if(i===cur) cls+=' active';
+    else if(i<cur) cls+=' done';
+    html += '<div class="'+cls+'">'+i+'</div>';
+  }
+  html += '<small>Step '+cur+' of '+TOTAL+'</small>';
+  p.innerHTML = html;
+}
+
+// ---------- Toggles & sliders ----------
+document.querySelectorAll('.toggle').forEach(function(t){
+  t.querySelectorAll('button').forEach(function(b){
+    b.addEventListener('click', function(){
+      t.querySelectorAll('button').forEach(function(x){x.classList.remove('sel');});
+      b.classList.add('sel');
+      t.dataset.val = b.dataset.v;
+    });
+  });
+});
+function bindSlider(id, valId, suffix){
+  var el = document.getElementById(id), out = document.getElementById(valId);
+  el.addEventListener('input', function(){ out.textContent = el.value + (suffix||'%'); });
+}
+bindSlider('cash','cashVal');
+bindSlider('stock','stockVal');
+bindSlider('spec','specVal');
+
+function getToggle(id){ return document.getElementById(id).dataset.val; }
+
+// ---------- Screen 2 -> drawdown ----------
+function computeDrawdown(){
+  var peak = parseFloat(document.getElementById('peak').value);
+  var curv = parseFloat(document.getElementById('current').value);
+  var err = document.getElementById('setupErr');
+  if(!(peak>0) || isNaN(curv) || curv<0 || curv>peak){
+    err.classList.add('show'); return;
+  }
+  err.classList.remove('show');
+
+  data.peak = peak;
+  data.current = curv;
+  data.cash = +document.getElementById('cash').value;
+  data.stock = +document.getElementById('stock').value;
+  data.spec = +document.getElementById('spec').value;
+  data.leverage = getToggle('leverage');
+  data.red = getToggle('red');
+  data.savings = document.getElementById('savings').value;
+  data.protocol = getToggle('protocol');
+  data.understand = getToggle('understand');
+  data.diversified = getToggle('diversified');
+
+  var dd = (peak - curv) / peak * 100;
+  data.drawdown = dd;
+
+  document.getElementById('ddText').textContent =
+    'You are down ' + dd.toFixed(1) + '% from your peak.';
+  // mark position on bar: map 0..40%+ across 0..100
+  var pos = Math.min(dd / 40 * 100, 100);
+  document.getElementById('ddmark').style.left = pos + '%';
+
+  var note, auto;
+  if(dd < 10){ note='This is normal market volatility, not automatically a crisis.'; auto='A'; }
+  else if(dd < 20){ note='You are in correction territory (-10% scenario).'; auto='A'; }
+  else if(dd < 35){ note='This is a meaningful crash (-20% scenario). Risk review becomes necessary.'; auto='B'; }
+  else { note='This is a severe breakdown (-35%+ scenario). Priority is preventing permanent damage.'; auto='C'; }
+  data.autoScenario = auto;
+  document.getElementById('ddNote').textContent = note;
+
+  renderScenarios(auto);
+  go(3);
+}
+
+// ---------- Scenarios ----------
+var SCEN = {
+  A:{key:'A', name:'-10% Correction', color:'var(--green)',
+     msg:'This is usually normal market breathing, not automatically a crisis.',
+     actions:['Do not panic-sell.','Do not rewrite the whole strategy.','Check whether existing rules are being followed.','Verify stop-losses for speculative positions.','Check position sizes and concentration — no single asset became too large.','Continue normal planned contributions if you have a long-term plan.'],
+     q:'What is the best action at a -10% correction?',
+     opts:['Sell everything immediately.','Ignore all risk and buy aggressively.','Check rules, position sizes, stops, and concentration.','Borrow money to buy more.'],
+     correct:2,
+     why:'A -10% correction is routine. Don\'t fix what isn\'t broken — just confirm your existing plan is working.'},
+  B:{key:'B', name:'-20% Crash', color:'var(--orange)',
+     msg:'This is no longer ordinary noise. It may be a bear-market signal, so risk review becomes necessary.',
+     actions:['Pause new risky positions.','Review yellow/orange/speculative assets.','Reduce the weakest or least understood positions.','Audit correlations — check whether many positions depend on the same risk factor.','Consider defensive hedges only if they fit your written rules and reduce total risk.','Increase cash according to protocol, not panic.'],
+     q:'What is the best action at a -20% crash?',
+     opts:['Add more risk because everything is cheaper.','Pause new risky positions and audit the portfolio.','Double speculative positions to recover faster.','Stop checking the portfolio completely.'],
+     correct:1,
+     why:'At -20%, pause new risk and audit. Adding risk or doubling speculation can deepen the damage; ignoring it lets losses grow.'},
+  C:{key:'C', name:'-35% Breakdown', color:'var(--red)',
+     msg:'This is a serious portfolio stress event. The priority is to prevent permanent damage.',
+     actions:['Perform an emergency audit of every position.','Ask whether each investment thesis is still alive or broken.','Exit positions where the thesis is broken.','Move risk exposure toward the lower boundary of your acceptable corridor.','Do not average down blindly.','Do not add to positions only because prices are lower.','Only consider new buying with a clear plan and signs of stabilization.'],
+     q:'For each position at -35%, the key question to classify it is:',
+     opts:['Has the price dropped a lot?','Is the thesis intact, only the price lower, broken, or do I not understand it?','Is everyone else selling?','How much did I originally pay?'],
+     correct:1,
+     why:'Classify each position by thesis: intact (hold per plan), price-only (review), broken (reduce/exit), unknown (too risky for your understanding). Price alone is not the deciding factor.'},
+  D:{key:'D', name:'Red Button / Survival Threat', color:'#7a1f1a',
+     msg:'Survival comes first. Analysis comes later.',
+     actions:['Reduce risk immediately.','Move to reliable cash or cash-like instruments where possible.','Stop opening new trades.','Do not attempt to win everything back quickly.','Take a cooling-off period before new decisions.','Review causes only after emotional stability returns.'],
+     q:'What is the first goal after pressing the red button?',
+     opts:['Recover losses immediately.','Increase leverage.','Survive and stop the bleeding.','Find a new risky idea.'],
+     correct:2,
+     why:'The red button is for survival threats (margin call, cash-flow gap, loss of control, infrastructure failure). First stop the bleeding — analysis comes later.'}
+};
+
+function renderScenarios(autoKey){
+  var c = document.getElementById('scenarios');
+  c.innerHTML = '';
+  ['A','B','C','D'].forEach(function(k){
+    var s = SCEN[k];
+    var div = document.createElement('div');
+    div.className = 'scen-card' + (k===autoKey ? ' sel':'');
+    div.dataset.k = k;
+    var tag = (k===autoKey) ? ' <span class="muted" style="font-size:.74rem">auto-detected</span>' : '';
+    div.innerHTML = '<span class="badge" style="background:'+s.color+'">'+s.name+'</span>'+tag+
+      '<p class="muted" style="margin:.4rem 0 0">'+ s.msg +'</p>';
+    div.addEventListener('click', function(){
+      document.querySelectorAll('.scen-card').forEach(function(x){x.classList.remove('sel');});
+      div.classList.add('sel');
+      chosenScenario = k;
+    });
+    c.appendChild(div);
+  });
+  chosenScenario = autoKey;
+}
+
+function openScenario(){
+  var k = chosenScenario || data.autoScenario || 'A';
+  var s = SCEN[k];
+  document.getElementById('scenBadge').textContent = s.name;
+  document.getElementById('scenBadge').style.background = s.color;
+  document.getElementById('scenTitle').textContent = 'Scenario: ' + s.name;
+  document.getElementById('scenMsg').textContent = '"' + s.msg + '"';
+  var ul = document.getElementById('scenActions');
+  ul.innerHTML = s.actions.map(function(a){return '<li>'+a+'</li>';}).join('');
+
+  document.getElementById('taskQ').textContent = s.q;
+  var opts = document.getElementById('taskOpts');
+  opts.innerHTML = '';
+  var fb = document.getElementById('taskFb');
+  fb.className='feedback';
+  s.opts.forEach(function(o,i){
+    var b = document.createElement('button');
+    b.className = 'opt';
+    b.textContent = o;
+    b.addEventListener('click', function(){
+      opts.querySelectorAll('.opt').forEach(function(x){x.disabled=true;});
+      if(i===s.correct){
+        b.classList.add('correct');
+        fb.className='feedback show ok';
+        fb.textContent = '✓ Correct. ' + s.why;
+      } else {
+        b.classList.add('wrong');
+        opts.querySelectorAll('.opt')[s.correct].classList.add('correct');
+        fb.className='feedback show no';
+        fb.textContent = '✗ Not quite. ' + s.why;
+      }
+    });
+    opts.appendChild(b);
+  });
+  go(4);
+}
+
+// ---------- Quality-investment test ----------
+function runQualityTest(){
+  var type = document.getElementById('qiType').value;
+  var action = document.getElementById('qiAction').value;
+  var understand = document.getElementById('qiUnderstand').value;
+  var thesis = document.getElementById('qiThesis').value;
+  var spec = getToggle('qiSpec');
+  var name = document.getElementById('qiName').value.trim() || 'this asset';
+
+  data.qiType = type; data.qiAction = action; data.qiThesis = thesis;
+  data.qiUnderstand = understand; data.qiSpec = spec; data.qiName = name;
+
+  var dangerous = ['option','leveraged','inverse','crypto','unknown'];
+  var isDanger = dangerous.indexOf(type) !== -1;
+
+  var verdict, cls, msg;
+
+  if(isDanger && (understand !== 'yes')){
+    verdict='Dangerous / Red-Asset Warning'; cls='red';
+    msg='This asset type can be dangerous for beginners. Complex or leveraged products (options, leveraged/inverse ETFs, unfamiliar tokens) behave differently from normal long-term investments — decay, leverage, and liquidity can hurt you. Do not treat them like ordinary buy-and-hold positions.';
+  } else if(spec==='yes'){
+    verdict='Speculative Position'; cls='orange';
+    msg='This looks like speculation, not investment. That is acceptable only with strict written rules, a small position size, and predefined exit conditions (such as a stop-loss). The exit is triggered by your rule, not by the thesis.';
+  } else if(understand==='yes' && thesis==='intact' && (action==='hold'||action==='buy') && !isDanger){
+    verdict='Strong Candidate'; cls='ok';
+    msg='You may have a real long-term thesis. A lower price can be an opportunity — but only when your understanding is strong and the thesis is intact. Keep monitoring the underlying business, not just the price.';
+  } else if(action==='sell' || understand==='no' || thesis==='notsure' || action==='idk'){
+    verdict='Weak Thesis'; cls='no';
+    msg='You may not understand '+name+' well enough to own it calmly. Price movement alone should not be the only reason for a long-term decision. If a 20% drop would make you sell, you may not have been ready to buy in the first place.';
+  } else {
+    verdict='Mixed signals'; cls='no';
+    msg='Your answers are mixed. Re-check: do you understand what creates value here, and is the thesis truly intact or just the price lower? Base the decision on understanding, not price.';
+  }
+
+  data.qiVerdict = verdict;
+
+  var box = document.getElementById('qiResult');
+  var color = cls==='ok'?'var(--green)':(cls==='red'?'var(--red)':(cls==='orange'?'var(--orange)':'var(--yellow)'));
+  box.innerHTML =
+    '<div class="card" style="border-color:'+color+';margin:0">'+
+    '<span class="badge" style="background:'+color+'">'+verdict+'</span>'+
+    '<p style="margin:.6rem 0 .2rem">'+msg+'</p>'+
+    '<button class="btn primary wide" style="margin-top:10px" onclick="go(6)">See my fall-ladder step</button>'+
+    '</div>';
+  box.scrollIntoView({behavior:'smooth'});
+}
+
+// ---------- Fall-ladder scoring ----------
+function scoreLadder(){
+  var risk = 0, prot = 0;
+  // risk points
+  if(data.leverage==='yes') risk += 3;
+  if(data.red==='yes') risk += 3;
+  if(data.red==='notsure') risk += 2;
+  if(data.cash < 5) risk += 2;
+  if(data.spec > 15) risk += 2;
+  if(data.savings==='none') risk += 2;
+  if(data.protocol==='no') risk += 2;
+  if(data.stock > 85) risk += 2;
+  if(data.understand==='no') risk += 2;
+  // protection points
+  if(data.cash >= 15 && data.cash <= 30) prot += 2;
+  if(data.savings==='3to6' || data.savings==='gt6') prot += 2;
+  if(data.protocol==='yes') prot += 3;
+  if(data.leverage==='no') prot += 2;
+  if(data.spec < 5) prot += 1;
+  if(data.diversified==='yes') prot += 2;
+  if(data.understand==='yes') prot += 2;
+
+  data.risk = risk; data.prot = prot;
+
+  var step;
+  if(risk >= 9 && prot < 4) step = 1;
+  else if(risk >= 6 && risk <= 8) step = 2;
+  else if(risk >= 4 && risk <= 5 && prot < 5) step = 3;
+  else if(prot >= 11 && risk < 3) step = 6;
+  else if(prot >= 8 && prot <= 10) step = 5;
+  else if(prot >= 5 && prot <= 7) step = 4;
+  else if(risk >= 4) step = 3;
+  else step = 4;
+
+  data.step = step;
+  return step;
+}
+
+var LADDER = [
+  {n:1, t:'Bankruptcy risk', d:'High leverage, red assets, no cash, no plan.'},
+  {n:2, t:'Years to recover', d:'Too much concentrated risk, no defensive assets, possible 50%+ drawdown.'},
+  {n:3, t:'Lose more than the market', d:'Poor diversification, weak selection, emotional trading.'},
+  {n:4, t:'Lose less than the market', d:'Some diversification, lower leverage, basic risk management.'},
+  {n:5, t:'Lose only a small amount', d:'Strong diversification, cash, position limits, stops on speculation.'},
+  {n:6, t:'Earn from the fall (antifragile)', d:'Cash reserves, no leverage, written protocol, ability to buy quality in panic.'}
+];
+
+var CLIMB = {
+  1:['Remove all leverage — it multiplies losses in both directions.','Sell or stop buying red/dangerous assets.','Set aside a starter cash buffer and write a basic crash protocol.'],
+  2:['Define a maximum acceptable drawdown (e.g. 25%) and build toward it.','Diversify across assets that react differently to a crisis.','Hold a meaningful cash cushion and keep contributing regularly.'],
+  3:['Improve diversification so positions don\'t all depend on one risk factor.','Stop emotional trading — follow written rules.','Trim your weakest and least-understood positions.'],
+  4:['Hold 15–30% cash so you can buy quality during a crash.','Write a drawdown protocol so you act by rules, not emotion.','Set stop-orders on speculative positions.'],
+  5:['Write or refine your crash protocol so it triggers automatically.','Keep enough cash to act decisively on the dip.','Confirm you can explain every core holding\'s long-term value.'],
+  6:['Maintain your discipline — your biggest risk now is overconfidence.','Keep the protocol updated and rehearsed.','Use crises to buy quality and improve portfolio structure.']
+};
+
+function buildLadder(){
+  var step = scoreLadder();
+  document.getElementById('scoreBox').innerHTML =
+    '<div style="font-size:.85rem;color:var(--muted)">Risk points <b style="color:var(--red)">'+data.risk+'</b> &nbsp;·&nbsp; Protection points <b style="color:var(--green)">'+data.prot+'</b></div>'+
+    '<div class="result-big" style="margin:.3rem 0 0;color:var(--accent)">Step '+step+' of 6</div>'+
+    '<div>'+LADDER[step-1].t+'</div>';
+
+  var ul = document.getElementById('ladder');
+  ul.innerHTML = '';
+  // show from best (6) to worst (1) like the chapter, marking current
+  for(var i=LADDER.length-1;i>=0;i--){
+    var L = LADDER[i];
+    var li = document.createElement('li');
+    li.className = (L.n===step)?'here':'';
+    li.innerHTML = '<span class="num">'+L.n+'</span><div><b>'+L.t+'</b><br><span class="muted">'+L.d+'</span></div>';
+    ul.appendChild(li);
+  }
+
+  document.getElementById('ladderWhy').textContent = whyLadder(step);
+  var la = document.getElementById('ladderActions');
+  var climb = step===6 ? CLIMB[6] : CLIMB[step];
+  la.innerHTML = climb.map(function(a){return '<li>'+a+'</li>';}).join('');
+}
+
+function whyLadder(step){
+  var reasons = [];
+  if(data.leverage==='yes') reasons.push('you use leverage');
+  if(data.red==='yes') reasons.push('you hold red/dangerous assets');
+  if(data.red==='notsure') reasons.push('you\'re unsure about red assets');
+  if(data.cash < 5) reasons.push('your cash share is very low');
+  if(data.spec > 15) reasons.push('your speculative share is high');
+  if(data.savings==='none') reasons.push('you have no emergency savings');
+  if(data.protocol==='no') reasons.push('you have no written protocol');
+  if(data.stock > 85) reasons.push('your risk-asset share is very high');
+  if(data.understand==='no') reasons.push('you can\'t fully explain your holdings');
+  var pos = [];
+  if(data.protocol==='yes') pos.push('you have a written protocol');
+  if(data.leverage==='no') pos.push('you avoid leverage');
+  if(data.cash>=15 && data.cash<=30) pos.push('you hold a healthy cash share');
+  if(data.diversified==='yes') pos.push('your portfolio is diversified');
+  if(data.savings==='3to6'||data.savings==='gt6') pos.push('you keep emergency savings');
+  if(data.understand==='yes') pos.push('you understand your holdings');
+
+  var txt = 'You landed on Step '+step+'. ';
+  if(pos.length) txt += 'Strengths: '+pos.join(', ')+'. ';
+  if(reasons.length) txt += 'Main risk drivers: '+reasons.join(', ')+'.';
+  if(!reasons.length) txt += 'Your setup shows no major risk drivers — keep it disciplined.';
+  return txt;
+}
+
+// ---------- Action card ----------
+function biggestRisk(){
+  if(data.leverage==='yes') return 'Leverage — it can multiply a normal fall into total ruin.';
+  if(data.red==='yes') return 'Red/dangerous assets that can decay or collapse.';
+  if(data.protocol==='no') return 'No written crash protocol — decisions get made by emotion under stress.';
+  if(data.cash<5) return 'Almost no cash — no dry powder to use a crash as an opportunity.';
+  if(data.spec>15) return 'High speculative share relative to a stable core.';
+  if(data.savings==='none') return 'No emergency savings outside the portfolio.';
+  if(data.understand==='no') return 'Holding assets you can\'t fully explain.';
+  if(data.stock>85) return 'Very high risk-asset share with little defense.';
+  return 'No single dominant risk — your main task is staying disciplined.';
+}
+function nextAction(){
+  if(data.leverage==='yes') return 'Reduce or remove leverage before doing anything else.';
+  if(data.protocol==='no') return 'Write a simple drawdown protocol (what you\'ll do at -10%, -20%, -25%) while calm.';
+  if(data.cash<5) return 'Build a cash buffer so you can act on quality assets during a fall.';
+  if(data.red==='yes'||data.red==='notsure') return 'Review and reduce red/uncertain assets.';
+  return 'Review each position\'s thesis and define exit rules before new decisions.';
+}
+function crashRule(){
+  var s = data.autoScenario;
+  if(s==='C') return 'For 30 days: audit every position by thesis, exit broken ones, and do NOT average down without signs of stabilization.';
+  if(s==='B') return 'For 30 days: pause new risky positions, audit correlations, and trim your weakest holdings — no panic selling.';
+  return 'For 30 days: confirm your rules, stops, and position sizes are intact. Do not fix what isn\'t broken.';
+}
+
+function buildActionCard(){
+  buildActionCardInner();
+  go(7);
+}
+function buildActionCardInner(){
+  var c = document.getElementById('actionCard');
+  var rows = [
+    ['Your current drawdown level', data.drawdown.toFixed(1)+'% from peak  ('+SCEN[data.autoScenario].name+' protocol)'],
+    ['Your likely fall-ladder step', 'Step '+data.step+' of 6 — '+LADDER[data.step-1].t],
+    ['Your quality-investment test result', (data.qiVerdict||'Not tested yet') + (data.qiName?(' — '+data.qiName):'')],
+    ['Your biggest portfolio risk', biggestRisk()],
+    ['Your best next educational action', nextAction()],
+    ['Your crash rule for the next 30 days', crashRule()]
+  ];
+  c.innerHTML = rows.map(function(r){
+    return '<div class="row"><div class="lbl">'+r[0]+'</div><div class="val">'+r[1]+'</div></div>';
+  }).join('');
+  buildRecap();
+}
+
+// ---------- Recap quiz ----------
+var RECAP = [
+  {q:'What is the first rule at a -10% correction?',
+   opts:['Sell everything','Check that existing rules are working','Borrow to buy more','Ignore the portfolio'],c:1},
+  {q:'What makes a -20% drawdown different from normal volatility?',
+   opts:['Nothing','It requires risk review and a pause on new risky positions','It means buy aggressively','It is always permanent'],c:1},
+  {q:'What is the red button for?',
+   opts:['Ordinary market noise','Buying the dip','Survival threats, not ordinary noise','Daily rebalancing'],c:2},
+  {q:'What is the main test of a quality investment?',
+   opts:['Whether the price always rises','Whether you\'d still hold or buy more after a 20% fall if the thesis is intact','Whether others recommend it','Whether it pays a dividend'],c:1},
+  {q:'Why is cash useful in a crash?',
+   opts:['It earns the most interest','It lets you buy quality assets at lower prices','It never loses value to inflation','It guarantees profit'],c:1}
+];
+function buildRecap(){
+  var box = document.getElementById('recapQuiz');
+  box.innerHTML='';
+  var fb = document.getElementById('recapFb');
+  fb.className='feedback';
+  var answered = 0, correct = 0;
+  RECAP.forEach(function(item, qi){
+    var wrap = document.createElement('div');
+    wrap.style.marginBottom='12px';
+    wrap.innerHTML = '<p style="margin:.2rem 0;font-weight:600;font-size:.9rem">'+(qi+1)+'. '+item.q+'</p>';
+    item.opts.forEach(function(o,i){
+      var b = document.createElement('button');
+      b.className='opt'; b.textContent=o;
+      b.addEventListener('click', function(){
+        if(wrap.dataset.done) return;
+        wrap.dataset.done='1';
+        wrap.querySelectorAll('.opt').forEach(function(x){x.disabled=true;});
+        answered++;
+        if(i===item.c){ b.classList.add('correct'); correct++; }
+        else { b.classList.add('wrong'); wrap.querySelectorAll('.opt')[item.c].classList.add('correct'); }
+        if(answered===RECAP.length){
+          fb.className='feedback show '+(correct>=4?'ok':'no');
+          fb.textContent='You scored '+correct+'/5. '+(correct>=4?'Excellent — you\'ve got the protocol.':'Review the action cards above and try the series posts.');
+        }
+      });
+      wrap.appendChild(b);
+    });
+    box.appendChild(wrap);
+  });
+}
+
+// when entering screen 6, build ladder
+var _go = go;
+go = function(n){
+  _go(n);
+  if(n===6) buildLadder();
+};
+
+// ---------- Restart ----------
+function restart(){
+  data = {}; chosenScenario = null;
+  document.getElementById('peak').value='';
+  document.getElementById('current').value='';
+  document.getElementById('cash').value=10; document.getElementById('cashVal').textContent='10%';
+  document.getElementById('stock').value=70; document.getElementById('stockVal').textContent='70%';
+  document.getElementById('spec').value=5; document.getElementById('specVal').textContent='5%';
+  ['leverage','red','protocol','understand','diversified','qiSpec'].forEach(function(id){
+    var t=document.getElementById(id);
+    if(!t) return;
+    t.querySelectorAll('button').forEach(function(b,i){ b.classList.toggle('sel', i===0); });
+    t.dataset.val = t.querySelectorAll('button')[0].dataset.v;
+  });
+  document.getElementById('savings').value='3to6';
+  document.getElementById('qiName').value='';
+  document.getElementById('qiResult').innerHTML='';
+  go(1);
+}
+
+renderProgress();
+</script></body>
+</html>

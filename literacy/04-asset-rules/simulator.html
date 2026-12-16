@@ -1,0 +1,941 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<!--fw:head-->
+<meta name="description" content="Financial literacy course: nine chapters, simulators and your own Money Rulebook.">
+<meta property="og:title" content="Asset Diagnostic Simulator — Direct Practice from the Valuable Assets Post">
+<meta property="og:description" content="Financial literacy course: nine chapters, simulators and your own Money Rulebook.">
+<meta property="og:image" content="https://edbilous.github.io/finaware-site/assets/img/og-image.png">
+<meta property="og:type" content="website">
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<!--/fw:head--><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Asset Diagnostic Simulator — Direct Practice from the Valuable Assets Post</title>
+<script>
+(function(){
+  try{
+    var saved = localStorage.getItem('mmr_theme_pref');
+    if(saved === 'light') document.documentElement.setAttribute('data-theme','light');
+  }catch(e){}
+})();
+</script>
+<style>
+  :root{
+    --bg:#0f172a; --panel:#1e293b; --panel2:#273449; --line:#334155;
+    --text:#e2e8f0; --muted:#94a3b8; --accent:#6366f1; --accent2:#818cf8;
+    --green:#22c55e; --yellow:#eab308; --orange:#f97316; --red:#ef4444;
+    --green-bg:rgba(34,197,94,.15); --yellow-bg:rgba(234,179,8,.15);
+    --orange-bg:rgba(249,115,22,.15); --red-bg:rgba(239,68,68,.15);
+    --radius:14px; --shadow:0 8px 30px rgba(0,0,0,.35);
+    --page-grad:linear-gradient(160deg,#0b1120,#0f172a 40%,#111c33);
+  }
+  html[data-theme="light"]{
+    --bg:#f3f6fb; --panel:#ffffff; --panel2:#f4f6f9; --line:#dfe6ee;
+    --text:#1a2436; --muted:#5b6b80; --accent:#4f46e5; --accent2:#6366f1;
+    --green:#16a34a; --yellow:#b45309; --orange:#c2660d; --red:#dc2626;
+    --green-bg:rgba(34,197,94,.12); --yellow-bg:rgba(234,179,8,.12);
+    --orange-bg:rgba(249,115,22,.12); --red-bg:rgba(239,68,68,.12);
+    --shadow:0 8px 30px rgba(23,36,47,.08);
+    --page-grad:linear-gradient(160deg,#f8fafc,#eef2f7 40%,#e9edf3);
+  }
+  .theme-toggle{position:fixed;top:14px;right:14px;z-index:999;width:40px;height:40px;border-radius:50%;
+    border:1px solid rgba(127,127,127,.35);background:rgba(127,127,127,.15);backdrop-filter:blur(6px);
+    font-size:1.1rem;cursor:pointer;display:flex;align-items:center;justify-content:center;color:inherit}
+  .theme-toggle:hover{background:rgba(127,127,127,.28)}
+  *{box-sizing:border-box}
+  body{margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    background:var(--page-grad); color:var(--text); line-height:1.55; padding:0 0 60px}
+  header.app{text-align:center; padding:34px 20px 18px; max-width:1000px; margin:0 auto}
+  header.app h1{font-size:1.7rem; margin:0 0 6px; letter-spacing:-.5px}
+  header.app p{color:var(--muted); margin:0; font-size:.97rem}
+  .wrap{max-width:1000px; margin:0 auto; padding:0 18px}
+
+  .progress{display:flex; gap:6px; justify-content:center; flex-wrap:wrap; margin:18px auto 26px; max-width:820px}
+  .step{flex:1 1 80px; text-align:center; font-size:.72rem; color:var(--muted); position:relative; padding-top:24px}
+  .step::before{content:""; position:absolute; top:6px; left:50%; transform:translateX(-50%);
+    width:14px; height:14px; border-radius:50%; background:var(--panel2); border:2px solid var(--line)}
+  .step.active::before{background:var(--accent); border-color:var(--accent2); box-shadow:0 0 0 4px rgba(99,102,241,.25)}
+  .step.done::before{background:var(--green); border-color:var(--green)}
+  .step.active{color:var(--text); font-weight:600}
+
+  .card{background:var(--panel); border:1px solid var(--line); border-radius:var(--radius);
+    padding:22px; margin-bottom:20px; box-shadow:var(--shadow)}
+  .card h2{margin:0 0 4px; font-size:1.22rem}
+  .card .sub{color:var(--muted); font-size:.9rem; margin:0 0 16px}
+  .hidden{display:none !important}
+
+  label{display:block; font-size:.85rem; font-weight:600; margin:14px 0 6px}
+  .hint{font-weight:400; color:var(--muted); font-size:.8rem}
+  select,input[type=text],input[type=number]{width:100%; padding:10px 12px; background:var(--panel2);
+    border:1px solid var(--line); border-radius:9px; color:var(--text); font-size:.92rem}
+  select:focus,input:focus{outline:2px solid var(--accent); border-color:var(--accent)}
+  .grid2{display:grid; grid-template-columns:1fr 1fr; gap:14px}
+  @media(max-width:640px){.grid2{grid-template-columns:1fr}}
+  .radio-group{display:grid; gap:8px; margin-top:6px}
+  .radio-group label{display:flex; align-items:center; gap:10px; background:var(--panel2);
+    border:1px solid var(--line); border-radius:9px; padding:10px 12px; margin:0; cursor:pointer; font-weight:500}
+  .radio-group label:hover{border-color:var(--accent)}
+  .radio-group input{accent-color:var(--accent); width:auto}
+  .range-row{display:flex; align-items:center; gap:12px}
+  .range-row input[type=range]{flex:1; accent-color:var(--accent)}
+  .range-val{min-width:54px; text-align:right; font-variant-numeric:tabular-nums; font-weight:700}
+  .ticker-hint{background:var(--green-bg); border:1px solid var(--green); color:#86efac;
+    border-radius:9px; padding:8px 12px; margin-top:8px; font-size:.82rem}
+
+  .btn{display:inline-flex; align-items:center; gap:8px; cursor:pointer; border:none;
+    border-radius:10px; padding:11px 18px; font-size:.92rem; font-weight:600; transition:.15s}
+  .btn-primary{background:var(--accent); color:#fff} .btn-primary:hover{background:var(--accent2)}
+  .btn-ghost{background:var(--panel2); color:var(--text); border:1px solid var(--line)} .btn-ghost:hover{border-color:var(--accent)}
+  .btn-danger{background:transparent; color:var(--red); border:1px solid var(--red)} .btn-danger:hover{background:var(--red-bg)}
+  .btn-row{display:flex; gap:10px; flex-wrap:wrap; margin-top:18px}
+
+  .badge{display:inline-flex; align-items:center; gap:6px; padding:3px 11px; border-radius:999px;
+    font-size:.78rem; font-weight:700; text-transform:uppercase; letter-spacing:.5px}
+  .badge.GREEN{background:var(--green-bg); color:var(--green)}
+  .badge.YELLOW{background:var(--yellow-bg); color:var(--yellow)}
+  .badge.ORANGE{background:var(--orange-bg); color:var(--orange)}
+  .badge.RED{background:var(--red-bg); color:var(--red)}
+  .badge.NEEDS{background:rgba(148,163,184,.18); color:var(--muted)}
+
+  table{width:100%; border-collapse:collapse; font-size:.88rem}
+  th,td{text-align:left; padding:10px 8px; border-bottom:1px solid var(--line)}
+  th{color:var(--muted); font-size:.76rem; text-transform:uppercase; letter-spacing:.5px}
+  .asset-row{cursor:pointer} .asset-row:hover{background:var(--panel2)}
+  .diag-path{background:var(--panel2); border-radius:10px; padding:14px 16px; margin:6px 0 14px; font-size:.86rem}
+  .diag-path ol{margin:8px 0 0; padding-left:20px} .diag-path li{margin:3px 0}
+  .flag{padding:2px 8px;border-radius:6px;font-size:.74rem;font-weight:600}
+  .flag.ok{background:var(--green-bg);color:var(--green)}
+  .flag.warn{background:var(--orange-bg);color:var(--orange)}
+  .flag.bad{background:var(--red-bg);color:var(--red)}
+
+  .colorbar{display:flex; height:34px; border-radius:9px; overflow:hidden; border:1px solid var(--line); margin:14px 0}
+  .colorbar div{display:flex;align-items:center;justify-content:center;font-size:.72rem;font-weight:700;color:#0b1120}
+  .seg-GREEN{background:var(--green)} .seg-YELLOW{background:var(--yellow)}
+  .seg-ORANGE{background:var(--orange)} .seg-RED{background:var(--red)} .seg-CASH{background:#475569;color:#e2e8f0}
+  .alloc-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:14px 0}
+  @media(max-width:640px){.alloc-grid{grid-template-columns:repeat(2,1fr)}}
+  .alloc-card{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:12px;text-align:center}
+  .alloc-card .n{font-size:1.5rem;font-weight:800} .alloc-card .l{font-size:.74rem;color:var(--muted);text-transform:uppercase;letter-spacing:.5px}
+
+  .alert{border-radius:10px;padding:11px 14px;margin:8px 0;font-size:.88rem;border:1px solid}
+  .alert.warn{background:var(--orange-bg);border-color:var(--orange);color:#fdba74}
+  .alert.bad{background:var(--red-bg);border-color:var(--red);color:#fca5a5}
+  .alert.good{background:var(--green-bg);border-color:var(--green);color:#86efac}
+  .error-msg{color:var(--red);font-size:.82rem;margin-top:6px;min-height:1em}
+  .role-result{background:linear-gradient(135deg,var(--panel2),var(--panel));border:1px solid var(--accent);
+    border-radius:12px;padding:16px;margin-top:16px}
+  .role-result h3{margin:0 0 6px}
+  .disclaimer{background:var(--panel);border:1px dashed var(--line);border-radius:12px;padding:14px 18px;color:var(--muted);font-size:.82rem;margin-top:24px}
+  .conditional{border-left:3px solid var(--accent);padding-left:14px;margin-top:10px}
+  @media print{ body{background:#fff;color:#000} .btn-row,.progress,.no-print{display:none!important} .card{box-shadow:none;border:1px solid #ccc} }
+</style>
+</head>
+<body>
+<!--fw:chrome--><script src="../../assets/js/chrome.js" data-root="../../" data-ctx="{&quot;section&quot;: &quot;literacy&quot;, &quot;crumbs&quot;: [[&quot;Home&quot;, &quot;index.html&quot;], [&quot;Financial Literacy&quot;, &quot;literacy/index.html&quot;], [&quot;Chapter 4: My Asset Rules&quot;, &quot;literacy/04-asset-rules/lesson.html&quot;], [&quot;Simulator&quot;, null]], &quot;top&quot;: [[&quot;Back to lesson&quot;, &quot;literacy/04-asset-rules/lesson.html&quot;], [&quot;Open My Money Rulebook&quot;, &quot;literacy/rulebook.html&quot;]], &quot;bottom&quot;: [[&quot;Previous: My Investor Identity&quot;, &quot;literacy/03-identity/simulator.html&quot;], [&quot;Next: What I Will Never Do&quot;, &quot;literacy/05-never-do/simulator.html&quot;]], &quot;subnav&quot;: [], &quot;rule&quot;: null}"></script><!--/fw:chrome--><button class="theme-toggle" id="themeToggle" onclick="toggleTheme()" aria-label="Toggle light/dark mode">🌙</button>
+<header class="app">
+  <h1>🧭 Asset Diagnostic Simulator</h1>
+  <p>Direct practice from the post: transfer every asset through role → color → QPTA → position-size → portfolio map.</p>
+</header>
+
+<div class="wrap">
+  <div class="progress" id="progress">
+    <div class="step" data-step="1">Your role</div>
+    <div class="step" data-step="2">Add assets</div>
+    <div class="step" data-step="3">Diagnosis</div>
+    <div class="step" data-step="4">Portfolio map</div>
+    <div class="step" data-step="5">Summary</div>
+  </div>
+
+  <section class="card" id="stage-post-transfer">
+    <h2>From post to practice</h2>
+    <p class="sub">Use this simulator immediately after reading the post “Valuable Assets: How to Recognize Quality and Avoid Bad Ones”. It converts the post’s framework into a simple diagnostic workflow.</p>
+    <div class="diag-path">
+      <strong>How to transfer your portfolio:</strong>
+      <ol>
+        <li>Start with your market role: saver, investor, speculator, or mixed profile.</li>
+        <li>Add each asset separately: ticker/name, type, purpose, horizon, liquidity, risk, and size.</li>
+        <li>Let the simulator classify the asset as GREEN, YELLOW, ORANGE, RED, or Needs More Analysis.</li>
+        <li>Review QPTA and position-size checks before deciding whether the asset really belongs in the portfolio.</li>
+      </ol>
+    </div>
+    <div class="alert warn"><strong>Rule reminder:</strong> a famous ticker is not automatically a quality asset. It must pass the system.</div>
+  </section>
+
+  <!-- STAGE 1: ROLE -->
+  <section class="card" id="stage-role">
+    <h2>Stage 1 — Who are you on the market?</h2>
+    <p class="sub">Before judging any asset, identify your market role. The post’s rule is simple: do not mix saver, investor, and speculator logic.</p>
+    <div id="roleQuestions"></div>
+    <div class="error-msg" id="roleError"></div>
+    <div class="btn-row"><button class="btn btn-primary" onclick="detectRole()">Reveal my role →</button></div>
+    <div class="role-result hidden" id="roleResult"></div>
+  </section>
+
+  <!-- STAGE 2: ADD ASSET -->
+  <section class="card hidden" id="stage-add">
+    <h2>Stage 2 — Add an asset</h2>
+    <p class="sub">Type a name or a known ticker (e.g. VOO, AAPL, TQQQ, BTC). The app uses the post’s framework: purpose, horizon, liquidity, value story, risk structure, and size. A ticker can pre-fill the type, but it never decides the final color alone.</p>
+
+    <div class="grid2">
+      <div>
+        <label>Asset name / ticker</label>
+        <input type="text" id="a_name" placeholder="e.g. VOO, AAPL, BTC, TQQQ" oninput="onNameInput()" />
+        <div class="ticker-hint hidden" id="tickerHint"></div>
+      </div>
+      <div>
+        <label>Asset type</label>
+        <select id="a_type" onchange="manualType()">
+          <option value="cash">Cash / bank deposit</option>
+          <option value="govbond">Government bond</option>
+          <option value="corpbond">Corporate bond</option>
+          <option value="broadetf">Broad market ETF</option>
+          <option value="sectoretf">Sector ETF</option>
+          <option value="stock">Individual stock</option>
+          <option value="realestate">Real estate / REIT</option>
+          <option value="gold">Gold / commodity</option>
+          <option value="option">Option</option>
+          <option value="leveraged">Leveraged ETF</option>
+          <option value="inverse">Inverse ETF</option>
+          <option value="crypto">Crypto / token</option>
+          <option value="business">Private business</option>
+          <option value="illiquid">Illiquid private asset</option>
+          <option value="other">Other</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="grid2">
+      <div>
+        <label>Current position size <span class="hint">(% of portfolio)</span></label>
+        <div class="range-row">
+          <input type="range" id="a_size" min="0" max="50" step="0.5" value="5" oninput="syncRange('a_size','a_size_v','%')" />
+          <span class="range-val" id="a_size_v">5%</span>
+        </div>
+      </div>
+      <div>
+        <label>Stop-loss / max acceptable drop <span class="hint">(% — used for tactical/hedge sizing)</span></label>
+        <div class="range-row">
+          <input type="range" id="a_stop" min="0" max="50" step="0.5" value="10" oninput="syncRange('a_stop','a_stop_v','%')" />
+          <span class="range-val" id="a_stop_v">10%</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid2">
+      <div>
+        <label>Intended holding period</label>
+        <select id="a_horizon">
+          <option value="emergency">Emergency reserve</option>
+          <option value="dayswk">Days / weeks</option>
+          <option value="months">Months</option>
+          <option value="1to3">1–3 years</option>
+          <option value="5plus">5+ years</option>
+        </select>
+      </div>
+      <div>
+        <label>Main reason for holding / buying</label>
+        <select id="a_reason">
+          <option value="safety">Safety / liquidity</option>
+          <option value="growth">Long-term growth</option>
+          <option value="income">Dividend or cash flow</option>
+          <option value="tactical">Tactical market idea</option>
+          <option value="hedge">Hedge</option>
+          <option value="asym">Asymmetric opportunity</option>
+          <option value="hype">Popularity / hype</option>
+          <option value="social">Friend or social-media tip</option>
+          <option value="unknown">I do not know</option>
+        </select>
+      </div>
+    </div>
+
+    <label>Can you explain how this asset creates value?</label>
+    <select id="a_value">
+      <option value="yes">Yes, clearly</option>
+      <option value="partly">Partly</option>
+      <option value="no">No</option>
+    </select>
+
+    <label>Liquidity — how fast can you exit?</label>
+    <select id="a_liquidity">
+      <option value="good">Can exit within 1–3 trading days</option>
+      <option value="hard">Can exit, but with difficulty</option>
+      <option value="poor">Cannot exit quickly / unclear</option>
+    </select>
+
+    <label>Risk structure</label>
+    <select id="a_risk">
+      <option value="limited">Maximum loss limited to amount invested</option>
+      <option value="stopped">Stop-loss / exit level is defined</option>
+      <option value="leverage">Uses leverage or margin</option>
+      <option value="unlimited">Potential loss is unlimited or unclear</option>
+    </select>
+
+    <div class="conditional hidden" id="cond_quality">
+      <label>Quality thesis &amp; valuation <span class="hint">(stocks / ETFs)</span></label>
+      <select id="a_thesis">
+        <option value="clear">Clear quality thesis, valuation reasonable</option>
+        <option value="unclear">Thesis or valuation unclear</option>
+        <option value="poor">No real thesis / clearly overvalued</option>
+      </select>
+    </div>
+
+    <div class="conditional hidden" id="cond_tactical">
+      <label>Tactical setup <span class="hint">(entry trigger, exit rule, stop-loss, reward/risk)</span></label>
+      <div class="radio-group">
+        <label><input type="checkbox" id="t_entry"> Entry trigger exists</label>
+        <label><input type="checkbox" id="t_exit"> Exit rule exists</label>
+        <label><input type="checkbox" id="t_stop"> Stop-loss exists</label>
+        <label><input type="checkbox" id="t_rr"> Expected reward/risk is at least 2:1</label>
+      </div>
+    </div>
+
+    <div class="conditional hidden" id="cond_hedge">
+      <label>Option / hedge structure</label>
+      <div class="radio-group">
+        <label><input type="checkbox" id="h_premium"> Premium paid IS the maximum loss (long option / protective put)</label>
+        <label><input type="checkbox" id="h_protect"> Used as protection / hedge</label>
+        <label><input type="checkbox" id="h_asym"> Expected payoff is asymmetric (≥ 3:1)</label>
+        <label><input type="checkbox" id="h_naked"> This is a NAKED / uncovered short option</label>
+      </div>
+    </div>
+
+    <div class="error-msg" id="addError"></div>
+    <div class="btn-row">
+      <button class="btn btn-primary" onclick="diagnoseAndSave()">Diagnose &amp; save asset</button>
+      <button class="btn btn-ghost" onclick="resetAssetForm()">Clear form</button>
+    </div>
+  </section>
+
+  <!-- STAGE 3: LIST -->
+  <section class="card hidden" id="stage-list">
+    <h2>Stage 3 — Diagnosed assets</h2>
+    <p class="sub">Click any row to expand its diagnostic path, horizon check, position-size check, and QPTA result.</p>
+    <div id="assetTableWrap"></div>
+    <div class="btn-row">
+      <button class="btn btn-primary" onclick="analyzePortfolio()">Analyze portfolio →</button>
+      <button class="btn btn-danger" onclick="resetAll()">Reset everything</button>
+    </div>
+  </section>
+
+  <!-- STAGE 4 + 5 -->
+  <section class="card hidden" id="stage-portfolio">
+    <h2>Stage 4 — Portfolio map</h2>
+    <p class="sub">How your capital is distributed across the color system.</p>
+    <div id="portfolioOut"></div>
+  </section>
+
+  <section class="card hidden" id="stage-summary">
+    <h2>Stage 5 — Educational summary</h2>
+    <div id="summaryOut"></div>
+    <div class="btn-row no-print">
+      <button class="btn btn-ghost" onclick="window.print()">🖨️ Print / export summary</button>
+      <button class="btn btn-danger" onclick="resetAll()">Start over</button>
+    </div>
+    <div class="card" id="rulebook-card" style="margin-top:16px">
+      <h3>Save to My Money Rulebook</h3>
+      <p class="sub">Turn this diagnostic into your asset-rules rule.</p>
+      <div class="btn-row no-print">
+        <button class="btn" onclick="saveAssetRulesRule()">Save to My Money Rulebook</button>
+        <a class="btn btn-ghost" href="../rulebook.html">Open My Money Rulebook →</a>
+      </div>
+      <div id="rulebook-msg" style="display:none;margin-top:8px;font-weight:600;color:var(--green)">✓ Saved to your Rulebook.</div>
+    </div>
+  </section>
+
+  <div class="disclaimer">
+    <strong>Educational use only.</strong> This simulator is for financial education only. It does not provide
+    personalized investment advice. It helps classify assets according to a rule-based framework. Investing involves
+    risk, including the possible loss of capital.
+    <br><br>
+    <strong>Ticker database:</strong> the recognised individual-stock universe covers the S&amp;P 500 and NASDAQ-100
+    constituents as of <strong>12.06.2026</strong>. Index membership changes over time, so this is a dated snapshot,
+    not live market data — always confirm a current listing before acting.
+  </div>
+</div>
+
+<script>
+/* ============================================================
+   ASSET UNIVERSE — known tickers => {type, flags}
+   Used ONLY to pre-fill the asset type and surface useful notes.
+   Classification still depends entirely on the user's answers.
+   ============================================================ */
+const TICKER_DB = {};
+function reg(list, type, flags){ list.forEach(t => TICKER_DB[t] = {type, flags: flags||[]}); }
+reg(["SGOV","BIL","SHV"], "cash", ["cashlike"]);
+reg(["SHY","IEF","GOVT","VGIT","TIP"], "govbond");
+reg(["TLT"], "govbond", ["longDuration"]);
+reg(["LQD","VCIT","VCSH","IGSB"], "corpbond");
+reg(["HYG","JNK"], "corpbond", ["highYield"]);
+reg(["SPY","VOO","IVV","SPLG","VTI","ITOT","SCHB","VT"], "broadetf");
+reg(["QQQ","QQQM"], "broadetf", ["growthHeavy"]);
+reg(["ACWI","VEA","IEFA","VWO","IEMG"], "broadetf", ["intl"]);
+reg(["XLK","XLF","XLE","XLV","XLI","XLU","XLRE","XLC","XLY","XLP","XLB"], "sectoretf");
+reg(["AAPL","MSFT","NVDA","AMZN","GOOGL","META","TSLA","BRK.B","JPM","V","MA","COST","XOM"], "stock");
+reg(["VNQ","SCHH","IYR","PLD","O","AMT","EQIX"], "realestate");
+reg(["GLD","IAU","SGOL","PHYS","SLV"], "gold", ["metal"]);
+reg(["DBC","PDBC","GSG","USO","CPER"], "gold", ["futures"]);
+reg(["TQQQ","UPRO","SSO","QLD","SOXL","TECL"], "leveraged");
+reg(["SH","PSQ","DOG","SQQQ","SPXU","SDS","QID"], "inverse");
+reg(["BTC","ETH"], "crypto", ["majorCrypto"]);
+reg(["SOL","BNB","XRP","ADA","DOGE","AVAX","LINK","DOT"], "crypto");
+
+/* ------------------------------------------------------------
+   INDIVIDUAL STOCKS — full S&P 500 + NASDAQ-100 constituents.
+   Knowledge snapshot as of 12.06.2026 (index membership changes
+   over time, so treat this as a dated reference, not live data).
+   regStock() uses a guard so the curated mappings above
+   (e.g. PLD/O/AMT/EQIX as real estate) are NOT overwritten.
+   ------------------------------------------------------------ */
+const STOCK_DB_AS_OF = "12.06.2026";
+const SP500_NDX_STOCKS = [
+"A","AAPL","ABBV","ABNB","ABT","ACGL","ACN","ADBE","ADI","ADM","ADP","ADSK",
+"AEE","AEP","AES","AFL","AIG","AIZ","AJG","AKAM","ALB","ALGN","ALL","ALLE",
+"ALNY","AMAT","AMCR","AMD","AME","AMGN","AMP","AMT","AMZN","ANET","AON","AOS",
+"APA","APD","APH","APO","APP","APTV","ARE","ARES","ARM","ASML","ATO","AVB",
+"AVGO","AVY","AWK","AXON","AXP","AZO","BA","BAC","BALL","BAX","BBY","BDX",
+"BEN","BF.B","BG","BIIB","BKNG","BKR","BLDR","BLK","BMY","BNY","BR","BRK.B",
+"BRO","BSX","BX","BXP","C","CAG","CAH","CARR","CASY","CAT","CB","CBOE",
+"CBRE","CCEP","CCI","CCL","CDNS","CDW","CEG","CF","CFG","CHD","CHRW","CHTR",
+"CI","CIEN","CINF","CL","CLX","CMCSA","CME","CMG","CMI","CMS","CNC","CNP",
+"COF","COHR","COIN","COO","COP","COR","COST","CPAY","CPB","CPRT","CPT","CRH",
+"CRL","CRM","CRWD","CSCO","CSGP","CSX","CTAS","CTSH","CTVA","CVNA","CVS","CVX",
+"D","DAL","DASH","DD","DDOG","DE","DECK","DELL","DG","DGX","DHI","DHR",
+"DIS","DLR","DLTR","DOC","DOV","DOW","DPZ","DRI","DTE","DUK","DVA","DVN",
+"DXCM","EA","EBAY","ECL","ED","EFX","EG","EIX","EL","ELV","EME","EMR",
+"EOG","EPAM","EQIX","EQR","EQT","ERIE","ES","ESS","ETN","ETR","EVRG","EW",
+"EXC","EXE","EXPD","EXPE","EXR","F","FANG","FAST","FCX","FDS","FDX","FE",
+"FER","FFIV","FICO","FIS","FISV","FITB","FIX","FOX","FOXA","FRT","FSLR","FTNT",
+"FTV","GD","GDDY","GE","GEHC","GEN","GEV","GILD","GIS","GL","GLW","GM",
+"GNRC","GOOG","GOOGL","GPC","GPN","GRMN","GS","GWW","HAL","HAS","HBAN","HCA",
+"HD","HIG","HII","HLT","HON","HOOD","HPE","HPQ","HRL","HSIC","HST","HSY",
+"HUBB","HUM","HWM","IBKR","IBM","ICE","IDXX","IEX","IFF","INCY","INSM","INTC",
+"INTU","INVH","IP","IQV","IR","IRM","ISRG","IT","ITW","IVZ","J","JBHT",
+"JBL","JCI","JKHY","JNJ","JPM","KDP","KEY","KEYS","KHC","KIM","KKR","KLAC",
+"KMB","KMI","KO","KR","KVUE","L","LDOS","LEN","LH","LHX","LII","LIN",
+"LITE","LLY","LMT","LNT","LOW","LRCX","LULU","LUV","LVS","LYB","LYV","MA",
+"MAA","MAR","MAS","MCD","MCHP","MCK","MCO","MDLZ","MDT","MELI","MET","META",
+"MGM","MKC","MLM","MMM","MNST","MO","MOS","MPC","MPWR","MRK","MRNA","MRSH",
+"MRVL","MS","MSCI","MSFT","MSI","MSTR","MTB","MTD","MU","NCLH","NDAQ","NDSN",
+"NEE","NEM","NFLX","NI","NKE","NOC","NOW","NRG","NSC","NTAP","NTRS","NUE",
+"NVDA","NVR","NWS","NWSA","NXPI","O","ODFL","OKE","OMC","ON","ORCL","ORLY",
+"OTIS","OXY","PANW","PAYX","PCAR","PCG","PDD","PEG","PEP","PFE","PFG","PG",
+"PGR","PH","PHM","PKG","PLD","PLTR","PM","PNC","PNR","PNW","PODD","POOL",
+"PPG","PPL","PRU","PSA","PSKY","PSX","PTC","PWR","PYPL","Q","QCOM","RCL",
+"REG","REGN","RF","RJF","RL","RMD","ROK","ROL","ROP","ROST","RSG","RTX",
+"RVTY","SATS","SBAC","SBUX","SCHW","SHOP","SHW","SJM","SLB","SMCI","SNA","SNDK",
+"SNPS","SO","SOLV","SPG","SPGI","SRE","STE","STLD","STT","STX","STZ","SW",
+"SWK","SWKS","SYF","SYK","SYY","T","TAP","TDG","TDY","TECH","TEL","TER",
+"TFC","TGT","TJX","TKO","TMO","TMUS","TPL","TPR","TRGP","TRI","TRMB","TROW",
+"TRV","TSCO","TSLA","TSN","TT","TTD","TTWO","TXN","TXT","TYL","UAL","UBER",
+"UDR","UHS","ULTA","UNH","UNP","UPS","URI","USB","V","VEEV","VICI","VLO",
+"VLTO","VMC","VRSK","VRSN","VRT","VRTX","VST","VTR","VTRS","VZ","WAB","WAT",
+"WBD","WDAY","WDC","WEC","WELL","WFC","WM","WMB","WMT","WRB","WSM","WST",
+"WTW","WY","WYNN","XEL","XOM","XYL","XYZ","YUM","ZBH","ZBRA","ZS","ZTS"
+];
+/* guard: only register as stock if the ticker isn't already specially mapped */
+SP500_NDX_STOCKS.forEach(t => { if(!TICKER_DB[t]) TICKER_DB[t] = {type:'stock', flags:[]}; });
+
+/* a few plain-language aliases */
+const ALIAS = {BITCOIN:"BTC", ETHEREUM:"ETH", SOLANA:"SOL", "S&P500":"SPY", "SP500":"SPY"};
+
+function flagLabel(f){return{cashlike:"cash-like T-bill",longDuration:"long duration (volatile)",
+  highYield:"high-yield / credit risk",growthHeavy:"growth/tech-heavy",intl:"international / EM risk",
+  metal:"physical metal",futures:"futures-based",majorCrypto:"major coin"}[f]||f;}
+
+/* ============================================================
+   STATE
+   ============================================================ */
+let assets = [];
+let userRole = null;
+let recognizedTicker = null;
+let recognizedFlags = [];
+
+const roleQs = [
+  { q:"1. What is your main goal?",
+    opts:[["Protect money and keep it liquid","saver"],["Grow capital over many years","investor"],
+          ["Profit from shorter price movements","speculator"],["All of the above","mixed"]] },
+  { q:"2. What is your usual time horizon?",
+    opts:[["Emergency reserve / less than 1 year","saver"],["1–3 years","investor"],
+          ["5+ years","investor"],["Depends on the asset","mixed"]] },
+  { q:"3. What do you need most from your money?",
+    opts:[["Safety and access","saver"],["Long-term compounding","investor"],
+          ["Tactical opportunity","speculator"],["A combination","mixed"]] },
+  { q:"4. How do you usually make decisions?",
+    opts:[["I avoid risk","saver"],["I buy and hold quality assets","investor"],
+          ["I trade with rules","speculator"],["I often mix these approaches","mixed"]] },
+];
+
+/* ============================================================
+   STAGE 1 — ROLE
+   ============================================================ */
+function renderRoleQuestions(){
+  document.getElementById('roleQuestions').innerHTML = roleQs.map((item,i)=>`
+    <label>${item.q}</label>
+    <div class="radio-group">${item.opts.map(o=>`
+      <label><input type="radio" name="rq${i}" value="${o[1]}"> ${o[0]}</label>`).join('')}</div>`).join('');
+}
+function detectRole(){
+  const tally={saver:0,investor:0,speculator:0,mixed:0}; let answered=0;
+  roleQs.forEach((_,i)=>{ const s=document.querySelector(`input[name="rq${i}"]:checked`); if(s){tally[s.value]++;answered++;} });
+  const err=document.getElementById('roleError');
+  if(answered<roleQs.length){ err.textContent="Please answer all four questions."; return; }
+  err.textContent="";
+  let best='saver',bestN=-1,ties=0;
+  for(const k in tally){ if(tally[k]>bestN){best=k;bestN=tally[k];ties=0;} else if(tally[k]===bestN){ties++;} }
+  if(tally.mixed>=2||ties>0) best='mixed';
+  userRole=best;
+  const meta={
+    saver:["Saver","You prioritise safety and liquidity. Focus on cash, deposits, and high-quality short bonds. Keep an emergency reserve before reaching for growth or tactical ideas."],
+    investor:["Investor","You're built for long-term compounding. Your core should be mostly GREEN assets held through time. Treat YELLOW/ORANGE as small, optional extras."],
+    speculator:["Speculator","You seek shorter-term opportunities. That only works with strict YELLOW/ORANGE rules: every idea needs a thesis, a stop-loss, and a hard position limit."],
+    mixed:["Mixed profile","You play several roles at once — which is fine. The one rule: separate assets by role and never apply one role's rules to another."],
+  }[best];
+  const box=document.getElementById('roleResult');
+  box.classList.remove('hidden');
+  box.innerHTML=`<h3>Your likely role: ${meta[0]}</h3><p>${meta[1]}</p>`;
+  document.getElementById('stage-add').classList.remove('hidden');
+  setStep(2); box.scrollIntoView({behavior:'smooth',block:'center'});
+}
+
+/* ============================================================
+   FORM HELPERS
+   ============================================================ */
+function syncRange(id,vid,suffix){ document.getElementById(vid).textContent=document.getElementById(id).value+suffix; }
+function updateConditionals(){
+  const t=document.getElementById('a_type').value;
+  const isEquity=['broadetf','sectoretf','stock','realestate'].includes(t);
+  const isHedge=['option','inverse','leveraged'].includes(t);
+  document.getElementById('cond_quality').classList.toggle('hidden', !(t==='stock'||t==='broadetf'||t==='sectoretf'));
+  document.getElementById('cond_tactical').classList.toggle('hidden', !isEquity && t!=='gold' && t!=='crypto');
+  document.getElementById('cond_hedge').classList.toggle('hidden', !isHedge);
+}
+function onNameInput(){
+  let v=document.getElementById('a_name').value.trim().toUpperCase();
+  if(ALIAS[v]) v=ALIAS[v];
+  const hint=document.getElementById('tickerHint');
+  if(TICKER_DB[v]){
+    const d=TICKER_DB[v];
+    document.getElementById('a_type').value=d.type; updateConditionals();
+    recognizedTicker=v; recognizedFlags=d.flags;
+    const fl=d.flags.length?` · ${d.flags.map(flagLabel).join(', ')}`:'';
+    const src=(d.type==='stock')?` <span style="opacity:.7">(S&amp;P 500 / NASDAQ-100, as of ${STOCK_DB_AS_OF})</span>`:'';
+    hint.innerHTML=`✓ Recognized <strong>${v}</strong> → ${typeLabel(d.type)}${fl}${src}. Type pre-filled — classification still depends on your answers.`;
+    hint.classList.remove('hidden');
+  } else { recognizedTicker=null; recognizedFlags=[]; hint.classList.add('hidden'); }
+}
+function manualType(){ recognizedFlags = recognizedTicker ? recognizedFlags : []; updateConditionals(); }
+function resetAssetForm(){
+  document.getElementById('a_name').value=''; document.getElementById('a_type').value='cash';
+  document.getElementById('a_size').value=5; document.getElementById('a_stop').value=10;
+  syncRange('a_size','a_size_v','%'); syncRange('a_stop','a_stop_v','%');
+  document.getElementById('a_horizon').value='emergency'; document.getElementById('a_reason').value='safety';
+  document.getElementById('a_value').value='yes'; document.getElementById('a_liquidity').value='good';
+  document.getElementById('a_risk').value='limited'; document.getElementById('a_thesis').value='clear';
+  ['t_entry','t_exit','t_stop','t_rr','h_premium','h_protect','h_asym','h_naked'].forEach(id=>document.getElementById(id).checked=false);
+  document.getElementById('addError').textContent=''; document.getElementById('tickerHint').classList.add('hidden');
+  recognizedTicker=null; recognizedFlags=[]; updateConditionals();
+}
+
+/* ============================================================
+   STAGE 3 — CLASSIFICATION ENGINE
+   Order: RED override -> type+purpose case -> horizon check
+   ============================================================ */
+const MSG={
+  GREEN:"GREEN — core candidate. Time can work in your favor if quality and price stay acceptable.",
+  YELLOW:"YELLOW — tactical asset. It needs a thesis, entry trigger, stop-loss, and exit rule.",
+  ORANGE:"ORANGE — hedge or asymmetric bet. Not a core holding; keep it small and temporary.",
+  RED:"RED — avoid / clean-up candidate. This asset failed the safety filter: risk is unclear, uncontrolled, illiquid, or not understood. Recommended allocation: 0%.",
+  NEEDS:"NEEDS MORE ANALYSIS — not automatically accepted. A famous name or category is not enough; it must pass quality, price, timing, and allocation checks."
+};
+
+function classify(a){
+  const f = a.flags || [];
+  const has = x => f.includes(x);
+  const path=[];
+  path.push(`Asset type: ${typeLabel(a.type)}${a.recognized?` — recognized ticker ${a.recognized}`:''}.`);
+  path.push(`Purpose: ${reasonLabel(a.reason)}. Holding period: ${horizonLabel(a.horizon)}.`);
+  path.push(`Value understood: ${a.value}. Liquidity: ${liqLabel(a.liquidity)}. Risk: ${riskLabel(a.risk)}.`);
+
+  const longPurpose = ['safety','growth','income'].includes(a.reason);
+  const tactical = a.reason==='tactical';
+  const hedge = a.reason==='hedge' || a.reason==='asym';
+  const tacticalSetup = a.tEntry && a.tExit && a.tStop && a.tRR;
+  const shortHold = ['dayswk','months'].includes(a.horizon);
+
+  /* ---------- STEP 2: RED OVERRIDE ---------- */
+  const red=[];
+  if(a.value==='no') red.push("you cannot explain how it creates value");
+  if(a.reason==='hype'||a.reason==='social') red.push("bought only for hype or a social/friend tip");
+  if(a.reason==='unknown') red.push("you don't know why you own it");
+  if(a.risk==='unlimited') red.push("maximum loss is unlimited or unclear");
+  if(a.risk==='leverage') red.push("the position depends on margin / forced leverage");
+  if(a.liquidity==='poor') red.push("illiquid — cannot be exited in a reasonable time");
+  if(a.naked) red.push("naked / uncovered short option (unlimited loss)");
+  if(red.length){
+    path.push("RED override triggered: "+red.join("; ")+".");
+    return {color:'RED', path, message:MSG.RED, horizon:'n/a'};
+  }
+
+  /* ---------- STEP 3: classify by type + purpose ---------- */
+  let color='NEEDS', note=null;
+  switch(a.type){
+    case 'cash':
+      color='GREEN';
+      note = (a.reason==='growth'||a.horizon==='5plus')
+        ? "Cash is useful for safety but weak for long-term compounding — inflation erodes purchasing power."
+        : "Defensive / emergency-reserve asset for the Saver role.";
+      break;
+    case 'govbond':
+      color = tactical ? 'YELLOW' : 'GREEN';
+      if(has('longDuration')) note="Long-duration Treasuries (e.g. TLT) carry high price volatility — size accordingly.";
+      else note="Short/medium government bonds act as a defensive allocation.";
+      break;
+    case 'corpbond':
+      if(has('highYield')){ color='YELLOW'; note="High-yield bonds behave like credit-risk assets, not pure safety. Limit exposure; not a cash replacement."; }
+      else { color = tactical ? 'YELLOW' : 'GREEN'; note="Investment-grade credit — defensive-to-core depending on duration."; }
+      break;
+    case 'broadetf':
+      if(tactical || a.horizon==='dayswk'){ color = tacticalSetup ? 'YELLOW' : 'NEEDS';
+        note="A broad ETF bought for a short-term move is a tactical position — it needs a thesis, stop-loss, and exit rule."; }
+      else if(longPurpose){ color='GREEN';
+        note = has('growthHeavy') ? "Broad but growth/technology-heavy (QQQ/QQQM) — more concentrated than the total market."
+             : has('intl') ? "International / emerging-market exposure adds country, currency, and political risk."
+             : "Diversified core equity exposure — may hold a higher strategic allocation than a single stock."; }
+      else color='NEEDS';
+      break;
+    case 'sectoretf':
+      if(tacticalSetup){ color='YELLOW'; note="Sector bet with a complete tactical setup (thesis, trigger, stop, exit, ≥2:1)."; }
+      else { color='NEEDS'; note="Sector ETFs are tactical: without a thesis, stop-loss, and exit rule this fails the YELLOW test."; }
+      break;
+    case 'stock':
+      if(longPurpose && a.value==='yes' && a.thesis==='clear'){ color='GREEN';
+        note="Long-term holding with a clear quality thesis and reasonable valuation."; }
+      else if(tacticalSetup){ color='YELLOW'; note="Held for a catalyst with entry trigger, stop-loss, and exit rule."; }
+      else { color='NEEDS'; note="A famous stock is not automatically quality. It must pass quality, price, timing, and allocation checks."; }
+      break;
+    case 'realestate':
+      if(a.liquidity==='good' && longPurpose && a.value!=='no'){ color='GREEN'; note="Liquid public REIT/real-estate exposure held for income/diversification."; }
+      else if(tactical){ color='YELLOW'; note="Tactical rate-cycle / property idea — treat as a tactical position."; }
+      else { color='NEEDS'; note="Single REIT or private real estate needs debt, cash-flow, occupancy, and valuation checks."; }
+      break;
+    case 'gold':
+      if(has('futures')){ color = shortHold ? 'ORANGE' : 'NEEDS'; note="Futures-based commodity product — complex roll/decay risk; tactical and small only."; }
+      else if(hedge || a.reason==='safety'){ color='GREEN'; note="Gold/metal as a store-of-value or portfolio hedge — strategic allocation."; }
+      else if(tactical){ color='YELLOW'; note="Short-term commodity trade — requires stop-loss and tactical sizing."; }
+      else color='NEEDS';
+      break;
+    case 'option':
+      if(a.hedgePremium){ color='ORANGE'; note="Long option / protective put — maximum loss is the premium paid. Asymmetric, small, temporary."; }
+      else { color='RED'; note="Loss is not confirmed limited to a small premium — treated as uncontrolled risk."; }
+      break;
+    case 'leveraged':
+      if(shortHold && a.risk==='stopped'){ color='ORANGE'; note="Leveraged ETF as a small, short-term trade with a defined stop-loss."; }
+      else { color='RED'; note="Leveraged ETFs are tactical tools, not long-term core. Held without a stop or over long periods, they fail the system (decay risk)."; }
+      break;
+    case 'inverse':
+      if(shortHold && (hedge || a.risk==='stopped')){ color='ORANGE'; note="Inverse ETF as a short-term hedge with a defined exit."; }
+      else { color='RED'; note="Inverse ETFs are hedging tools; held long-term they fail the system."; }
+      break;
+    case 'crypto':
+      if(has('majorCrypto') && a.value!=='no'){ color = hedge ? 'ORANGE' : 'YELLOW';
+        note="Major coin (BTC/ETH) held with a clear thesis and a strict, limited position size."; }
+      else if(a.value==='yes' && a.liquidity==='good'){ color='YELLOW'; note="Smaller token accepted only because liquidity, thesis, and risk are clear — keep the position small."; }
+      else { color='RED'; note="Unknown token with unclear utility, liquidity, or thesis — fails the safety filter."; }
+      break;
+    case 'business':
+      color='NEEDS'; note="Private business is a separate, often concentrated asset. Check control, audited cash flow, debt, legal rights, and exit before sizing it.";
+      break;
+    case 'illiquid':
+      if(a.value==='yes' && a.risk==='limited' && a.size<=2){ color='NEEDS'; note="Illiquid private asset — acceptable only if understood, transparently valued, small, and with clear legal terms."; }
+      else { color='RED'; note="Illiquid private asset without clear valuation, limited loss, or small size — fails the safety filter."; }
+      break;
+    case 'other':
+      if(a.value==='yes' && a.liquidity==='good' && (a.risk==='limited'||a.risk==='stopped')){ color='NEEDS'; note="Unclassified instrument — analyse value creation, max loss, fees, and payoff before accepting."; }
+      else { color='RED'; note="Unclassified instrument with unclear risk, liquidity, or payoff."; }
+      break;
+  }
+  if(note) path.push(note);
+
+  /* ---------- STEP 4: time-horizon consistency ---------- */
+  let horizon='matches';
+  if((a.type==='leveraged'||a.type==='inverse') && ['1to3','5plus'].includes(a.horizon)){
+    color='RED'; horizon='mismatch';
+    path.push("Time horizon does not match the instrument — leveraged/inverse ETFs are not long-term holdings. Downgraded to RED.");
+  } else if((a.type==='crypto'||a.type==='illiquid') && a.horizon==='emergency'){
+    color='RED'; horizon='mismatch';
+    path.push("Time horizon mismatch — volatile/illiquid assets cannot serve as an emergency reserve. Downgraded to RED.");
+  } else if(color==='GREEN' && a.horizon==='dayswk'){
+    color='YELLOW'; horizon='partial';
+    path.push("A core-type asset held only for days/weeks behaves tactically — downgraded GREEN → YELLOW.");
+  } else {
+    path.push(`Time horizon vs asset type: ${horizon}.`);
+  }
+
+  return {color, path, message:MSG[color], horizon};
+}
+
+/* ============================================================
+   POSITION-SIZE CHECK
+   ============================================================ */
+function sizeCheck(a,color){
+  const size=a.size, stop=a.stop;
+  if(color==='RED') return {recMax:0, used:null, status:"Recommended allocation: 0% — exit / clean-up candidate", flag:'bad'};
+  if(color==='NEEDS') return {recMax:null, used:null, status:"Resolve classification before sizing", flag:'warn'};
+  if(color==='GREEN'){
+    const strategic=['broadetf','cash','govbond','corpbond'].includes(a.type);
+    if(strategic){
+      if(size>60) return {recMax:null,used:null,status:"Very large single allocation — check diversification",flag:'warn'};
+      return {recMax:null,used:null,status:"Strategic / defensive allocation — higher % acceptable for diversified or cash-like assets",flag:'ok'};
+    }
+    if(size>15) return {recMax:10,used:null,status:"Too large — rebalance gradually back toward 10%",flag:'bad'};
+    if(size>10) return {recMax:10,used:null,status:"Above 10% target (drift to 15% tolerated) — monitor",flag:'warn'};
+    return {recMax:10,used:null,status:"Within limit",flag:'ok'};
+  }
+  if(color==='YELLOW'){
+    const recMax = stop>0 ? Math.min(5, 1/(stop/100)) : 5;
+    const used = size*(stop/100);
+    if(size>5) return {recMax,used,status:`Too large — cap is 5% (risk-based max ≈ ${recMax.toFixed(2)}%)`,flag:'bad'};
+    if(size>recMax+0.001) return {recMax,used,status:`Exceeds risk-based max ≈ ${recMax.toFixed(2)}% — reduce`,flag:'warn'};
+    return {recMax,used,status:"Within limit",flag:'ok'};
+  }
+  /* ORANGE */
+  const recMax = stop>0 ? Math.min(1, 0.2/(stop/100)) : 1;
+  const used = size*(stop/100);
+  if(size>1) return {recMax,used,status:`Too large — cap is 1% (risk-based max ≈ ${recMax.toFixed(2)}%)`,flag:'bad'};
+  if(size>recMax+0.001) return {recMax,used,status:`Exceeds risk-based max ≈ ${recMax.toFixed(2)}% — reduce`,flag:'warn'};
+  return {recMax,used,status:"Within limit",flag:'ok'};
+}
+
+/* ============================================================
+   QPTA FILTER
+   ============================================================ */
+function qpta(a,color){
+  if(color==='RED') return {result:'Fail', items:[]};
+  const Q = (a.value!=='no') && (a.liquidity!=='poor') && (a.risk!=='unlimited');
+  const P = (['broadetf','sectoretf','stock'].includes(a.type)) ? (a.thesis!=='poor') : true;
+  const T = (['leveraged','inverse'].includes(a.type)) ? ['dayswk','months'].includes(a.horizon) : true;
+  const A = sizeCheck(a,color).flag!=='bad';
+  const items=[['Q — Quality',Q],['P — Price',P],['T — Timing',T],['A — Allocation',A]];
+  const pass = Q&&P&&T&&A;
+  return {result: color==='NEEDS' ? 'Needs more analysis' : (pass?'Pass':'Fail'), items};
+}
+
+/* ============================================================
+   DIAGNOSE & SAVE
+   ============================================================ */
+function diagnoseAndSave(){
+  const name=document.getElementById('a_name').value.trim();
+  const err=document.getElementById('addError');
+  if(!name){ err.textContent="Please enter an asset name or ticker."; return; }
+  err.textContent="";
+  const a={
+    id:Date.now(), name, recognized:recognizedTicker, flags:recognizedFlags.slice(),
+    type:document.getElementById('a_type').value,
+    size:parseFloat(document.getElementById('a_size').value),
+    stop:parseFloat(document.getElementById('a_stop').value),
+    horizon:document.getElementById('a_horizon').value,
+    reason:document.getElementById('a_reason').value,
+    value:document.getElementById('a_value').value,
+    liquidity:document.getElementById('a_liquidity').value,
+    risk:document.getElementById('a_risk').value,
+    thesis:document.getElementById('a_thesis').value,
+    tEntry:document.getElementById('t_entry').checked, tExit:document.getElementById('t_exit').checked,
+    tStop:document.getElementById('t_stop').checked, tRR:document.getElementById('t_rr').checked,
+    hedgePremium:document.getElementById('h_premium').checked, hedgeProtect:document.getElementById('h_protect').checked,
+    hedgeAsym:document.getElementById('h_asym').checked, naked:document.getElementById('h_naked').checked,
+  };
+  const diag=classify(a);
+  a.color=diag.color; a.path=diag.path; a.message=diag.message; a.horizon_match=diag.horizon;
+  a.size_check=sizeCheck(a,diag.color); a.qpta=qpta(a,diag.color);
+  assets.push(a); resetAssetForm(); renderAssetTable();
+  document.getElementById('stage-list').classList.remove('hidden');
+  setStep(3); document.getElementById('stage-list').scrollIntoView({behavior:'smooth'});
+}
+
+/* ============================================================
+   RENDER TABLE + DIAGNOSTIC PATH
+   ============================================================ */
+function renderAssetTable(){
+  const wrap=document.getElementById('assetTableWrap');
+  if(!assets.length){ wrap.innerHTML='<p class="sub">No assets yet.</p>'; return; }
+  let html=`<table><thead><tr><th>Asset</th><th>Type</th><th>Size</th><th>Color</th><th>QPTA</th><th></th></tr></thead><tbody>`;
+  assets.forEach(a=>{
+    const lbl=a.color==='NEEDS'?'Needs analysis':a.color;
+    html+=`<tr class="asset-row" onclick="toggleDiag(${a.id})">
+      <td><strong>${escapeHtml(a.name)}</strong></td><td>${typeLabel(a.type)}</td><td>${a.size}%</td>
+      <td><span class="badge ${a.color}">${lbl}</span></td><td>${qptaTag(a.qpta.result)}</td><td>▾</td></tr>
+      <tr id="diag-${a.id}" class="hidden"><td colspan="6">${diagHtml(a)}</td></tr>`;
+  });
+  wrap.innerHTML=html+`</tbody></table>`;
+}
+function diagHtml(a){
+  const sc=a.size_check;
+  let q=a.qpta.items.length ? a.qpta.items.map(it=>`<span class="flag ${it[1]?'ok':'bad'}">${it[0]}: ${it[1]?'OK':'No / not sure'}</span>`).join(' ')
+                            : `<span class="flag bad">QPTA not applicable</span>`;
+  const rec=(sc.recMax!=null)?` · Calc max ≈ ${sc.recMax.toFixed(2)}%`:'';
+  const used=(sc.used!=null)?` · UsedRisk ≈ ${sc.used.toFixed(2)}% of capital`:'';
+  const hz={matches:'ok',partial:'warn',mismatch:'bad','n/a':'bad'}[a.horizon_match]||'warn';
+  return `<div class="diag-path">
+    <div style="margin-bottom:8px"><span class="badge ${a.color}">${a.color==='NEEDS'?'Needs analysis':a.color}</span></div>
+    <em>${escapeHtml(a.message)}</em>
+    <strong style="display:block;margin-top:10px">Diagnostic path</strong>
+    <ol>${a.path.map(p=>`<li>${escapeHtml(p)}</li>`).join('')}</ol>
+    <p style="margin:6px 0"><strong>Horizon check:</strong> <span class="flag ${hz}">${a.horizon_match}</span></p>
+    <strong style="display:block;margin-top:6px">Position-size check</strong>
+    <p style="margin:4px 0"><span class="flag ${sc.flag}">${escapeHtml(sc.status)}</span>${rec}${used}</p>
+    <strong style="display:block;margin-top:6px">QPTA filter — ${qptaTag(a.qpta.result)}</strong>
+    <p style="margin:4px 0">${q}</p>
+    <button class="btn btn-danger" style="margin-top:8px;padding:6px 12px;font-size:.8rem" onclick="event.stopPropagation();removeAsset(${a.id})">Remove asset</button>
+  </div>`;
+}
+function toggleDiag(id){ document.getElementById('diag-'+id).classList.toggle('hidden'); }
+function removeAsset(id){ assets=assets.filter(a=>a.id!==id); renderAssetTable(); }
+
+/* ============================================================
+   STAGE 4 — PORTFOLIO MAP
+   ============================================================ */
+function analyzePortfolio(){
+  if(!assets.length) return;
+  const totals={GREEN:0,YELLOW:0,ORANGE:0,RED:0,NEEDS:0};
+  assets.forEach(a=>totals[a.color]+=a.size);
+  const invested=totals.GREEN+totals.YELLOW+totals.ORANGE+totals.RED+totals.NEEDS;
+  const cash=Math.max(0,100-invested);
+  const segs=[];
+  const seg=(k,c)=>{ if(totals[k]>0) segs.push(`<div class="seg-${c||k}" style="width:${totals[k]}%" title="${k} ${totals[k]}%">${totals[k]>=8?totals[k]+'%':''}</div>`); };
+  seg('GREEN'); seg('YELLOW'); seg('ORANGE'); seg('RED'); seg('NEEDS','CASH');
+  if(cash>0) segs.push(`<div class="seg-CASH" style="width:${cash}%" title="Unallocated / cash">${cash>=8?cash.toFixed(0)+'%':''}</div>`);
+
+  const alerts=[];
+  if(totals.RED>0) alerts.push(['bad',`Too much RED exposure: ${totals.RED.toFixed(1)}% sits in forbidden-type assets. Target is 0%.`]);
+  if(totals.YELLOW+totals.ORANGE>20) alerts.push(['warn',`High tactical exposure (${(totals.YELLOW+totals.ORANGE).toFixed(1)}%). Tactical + hedge positions are usually kept modest.`]);
+  const conc=assets.filter(a=>a.size>15 && a.color!=='GREEN' || (a.color==='GREEN' && !['broadetf','cash','govbond','corpbond'].includes(a.type) && a.size>15));
+  if(conc.length) alerts.push(['warn',`Concentration risk: ${conc.map(a=>escapeHtml(a.name)).join(', ')} exceed 15% as single positions.`]);
+  if(totals.NEEDS>0) alerts.push(['warn',`${totals.NEEDS.toFixed(1)}% is in assets that "need more analysis" — unclear thesis or incomplete setup.`]);
+  const noThesis=assets.filter(a=>a.value==='no'||a.reason==='unknown');
+  if(noThesis.length) alerts.push(['bad',`${noThesis.length} asset(s) have no clear reason or value story.`]);
+  if(!alerts.length) alerts.push(['good','No portfolio-level red flags detected against the framework limits.']);
+
+  document.getElementById('portfolioOut').innerHTML=`
+    <div class="alloc-grid">
+      <div class="alloc-card"><div class="n" style="color:var(--green)">${totals.GREEN.toFixed(1)}%</div><div class="l">Green</div></div>
+      <div class="alloc-card"><div class="n" style="color:var(--yellow)">${totals.YELLOW.toFixed(1)}%</div><div class="l">Yellow</div></div>
+      <div class="alloc-card"><div class="n" style="color:var(--orange)">${totals.ORANGE.toFixed(1)}%</div><div class="l">Orange</div></div>
+      <div class="alloc-card"><div class="n" style="color:var(--red)">${totals.RED.toFixed(1)}%</div><div class="l">Red</div></div>
+    </div>
+    <div class="colorbar">${segs.join('')}</div>
+    <p class="sub">Bar includes ${cash>0?cash.toFixed(1)+'% unallocated/cash':'full allocation'}${totals.NEEDS>0?` and ${totals.NEEDS.toFixed(1)}% needing analysis`:''}.</p>
+    ${alerts.map(al=>`<div class="alert ${al[0]}">${al[1]}</div>`).join('')}`;
+  document.getElementById('stage-portfolio').classList.remove('hidden');
+  buildSummary(totals);
+  document.getElementById('stage-summary').classList.remove('hidden');
+  setStep(5);
+  document.getElementById('stage-portfolio').scrollIntoView({behavior:'smooth'});
+}
+
+/* ============================================================
+   STAGE 5 — SUMMARY
+   ============================================================ */
+function buildSummary(totals){
+  const roleName={saver:'Saver',investor:'Investor',speculator:'Speculator',mixed:'Mixed profile'}[userRole]||'—';
+  const greens=assets.filter(a=>a.color==='GREEN'), reds=assets.filter(a=>a.color==='RED'), needs=assets.filter(a=>a.color==='NEEDS');
+  const strengths=[];
+  if(greens.length) strengths.push(`${greens.length} core GREEN holding(s) anchoring the portfolio.`);
+  if(totals.RED===0) strengths.push("No forbidden (RED) instruments.");
+  if(assets.every(a=>a.qpta.result!=='Fail'||a.color==='GREEN')) strengths.push("Most assets clear the QPTA gate.");
+  if(!strengths.length) strengths.push("Limited strengths so far — keep refining the portfolio.");
+  const risks=[];
+  if(reds.length) risks.push(`${reds.length} RED asset(s) carry uncontrolled or unclear risk.`);
+  if(needs.length) risks.push(`${needs.length} asset(s) need a clearer thesis before they belong.`);
+  if(totals.YELLOW+totals.ORANGE>20) risks.push("Tactical exposure is on the high side.");
+  if(!risks.length) risks.push("No major framework-level risks flagged.");
+  const dominant=Object.entries(totals).sort((a,b)=>b[1]-a[1])[0][0];
+  let narrative;
+  if(reds.length) narrative=`Your portfolio leans ${dominant.toLowerCase()}, but ${reds.length} asset(s) were classified as RED because you couldn't explain how they create value, the horizon didn't match, or the risk was unclear. Clean the portfolio before adding new assets.`;
+  else if(dominant==='GREEN') narrative=`Your portfolio is mostly GREEN, which matches a long-term investor profile. Keep position limits in check and let time do the work.`;
+  else narrative=`Your portfolio is weighted toward ${dominant.toLowerCase()} assets. Make sure that matches your role as a ${roleName.toLowerCase()} and that each tactical idea keeps its stop-loss and size discipline.`;
+  const rows=assets.map(a=>`<tr>
+    <td><strong>${escapeHtml(a.name)}</strong></td><td>${typeLabel(a.type)}</td><td>${reasonLabel(a.reason)}</td>
+    <td>${horizonLabel(a.horizon)}</td><td><span class="badge ${a.color}">${a.color==='NEEDS'?'Needs analysis':a.color}</span></td>
+    <td>${qptaTag(a.qpta.result)}</td><td>${escapeHtml(a.size_check.status)}</td></tr>`).join('');
+  window._lastSummary = { totals, userRole: roleName, narrative, assetsCount: assets.length };
+  document.getElementById('summaryOut').innerHTML=`
+    <div class="alert good">${narrative}</div>
+    <p><strong>Your role:</strong> ${roleName} &nbsp;·&nbsp; <strong>Assets checked:</strong> ${assets.length}</p>
+    <h3 style="margin:16px 0 6px">Asset classification</h3>
+    <table><thead><tr><th>Asset</th><th>Type</th><th>Purpose</th><th>Horizon</th><th>Color</th><th>QPTA</th><th>Sizing</th></tr></thead><tbody>${rows}</tbody></table>
+    <div class="grid2" style="margin-top:16px">
+      <div><h3 style="margin:0 0 6px">Main strengths</h3><ul>${strengths.map(s=>`<li>${s}</li>`).join('')}</ul></div>
+      <div><h3 style="margin:0 0 6px">Main risks</h3><ul>${risks.map(s=>`<li>${s}</li>`).join('')}</ul></div>
+    </div>
+    ${needs.length?`<div class="alert warn"><strong>Need more analysis:</strong> ${needs.map(a=>escapeHtml(a.name)).join(', ')}.</div>`:''}
+    ${reds.length?`<div class="alert bad"><strong>Should not be held under the system:</strong> ${reds.map(a=>escapeHtml(a.name)).join(', ')}.</div>`:''}
+    <div class="alert good"><strong>Suggested next step:</strong> ${reds.length?'Remove or replace the RED assets, then re-run the diagnostic.':needs.length?'Build a complete thesis (entry, exit, stop-loss) for the "needs analysis" assets.':'Review your GREEN core for valuation and rebalance any position drifting past its limit.'}</div>`;
+}
+
+/* ============================================================
+   LABELS & UTILITIES
+   ============================================================ */
+function typeLabel(t){return{cash:'Cash / deposit',govbond:'Gov bond',corpbond:'Corp bond',broadetf:'Broad ETF',
+  sectoretf:'Sector ETF',stock:'Stock',realestate:'Real estate / REIT',gold:'Gold / commodity',option:'Option',
+  leveraged:'Leveraged ETF',inverse:'Inverse ETF',crypto:'Crypto',business:'Private business',illiquid:'Illiquid asset',other:'Other'}[t]||t;}
+function reasonLabel(r){return{safety:'safety / liquidity',growth:'long-term growth',income:'dividend / cash flow',
+  tactical:'tactical idea',hedge:'hedge',asym:'asymmetric bet',hype:'hype',social:'social tip',unknown:'unknown'}[r]||r;}
+function horizonLabel(h){return{emergency:'emergency reserve',dayswk:'days/weeks',months:'months','1to3':'1–3 years','5plus':'5+ years'}[h]||h;}
+function riskLabel(r){return{limited:'loss limited to invested',stopped:'stop-loss defined',leverage:'uses leverage/margin',unlimited:'unlimited / unclear'}[r]||r;}
+function liqLabel(l){return{good:'good (1–3 days)',hard:'difficult',poor:'poor / unclear'}[l]||l;}
+function qptaTag(res){const cls=res==='Pass'?'ok':res==='Fail'?'bad':'warn'; return `<span class="flag ${cls}">${res}</span>`;}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function setStep(n){document.querySelectorAll('.step').forEach(el=>{const s=+el.dataset.step; el.classList.toggle('active',s===n); el.classList.toggle('done',s<n);});}
+function resetAll(){
+  if(!confirm('Reset everything and start over?')) return;
+  assets=[]; userRole=null;
+  document.querySelectorAll('input[type=radio]').forEach(r=>r.checked=false);
+  document.getElementById('roleResult').classList.add('hidden');
+  ['stage-add','stage-list','stage-portfolio','stage-summary'].forEach(id=>document.getElementById(id).classList.add('hidden'));
+  resetAssetForm(); setStep(1); window.scrollTo({top:0,behavior:'smooth'});
+}
+
+/* ---------------- My Money Rulebook integration ---------------- */
+function saveToRulebook(sectionId, rule) {
+  const KEY = 'mmr_rulebook_v1';
+  const data = JSON.parse(localStorage.getItem(KEY) || '{"sections":{}}');
+  data.sections[sectionId] = {
+    title: rule.title,
+    text: rule.text,
+    savedAt: new Date().toISOString(),
+    raw: rule.raw || null
+  };
+  localStorage.setItem(KEY, JSON.stringify(data));
+}
+function saveAssetRulesRule(){
+  const s = window._lastSummary;
+  if(!s){ alert('Run the diagnostic and reach the summary stage first.'); return; }
+  const text = 'As a '+s.userRole+', I checked '+s.assetsCount+' asset(s) against the framework: '+
+    s.totals.GREEN.toFixed(0)+'% GREEN, '+s.totals.YELLOW.toFixed(0)+'% YELLOW, '+s.totals.ORANGE.toFixed(0)+'% ORANGE, and '+
+    s.totals.RED.toFixed(0)+'% RED. '+s.narrative;
+  saveToRulebook('asset_rules', {title:'My Asset Rules', text, raw:{userRole:s.userRole, totals:s.totals, assetsCount:s.assetsCount, narrative:s.narrative}});
+  const msg = document.getElementById('rulebook-msg');
+  msg.style.display='block';
+  document.getElementById('rulebook-card').scrollIntoView({behavior:'smooth', block:'center'});
+}
+
+/* ---------------- Light / dark mode ---------------- */
+function toggleTheme(){
+  const isLight = document.documentElement.getAttribute('data-theme') === 'light';
+  const next = isLight ? 'dark' : 'light';
+  if (next === 'light') document.documentElement.setAttribute('data-theme','light');
+  else document.documentElement.removeAttribute('data-theme');
+  try { localStorage.setItem('mmr_theme_pref', next); } catch(e) {}
+  updateThemeIcon();
+}
+function updateThemeIcon(){
+  const isLight = document.documentElement.getAttribute('data-theme') === 'light';
+  const btn = document.getElementById('themeToggle');
+  if (btn) btn.textContent = isLight ? '☀️' : '🌙';
+}
+updateThemeIcon();
+
+/* INIT */
+document.addEventListener('DOMContentLoaded',()=>{ renderRoleQuestions(); updateConditionals(); setStep(1); });
+</script></body>
+</html>

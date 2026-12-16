@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Daily brief, 19 June 2026 | Finaware</title>
+<meta charset="utf-8">
+<!--fw:head-->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="US markets closed — a week ruled by oil and the Fed. The Iran deal sank oil ~14% — the week&#x27;s dominant story. The Fed hinted its next move could be a…">
+<meta property="og:title" content="Daily brief, 19 June 2026 | Finaware">
+<meta property="og:description" content="US markets closed — a week ruled by oil and the Fed. The Iran deal sank oil ~14% — the week&#x27;s dominant story. The Fed hinted its next move could be a…">
+<meta property="og:image" content="https://edbilous.github.io/finaware-site/assets/img/og-image.png">
+<meta property="og:type" content="website">
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<!--/fw:head--><style>
+@page { size: 1280px 720px; margin: 0; }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: "DejaVu Sans", sans-serif; color: #FFFFFF; }
+.slide {
+  width: 1280px; height: 720px;
+  background: #0E1A2B;
+  page-break-after: always;
+  position: relative;
+  padding: 60px 80px;
+  overflow: hidden;
+}
+.slide:last-child { page-break-after: avoid; }
+.footer-l { position: absolute; bottom: 28px; left: 80px; font-size: 14px; color: #5A6B7E; }
+.footer-r { position: absolute; bottom: 28px; right: 80px; font-size: 14px; color: #5A6B7E; }
+.kicker { font-size: 16px; letter-spacing: 4px; color: #F5A623; font-weight: bold; margin-bottom: 16px; }
+.headline { font-size: 40px; font-weight: bold; line-height: 1.15; margin-bottom: 14px; }
+.rule { width: 90px; height: 4px; background: #F5A623; margin-bottom: 26px; }
+.body { font-size: 22px; line-height: 1.55; color: #D7DEE6; max-width: 1040px; }
+.why { margin-top: 30px; border-left: 5px solid #F5A623; background: rgba(245,166,35,0.08); padding: 18px 26px; max-width: 1040px; }
+.why .wlabel { font-size: 14px; letter-spacing: 3px; color: #F5A623; font-weight: bold; margin-bottom: 7px; }
+.why .wtext { font-size: 21px; line-height: 1.4; color: #FFFFFF; }
+.pos { color: #2ECC71; } .neg { color: #E74C3C; }
+.gray { color: #9AA8B8; }
+
+/* Cover */
+.cover { padding-top: 140px; }
+.cover .brand { font-size: 20px; letter-spacing: 6px; color: #F5A623; font-weight: bold; margin-bottom: 26px; }
+.cover h1 { font-size: 78px; font-weight: bold; line-height: 1.05; margin-bottom: 24px; }
+.cover .date { font-size: 26px; color: #9AA8B8; margin-bottom: 44px; }
+.cover .mood { font-size: 30px; color: #FFFFFF; border-left: 6px solid #F5A623; padding-left: 22px; line-height: 1.3; }
+
+/* Dashboard */
+.grid { display: flex; flex-wrap: wrap; gap: 18px; margin-top: 8px; }
+.card { width: 258px; background: #16273C; border-radius: 12px; padding: 20px 22px; }
+.card .aname { font-size: 16px; color: #9AA8B8; margin-bottom: 10px; }
+.card .aval { font-size: 29px; font-weight: bold; margin-bottom: 8px; }
+.card .achg { font-size: 19px; font-weight: bold; }
+.dash-summary { margin-top: 28px; font-size: 23px; color: #FFFFFF; }
+.dash-note { margin-top: 10px; font-size: 15px; color: #5A6B7E; max-width: 1080px; }
+
+/* Number of the week */
+.num-wrap { display: flex; flex-direction: column; align-items: center; justify-content: center; height: 540px; text-align: center; }
+.num-wrap .bignum { font-size: 190px; font-weight: bold; color: #F5A623; line-height: 1; }
+.num-wrap .numctx { font-size: 28px; color: #D7DEE6; margin-top: 36px; max-width: 900px; line-height: 1.4; }
+
+/* Spotlight */
+.spot-wrap { display: flex; margin-top: 26px; }
+.spot-left { width: 470px; padding-top: 16px; }
+.spot-left .ticker { font-size: 92px; font-weight: bold; line-height: 1; }
+.spot-left .move { font-size: 44px; font-weight: bold; margin-top: 16px; }
+.spot-left .price { font-size: 22px; color: #9AA8B8; margin-top: 14px; }
+.spot-right { flex: 1; padding-left: 50px; padding-top: 10px; }
+
+/* Winners & Losers */
+.wl-wrap { display: flex; gap: 40px; margin-top: 14px; }
+.wl-col { flex: 1; }
+.wl-head { font-size: 18px; letter-spacing: 3px; font-weight: bold; margin-bottom: 16px; }
+.wl-item { background: #16273C; border-radius: 10px; padding: 16px 20px; margin-bottom: 14px; }
+.wl-row { display: flex; justify-content: space-between; align-items: baseline; }
+.wl-tkr { font-size: 24px; font-weight: bold; }
+.wl-pct { font-size: 22px; font-weight: bold; }
+.wl-rsn { font-size: 17px; color: #9AA8B8; margin-top: 5px; }
+
+/* Macro inset */
+.inset { margin-top: 28px; background: #16273C; border-radius: 12px; padding: 22px 28px; max-width: 1040px; }
+.inset .ilabel { font-size: 14px; letter-spacing: 3px; color: #F5A623; font-weight: bold; margin-bottom: 8px; }
+.inset .itext { font-size: 21px; line-height: 1.5; color: #D7DEE6; }
+.macro-callout { margin-top: 24px; font-size: 30px; font-weight: bold; color: #F5A623; }
+
+/* Sector bars */
+.sec-wrap { margin-top: 10px; }
+.sec-take { margin-top: 26px; font-size: 22px; color: #FFFFFF; }
+.sec-note { margin-top: 8px; font-size: 14px; color: #5A6B7E; }
+
+/* Watch list */
+.watch-row { display: flex; align-items: center; margin-top: 22px; }
+.chip { width: 180px; text-align: center; background: rgba(245,166,35,0.15); color: #F5A623; font-weight: bold; font-size: 16px; border-radius: 20px; padding: 9px 0; margin-right: 30px; }
+.watch-text { font-size: 23px; color: #FFFFFF; }
+
+/* Takeaways */
+.take { display: flex; margin-top: 30px; align-items: flex-start; }
+.tnum { font-size: 44px; font-weight: bold; color: #F5A623; width: 80px; }
+.ttext { font-size: 25px; line-height: 1.4; padding-top: 8px; max-width: 950px; }
+.disclaimer { position: absolute; bottom: 62px; left: 80px; font-size: 16px; color: #5A6B7E; }
+</style>
+</head>
+<body>
+<!--fw:chrome--><script src="../../assets/js/chrome.js" data-root="../../" data-ctx="{&quot;section&quot;: &quot;news&quot;, &quot;crumbs&quot;: [[&quot;Home&quot;, &quot;index.html&quot;], [&quot;Financial News&quot;, &quot;news/index.html&quot;], [&quot;Free briefs&quot;, &quot;news/index.html#free&quot;], [&quot;19 June 2026&quot;, null]], &quot;top&quot;: [], &quot;bottom&quot;: [[&quot;Newer&quot;, &quot;news/free/2026-06-20.html&quot;], [&quot;Older&quot;, &quot;news/free/2026-06-18.html&quot;]], &quot;subnav&quot;: [], &quot;rule&quot;: null}"></script><!--/fw:chrome-->
+<!-- SLIDE 1: COVER -->
+<div class="slide cover">
+  <div class="brand">OPTIVUS · HOLIDAY EDITION</div>
+  <h1>Weekly Market Brief</h1>
+  <div class="date">Juneteenth Holiday · June 19, 2026</div>
+  <div class="mood">US markets closed — a week<br>ruled by oil and the Fed.</div>
+  <div class="footer-l">Weekly Market Brief · June 19, 2026</div>
+  <div class="footer-r">1/15</div>
+</div>
+
+<!-- SLIDE 2: DASHBOARD -->
+<div class="slide">
+  <div class="kicker">MARKET DASHBOARD · THE WEEK</div>
+  <div class="headline">Where the week left things</div>
+  <div class="rule"></div>
+  <div class="grid">
+    <div class="card"><div class="aname">S&amp;P 500</div><div class="aval">mixed</div><div class="achg gray">≈ choppy week</div></div>
+    <div class="card"><div class="aname">Nasdaq</div><div class="aval">mixed</div><div class="achg gray">≈ chips + Fed</div></div>
+    <div class="card"><div class="aname">Dow Jones</div><div class="aval">higher</div><div class="achg pos">▲ hit a record</div></div>
+    <div class="card"><div class="aname">WTI oil</div><div class="aval">~$74</div><div class="achg neg">▼ ~−14% wk</div></div>
+    <div class="card"><div class="aname">Gold</div><div class="aval">~$4,300</div><div class="achg pos">▲ near records</div></div>
+    <div class="card"><div class="aname">Bitcoin</div><div class="aval">~$64,000</div><div class="achg gray">≈ ~flat wk</div></div>
+    <div class="card"><div class="aname">10Y Treasury yield</div><div class="aval">~4.46%</div><div class="achg neg">▲ up wk</div></div>
+  </div>
+  <div class="dash-summary">US markets are closed today. Here's where the trading week left things.</div>
+  <div class="dash-note">US markets CLOSED Friday for Juneteenth — no fresh prices today. Figures are directional, through Thursday Jun 18's close, carried from this week's briefs.</div>
+  <div class="footer-l">Weekly Market Brief · June 19, 2026</div>
+  <div class="footer-r">2/15</div>
+</div>
+
+<!-- SLIDE 3: STORY OF THE WEEK -->
+<div class="slide">
+  <div class="kicker">STORY OF THE WEEK</div>
+  <div class="headline">A peace deal sinks oil</div>
+  <div class="rule"></div>
+  <div class="body">The week's biggest force was the US–Iran deal to end the war and reopen the Strait of Hormuz, the shipping lane that carries much of the world's oil. With Iran cleared to sell oil again, US crude fell from about $85 to $74 a barrel — its lowest since March. A 60-day ceasefire now opens the door to longer nuclear talks. Cheaper oil rippled through gas pumps, airlines and inflation worldwide.</div>
+  <div class="why"><div class="wlabel">WHY IT MATTERS</div><div class="wtext">Lower oil quietly eases the cost of almost everything you buy.</div></div>
+  <div class="footer-l">Weekly Market Brief · June 19, 2026</div>
+  <div class="footer-r">3/15</div>
+</div>
+
+<!-- SLIDE 4: NUMBER OF THE WEEK -->
+<div class="slide">
+  <div class="kicker">NUMBER OF THE WEEK</div>
+  <div class="num-wrap">
+    <div class="bignum">~$74</div>
+    <div class="numctx">Where US oil ended the week — down about 14% from $85 and the lowest since March, after the Iran deal reopened the Strait of Hormuz.</div>
+  </div>
+  <div class="footer-l">Weekly Market Brief · June 19, 2026</div>
+  <div class="footer-r">4/15</div>
+</div>
+
+<!-- SLIDE 5: STORY 2 -->
+<div class="slide">
+  <div class="kicker">STORY #2</div>
+  <div class="headline">The Fed hinted at a hike</div>
+  <div class="rule"></div>
+  <div class="body">On Wednesday the Federal Reserve held interest rates at 3.50%–3.75%, but its new forecasts surprised everyone. Officials now expect rates to end 2026 higher, not lower — a possible hike instead of the cut markets wanted. Inflation sits at a three-year high, and strong May retail sales (+0.9%) showed shoppers are still spending. Stocks slipped and bond yields rose on the news.</div>
+  <div class="why"><div class="wlabel">WHY IT MATTERS</div><div class="wtext">Higher-for-longer rates make borrowing pricier and tend to weigh on stocks.</div></div>
+  <div class="footer-l">Weekly Market Brief · June 19, 2026</div>
+  <div class="footer-r">5/15</div>
+</div>
+
+<!-- SLIDE 6: STORY 3 -->
+<div class="slide">
+  <div class="kicker">STORY #3</div>
+  <div class="headline">SpaceX and Intel steal the show</div>
+  <div class="rule"></div>
+  <div class="body">Two stocks dominated headlines. SpaceX went public in a record IPO, then agreed to buy AI startup Cursor for $60 billion — leaping past Amazon and Microsoft to become America's fourth most valuable company. On Thursday, Intel jumped about 11% after President Trump said it would build chips in the US with Apple. AI and chips remain the market's beating heart.</div>
+  <div class="why"><div class="wlabel">WHY IT MATTERS</div><div class="wtext">The companies leading the AI race increasingly drive the whole market's direction.</div></div>
+  <div class="footer-l">Weekly Market Brief · June 19, 2026</div>
+  <div class="footer-r">6/15</div>
+</div>
+
+<!-- SLIDE 7: SPOTLIGHT -->
+<div class="slide">
+  <div class="kicker">STOCK SPOTLIGHT · THE WEEK</div>
+  <div class="headline">SpaceX</div>
+  <div class="rule"></div>
+  <div class="spot-wrap">
+    <div class="spot-left">
+      <div class="ticker">SPCX</div>
+      <div class="move pos">Record IPO</div>
+      <div class="price">now 4th most valuable US firm</div>
+    </div>
+    <div class="spot-right">
+      <div class="body">SpaceX was the week's defining stock. After the biggest IPO in history, it agreed to buy AI coding startup Cursor for $60 billion in stock — a bold leap into artificial intelligence. The deal lifted SpaceX above Amazon and Microsoft by market value, just days after going public. Billionaire investors, from Gina Rinehart to Cathie Wood, piled in.</div>
+    </div>
+  </div>
+  <div class="footer-l">Weekly Market Brief · June 19, 2026</div>
+  <div class="footer-r">7/15</div>
+</div>
+
+<!-- SLIDE 8: WINNERS & LOSERS -->
+<div class="slide">
+  <div class="kicker">WINNERS &amp; LOSERS · THE WEEK</div>
+  <div class="headline">Who moved this week</div>
+  <div class="rule"></div>
+  <div class="wl-wrap">
+    <div class="wl-col">
+      <div class="wl-head pos">▲ GAINERS</div>
+      <div class="wl-item"><div class="wl-row"><div class="wl-tkr">SPCX</div><div class="wl-pct pos">Record</div></div><div class="wl-rsn">Record IPO + $60B AI deal</div></div>
+      <div class="wl-item"><div class="wl-row"><div class="wl-tkr">INTC</div><div class="wl-pct pos">+11%</div></div><div class="wl-rsn">US chip plan with Apple</div></div>
+      <div class="wl-item"><div class="wl-row"><div class="wl-tkr">Airlines</div><div class="wl-pct pos">Higher</div></div><div class="wl-rsn">Cheaper jet fuel</div></div>
+    </div>
+    <div class="wl-col">
+      <div class="wl-head neg">▼ LOSERS</div>
+      <div class="wl-item"><div class="wl-row"><div class="wl-tkr">Energy</div><div class="wl-pct neg">~−14%</div></div><div class="wl-rsn">Oil fell on the week</div></div>
+      <div class="wl-item"><div class="wl-row"><div class="wl-tkr">Russell 2000</div><div class="wl-pct neg">Lower</div></div><div class="wl-rsn">Small caps hit by the Fed</div></div>
+      <div class="wl-item"><div class="wl-row"><div class="wl-tkr">Chips (early)</div><div class="wl-pct neg">Lower</div></div><div class="wl-rsn">AMD, AVGO before Thu's bounce</div></div>
+    </div>
+  </div>
+  <div class="sec-note" style="margin-top:18px;">Weekly moves; energy/airlines/small caps are directional, not confirmed closes.</div>
+  <div class="footer-l">Weekly Market Brief · June 19, 2026</div>
+  <div class="footer-r">8/15</div>
+</div>
+
+<!-- SLIDE 9: MACRO CORNER -->
+<div class="slide">
+  <div class="kicker">MACRO CORNER</div>
+  <div class="headline">Reading the Fed's "dots"</div>
+  <div class="rule"></div>
+  <div class="body">Four times a year, each Fed official marks a dot showing where they think rates should go. This week the dots moved up: the group's middle guess for end-2026 rose from 3.4% to 3.8%.</div>
+  <div class="inset"><div class="ilabel">THINK OF IT THIS WAY</div><div class="itext">Think of the dot plot as a weather forecast — not a promise, but a clear signal. This week the Fed said it sees inflation lingering longer than it had hoped.</div></div>
+  <div class="macro-callout">9 of 18 officials now see a 2026 hike</div>
+  <div class="footer-l">Weekly Market Brief · June 19, 2026</div>
+  <div class="footer-r">9/15</div>
+</div>
+
+<!-- SLIDE 10: CHART OF THE WEEK -->
+<div class="slide">
+  <div class="kicker">CHART OF THE WEEK</div>
+  <div class="headline">Oil's slide, day by day</div>
+  <div class="rule"></div>
+  <svg width="1060" height="400" viewBox="0 0 1060 400">
+    <!-- truncated axis: baseline $70 at y=350; scale 14px per $1 -->
+    <line x1="120" y1="350" x2="980" y2="350" stroke="#3D5A80" stroke-width="2"/>
+    <text x="108" y="356" fill="#9AA8B8" font-size="15" text-anchor="end">$70</text>
+    <line x1="120" y1="280" x2="980" y2="280" stroke="#1E2F45" stroke-width="1"/>
+    <text x="108" y="286" fill="#5A6B7E" font-size="13" text-anchor="end">$75</text>
+    <line x1="120" y1="210" x2="980" y2="210" stroke="#1E2F45" stroke-width="1"/>
+    <text x="108" y="216" fill="#5A6B7E" font-size="13" text-anchor="end">$80</text>
+    <line x1="120" y1="140" x2="980" y2="140" stroke="#1E2F45" stroke-width="1"/>
+    <text x="108" y="146" fill="#5A6B7E" font-size="13" text-anchor="end">$85</text>
+
+    <!-- Fri $85 -> top y=140, h210 -->
+    <rect x="200" y="140" width="120" height="210" rx="5" fill="#E74C3C"/>
+    <text x="260" y="126" fill="#E74C3C" font-size="22" font-weight="bold" text-anchor="middle">$85</text>
+    <text x="260" y="378" fill="#D7DEE6" font-size="19" text-anchor="middle">Fri 6/12</text>
+    <!-- Mon $80 -> top y=210, h140 -->
+    <rect x="400" y="210" width="120" height="140" rx="5" fill="#E74C3C"/>
+    <text x="460" y="196" fill="#E74C3C" font-size="22" font-weight="bold" text-anchor="middle">$80</text>
+    <text x="460" y="378" fill="#D7DEE6" font-size="19" text-anchor="middle">Mon 6/15</text>
+    <!-- Tue $76 -> top y=266, h84 -->
+    <rect x="600" y="266" width="120" height="84" rx="5" fill="#E74C3C"/>
+    <text x="660" y="252" fill="#E74C3C" font-size="22" font-weight="bold" text-anchor="middle">$76</text>
+    <text x="660" y="378" fill="#D7DEE6" font-size="19" text-anchor="middle">Tue 6/16</text>
+    <!-- Thu $74 -> top y=294, h56 (key amber endpoint) -->
+    <rect x="800" y="294" width="120" height="56" rx="5" fill="#F5A623"/>
+    <text x="860" y="280" fill="#F5A623" font-size="22" font-weight="bold" text-anchor="middle">$74</text>
+    <text x="860" y="378" fill="#F5A623" font-size="19" text-anchor="middle">Thu 6/18</text>
+
+    <!-- downward trend line connecting bar tops -->
+    <polyline points="260,140 460,210 660,266 860,294" fill="none" stroke="#9AA8B8" stroke-width="2" stroke-dasharray="6 5"/>
+  </svg>
+  <div class="body" style="margin-top:4px; font-size:21px;">The Iran deal pulled US oil down about $11 a barrel in four sessions. <span class="gray">(WTI, approximate; axis starts at $70)</span></div>
+  <div class="footer-l">Weekly Market Brief · June 19, 2026</div>
+  <div class="footer-r">10/15</div>
+</div>
+
+<!-- SLIDE 11: SECTOR PULSE -->
+<div class="slide">
+  <div class="kicker">SECTOR PULSE · THE WEEK</div>
+  <div class="headline">Best and worst sectors</div>
+  <div class="rule"></div>
+  <div class="sec-wrap">
+    <svg width="1060" height="330" viewBox="0 0 1060 330">
+      <!-- center axis at x=530 -->
+      <line x1="530" y1="14" x2="530" y2="316" stroke="#3D5A80" stroke-width="2"/>
+      <!-- Best (right, green) -->
+      <text x="512" y="44" fill="#D7DEE6" font-size="20" text-anchor="end">Financials</text>
+      <rect x="530" y="22" width="150" height="34" rx="6" fill="#2ECC71"/>
+      <text x="692" y="44" fill="#2ECC71" font-size="19" font-weight="bold">Higher</text>
+      <text x="512" y="94" fill="#D7DEE6" font-size="20" text-anchor="end">Info Technology</text>
+      <rect x="530" y="72" width="110" height="34" rx="6" fill="#2ECC71"/>
+      <text x="652" y="94" fill="#2ECC71" font-size="19" font-weight="bold">Mixed+</text>
+      <text x="512" y="144" fill="#D7DEE6" font-size="20" text-anchor="end">Industrials</text>
+      <rect x="530" y="122" width="95" height="34" rx="6" fill="#2ECC71"/>
+      <text x="637" y="144" fill="#2ECC71" font-size="19" font-weight="bold">Higher</text>
+      <!-- Worst (left, red) -->
+      <text x="548" y="194" fill="#D7DEE6" font-size="20">Energy</text>
+      <rect x="360" y="172" width="170" height="34" rx="6" fill="#E74C3C"/>
+      <text x="348" y="194" fill="#E74C3C" font-size="19" font-weight="bold" text-anchor="end">Oil −14%</text>
+      <text x="548" y="244" fill="#D7DEE6" font-size="20">Real Estate</text>
+      <rect x="410" y="222" width="120" height="34" rx="6" fill="#E74C3C"/>
+      <text x="398" y="244" fill="#E74C3C" font-size="19" font-weight="bold" text-anchor="end">Rate hit</text>
+      <text x="548" y="294" fill="#D7DEE6" font-size="20">Utilities</text>
+      <rect x="450" y="272" width="80" height="34" rx="6" fill="#E74C3C"/>
+      <text x="438" y="294" fill="#E74C3C" font-size="19" font-weight="bold" text-anchor="end">Lag</text>
+    </svg>
+  </div>
+  <div class="sec-take">Cheap oil and higher yields reshuffled the winners and losers.</div>
+  <div class="sec-note">Directional weekly estimates, not confirmed closing figures.</div>
+  <div class="footer-l">Weekly Market Brief · June 19, 2026</div>
+  <div class="footer-r">11/15</div>
+</div>
+
+<!-- SLIDE 12: GLOBAL SNAPSHOT -->
+<div class="slide">
+  <div class="kicker">GLOBAL SNAPSHOT · TODAY</div>
+  <div class="headline">Quiet markets, busy diplomacy</div>
+  <div class="rule"></div>
+  <div class="body">With Wall Street shut for Juneteenth, the action was overseas. The formal US–Iran signing planned for Switzerland was postponed, with technical talks called off at short notice — though the interim deal holds and oil keeps flowing. European markets barely moved: London's FTSE 100 slipped 0.2% and Germany's DAX was flat. A calm end to a turbulent week.</div>
+  <div class="why"><div class="wlabel">WHY IT MATTERS</div><div class="wtext">The Iran deal still steers oil prices — and the inflation that follows them.</div></div>
+  <div class="footer-l">Weekly Market Brief · June 19, 2026</div>
+  <div class="footer-r">12/15</div>
+</div>
+
+<!-- SLIDE 13: CRYPTO & COMMODITIES -->
+<div class="slide">
+  <div class="kicker">CRYPTO &amp; COMMODITIES · THE WEEK</div>
+  <div class="headline">Oil ruled the week</div>
+  <div class="rule"></div>
+  <div class="grid">
+    <div class="card"><div class="aname">Bitcoin</div><div class="aval">~$64,000</div><div class="achg gray">≈ ~flat wk</div></div>
+    <div class="card"><div class="aname">Ethereum</div><div class="aval">~$1,750</div><div class="achg neg">▼ lower</div></div>
+    <div class="card"><div class="aname">WTI oil</div><div class="aval">~$74</div><div class="achg neg">▼ −14% wk</div></div>
+    <div class="card"><div class="aname">Gold</div><div class="aval">~$4,300</div><div class="achg pos">▲ near records</div></div>
+  </div>
+  <div class="dash-summary">Oil was the week's big mover, collapsing on the Iran deal; gold stayed near record highs.</div>
+  <div class="dash-note">Prices are approximate and through Thursday; US markets closed today.</div>
+  <div class="footer-l">Weekly Market Brief · June 19, 2026</div>
+  <div class="footer-r">13/15</div>
+</div>
+
+<!-- SLIDE 14: THE WEEK AHEAD -->
+<div class="slide">
+  <div class="kicker">THE WEEK AHEAD</div>
+  <div class="headline">What to watch</div>
+  <div class="rule"></div>
+  <div class="watch-row"><div class="chip">Mon Jun 22</div><div class="watch-text">US markets reopen</div></div>
+  <div class="watch-row"><div class="chip">Watch</div><div class="watch-text">Is the US–Iran signing rescheduled?</div></div>
+  <div class="watch-row"><div class="chip">Next week</div><div class="watch-text">Fed speakers and housing data</div></div>
+  <div class="watch-row"><div class="chip">Question</div><div class="watch-text">Do chips hold Thursday's bounce?</div></div>
+  <div class="footer-l">Weekly Market Brief · June 19, 2026</div>
+  <div class="footer-r">14/15</div>
+</div>
+
+<!-- SLIDE 15: TAKEAWAYS -->
+<div class="slide" style="page-break-after: auto;">
+  <div class="kicker">KEY TAKEAWAYS</div>
+  <div class="headline">Three things to remember</div>
+  <div class="rule"></div>
+  <div class="take"><div class="tnum">01</div><div class="ttext">The Iran deal sank oil ~14% — the week's dominant story.</div></div>
+  <div class="take"><div class="tnum">02</div><div class="ttext">The Fed hinted its next move could be a hike, not a cut.</div></div>
+  <div class="take"><div class="tnum">03</div><div class="ttext">SpaceX and Intel showed AI and chips still rule the market.</div></div>
+  <div class="disclaimer">Not financial advice. For information only.</div>
+  <div class="footer-l">Weekly Market Brief · June 19, 2026</div>
+  <div class="footer-r">15/15</div>
+</div></body>
+</html>

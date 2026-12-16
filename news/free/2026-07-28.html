@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Daily brief, 28 July 2026 | Finaware</title>
+<meta charset="utf-8">
+<!--fw:head-->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="The Dow soars as chips crater. The Dow surged 537 points as value stocks led. Chips fell for a fourth day; Micron and AMD dropped 8%. The Fed decides…">
+<meta property="og:title" content="Daily brief, 28 July 2026 | Finaware">
+<meta property="og:description" content="The Dow soars as chips crater. The Dow surged 537 points as value stocks led. Chips fell for a fourth day; Micron and AMD dropped 8%. The Fed decides…">
+<meta property="og:image" content="https://edbilous.github.io/finaware-site/assets/img/og-image.png">
+<meta property="og:type" content="website">
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<!--/fw:head--><style>
+@page { size: 1280px 720px; margin: 0; }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: "DejaVu Sans", sans-serif; color: #FFFFFF; }
+.slide {
+  width: 1280px; height: 720px;
+  background: #0E1A2B;
+  page-break-after: always;
+  position: relative;
+  padding: 60px 80px;
+  overflow: hidden;
+}
+.slide:last-child { page-break-after: avoid; }
+.footer-l { position: absolute; bottom: 28px; left: 80px; font-size: 14px; color: #5A6B7E; }
+.footer-r { position: absolute; bottom: 28px; right: 80px; font-size: 14px; color: #5A6B7E; }
+.kicker { font-size: 16px; letter-spacing: 4px; color: #F5A623; font-weight: bold; margin-bottom: 16px; }
+.headline { font-size: 40px; font-weight: bold; line-height: 1.15; margin-bottom: 14px; }
+.rule { width: 90px; height: 4px; background: #F5A623; margin-bottom: 26px; }
+.body { font-size: 22px; line-height: 1.55; color: #D7DEE6; max-width: 1040px; }
+.why { margin-top: 30px; border-left: 5px solid #F5A623; background: rgba(245,166,35,0.08); padding: 18px 26px; max-width: 1040px; }
+.why .wlabel { font-size: 14px; letter-spacing: 3px; color: #F5A623; font-weight: bold; margin-bottom: 7px; }
+.why .wtext { font-size: 21px; line-height: 1.4; color: #FFFFFF; }
+.pos { color: #2ECC71; } .neg { color: #E74C3C; }
+.gray { color: #9AA8B8; }
+
+/* Cover */
+.cover { padding-top: 150px; }
+.cover .brand { font-size: 20px; letter-spacing: 6px; color: #F5A623; font-weight: bold; margin-bottom: 26px; }
+.cover h1 { font-size: 78px; font-weight: bold; line-height: 1.05; margin-bottom: 24px; }
+.cover .date { font-size: 26px; color: #9AA8B8; margin-bottom: 44px; }
+.cover .mood { font-size: 30px; color: #FFFFFF; border-left: 6px solid #F5A623; padding-left: 22px; line-height: 1.3; }
+
+/* Dashboard */
+.grid { display: flex; flex-wrap: wrap; gap: 18px; margin-top: 8px; }
+.card { width: 258px; background: #16273C; border-radius: 12px; padding: 20px 22px; }
+.card .aname { font-size: 16px; color: #9AA8B8; margin-bottom: 10px; }
+.card .aval { font-size: 28px; font-weight: bold; margin-bottom: 8px; }
+.card .achg { font-size: 19px; font-weight: bold; }
+.dash-summary { margin-top: 28px; font-size: 23px; color: #FFFFFF; }
+.dash-note { margin-top: 10px; font-size: 15px; color: #5A6B7E; max-width: 1080px; }
+
+/* Number of the day */
+.num-wrap { display: flex; flex-direction: column; align-items: center; justify-content: center; height: 540px; text-align: center; }
+.num-wrap .bignum { font-size: 220px; font-weight: bold; color: #2ECC71; line-height: 1; }
+.num-wrap .numctx { font-size: 28px; color: #D7DEE6; margin-top: 30px; max-width: 900px; line-height: 1.4; }
+
+/* Spotlight */
+.spot-wrap { display: flex; margin-top: 26px; }
+.spot-left { width: 430px; padding-top: 16px; }
+.spot-left .ticker { font-size: 92px; font-weight: bold; line-height: 1; }
+.spot-left .move { font-size: 56px; font-weight: bold; margin-top: 14px; }
+.spot-left .price { font-size: 22px; color: #9AA8B8; margin-top: 12px; }
+.spot-right { flex: 1; padding-left: 50px; padding-top: 10px; }
+
+/* Winners & Losers */
+.wl-wrap { display: flex; gap: 40px; margin-top: 14px; }
+.wl-col { flex: 1; }
+.wl-head { font-size: 18px; letter-spacing: 3px; font-weight: bold; margin-bottom: 16px; }
+.wl-item { background: #16273C; border-radius: 10px; padding: 16px 20px; margin-bottom: 14px; }
+.wl-row { display: flex; justify-content: space-between; align-items: baseline; }
+.wl-tkr { font-size: 22px; font-weight: bold; }
+.wl-pct { font-size: 19px; font-weight: bold; }
+.wl-rsn { font-size: 16px; color: #9AA8B8; margin-top: 5px; }
+
+/* Macro inset */
+.inset { margin-top: 28px; background: #16273C; border-radius: 12px; padding: 22px 28px; max-width: 1040px; }
+.inset .ilabel { font-size: 14px; letter-spacing: 3px; color: #F5A623; font-weight: bold; margin-bottom: 8px; }
+.inset .itext { font-size: 21px; line-height: 1.5; color: #D7DEE6; }
+.macro-callout { margin-top: 24px; font-size: 30px; font-weight: bold; color: #F5A623; }
+
+/* Sector bars */
+.sec-wrap { margin-top: 10px; }
+.sec-take { margin-top: 26px; font-size: 22px; color: #FFFFFF; }
+.sec-note { margin-top: 8px; font-size: 14px; color: #5A6B7E; }
+
+/* Watch list */
+.watch-row { display: flex; align-items: center; margin-top: 22px; }
+.chip { width: 150px; text-align: center; background: rgba(245,166,35,0.15); color: #F5A623; font-weight: bold; font-size: 16px; border-radius: 20px; padding: 9px 0; margin-right: 30px; }
+.watch-text { font-size: 23px; color: #FFFFFF; }
+
+/* Takeaways */
+.take { display: flex; margin-top: 30px; align-items: flex-start; }
+.tnum { font-size: 44px; font-weight: bold; color: #F5A623; width: 80px; }
+.ttext { font-size: 25px; line-height: 1.4; padding-top: 8px; max-width: 950px; }
+.disclaimer { position: absolute; bottom: 62px; left: 80px; font-size: 16px; color: #5A6B7E; }
+</style>
+</head>
+<body>
+<!--fw:chrome--><script src="../../assets/js/chrome.js" data-root="../../" data-ctx="{&quot;section&quot;: &quot;news&quot;, &quot;crumbs&quot;: [[&quot;Home&quot;, &quot;index.html&quot;], [&quot;Financial News&quot;, &quot;news/index.html&quot;], [&quot;Free briefs&quot;, &quot;news/index.html#free&quot;], [&quot;28 July 2026&quot;, null]], &quot;top&quot;: [], &quot;bottom&quot;: [[&quot;Newer&quot;, &quot;news/free/2026-07-29.html&quot;], [&quot;Older&quot;, &quot;news/free/2026-07-27.html&quot;]], &quot;subnav&quot;: [], &quot;rule&quot;: null}"></script><!--/fw:chrome-->
+<!-- SLIDE 1: COVER -->
+<div class="slide cover">
+  <div class="brand">OPTIVUS · DAILY</div>
+  <h1>Daily Market Brief</h1>
+  <div class="date">Tuesday, July 28, 2026</div>
+  <div class="mood">The Dow soars<br>as chips crater.</div>
+  <div class="footer-l">Daily Market Brief · July 28, 2026</div>
+  <div class="footer-r">1/15</div>
+</div>
+
+<!-- SLIDE 2: DASHBOARD -->
+<div class="slide">
+  <div class="kicker">MARKET DASHBOARD</div>
+  <div class="headline">The day in numbers</div>
+  <div class="rule"></div>
+  <div class="grid">
+    <div class="card"><div class="aname">Dow Jones</div><div class="aval">52,747.32</div><div class="achg pos">▲ +1.03%</div></div>
+    <div class="card"><div class="aname">S&amp;P 500</div><div class="aval">7,428.78</div><div class="achg pos">▲ +0.21%</div></div>
+    <div class="card"><div class="aname">Nasdaq</div><div class="aval">24,876.91</div><div class="achg neg">▼ −0.22%</div></div>
+    <div class="card"><div class="aname">Sherwin-Williams</div><div class="aval">+8%</div><div class="achg pos">▲ led Dow</div></div>
+    <div class="card"><div class="aname">Micron / AMD</div><div class="aval">−8%</div><div class="achg neg">▼ chips crater</div></div>
+    <div class="card"><div class="aname">WTI oil</div><div class="aval">~$90</div><div class="achg pos">▼ eased</div></div>
+    <div class="card"><div class="aname">Bitcoin</div><div class="aval">~$59,000</div><div class="achg gray">≈ steady</div></div>
+  </div>
+  <div class="dash-summary">Old-economy earnings and cheaper oil powered the Dow, while chips kept falling.</div>
+  <div class="dash-note">A two-speed market. Oil, gold and bitcoin are approximate for today. (▼ on oil = cheaper — good news.)</div>
+  <div class="footer-l">Daily Market Brief · July 28, 2026</div>
+  <div class="footer-r">2/15</div>
+</div>
+
+<!-- SLIDE 3: STORY OF THE DAY -->
+<div class="slide">
+  <div class="kicker">STORY OF THE DAY</div>
+  <div class="headline">The Dow soars, chips crater</div>
+  <div class="rule"></div>
+  <div class="body">The split market widened into a gulf. The Dow surged 537 points — more than 1% — powered by strong earnings and falling oil. But the tech-heavy Nasdaq slipped again as chipmakers tumbled for a fourth straight day: Micron and AMD each fell more than 8%. Investors keep yanking money out of AI chips and spreading it across the rest of the market. Two markets, moving in opposite directions.</div>
+  <div class="why"><div class="wlabel">WHY IT MATTERS</div><div class="wtext">"The market" no longer moves as one — what you own decides your fortunes.</div></div>
+  <div class="footer-l">Daily Market Brief · July 28, 2026</div>
+  <div class="footer-r">3/15</div>
+</div>
+
+<!-- SLIDE 4: NUMBER OF THE DAY -->
+<div class="slide">
+  <div class="kicker">NUMBER OF THE DAY</div>
+  <div class="num-wrap">
+    <div class="bignum">+537</div>
+    <div class="numctx">Points the Dow gained — over 1% — as strong old-economy earnings and cheaper oil powered a broad rotation away from tech.</div>
+  </div>
+  <div class="footer-l">Daily Market Brief · July 28, 2026</div>
+  <div class="footer-r">4/15</div>
+</div>
+
+<!-- SLIDE 5: STORY 2 -->
+<div class="slide">
+  <div class="kicker">STORY #2</div>
+  <div class="headline">Paint and soda lead the market</div>
+  <div class="rule"></div>
+  <div class="body">The day's winners were refreshingly ordinary. Sherwin-Williams — yes, the paint company — jumped 8% on strong results to lead the Dow. Coca-Cola popped 5% after beating expectations and raising its outlook for the year. In a month when AI giants get punished no matter how well they do, steady, everyday businesses have quietly become the market's new stars.</div>
+  <div class="why"><div class="wlabel">WHY IT MATTERS</div><div class="wtext">Reliable, cash-generating companies shine when the flashy trades lose their glow.</div></div>
+  <div class="footer-l">Daily Market Brief · July 28, 2026</div>
+  <div class="footer-r">5/15</div>
+</div>
+
+<!-- SLIDE 6: STORY 3 -->
+<div class="slide">
+  <div class="kicker">STORY #3</div>
+  <div class="headline">Chips fall for a fourth day</div>
+  <div class="rule"></div>
+  <div class="body">The AI-spending reckoning showed no mercy. Semiconductors slid for a fourth straight session, with Micron and AMD each dropping more than 8% and the broad chip index off over 3%. Investors keep fleeing the AI-chip trade, worried that all the heavy spending won't pay off soon enough. And the timing is tense: Microsoft and Meta — huge chip buyers — report tomorrow.</div>
+  <div class="why"><div class="wlabel">WHY IT MATTERS</div><div class="wtext">A four-day chip slide signals real doubt creeping into the market's biggest theme.</div></div>
+  <div class="footer-l">Daily Market Brief · July 28, 2026</div>
+  <div class="footer-r">6/15</div>
+</div>
+
+<!-- SLIDE 7: SPOTLIGHT -->
+<div class="slide">
+  <div class="kicker">STOCK SPOTLIGHT</div>
+  <div class="headline">Coca-Cola</div>
+  <div class="rule"></div>
+  <div class="spot-wrap">
+    <div class="spot-left">
+      <div class="ticker">KO</div>
+      <div class="move pos">+5%</div>
+      <div class="price">boring is beautiful</div>
+    </div>
+    <div class="spot-right">
+      <div class="body">Coca-Cola, the 140-year-old soda giant, jumped 5% after beating on both sales and profit and raising its forecast for the year. Nothing about it is flashy — and right now, that's the point. As investors flee expensive, high-spending AI names, they're rushing into steady, cash-rich businesses that reliably return money to shareholders. This month, "boring" has been beautiful.</div>
+    </div>
+  </div>
+  <div class="footer-l">Daily Market Brief · July 28, 2026</div>
+  <div class="footer-r">7/15</div>
+</div>
+
+<!-- SLIDE 8: WINNERS & LOSERS -->
+<div class="slide">
+  <div class="kicker">WINNERS &amp; LOSERS</div>
+  <div class="headline">Who moved today</div>
+  <div class="rule"></div>
+  <div class="wl-wrap">
+    <div class="wl-col">
+      <div class="wl-head pos">▲ GAINERS</div>
+      <div class="wl-item"><div class="wl-row"><div class="wl-tkr">Sherwin-Williams</div><div class="wl-pct pos">+8%</div></div><div class="wl-rsn">Earnings beat</div></div>
+      <div class="wl-item"><div class="wl-row"><div class="wl-tkr">Coca-Cola</div><div class="wl-pct pos">+5%</div></div><div class="wl-rsn">Beat and raised</div></div>
+      <div class="wl-item"><div class="wl-row"><div class="wl-tkr">Dow value</div><div class="wl-pct pos">Higher</div></div><div class="wl-rsn">Rotation winners</div></div>
+    </div>
+    <div class="wl-col">
+      <div class="wl-head neg">▼ LOSERS</div>
+      <div class="wl-item"><div class="wl-row"><div class="wl-tkr">Micron</div><div class="wl-pct neg">−8%</div></div><div class="wl-rsn">Chip selloff</div></div>
+      <div class="wl-item"><div class="wl-row"><div class="wl-tkr">AMD</div><div class="wl-pct neg">−8%</div></div><div class="wl-rsn">AI-spend fears</div></div>
+      <div class="wl-item"><div class="wl-row"><div class="wl-tkr">Semi ETF</div><div class="wl-pct neg">−3%</div></div><div class="wl-rsn">4th day down</div></div>
+    </div>
+  </div>
+  <div class="sec-note" style="margin-top:18px;">Named single-stock moves and indices are sourced from the day's reports.</div>
+  <div class="footer-l">Daily Market Brief · July 28, 2026</div>
+  <div class="footer-r">8/15</div>
+</div>
+
+<!-- SLIDE 9: MACRO CORNER -->
+<div class="slide">
+  <div class="kicker">MACRO CORNER</div>
+  <div class="headline">The Fed decides tomorrow</div>
+  <div class="rule"></div>
+  <div class="body">All eyes turn to the Federal Reserve, which announces its interest-rate decision Wednesday. Unusually, markets see a real chance of a rate hike — possibly this week. The Fed is caught in a bind: inflation had been cooling nicely, but the Iran war and soaring oil threaten to push it back up.</div>
+  <div class="inset"><div class="ilabel">THINK OF IT THIS WAY</div><div class="itext">The Fed is steering between two dangers: hike too soon and choke the economy, or wait too long and let oil-driven inflation take hold. A hike would surprise markets; a hold would bring relief.</div></div>
+  <div class="macro-callout">A rate hike is on the table Wednesday</div>
+  <div class="footer-l">Daily Market Brief · July 28, 2026</div>
+  <div class="footer-r">9/15</div>
+</div>
+
+<!-- SLIDE 10: CHART OF THE DAY -->
+<div class="slide">
+  <div class="kicker">CHART OF THE DAY</div>
+  <div class="headline">Old economy up, chips down</div>
+  <div class="rule"></div>
+  <svg width="1060" height="400" viewBox="0 0 1060 400">
+    <!-- zero axis at y=180; scale 18px per 1% -->
+    <line x1="60" y1="180" x2="1000" y2="180" stroke="#3D5A80" stroke-width="2"/>
+    <text x="48" y="186" fill="#9AA8B8" font-size="15" text-anchor="end">0%</text>
+    <line x1="60" y1="90" x2="1000" y2="90" stroke="#1E2F45" stroke-width="1"/>
+    <text x="48" y="96" fill="#5A6B7E" font-size="13" text-anchor="end">+5%</text>
+    <line x1="60" y1="270" x2="1000" y2="270" stroke="#1E2F45" stroke-width="1"/>
+    <text x="48" y="276" fill="#5A6B7E" font-size="13" text-anchor="end">-5%</text>
+
+    <!-- Sherwin +8 -> h144, top y=36 (amber hero) -->
+    <rect x="150" y="36" width="140" height="144" rx="5" fill="#F5A623"/>
+    <text x="220" y="22" fill="#F5A623" font-size="20" font-weight="bold" text-anchor="middle">+8%</text>
+    <text x="220" y="204" fill="#F5A623" font-size="17" font-weight="bold" text-anchor="middle">Sherwin-Williams</text>
+    <!-- Coca-Cola +5 -> h90, top y=90 -->
+    <rect x="360" y="90" width="140" height="90" rx="5" fill="#2ECC71"/>
+    <text x="430" y="76" fill="#2ECC71" font-size="20" font-weight="bold" text-anchor="middle">+5%</text>
+    <text x="430" y="204" fill="#D7DEE6" font-size="18" font-weight="bold" text-anchor="middle">Coca-Cola</text>
+    <!-- Micron -8 -> h144, bottom y=324 -->
+    <rect x="570" y="180" width="140" height="144" rx="5" fill="#E74C3C"/>
+    <text x="640" y="166" fill="#D7DEE6" font-size="18" font-weight="bold" text-anchor="middle">Micron</text>
+    <text x="640" y="348" fill="#E74C3C" font-size="20" font-weight="bold" text-anchor="middle">−8%</text>
+    <!-- AMD -8 -> h144, bottom y=324 -->
+    <rect x="780" y="180" width="140" height="144" rx="5" fill="#E74C3C"/>
+    <text x="850" y="166" fill="#D7DEE6" font-size="18" font-weight="bold" text-anchor="middle">AMD</text>
+    <text x="850" y="348" fill="#E74C3C" font-size="20" font-weight="bold" text-anchor="middle">−8%</text>
+  </svg>
+  <div class="body" style="margin-top:4px; font-size:21px;">Paint and soda soared while AI chipmakers were crushed. <span class="gray">(single-session % move)</span></div>
+  <div class="footer-l">Daily Market Brief · July 28, 2026</div>
+  <div class="footer-r">10/15</div>
+</div>
+
+<!-- SLIDE 11: SECTOR PULSE -->
+<div class="slide">
+  <div class="kicker">SECTOR PULSE</div>
+  <div class="headline">Best and worst sectors</div>
+  <div class="rule"></div>
+  <div class="sec-wrap">
+    <svg width="1060" height="330" viewBox="0 0 1060 330">
+      <line x1="530" y1="14" x2="530" y2="316" stroke="#3D5A80" stroke-width="2"/>
+      <!-- Best (right, green) -->
+      <text x="512" y="44" fill="#D7DEE6" font-size="20" text-anchor="end">Consumer Staples</text>
+      <rect x="530" y="22" width="160" height="34" rx="6" fill="#2ECC71"/>
+      <text x="702" y="44" fill="#2ECC71" font-size="19" font-weight="bold">Coca-Cola</text>
+      <text x="512" y="94" fill="#D7DEE6" font-size="20" text-anchor="end">Materials</text>
+      <rect x="530" y="72" width="140" height="34" rx="6" fill="#2ECC71"/>
+      <text x="682" y="94" fill="#2ECC71" font-size="19" font-weight="bold">Sherwin +8%</text>
+      <text x="512" y="144" fill="#D7DEE6" font-size="20" text-anchor="end">Industrials</text>
+      <rect x="530" y="122" width="95" height="34" rx="6" fill="#2ECC71"/>
+      <text x="637" y="144" fill="#2ECC71" font-size="19" font-weight="bold">Higher</text>
+      <!-- Worst (left, red) -->
+      <text x="548" y="194" fill="#D7DEE6" font-size="20">Semiconductors</text>
+      <rect x="360" y="172" width="170" height="34" rx="6" fill="#E74C3C"/>
+      <text x="348" y="194" fill="#E74C3C" font-size="19" font-weight="bold" text-anchor="end">Chips crushed</text>
+      <text x="548" y="244" fill="#D7DEE6" font-size="20">Info Technology</text>
+      <rect x="390" y="222" width="140" height="34" rx="6" fill="#E74C3C"/>
+      <text x="378" y="244" fill="#E74C3C" font-size="19" font-weight="bold" text-anchor="end">AI-spend fears</text>
+      <text x="548" y="294" fill="#D7DEE6" font-size="20">Comm. Services</text>
+      <rect x="450" y="272" width="80" height="34" rx="6" fill="#E74C3C"/>
+      <text x="438" y="294" fill="#E74C3C" font-size="19" font-weight="bold" text-anchor="end">Lower</text>
+    </svg>
+  </div>
+  <div class="sec-take">Everyday sectors led; AI chips were dumped again.</div>
+  <div class="sec-note">Directional estimates, not confirmed closing figures.</div>
+  <div class="footer-l">Daily Market Brief · July 28, 2026</div>
+  <div class="footer-r">11/15</div>
+</div>
+
+<!-- SLIDE 12: GLOBAL SNAPSHOT -->
+<div class="slide">
+  <div class="kicker">GLOBAL SNAPSHOT</div>
+  <div class="headline">The Fed's global reach</div>
+  <div class="rule"></div>
+  <div class="body">Wednesday's Fed decision matters far beyond America. US interest rates set the tone for borrowing costs worldwide, so a surprise hike would ripple through global markets, strengthen the dollar and pressure other economies. With inflation caught between cooling data and a war-driven oil spike, the Fed's call is being watched anxiously from Frankfurt to Tokyo.</div>
+  <div class="why"><div class="wlabel">WHY IT MATTERS</div><div class="wtext">When the Fed moves, the whole world's borrowing costs and currencies move with it.</div></div>
+  <div class="footer-l">Daily Market Brief · July 28, 2026</div>
+  <div class="footer-r">12/15</div>
+</div>
+
+<!-- SLIDE 13: CRYPTO & COMMODITIES -->
+<div class="slide">
+  <div class="kicker">CRYPTO &amp; COMMODITIES</div>
+  <div class="headline">Cheaper oil helps value</div>
+  <div class="rule"></div>
+  <div class="grid">
+    <div class="card"><div class="aname">Bitcoin</div><div class="aval">~$59,000</div><div class="achg gray">≈ steady</div></div>
+    <div class="card"><div class="aname">Ethereum</div><div class="aval">~$1,650</div><div class="achg gray">≈ steady</div></div>
+    <div class="card"><div class="aname">WTI oil</div><div class="aval">~$90</div><div class="achg pos">▼ eased</div></div>
+    <div class="card"><div class="aname">Gold</div><div class="aval">~$4,200</div><div class="achg gray">≈ steady</div></div>
+  </div>
+  <div class="dash-summary">Cheaper oil helped lift value and consumer stocks; crypto stayed quiet ahead of the Fed.</div>
+  <div class="dash-note">Bitcoin, Ethereum, oil and gold are approximate and carried for today.</div>
+  <div class="footer-l">Daily Market Brief · July 28, 2026</div>
+  <div class="footer-r">13/15</div>
+</div>
+
+<!-- SLIDE 14: WHAT TO WATCH TOMORROW -->
+<div class="slide">
+  <div class="kicker">WHAT TO WATCH TOMORROW</div>
+  <div class="headline">On the calendar</div>
+  <div class="rule"></div>
+  <div class="watch-row"><div class="chip">Wed 2pm</div><div class="watch-text">Federal Reserve rate decision</div></div>
+  <div class="watch-row"><div class="chip">Wed</div><div class="watch-text">Microsoft and Meta earnings (after close)</div></div>
+  <div class="watch-row"><div class="chip">Thu</div><div class="watch-text">Apple and Amazon earnings</div></div>
+  <div class="watch-row"><div class="chip">Ongoing</div><div class="watch-text">Iran and oil</div></div>
+  <div class="footer-l">Daily Market Brief · July 28, 2026</div>
+  <div class="footer-r">14/15</div>
+</div>
+
+<!-- SLIDE 15: TAKEAWAYS -->
+<div class="slide" style="page-break-after: auto;">
+  <div class="kicker">KEY TAKEAWAYS</div>
+  <div class="headline">Three things to remember</div>
+  <div class="rule"></div>
+  <div class="take"><div class="tnum">01</div><div class="ttext">The Dow surged 537 points as value stocks led.</div></div>
+  <div class="take"><div class="tnum">02</div><div class="ttext">Chips fell for a fourth day; Micron and AMD dropped 8%.</div></div>
+  <div class="take"><div class="tnum">03</div><div class="ttext">The Fed decides tomorrow, with a rate hike on the table.</div></div>
+  <div class="disclaimer">Not financial advice. For information only.</div>
+  <div class="footer-l">Daily Market Brief · July 28, 2026</div>
+  <div class="footer-r">15/15</div>
+</div></body>
+</html>

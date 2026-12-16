@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<!--fw:head-->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Everspin Technologies (MRAM): Fair Price Valuation. Independent Fair Value Analysis | Current price $16.64 (2026-08-07 regular close) | Base fair value…">
+<meta property="og:title" content="MRAM Fair Price Analysis">
+<meta property="og:description" content="Everspin Technologies (MRAM): Fair Price Valuation. Independent Fair Value Analysis | Current price $16.64 (2026-08-07 regular close) | Base fair value…">
+<meta property="og:image" content="https://edbilous.github.io/finaware-site/assets/img/og-image.png">
+<meta property="og:type" content="website">
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<!--/fw:head--><title>MRAM Fair Price Analysis</title>
+<style>
+  :root {
+    --navy:#12213b; --navy2:#1c3358; --ink:#1a1f2b; --muted:#5b6472;
+    --red:#c0392b; --red-bg:#fdecea; --yellow:#a9740a; --yellow-bg:#fff6df;
+    --green:#1e7e46; --green-bg:#e9f8ef; --blue:#1a5fb4; --blue-bg:#eaf2fd;
+    --teal:#1f766e; --teal-bg:#e6f4f1; --card-bd:#e2e5ea; --page-bg:#fbfbfc;
+  }
+  * { box-sizing: border-box; }
+  body { font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif; color:var(--ink); background:var(--page-bg); margin:0; line-height:1.55; }
+  .wrap { max-width: 1000px; margin:0 auto; padding:32px 24px 80px; }
+  header.hero { background:linear-gradient(135deg,var(--navy),var(--navy2)); color:#fff; padding:34px 32px; border-radius:14px; margin-bottom:28px; }
+  header.hero h1 { margin:0 0 6px; font-size:26px; line-height:1.2; }
+  header.hero p { margin:4px 0 0; opacity:.88; font-size:14px; }
+  .badge { display:inline-block; padding:4px 12px; border-radius:999px; font-weight:700; font-size:13px; background:#fff; color:var(--red); }
+  h2.section-title { font-size:22px; border-bottom:3px solid var(--navy); padding-bottom:8px; margin-top:42px; }
+  h3 { font-size:17px; margin-top:28px; color:#143154; }
+  h4 { margin:0 0 8px; font-size:14px; }
+  p, li { font-size:14px; }
+  table { border-collapse:collapse; width:100%; margin:14px 0 22px; font-size:13.5px; background:#fff; }
+  th,td { border:1px solid var(--card-bd); padding:8px 10px; text-align:left; vertical-align:top; }
+  th { background:#f1f3f7; font-weight:700; color:#17243b; }
+  td.num, th.num { text-align:right; font-variant-numeric:tabular-nums; }
+  .callout { border-left:5px solid var(--navy); background:#f4f6fa; padding:14px 18px; border-radius:6px; margin:16px 0; }
+  .takeaway { border-left:5px solid var(--blue); background:var(--blue-bg); padding:10px 16px; border-radius:6px; margin:10px 0 16px; font-size:14px; }
+  .takeaway b { color:var(--blue); }
+  .glossary { display:grid; grid-template-columns:1fr 1fr; gap:6px 26px; }
+  .glossary dt { font-weight:700; margin-top:8px; }
+  .glossary dd { margin:2px 0 0; color:var(--muted); font-size:13px; }
+  .thermo-track { position:relative; height:56px; background:linear-gradient(90deg,#dff1e2,#fff6df,#fdecea); border-radius:10px; margin:30px 0 38px; border:1px solid var(--card-bd); }
+  .thermo-mark { position:absolute; top:-24px; transform:translateX(-50%); font-size:12px; font-weight:700; text-align:center; white-space:nowrap; }
+  .thermo-mark .dot { width:10px; height:10px; border-radius:50%; background:var(--navy); margin:0 auto 4px; }
+  .thermo-mark.price { top:-30px; color:var(--red); }
+  .thermo-mark.price .pin { width:12px; height:22px; margin:0 auto 1px; border-left:3px solid var(--red); position:relative; }
+  .thermo-mark.price .pin:before { content:""; position:absolute; top:0; left:-6px; width:10px; height:10px; background:var(--red); border-radius:50%; }
+  .cards { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin:16px 0 8px; }
+  .card { border:1px solid var(--card-bd); border-radius:8px; padding:16px; background:#fff; break-inside:avoid; }
+  .card .fv { font-size:26px; font-weight:800; color:var(--navy); margin:4px 0 8px; }
+  .card ul { margin:6px 0; padding-left:18px; color:var(--muted); }
+  .card p.meaning { font-size:13px; margin:8px 0 0; }
+  .card.bear { border-top:5px solid var(--red); }
+  .card.base { border-top:5px solid var(--yellow); }
+  .card.bull { border-top:5px solid var(--green); }
+  .mini-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:12px; margin:12px 0 20px; }
+  .mini { background:#fff; border:1px solid var(--card-bd); border-radius:8px; padding:12px; }
+  .mini .label { color:var(--muted); font-size:12px; }
+  .mini .value { font-size:20px; font-weight:800; color:var(--navy); }
+  .gauge-track { display:flex; height:34px; border-radius:8px; overflow:hidden; margin:16px 0; border:1px solid var(--card-bd); }
+  .gauge-seg { flex:1; display:flex; align-items:center; justify-content:center; font-size:12px; font-weight:700; color:#fff; }
+  .gauge-seg.none { background:#8a8f98; }
+  .gauge-seg.weak { background:#d9a441; }
+  .gauge-seg.moderate { background:#4c9a5c; }
+  .gauge-seg.strong { background:#1e7e46; }
+  .gauge-current { font-size:13px; font-weight:700; color:var(--red); }
+  .light-row { display:flex; align-items:center; gap:10px; padding:8px 0; border-bottom:1px solid var(--card-bd); }
+  .light { width:16px; height:16px; border-radius:50%; flex:none; }
+  .light.red { background:var(--red); } .light.yellow { background:#d9a441; } .light.green { background:var(--green); }
+  .light-label { font-weight:700; width:170px; flex:none; font-size:14px; }
+  .light-reason { font-size:13px; color:var(--muted); }
+  .heat-cell { text-align:center; font-variant-numeric:tabular-nums; }
+  .heat-lo { background:#e9f8ef; } .heat-mid { background:#fff6df; } .heat-hi { background:#fdecea; }
+  .risk-neg { color:var(--red); font-weight:700; }
+  .risk-pos { color:var(--green); font-weight:700; }
+  .risk-mixed { color:var(--yellow); font-weight:700; }
+  .bar-table { background:#fff; border:1px solid var(--card-bd); border-radius:8px; padding:12px; margin:12px 0 18px; }
+  .bar-row { display:grid; grid-template-columns:210px 1fr 135px; gap:10px; align-items:center; padding:7px 0; border-bottom:1px solid #eef1f4; }
+  .bar-row:last-child { border-bottom:0; }
+  .bar-label { font-size:13px; font-weight:700; }
+  .bar-track { height:14px; background:#edf1f4; border-radius:999px; overflow:hidden; }
+  .bar-fill { height:100%; border-radius:999px; }
+  .bar-fill.blue { background:var(--blue); } .bar-fill.green { background:var(--green); } .bar-fill.yellow { background:#d9a441; } .bar-fill.red { background:var(--red); }
+  .bar-value { text-align:right; color:var(--muted); font-size:12px; font-variant-numeric:tabular-nums; }
+  .stack-grid { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+  .stack-card { background:#fff; border:1px solid var(--card-bd); border-radius:8px; padding:14px; break-inside:avoid; }
+  .stack-bar { height:22px; display:flex; overflow:hidden; border-radius:999px; background:#edf1f4; margin:10px 0; }
+  .stack-seg.blue { background:var(--blue); } .stack-seg.teal { background:var(--teal); } .stack-seg.yellow { background:#d9a441; } .stack-seg.green { background:var(--green); }
+  .stack-legend { display:flex; flex-wrap:wrap; gap:8px 14px; font-size:12px; color:var(--muted); }
+  .stack-legend i { display:inline-block; width:10px; height:10px; border-radius:2px; margin-right:5px; vertical-align:-1px; }
+  .stack-legend i.blue { background:var(--blue); } .stack-legend i.teal { background:var(--teal); } .stack-legend i.yellow { background:#d9a441; } .stack-legend i.green { background:var(--green); }
+  .footer-note { margin-top:44px; padding-top:16px; border-top:1px solid var(--card-bd); font-size:12px; color:var(--muted); }
+  @media print {
+    body { background:#fff; }
+    .wrap { padding:22px 20px 52px; }
+    header.hero { background:var(--navy) !important; -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+    .card, .callout, .takeaway, .bar-table, .stack-card, table { break-inside:avoid; }
+    h2.section-title, h3 { break-after:avoid; }
+  }
+</style>
+</head>
+<body>
+<!--fw:chrome--><script src="../../assets/js/chrome.js" data-root="../../" data-ctx="{&quot;section&quot;: &quot;companies&quot;, &quot;crumbs&quot;: [[&quot;Home&quot;, &quot;index.html&quot;], [&quot;Company Analysis&quot;, &quot;companies/index.html&quot;], [&quot;MRAM&quot;, &quot;companies/mram/index.html&quot;], [&quot;Fair Price Valuation&quot;, null]], &quot;top&quot;: [[&quot;All companies&quot;, &quot;companies/index.html&quot;]], &quot;bottom&quot;: [], &quot;subnav&quot;: [[&quot;Full Analysis&quot;, &quot;companies/mram/full-analysis.html&quot;, false], [&quot;Fair Price&quot;, &quot;companies/mram/fair-price.html&quot;, true]], &quot;rule&quot;: null}"></script><!--/fw:chrome--><div class="wrap">
+
+<header class="hero">
+  <span class="badge">SLIGHTLY EXPENSIVE - no base-case margin of safety</span>
+  <h1>Everspin Technologies, Inc. (NASDAQ: MRAM)</h1>
+  <p>Independent Fair Value Analysis | Current price $16.64 (2026-08-07 regular close) | Base fair value $10.75 | Confidence 58/100</p>
+  <p>Produced by a 5-agent research and valuation flow using MRAM 10-K/10-Q outputs, named macro inputs, and peer data. No analyst targets, consensus ratings, or third-party fair values used.</p>
+</header>
+
+<h2 class="section-title" id="summary">Ordinary Investor Summary</h2>
+<h3>1. Final view</h3>
+<p>Everspin Technologies appears <b>SLIGHTLY EXPENSIVE</b> at <b>$16.64</b>. The business is not priced like a broken company, but the stock already assumes a meaningful rebound and better conversion of MRAM demand into GAAP profit.</p>
+<div class="mini-grid">
+  <div class="mini"><div class="label">Bear value</div><div class="value">$2.52</div></div>
+  <div class="mini"><div class="label">Base value</div><div class="value">$10.75</div></div>
+  <div class="mini"><div class="label">Bull value</div><div class="value">$22.06</div></div>
+  <div class="mini"><div class="label">Market price</div><div class="value">$16.64</div></div>
+</div>
+
+<h3>2. Simple interpretation</h3>
+<p>MRAM sits above this report's base-case fair value but below the bull value. That puts the stock in a limited-cushion zone: upside exists if growth and margins keep improving, but the base case does not offer a comfortable margin of safety.</p>
+<div class="callout"><b>Base-case margin of safety:</b> -35.4% versus the latest regular close. Positive would mean a cushion; this reading means the stock is above base fair value.</div>
+
+<h3>3. Why the story can work</h3>
+<p>Everspin is a rare public pure-play in magnetoresistive memory, with real products, a long GlobalFoundries relationship, high gross margins for a small hardware company, and exposure to industrial, aerospace, defense, medical, automotive, transportation, and data-center markets. Q2 2026 revenue rose 41.9% year over year.</p>
+
+<h3>4. Why the price is demanding</h3>
+<p>GAAP results remain weak. H1 2026 revenue rose, but the company posted a -$7.1M operating loss and -$3.9M net loss. Free cash flow was negative after manufacturing-equipment spending, and active patent litigation is visible in legal accruals.</p>
+
+<h3>5. What must improve for the bull case</h3>
+<ul>
+  <li>Revenue must keep growing after the H1 2026 rebound, not just benefit from a short inventory or customer-order cycle.</li>
+  <li>Gross margin needs to stay near the low-to-mid 50% range while the company scales.</li>
+  <li>Legal costs need to fall and the patent/USITC matter needs to avoid a disruptive outcome.</li>
+  <li>Manufacturing-equipment spending needs to turn into higher sales and stronger free cash flow.</li>
+  <li>Dilution needs to slow so growth belongs to existing shareholders.</li>
+</ul>
+
+<h3>6. Price-zone decision map</h3>
+<table>
+<tr><th>Zone</th><th>Interpretation</th></tr>
+<tr><td>Below bear value ($2.52 and under)</td><td>Potentially attractive if risks are stable.</td></tr>
+<tr><td>Bear to base value ($2.52-$10.75)</td><td>Reasonable value zone.</td></tr>
+<tr><td>Base to bull value ($10.75-$22.06)</td><td>Fair-value zone with limited margin of safety.</td></tr>
+<tr><td>Above bull value (above $22.06)</td><td>Expensive unless bull assumptions become more likely.</td></tr>
+<tr><td>Current price ($16.64)</td><td>Between base and bull value - slightly expensive.</td></tr>
+</table>
+
+<h2 class="section-title" id="glossary">Key Terms in Plain English</h2>
+<dl class="glossary">
+  <div><dt>WACC</dt><dd>The yearly return investors and lenders require before future cash is worth owning today.</dd></div>
+  <div><dt>DCF</dt><dd>A valuation method that adds future cash flows and discounts them back to present value.</dd></div>
+  <div><dt>Enterprise Value</dt><dd>The value of the operating business: market cap plus debt, minus cash.</dd></div>
+  <div><dt>Terminal Value</dt><dd>The estimated value of the company after the detailed forecast period.</dd></div>
+  <div><dt>Peer Multiple</dt><dd>A market ratio from comparable companies, used as a cross-check.</dd></div>
+  <div><dt>Margin of Safety</dt><dd>The gap between fair value and price. Bigger positive gaps leave more room for mistakes.</dd></div>
+  <div><dt>DuPont</dt><dd>A way to split return on equity into margin, asset turnover, and leverage.</dd></div>
+  <div><dt>Triangulation</dt><dd>Combining valuation methods instead of trusting one number.</dd></div>
+</dl>
+
+<h2 class="section-title" id="infographics">Investor Infographics</h2>
+<h3>A. Fair-value thermometer / price-zone bar</h3>
+<div class="thermo-track">
+  <div class="thermo-mark" style="left:0%"><div class="dot"></div>$0</div>
+  <div class="thermo-mark" style="left:10.6%"><div class="dot"></div>Bear $2.52</div>
+  <div class="thermo-mark" style="left:45.1%"><div class="dot"></div>Base $10.75</div>
+  <div class="thermo-mark price" style="left:69.8%"><div class="pin"></div>Price $16.64</div>
+  <div class="thermo-mark" style="left:92.6%"><div class="dot"></div>Bull $22.06</div>
+</div>
+<div class="takeaway"><b>Investor takeaway:</b> MRAM trades above base value but below bull value. This is a limited-cushion zone, not a bargain zone.</div>
+
+<h3>B. Scenario comparison cards</h3>
+<div class="cards">
+  <div class="card bear"><h4>Bear</h4><div class="fv">$2.52</div><ul><li>2026 revenue $62.0M</li><li>2031 revenue $72.6M</li><li>Terminal EV/Sales 2.5x</li></ul><p class="meaning">Growth fades and operating costs remain heavy.</p></div>
+  <div class="card base"><h4>Base</h4><div class="fv">$10.75</div><ul><li>2026 revenue $69.5M</li><li>2031 revenue $122.3M</li><li>Terminal EV/Sales 4.0x</li></ul><p class="meaning">The rebound continues, with profit improvement arriving gradually.</p></div>
+  <div class="card bull"><h4>Bull</h4><div class="fv">$22.06</div><ul><li>2026 revenue $78.0M</li><li>2031 revenue $179.3M</li><li>Terminal EV/Sales 5.5x</li></ul><p class="meaning">Growth and margins both work while legal/cost drag fades.</p></div>
+</div>
+
+<h3>C. Margin-of-safety gauge</h3>
+<div class="gauge-track"><div class="gauge-seg none">NONE</div><div class="gauge-seg weak">WEAK</div><div class="gauge-seg moderate">MODERATE</div><div class="gauge-seg strong">STRONG</div></div>
+<p class="gauge-current">Current reading: -35.4% - classified NONE</p>
+<div class="takeaway"><b>Investor takeaway:</b> Today's price is about 1.5x the base fair value, so forecast error works against the buyer at the current quote.</div>
+
+<h3>D. Valuation-method contribution chart</h3>
+<table>
+<tr><th>Scenario</th><th class="num">DCF after adjustments</th><th class="num">Peer cross-check</th><th class="num">DCF weight</th><th class="num">Peer weight</th><th class="num">Final value</th></tr>
+<tr><td>Bear</td><td class="num">$1.12</td><td class="num">$6.70</td><td class="num">75%</td><td class="num">25%</td><td class="num">$2.52</td></tr>
+<tr><td>Base</td><td class="num">$8.84</td><td class="num">$14.30</td><td class="num">65%</td><td class="num">35%</td><td class="num">$10.75</td></tr>
+<tr><td>Bull</td><td class="num">$22.11</td><td class="num">$22.00</td><td class="num">55%</td><td class="num">45%</td><td class="num">$22.06</td></tr>
+</table>
+<div class="takeaway"><b>Investor takeaway:</b> The base case still leans more on cash-flow value than peer multiples; peer valuation is a cross-check, not the anchor.</div>
+
+<h3>E. Sensitivity heatmap - Base case fair value/share</h3>
+<table>
+<tr><th>WACC down / Terminal EV-Sales across</th><th class="num">3.0x</th><th class="num">4.0x</th><th class="num">5.0x</th><th class="num">6.0x</th><th class="num">7.0x</th></tr>
+<tr><td>11.5%</td><td class="num heat-cell heat-lo">$8.44</td><td class="num heat-cell heat-mid">$11.05</td><td class="num heat-cell heat-mid">$13.66</td><td class="num heat-cell heat-mid">$16.28</td><td class="num heat-cell heat-hi">$18.89</td></tr>
+<tr><td>13.0%</td><td class="num heat-cell heat-lo">$7.86</td><td class="num heat-cell heat-lo">$10.27</td><td class="num heat-cell heat-mid">$12.68</td><td class="num heat-cell heat-mid">$15.09</td><td class="num heat-cell heat-hi">$17.51</td></tr>
+<tr><td>14.6% (this report)</td><td class="num heat-cell heat-lo">$7.29</td><td class="num heat-cell heat-lo">$9.51</td><td class="num heat-cell heat-mid">$11.73</td><td class="num heat-cell heat-mid">$13.94</td><td class="num heat-cell heat-mid">$16.16</td></tr>
+<tr><td>16.0%</td><td class="num heat-cell heat-lo">$6.85</td><td class="num heat-cell heat-lo">$8.91</td><td class="num heat-cell heat-mid">$10.97</td><td class="num heat-cell heat-mid">$13.04</td><td class="num heat-cell heat-mid">$15.10</td></tr>
+<tr><td>18.0%</td><td class="num heat-cell heat-lo">$6.28</td><td class="num heat-cell heat-lo">$8.14</td><td class="num heat-cell heat-lo">$10.00</td><td class="num heat-cell heat-mid">$11.86</td><td class="num heat-cell heat-mid">$13.72</td></tr>
+</table>
+<div class="takeaway"><b>Investor takeaway:</b> MRAM needs a lower required return, a richer terminal multiple, or stronger cash flow to make today's price look cheap.</div>
+
+<h3>F. Key-risk impact map</h3>
+<table>
+<tr><th>Risk / support</th><th>Mainly affects</th><th>Direction</th></tr>
+<tr><td>Active patent / USITC matter</td><td>Legal cost, customer confidence, product risk</td><td class="risk-neg">Negative</td></tr>
+<tr><td>H1 2026 GAAP operating loss</td><td>Cash-flow forecast</td><td class="risk-neg">Negative</td></tr>
+<tr><td>Distributor and APAC concentration</td><td>Quarterly volatility</td><td class="risk-neg">Negative</td></tr>
+<tr><td>High net cash balance</td><td>Equity bridge and resilience</td><td class="risk-pos">Positive</td></tr>
+<tr><td>Strong Q2 2026 revenue growth</td><td>Forecast starting point</td><td class="risk-pos">Positive</td></tr>
+<tr><td>GlobalFoundries relationship</td><td>Technology path and supply</td><td class="risk-mixed">Mixed</td></tr>
+</table>
+
+<h3>G. Bear/base/bull assumption bridge</h3>
+<table>
+<tr><th>Assumption</th><th class="num">Bear</th><th class="num">Base</th><th class="num">Bull</th></tr>
+<tr><td>2026 revenue</td><td class="num">$62.0M</td><td class="num">$69.5M</td><td class="num">$78.0M</td></tr>
+<tr><td>2031 revenue</td><td class="num">$72.6M</td><td class="num">$122.3M</td><td class="num">$179.3M</td></tr>
+<tr><td>2031 gross margin</td><td class="num">50.5%</td><td class="num">55.0%</td><td class="num">58.0%</td></tr>
+<tr><td>Terminal EV/Sales</td><td class="num">2.5x</td><td class="num">4.0x</td><td class="num">5.5x</td></tr>
+</table>
+
+<h3>H. WACC building blocks</h3>
+<table>
+<tr><th>Building block</th><th class="num">Value</th></tr>
+<tr><td>Risk-free rate</td><td class="num">4.7%</td></tr>
+<tr><td>Beta</td><td class="num">1.92</td></tr>
+<tr><td>Equity risk premium</td><td class="num">5.2%</td></tr>
+<tr><td>Cost of equity</td><td class="num">14.7%</td></tr>
+<tr><td>After-tax cost of debt</td><td class="num">5.3%</td></tr>
+<tr><td>Equity / debt weight</td><td class="num">99% / 1%</td></tr>
+<tr><td>WACC</td><td class="num">14.6%</td></tr>
+</table>
+<div class="takeaway"><b>Investor takeaway:</b> MRAM's small-cap volatility keeps the hurdle rate high; high WACC lowers the present value of future cash flows.</div>
+
+<h3>I. Quality scorecard (traffic lights)</h3>
+<div class="callout"><div class="light-row"><div class="light yellow"></div><div class="light-label">Profitability</div><div class="light-reason">Revenue is rebounding, but GAAP operating losses widened in H1 2026.</div></div><div class="light-row"><div class="light yellow"></div><div class="light-label">Cash conversion</div><div class="light-reason">Operating cash flow is positive, but capex pushed H1 2026 FCF negative.</div></div><div class="light-row"><div class="light green"></div><div class="light-label">Balance sheet</div><div class="light-reason">About $43.9M cash and only about $2.8M lease/debt obligations at Q2 2026.</div></div><div class="light-row"><div class="light yellow"></div><div class="light-label">Capital allocation</div><div class="light-reason">Manufacturing investment may be useful, but it is consuming cash before margin proof is visible.</div></div><div class="light-row"><div class="light red"></div><div class="light-label">Legal/regulatory risk</div><div class="light-reason">Patent litigation/USITC matter is active and legal fees are visible in 2026 accruals.</div></div><div class="light-row"><div class="light green"></div><div class="light-label">Asset quality</div><div class="light-reason">No large goodwill balance; inventory and PP&amp;E are understandable operating assets.</div></div><div class="light-row"><div class="light yellow"></div><div class="light-label">Overall quality (54.8/100)</div><div class="light-reason">Strong balance sheet offsets weak GAAP profitability and legal risk.</div></div></div>
+
+<h3>J. Peer comparison chart - EV/Sales</h3>
+<div class="bar-table">
+<div class="bar-row"><div class="bar-label">Quality-adjusted MRAM multiple</div><div class="bar-track"><div class="bar-fill blue" style="width:20.5%"></div></div><div class="bar-value">4.5x</div></div>
+<div class="bar-row"><div class="bar-label">MRAM current EV/Sales</div><div class="bar-track"><div class="bar-fill yellow" style="width:26.5%"></div></div><div class="bar-value">5.83x</div></div>
+<div class="bar-row"><div class="bar-label">GSI Technology</div><div class="bar-track"><div class="bar-fill yellow" style="width:34.1%"></div></div><div class="bar-value">7.5x</div></div>
+<div class="bar-row"><div class="bar-label">Peer median</div><div class="bar-track"><div class="bar-fill red" style="width:63.6%"></div></div><div class="bar-value">14.0x</div></div>
+<div class="bar-row"><div class="bar-label">Rambus</div><div class="bar-track"><div class="bar-fill red" style="width:63.6%"></div></div><div class="bar-value">14.0x</div></div>
+<div class="bar-row"><div class="bar-label">NVE</div><div class="bar-track"><div class="bar-fill red" style="width:93.2%"></div></div><div class="bar-value">20.5x</div></div>
+</div>
+<div class="takeaway"><b>Investor takeaway:</b> The applied MRAM multiple is below the peer median because MRAM has weaker profitability, active legal risk, and imperfect peer comparability.</div>
+
+<h3>K. Legal and near-term cash-use breakdown</h3>
+<div class="bar-table">
+<div class="bar-row"><div class="bar-label">H1 2026 operating cash flow</div><div class="bar-track"><div class="bar-fill green" style="width:2.0%"></div></div><div class="bar-value">+$0.7M inflow</div></div>
+<div class="bar-row"><div class="bar-label">H1 2026 capital expenditures</div><div class="bar-track"><div class="bar-fill red" style="width:13.8%"></div></div><div class="bar-value">-$5.7M outflow</div></div>
+<div class="bar-row"><div class="bar-label">Legal fees accrued at Q2 2026</div><div class="bar-track"><div class="bar-fill yellow" style="width:6.2%"></div></div><div class="bar-value">$2.6M accrued</div></div>
+<div class="bar-row"><div class="bar-label">Net cash cushion</div><div class="bar-track"><div class="bar-fill blue" style="width:100.0%"></div></div><div class="bar-value">$41.1M net cash</div></div>
+</div>
+<div class="takeaway"><b>Investor takeaway:</b> Cash cushion matters because capex and litigation are already visible cash-pressure items.</div>
+
+<h3>L. Revenue mix map</h3>
+<div class="stack-grid">
+  <div class="stack-card"><h4>FY2025 revenue type</h4><div class="stack-bar"><div class="stack-seg blue" style="width:87.5%"></div><div class="stack-seg teal" style="width:12.5%"></div></div><div class="stack-legend"><span><i class="blue"></i>Product sales $48.3M</span><span><i class="teal"></i>License/royalty/engineering/other $6.9M</span></div></div>
+  <div class="stack-card"><h4>H1 2026 revenue type</h4><div class="stack-bar"><div class="stack-seg blue" style="width:87.5%"></div><div class="stack-seg teal" style="width:12.5%"></div></div><div class="stack-legend"><span><i class="blue"></i>Product sales $29.4M</span><span><i class="teal"></i>License/royalty/engineering/other $4.2M</span></div></div>
+  <div class="stack-card"><h4>FY2025 regions</h4><div class="stack-bar"><div class="stack-seg blue" style="width:62.5%"></div><div class="stack-seg green" style="width:19.7%"></div><div class="stack-seg yellow" style="width:17.7%"></div></div><div class="stack-legend"><span><i class="blue"></i>APAC $34.5M</span><span><i class="green"></i>North America $10.9M</span><span><i class="yellow"></i>EMEA $9.8M</span></div></div>
+  <div class="stack-card"><h4>H1 2026 regions</h4><div class="stack-bar"><div class="stack-seg blue" style="width:59.7%"></div><div class="stack-seg green" style="width:24.1%"></div><div class="stack-seg yellow" style="width:16.2%"></div></div><div class="stack-legend"><span><i class="blue"></i>APAC $20.1M</span><span><i class="green"></i>North America $8.1M</span><span><i class="yellow"></i>EMEA $5.4M</span></div></div>
+</div>
+<div class="takeaway"><b>Investor takeaway:</b> Product sales dominate, and APAC remains the largest region; both patterns can amplify quarterly volatility.</div>
+
+<h3>M. Profit trend and cash conversion</h3>
+<div class="bar-table">
+<div class="bar-row"><div class="bar-label">FY2021</div><div class="bar-track"><div class="bar-fill blue" style="width:79.6%"></div></div><div class="bar-value">Rev $43.9M | FCF $8.3M</div></div>
+<div class="bar-row"><div class="bar-label">FY2022</div><div class="bar-track"><div class="bar-fill blue" style="width:99.7%"></div></div><div class="bar-value">Rev $55.0M | FCF $6.7M</div></div>
+<div class="bar-row"><div class="bar-label">FY2023</div><div class="bar-track"><div class="bar-fill blue" style="width:96.2%"></div></div><div class="bar-value">Rev $53.1M | FCF $11.7M</div></div>
+<div class="bar-row"><div class="bar-label">FY2024</div><div class="bar-track"><div class="bar-fill blue" style="width:91.3%"></div></div><div class="bar-value">Rev $50.4M | FCF $4.1M</div></div>
+<div class="bar-row"><div class="bar-label">FY2025</div><div class="bar-track"><div class="bar-fill blue" style="width:100.0%"></div></div><div class="bar-value">Rev $55.2M | FCF $3.1M</div></div>
+</div>
+<table>
+<tr><th>Period</th><th class="num">Revenue</th><th class="num">Operating margin</th><th class="num">Free cash flow</th></tr>
+<tr><td>FY2021</td><td class="num">$43.9M</td><td class="num">11.5%</td><td class="num">$8.3M</td></tr>
+<tr><td>FY2022</td><td class="num">$55.0M</td><td class="num">11.3%</td><td class="num">$6.7M</td></tr>
+<tr><td>FY2023</td><td class="num">$53.1M</td><td class="num">11.1%</td><td class="num">$11.7M</td></tr>
+<tr><td>FY2024</td><td class="num">$50.4M</td><td class="num">-14.1%</td><td class="num">$4.1M</td></tr>
+<tr><td>FY2025</td><td class="num">$55.2M</td><td class="num">-11.8%</td><td class="num">$3.1M</td></tr>
+<tr><td>H1 2026</td><td class="num">$33.6M</td><td class="num">-21.1%</td><td class="num">-$4.9M</td></tr>
+</table>
+
+<h2 class="section-title" id="appendix">Technical Appendix</h2>
+<h3>1. DCF model and UFCF forecast</h3>
+<table>
+<tr><th>Scenario</th><th class="num">2026</th><th class="num">2027</th><th class="num">2028</th><th class="num">2029</th><th class="num">2030</th><th class="num">2031</th></tr>
+<tr><td>Bear</td><td class="num">-$19.0M</td><td class="num">-$20.9M</td><td class="num">-$22.7M</td><td class="num">-$24.3M</td><td class="num">-$26.1M</td><td class="num">-$28.3M</td></tr>
+<tr><td>Base</td><td class="num">-$13.9M</td><td class="num">-$10.2M</td><td class="num">-$6.7M</td><td class="num">-$3.5M</td><td class="num">-$0.3M</td><td class="num">$2.6M</td></tr>
+<tr><td>Bull</td><td class="num">-$8.8M</td><td class="num">-$3.1M</td><td class="num">$3.8M</td><td class="num">$11.5M</td><td class="num">$19.8M</td><td class="num">$28.1M</td></tr>
+</table>
+
+<h3>2. Enterprise-to-equity bridge</h3>
+<table>
+<tr><th>Scenario</th><th class="num">PV FCF</th><th class="num">PV terminal</th><th class="num">Enterprise value</th><th class="num">Net cash</th><th class="num">DCF/share</th><th class="num">Adj. DCF/share</th></tr>
+<tr><td>Bear</td><td class="num">-$83.7M</td><td class="num">$74.0M</td><td class="num">-$9.6M</td><td class="num">$41.1M</td><td class="num">$1.29</td><td class="num">$1.12</td></tr>
+<tr><td>Base</td><td class="num">-$25.3M</td><td class="num">$215.8M</td><td class="num">$190.5M</td><td class="num">$41.1M</td><td class="num">$9.51</td><td class="num">$8.84</td></tr>
+<tr><td>Bull</td><td class="num">$22.9M</td><td class="num">$458.7M</td><td class="num">$481.6M</td><td class="num">$41.1M</td><td class="num">$21.47</td><td class="num">$22.11</td></tr>
+</table>
+
+<h3>3. Triangulation table</h3>
+<table>
+<tr><th>Scenario</th><th class="num">DCF/share</th><th class="num">Peer/share</th><th>Weights</th><th class="num">Final fair value/share</th><th class="num">Gap to price</th></tr>
+<tr><td>Bear</td><td class="num">$1.12</td><td class="num">$6.70</td><td>75% DCF / 25% peer</td><td class="num">$2.52</td><td class="num">-84.9%</td></tr>
+<tr><td>Base</td><td class="num">$8.84</td><td class="num">$14.30</td><td>65% DCF / 35% peer</td><td class="num">$10.75</td><td class="num">-35.4%</td></tr>
+<tr><td>Bull</td><td class="num">$22.11</td><td class="num">$22.00</td><td>55% DCF / 45% peer</td><td class="num">$22.06</td><td class="num">32.6%</td></tr>
+</table>
+
+<h3>4. Source register and warnings</h3>
+<ul>
+  <li>Everspin FY2025 10-K and Q2 2026 10-Q local filing outputs were the primary company sources.</li>
+  <li>StockAnalysis MRAM statistics were used for latest regular-close price, market cap, enterprise value, beta, shares, TTM ratios, and cash/debt cross-checks. Analyst targets and consensus sections were excluded.</li>
+  <li>Federal Reserve H.15 was used for the current 10-year Treasury input.</li>
+  <li>No analyst target prices, consensus ratings, recommendations, or third-party fair-value estimates were used.</li>
+  <li>All dollar amounts are USD millions unless stated as per share.</li>
+  <li>This is independent valuation analysis for informational purposes, not investment advice.</li>
+</ul>
+
+<div class="footer-note">Generated from the 5-agent Fair Price flow: External Market Intelligence, Financial Statement Extraction, Quality/DuPont Analysis, Multipliers/Forecasting, and DCF/Triangulation. HTML and PDF share the same infographic-first layout.</div>
+</div></body>
+</html>

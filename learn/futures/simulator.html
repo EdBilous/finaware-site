@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!--fw:head-->
+<meta name="description" content="Learn seven asset classes with lessons and hands-on simulators.">
+<meta property="og:title" content="Futures Margin and P&amp;L Simulator">
+<meta property="og:description" content="Learn seven asset classes with lessons and hands-on simulators.">
+<meta property="og:image" content="https://edbilous.github.io/finaware-site/assets/img/og-image.png">
+<meta property="og:type" content="website">
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<!--/fw:head--><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Futures Margin and P&L Simulator</title>
+<style>
+  :root{--accent:#c4453f;--accent-dark:#9c322d;--bg:#faf4f3;--card:#fff;--ink:#2a1716;
+    --muted:#7d5f5d;--line:#ecdcda;--good:#1b998b;--warn:#e08a00;--bad:#d1495b;}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55}
+  .wrap{max-width:960px;margin:0 auto;padding:24px 16px 64px}
+  header h1{font-size:1.7rem;margin:0 0 4px}
+  header p{color:var(--muted);margin:0 0 18px}
+  .disclaimer{background:#fff8e6;border:1px solid #ffe2a8;color:#7a5b00;padding:10px 14px;border-radius:10px;font-size:.86rem;margin-bottom:14px}
+  .bigwarn{background:#fbeaed;border:1px solid #f0bcc5;color:#8c1d2f;padding:12px 14px;border-radius:10px;font-size:.88rem;margin-bottom:22px;font-weight:600}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+  @media(max-width:780px){.grid{grid-template-columns:1fr}}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;box-shadow:0 1px 3px rgba(42,23,22,.05)}
+  .card h2{font-size:1.05rem;margin:0 0 14px;color:var(--accent-dark)}
+  label{display:flex;align-items:center;gap:6px;font-size:.83rem;font-weight:600;margin:12px 0 4px}
+  label:first-of-type{margin-top:0}
+  .tip{display:inline-flex;align-items:center;justify-content:center;width:16px;height:16px;border-radius:50%;background:var(--accent);color:#fff;font-size:.66rem;cursor:help;font-weight:700}
+  input[type=number],select{width:100%;padding:8px 10px;border:1px solid var(--line);border-radius:8px;font-size:.98rem;background:#fff}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .seg{display:flex;gap:8px;margin-top:4px}
+  .seg button{flex:1;padding:9px;border:1px solid var(--line);background:#faf4f3;border-radius:8px;font-weight:600;cursor:pointer;color:var(--muted)}
+  .seg button.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+  .btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+  button.act{cursor:pointer;border:none;border-radius:9px;padding:11px 16px;font-size:.92rem;font-weight:600}
+  .primary{background:var(--accent);color:#fff}.ghost{background:#f3e4e2;color:var(--accent-dark)}
+  .resultGrid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+  .stat{background:#faf4f3;border:1px solid var(--line);border-radius:11px;padding:14px}
+  .stat .k{font-size:.74rem;color:var(--muted);font-weight:600;text-transform:uppercase}
+  .stat .v{font-size:1.25rem;font-weight:700;margin-top:3px;font-variant-numeric:tabular-nums}
+  .pnl{grid-column:1/-1;text-align:center;padding:18px}
+  .pnl .v{font-size:2rem}
+  .pos{color:var(--good)}.neg{color:var(--bad)}
+  .riskbox{margin-top:16px;padding:12px 14px;border-radius:10px;font-size:.88rem}
+  .riskbox.hi{background:#fbeaed;border:1px solid #f3c6cf;color:#8c2230}
+  .riskbox.med{background:#fff8e6;border:1px solid #ffe2a8;color:#7a5b00}
+  .riskbox.low{background:#e0f3f0;border:1px solid #bce3dc;color:#13726a}
+  details{margin-top:14px;border:1px solid var(--line);border-radius:10px;padding:0 14px;background:var(--card)}
+  details summary{cursor:pointer;font-weight:600;padding:13px 0;color:var(--accent-dark)}
+  details p{margin:0 0 13px;color:var(--muted);font-size:.92rem}
+  .examples{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+  .chip{background:#f3e4e2;border:1px solid var(--line);border-radius:20px;padding:6px 13px;font-size:.82rem;cursor:pointer;color:var(--accent-dark);font-weight:600}
+  .chip:hover{background:var(--accent);color:#fff}
+  .foot{margin-top:30px;font-size:.8rem;color:var(--muted);text-align:center}
+  h2.section{font-size:1.15rem;margin:34px 0 8px}
+  .tools{display:flex;flex-direction:column;gap:18px;margin-top:14px}
+  .toolgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px 16px}
+  @media(max-width:620px){.toolgrid{grid-template-columns:1fr}}
+  .verdict{margin-top:14px;padding:12px 14px;border-radius:10px;font-size:.9rem;background:#faf4f3;border:1px solid var(--line)}
+  .verdict.good{background:#e0f3f0;border-color:#bce3dc;color:#13726a}
+  .verdict.warn{background:#fff8e6;border-color:#ffe2a8;color:#7a5b00}
+  .verdict.bad{background:#fbeaed;border-color:#f3c6cf;color:#8c2230}
+  .scenariobtns{display:flex;gap:10px;margin-top:10px;flex-wrap:wrap}
+  .scenariobtns button{flex:1;min-width:120px}
+</style>
+</head>
+<body>
+<!--fw:chrome--><script src="../../assets/js/chrome.js" data-root="../../" data-ctx="{&quot;section&quot;: &quot;learn&quot;, &quot;crumbs&quot;: [[&quot;Home&quot;, &quot;index.html&quot;], [&quot;Learning Hub&quot;, &quot;learn/index.html&quot;], [&quot;Futures&quot;, &quot;learn/futures/index.html&quot;], [&quot;Simulator&quot;, null]], &quot;top&quot;: [[&quot;Back to Futures lessons&quot;, &quot;learn/futures/index.html&quot;]], &quot;bottom&quot;: [[&quot;Next asset class: Crypto&quot;, &quot;learn/crypto/index.html&quot;]], &quot;subnav&quot;: [], &quot;rule&quot;: null}"></script><!--/fw:chrome--><div class="wrap">
+  <header>
+    <h1>⚡ Futures Margin and P&L Simulator</h1>
+    <p>See how leverage, tick value, and margin turn small price moves into large gains or losses.</p>
+  </header>
+  <div class="disclaimer">⚠️ This simulator is for education only. It is not financial advice and does not predict future returns.</div>
+  <div class="bigwarn">Futures are leveraged and advanced. Losses can be rapid and can exceed the money you deposit. Most beginners should treat futures as something to understand, not trade.</div>
+
+  <p style="font-weight:600;margin:0 0 8px">Try an example contract:</p>
+  <div class="examples">
+    <span class="chip" onclick="loadExample('emini')">E-mini S&P 500</span>
+    <span class="chip" onclick="loadExample('oil')">Crude oil</span>
+    <span class="chip" onclick="loadExample('gold')">Gold</span>
+  </div>
+
+  <div class="grid">
+    <div class="card">
+      <h2>Trade setup</h2>
+      <label>Contract name<span class="tip" title="Just a label for your reference.">?</span></label>
+      <input type="text" id="name" value="E-mini S&P 500" style="width:100%;padding:8px 10px;border:1px solid var(--line);border-radius:8px;font-size:.98rem">
+      <div class="two">
+        <div><label>Entry price<span class="tip" title="Price at which you enter the trade.">?</span></label><input type="number" id="entry" value="5000" step="0.25"></div>
+        <div><label>Exit price<span class="tip" title="Price at which you exit.">?</span></label><input type="number" id="exit" value="5040" step="0.25"></div>
+      </div>
+      <div class="two">
+        <div><label>Tick size<span class="tip" title="Smallest allowed price move.">?</span></label><input type="number" id="ticksize" value="0.25" step="0.01"></div>
+        <div><label>Tick value ($)<span class="tip" title="Dollar value of one tick, per contract.">?</span></label><input type="number" id="tickval" value="12.50" step="0.01"></div>
+      </div>
+      <div class="two">
+        <div><label>Number of contracts<span class="tip" title="How many contracts you trade.">?</span></label><input type="number" id="contracts" value="1" step="1" min="1"></div>
+        <div><label>Initial margin / contract ($)<span class="tip" title="Deposit required per contract.">?</span></label><input type="number" id="margin" value="13000" step="500"></div>
+      </div>
+      <label>Account balance ($)<span class="tip" title="Your total trading account.">?</span></label>
+      <input type="number" id="balance" value="30000" step="1000">
+      <label>Direction<span class="tip" title="Long profits when price rises; short profits when price falls.">?</span></label>
+      <div class="seg"><button id="long" class="active" onclick="setDir('long')">Long (buy)</button><button id="short" onclick="setDir('short')">Short (sell)</button></div>
+      <div class="btns">
+        <button class="act primary" onclick="run()">Calculate</button>
+        <button class="act ghost" onclick="resetAll()">Reset</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Results</h2>
+      <div class="resultGrid">
+        <div class="stat pnl"><div class="k">Total profit / loss</div><div class="v" id="rPnl">—</div></div>
+        <div class="stat"><div class="k">Price change</div><div class="v" id="rChg">—</div></div>
+        <div class="stat"><div class="k">Ticks moved</div><div class="v" id="rTicks">—</div></div>
+        <div class="stat"><div class="k">P&L per contract</div><div class="v" id="rPer">—</div></div>
+        <div class="stat"><div class="k">Required margin</div><div class="v" id="rMargin">—</div></div>
+        <div class="stat"><div class="k">Notional controlled</div><div class="v" id="rNotional">—</div></div>
+        <div class="stat"><div class="k">Leverage ratio</div><div class="v" id="rLev">—</div></div>
+        <div class="stat"><div class="k">Return on margin</div><div class="v" id="rRoM">—</div></div>
+        <div class="stat"><div class="k">Balance after trade</div><div class="v" id="rBal">—</div></div>
+        <div class="stat"><div class="k">% of account risked</div><div class="v" id="rAcct">—</div></div>
+      </div>
+      <div class="riskbox" id="riskbox" style="margin-top:16px"></div>
+    </div>
+  </div>
+
+  <h2 class="section">More Risk-Control Tools</h2>
+  <p style="color:var(--muted);margin:0 0 14px;font-size:.92rem">Four more checkers from the curriculum — always run the Leverage Reality Check before you ever think about a trade.</p>
+
+  <div class="tools">
+
+    <div class="card">
+      <h2>1. Tick-Value Calculator <span style="font-weight:400;color:var(--muted);font-size:.8rem">(Lesson 2)</span></h2>
+      <div class="toolgrid">
+        <div><label>Contract multiplier ($ per full point)</label><input type="number" id="tvMult" value="50" step="1"></div>
+        <div><label>Tick size (smallest price move)</label><input type="number" id="tvTick" value="0.25" step="0.01"></div>
+      </div>
+      <div class="btns"><button class="act primary" onclick="calcTickValue()">Calculate</button></div>
+      <div class="resultGrid" style="grid-template-columns:1fr;margin-top:14px">
+        <div class="stat"><div class="k">Dollar value of one tick</div><div class="v" id="tvResult">—</div></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>2. Margin-Call Simulator <span style="font-weight:400;color:var(--muted);font-size:.8rem">(Lesson 3)</span></h2>
+      <div class="toolgrid">
+        <div><label>Initial margin posted ($)</label><input type="number" id="mcInitial" value="13000" step="500"></div>
+        <div><label>Maintenance margin ($)</label><input type="number" id="mcMaint" value="10000" step="500"></div>
+        <div><label>Notional value of position ($)</label><input type="number" id="mcNotional" value="250000" step="1000"></div>
+        <div><label>Adverse price move (%)</label><input type="number" id="mcMove" value="2" step="0.1"></div>
+      </div>
+      <div class="btns"><button class="act primary" onclick="calcMarginCall()">Check for a margin call</button></div>
+      <div id="mcVerdict" class="verdict">Enter numbers and click "Check for a margin call".</div>
+    </div>
+
+    <div class="card">
+      <h2>3. Hedge vs. Speculation Classifier <span style="font-weight:400;color:var(--muted);font-size:.8rem">(Lesson 5)</span></h2>
+      <p style="margin:0 0 6px;font-size:.9rem">Pick a scenario, then decide: hedge or speculation?</p>
+      <div class="scenariobtns">
+        <button class="act ghost" onclick="loadScenario('farmer')">Wheat farmer locks in a sale price</button>
+        <button class="act ghost" onclick="loadScenario('airline')">Airline locks in fuel cost</button>
+        <button class="act ghost" onclick="loadScenario('fund')">Fund manager bets on direction</button>
+      </div>
+      <div class="scenariobtns">
+        <button class="act primary" onclick="answerScenario('hedge')">My answer: Hedge</button>
+        <button class="act primary" onclick="answerScenario('speculation')">My answer: Speculation</button>
+      </div>
+      <div id="scenarioText" class="verdict">Pick a scenario above.</div>
+    </div>
+
+    <div class="card">
+      <h2>4. Rollover Cost Simulator <span style="font-weight:400;color:var(--muted);font-size:.8rem">(Lesson 11)</span></h2>
+      <div class="toolgrid">
+        <div><label>Front-month (expiring) price</label><input type="number" id="rcFront" value="80.00" step="0.01"></div>
+        <div><label>Next-month price</label><input type="number" id="rcNext" value="80.60" step="0.01"></div>
+        <div><label>Contracts to roll</label><input type="number" id="rcContracts" value="1" step="1" min="1"></div>
+        <div><label>Contract multiplier ($ per point)</label><input type="number" id="rcMult" value="1000" step="10"></div>
+      </div>
+      <div class="btns"><button class="act primary" onclick="calcRollCost()">Calculate roll cost</button></div>
+      <div class="resultGrid" style="grid-template-columns:1fr;margin-top:14px">
+        <div class="stat"><div class="k">Cost (or credit) to roll the position</div><div class="v" id="rcResult">—</div></div>
+      </div>
+    </div>
+
+  </div>
+
+  <h2 class="section">Learn the concepts</h2>
+  <details><summary>What is a futures contract?</summary><p>A binding agreement to buy or sell a set amount of an asset at a set price on a future date. You control a large position with a small margin deposit.</p></details>
+  <details><summary>What is margin?</summary><p>In futures, margin is a good-faith deposit (not a loan) that secures your position. Daily losses are deducted; falling below maintenance margin triggers a margin call to add funds.</p></details>
+  <details><summary>What is leverage?</summary><p>Controlling a large position with a small deposit. Leverage = notional value ÷ margin. It multiplies both gains and losses, so a small price move can be a large percentage of your deposit.</p></details>
+  <details><summary>What is tick value?</summary><p>The dollar amount one minimum price move (tick) is worth per contract. Multiply ticks moved × tick value × contracts to get your P&L.</p></details>
+  <details><summary>Why futures can be risky</summary><p>Leverage means losses are magnified and can exceed your deposit. Prices move fast, margin calls come daily, and emotional trading destroys accounts. Risk management is essential.</p></details>
+
+  <div class="foot">Educational tool • No live data • No trading • This is educational content, not financial advice.</div>
+</div>
+
+<script>
+const $=id=>document.getElementById(id);
+const fmt=n=>n.toLocaleString('en-US',{style:'currency',currency:'USD',maximumFractionDigits:0});
+const fmt2=n=>n.toLocaleString('en-US',{style:'currency',currency:'USD',maximumFractionDigits:2});
+let dir='long';
+function setDir(d){dir=d;$('long').classList.toggle('active',d==='long');$('short').classList.toggle('active',d==='short');run();}
+['entry','exit','ticksize','tickval','contracts','margin','balance'].forEach(id=>$(id).addEventListener('input',run));
+
+function run(){
+  const entry=+$('entry').value||0, exit=+$('exit').value||0;
+  const ticksize=+$('ticksize').value||0.25, tickval=+$('tickval').value||0;
+  const contracts=Math.max(1,+$('contracts').value||1);
+  const margin=+$('margin').value||0, balance=+$('balance').value||0;
+
+  let priceChg=exit-entry;
+  if(dir==='short') priceChg=-priceChg;     // short profits when price falls
+  const ticks=ticksize>0?priceChg/ticksize:0;
+  const pnlPer=ticks*tickval;
+  const pnlTotal=pnlPer*contracts;
+
+  const reqMargin=margin*contracts;
+  // notional per contract ≈ (price / tick size) * tick value
+  const notionalPer=ticksize>0?(entry/ticksize)*tickval:0;
+  const notional=notionalPer*contracts;
+  const leverage=reqMargin>0?notional/reqMargin:0;
+  const rom=reqMargin>0?pnlTotal/reqMargin*100:0;
+  const balAfter=balance+pnlTotal;
+  const acctPct=balance>0?Math.abs(pnlTotal)/balance*100:0;
+
+  $('rPnl').textContent=(pnlTotal>=0?'+':'')+fmt2(pnlTotal);
+  $('rPnl').className='v '+(pnlTotal>=0?'pos':'neg');
+  $('rChg').textContent=(priceChg>=0?'+':'')+priceChg.toFixed(2)+(dir==='short'?' (favorable)':'');
+  $('rTicks').textContent=Math.round(ticks).toLocaleString();
+  $('rPer').textContent=(pnlPer>=0?'+':'')+fmt2(pnlPer);
+  $('rMargin').textContent=fmt(reqMargin);
+  $('rNotional').textContent=fmt(notional);
+  $('rLev').textContent=leverage.toFixed(1)+':1';
+  $('rRoM').textContent=(rom>=0?'+':'')+rom.toFixed(1)+'%';
+  $('rRoM').className='v '+(rom>=0?'pos':'neg');
+  $('rBal').textContent=fmt(balAfter);
+  $('rBal').className='v '+(balAfter>=balance?'pos':'neg');
+  $('rAcct').textContent=acctPct.toFixed(1)+'%';
+
+  const rb=$('riskbox');
+  let cls='low',msg='';
+  const lossPctOfAcct=balance>0?(-pnlTotal)/balance*100:0;
+  if(pnlTotal<0 && lossPctOfAcct>=20){
+    cls='hi';msg='<strong>Severe loss.</strong> This trade lost '+fmt(-pnlTotal)+' — about '+lossPctOfAcct.toFixed(0)+'% of your account from a '+Math.abs(priceChg).toFixed(2)+'-point move. At '+leverage.toFixed(0)+':1 leverage, small adverse moves are devastating. Professionals risk only 1–2% per trade.';
+  } else if(leverage>=10 || acctPct>=10){
+    cls='med';msg='<strong>High leverage in play.</strong> You control '+fmt(notional)+' with '+fmt(reqMargin)+' margin ('+leverage.toFixed(0)+':1). A move of just a few percent against you would cost a large share of your account. Use stop-losses and small position sizes.';
+  } else {
+    cls='low';msg='<strong>Relatively controlled.</strong> This position risks about '+acctPct.toFixed(1)+'% of your account on the modeled move. Even so, futures losses can exceed your deposit if the market gaps — always define your worst case before entering.';
+  }
+  rb.className='riskbox '+cls; rb.innerHTML=msg;
+}
+
+const examples={
+  emini:{name:'E-mini S&P 500',entry:5000,exit:5040,ticksize:0.25,tickval:12.50,contracts:1,margin:13000,balance:30000},
+  oil:{name:'Crude Oil (CL)',entry:80,exit:78,ticksize:0.01,tickval:10,contracts:1,margin:6000,balance:30000},
+  gold:{name:'Gold (GC)',entry:2300,exit:2330,ticksize:0.10,tickval:10,contracts:1,margin:11000,balance:30000}
+};
+function loadExample(k){const e=examples[k];for(const id in e)$(id).value=e[id];setDir('long');}
+function resetAll(){loadExample('emini');}
+run();
+
+// --- Tool 1: Tick-Value Calculator ---
+function calcTickValue(){
+  const mult=+$('tvMult').value||0, tick=+$('tvTick').value||0;
+  $('tvResult').textContent=fmt2(mult*tick);
+}
+
+// --- Tool 2: Margin-Call Simulator ---
+function calcMarginCall(){
+  const initial=+$('mcInitial').value||0, maint=+$('mcMaint').value||0;
+  const notional=+$('mcNotional').value||0, movePct=+$('mcMove').value||0;
+  const loss=notional*(movePct/100);
+  const remaining=initial-loss;
+  const vb=$('mcVerdict');
+  const cushion=initial-maint;
+  const movePctToCall=notional>0?(cushion/notional*100):0;
+  let cls='verdict ',msg;
+  if(remaining<maint){
+    cls+='bad';
+    msg='<strong>Margin call triggered.</strong> A '+movePct+'% adverse move costs '+fmt2(loss)+', leaving '+fmt2(remaining)+' — below the '+fmt2(maint)+' maintenance level. You would need to deposit more funds or the position would be closed. This account could only absorb about a '+movePctToCall.toFixed(2)+'% adverse move before hitting a call.';
+  } else {
+    cls+='good';
+    msg='<strong>No margin call yet.</strong> A '+movePct+'% adverse move costs '+fmt2(loss)+', leaving '+fmt2(remaining)+' — still above the '+fmt2(maint)+' maintenance level. This account could absorb roughly a '+movePctToCall.toFixed(2)+'% adverse move before a call would be triggered.';
+  }
+  vb.className=cls; vb.innerHTML=msg;
+}
+
+// --- Tool 3: Hedge vs. Speculation Classifier ---
+const scenarios={
+  farmer:{text:'Harvest Ridge Farms will harvest wheat in 3 months and sells wheat futures today to lock in a sale price, protecting against a possible price drop before harvest.',answer:'hedge',explain:'This is a hedge: the farmer has real wheat to sell later and is using futures to remove price uncertainty from a transaction they were always going to make.'},
+  airline:{text:'BlueSky Air buys jet-fuel futures to lock in fuel costs for next quarter\'s flight schedule, which is already fully booked.',answer:'hedge',explain:'This is a hedge: the airline has a real, ongoing fuel expense and is using futures to make that cost predictable, not to profit from fuel price swings.'},
+  fund:{text:'Dana Cole, an independent fund manager with no physical commodity exposure, buys crude oil futures purely because they expect the price to rise.',answer:'speculation',explain:'This is speculation: there is no underlying business exposure being offset — the position exists purely to profit from a price forecast.'}
+};
+let currentScenario=null;
+function loadScenario(k){
+  currentScenario=k;
+  $('scenarioText').className='verdict';
+  $('scenarioText').innerHTML='<strong>Scenario:</strong> '+scenarios[k].text;
+}
+function answerScenario(guess){
+  if(!currentScenario){$('scenarioText').innerHTML='Pick a scenario above first.';return;}
+  const s=scenarios[currentScenario];
+  const correct=guess===s.answer;
+  $('scenarioText').className='verdict '+(correct?'good':'bad');
+  $('scenarioText').innerHTML='<strong>Scenario:</strong> '+s.text+'<br><br><strong>'+(correct?'Correct — ':'Not quite — ')+(s.answer==='hedge'?'this is a hedge.':'this is speculation.')+'</strong><br>'+s.explain;
+}
+
+// --- Tool 4: Rollover Cost Simulator ---
+function calcRollCost(){
+  const front=+$('rcFront').value||0, next=+$('rcNext').value||0;
+  const contracts=Math.max(1,+$('rcContracts').value||1), mult=+$('rcMult').value||0;
+  const diff=next-front;
+  const cost=diff*mult*contracts;
+  const el=$('rcResult');
+  el.textContent=(cost>=0?'-':'+')+fmt2(Math.abs(cost))+(cost>=0?' (cost to roll forward)':' (credit from rolling forward)');
+  el.className='v '+(cost>=0?'neg':'pos');
+}
+</script></body>
+</html>

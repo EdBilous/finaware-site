@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!--fw:head-->
+<meta name="description" content="Learn seven asset classes with lessons and hands-on simulators.">
+<meta property="og:title" content="Rental Property Cash Flow Simulator">
+<meta property="og:description" content="Learn seven asset classes with lessons and hands-on simulators.">
+<meta property="og:image" content="https://edbilous.github.io/finaware-site/assets/img/og-image.png">
+<meta property="og:type" content="website">
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<!--/fw:head--><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rental Property Cash Flow Simulator</title>
+<style>
+  :root{--accent:#b5651d;--accent-dark:#8f4e14;--bg:#faf6f1;--card:#fff;--ink:#2d2117;
+    --muted:#7a6852;--line:#ece2d6;--good:#1b998b;--warn:#e08a00;--bad:#d1495b;}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55}
+  .wrap{max-width:980px;margin:0 auto;padding:24px 16px 64px}
+  header h1{font-size:1.7rem;margin:0 0 4px}
+  header p{color:var(--muted);margin:0 0 18px}
+  .disclaimer{background:#fff8e6;border:1px solid #ffe2a8;color:#7a5b00;padding:10px 14px;border-radius:10px;font-size:.86rem;margin-bottom:22px}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+  @media(max-width:780px){.grid{grid-template-columns:1fr}}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;box-shadow:0 1px 3px rgba(45,33,23,.05)}
+  .card h2{font-size:1.05rem;margin:0 0 14px;color:var(--accent-dark)}
+  label{display:flex;align-items:center;gap:6px;font-size:.83rem;font-weight:600;margin:12px 0 4px}
+  label:first-of-type{margin-top:0}
+  .tip{display:inline-flex;align-items:center;justify-content:center;width:16px;height:16px;border-radius:50%;background:var(--accent);color:#fff;font-size:.66rem;cursor:help;font-weight:700}
+  input[type=number]{width:100%;padding:8px 10px;border:1px solid var(--line);border-radius:8px;font-size:.98rem}
+  input[type=range]{width:100%;accent-color:var(--accent)}
+  .rangeRow{display:flex;align-items:center;gap:10px}
+  .rangeRow output{min-width:50px;text-align:right;font-weight:700;color:var(--accent-dark);font-variant-numeric:tabular-nums}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+  button{cursor:pointer;border:none;border-radius:9px;padding:11px 16px;font-size:.92rem;font-weight:600}
+  .primary{background:var(--accent);color:#fff}.ghost{background:#f1e8dd;color:var(--accent-dark)}
+  .cards3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:8px}
+  @media(max-width:620px){.cards3{grid-template-columns:1fr}}
+  .mini{border-radius:11px;padding:14px;color:#fff}
+  .mini.income{background:#1b998b}.mini.expense{background:#c2705a}.mini.flow{background:var(--accent)}
+  .mini .k{font-size:.74rem;opacity:.92;font-weight:600;text-transform:uppercase}
+  .mini .v{font-size:1.3rem;font-weight:800;margin-top:3px;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .resultGrid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:12px}
+  .stat{background:#faf6f1;border:1px solid var(--line);border-radius:11px;padding:13px}
+  .stat .k{font-size:.74rem;color:var(--muted);font-weight:600;text-transform:uppercase}
+  .stat .v{font-size:1.2rem;font-weight:700;margin-top:3px;font-variant-numeric:tabular-nums}
+  .pos{color:var(--good)}.neg{color:var(--bad)}
+  .verdict{margin-top:16px;padding:14px;border-radius:11px;font-weight:600;font-size:.95rem}
+  .verdict.good{background:#e0f3f0;border:1px solid #bce3dc;color:#13726a}
+  .verdict.bad{background:#fbeaed;border:1px solid #f3c6cf;color:#8c2230}
+  .verdict.ok{background:#fff8e6;border:1px solid #ffe2a8;color:#7a5b00}
+  details{margin-top:14px;border:1px solid var(--line);border-radius:10px;padding:0 14px;background:var(--card)}
+  details summary{cursor:pointer;font-weight:600;padding:13px 0;color:var(--accent-dark)}
+  details p{margin:0 0 13px;color:var(--muted);font-size:.92rem}
+  .examples{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+  .chip{background:#f1e8dd;border:1px solid var(--line);border-radius:20px;padding:6px 13px;font-size:.82rem;cursor:pointer;color:var(--accent-dark);font-weight:600}
+  .chip:hover{background:var(--accent);color:#fff}
+  .foot{margin-top:30px;font-size:.8rem;color:var(--muted);text-align:center}
+  h2.section{font-size:1.15rem;margin:34px 0 8px}
+  .tools{display:flex;flex-direction:column;gap:18px;margin-top:14px}
+  .toolgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px 16px}
+  @media(max-width:620px){.toolgrid{grid-template-columns:1fr}}
+  .verdictbox{margin-top:14px;padding:12px 14px;border-radius:10px;font-size:.9rem;background:#faf6f1;border:1px solid var(--line)}
+  .verdictbox.good{background:#e0f3f0;border-color:#bce3dc;color:#13726a}
+  .verdictbox.warn{background:#fff8e6;border-color:#ffe2a8;color:#7a5b00}
+  .verdictbox.bad{background:#fbeaed;border-color:#f3c6cf;color:#8c2230}
+  .scoreRow{display:flex;justify-content:space-between;align-items:center;margin:8px 0;font-size:.88rem}
+  .scoreRow select{width:70px;padding:6px;border:1px solid var(--line);border-radius:6px}
+  /* --- Full financing cost calculator (Lesson 6A) --- */
+  .fc{--series-1:#257de0;--series-2:#f47230;--series-3:#00b894;--series-4:#f2a600;--series-5:#ee7fac;--series-6:#008a17;--series-7:#6a4ce2}
+  .fc h3{font-size:.92rem;margin:18px 0 4px;color:var(--accent-dark)}
+  .fc h3:first-child{margin-top:0}
+  .seg{display:flex;background:#f1e8dd;border-radius:10px;padding:4px;gap:4px}
+  .seg label{flex:1;margin:0;justify-content:center;padding:9px 8px;border-radius:7px;cursor:pointer;font-size:.86rem;color:var(--accent-dark)}
+  .seg input{position:absolute;opacity:0;pointer-events:none}
+  .seg label:has(input:checked){background:var(--accent);color:#fff}
+  .seg label:has(input:focus-visible){outline:2px solid var(--accent-dark);outline-offset:2px}
+  .fc select{width:100%;padding:8px 10px;border:1px solid var(--line);border-radius:8px;font-size:.92rem;background:#fff}
+  .fc fieldset{border:none;padding:0;margin:0;min-width:0}
+  .fc fieldset:disabled{opacity:.45}
+  .fc .note{font-size:.8rem;color:var(--muted);margin:4px 0 0}
+  .fc .check{font-weight:600;font-size:.83rem;margin-top:12px;align-items:flex-start}
+  .fc .check input{margin-top:3px}
+  .segbar{display:flex;gap:2px;height:28px;margin:12px 0 10px}
+  .segbar .blk{border-radius:4px;min-width:0;display:flex;align-items:center;padding:0 6px;font-size:.74rem;font-weight:700;color:#fff;white-space:nowrap;cursor:default;font-variant-numeric:tabular-nums}
+  .segbar .blk:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+  .segbar .blk.dark{color:#0b0b0b}
+  .segbar .blk .lbl{visibility:hidden}
+  .segbar .blk.fits .lbl{visibility:visible}
+  .bdTable{width:100%;border-collapse:collapse;font-size:.88rem}
+  .bdTable td{padding:6px 4px;border-bottom:1px solid var(--line)}
+  .bdTable td.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .bdTable tr.total td{font-weight:700;border-bottom:none;border-top:2px solid var(--line)}
+  .bdTable tr.zero td{color:var(--muted)}
+  .sw{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:8px;vertical-align:-1px}
+  .curbar{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin-bottom:20px}
+  .curbar label{margin:0;font-size:.9rem}
+  .curbar select{padding:8px 10px;border:1px solid var(--line);border-radius:8px;font-size:.92rem;background:#fff;min-width:260px;max-width:100%}
+  .curbar .note{flex-basis:100%;margin:0;font-size:.8rem;color:var(--muted)}
+  .grid>*,.cards3>*,.resultGrid>*{min-width:0}
+  .fcTip{position:fixed;pointer-events:none;background:#2d2117;color:#fff;font-size:.8rem;padding:7px 10px;border-radius:8px;z-index:10;display:none;max-width:260px}
+</style>
+</head>
+<body>
+<!--fw:chrome--><script src="../../assets/js/chrome.js" data-root="../../" data-ctx="{&quot;section&quot;: &quot;learn&quot;, &quot;crumbs&quot;: [[&quot;Home&quot;, &quot;index.html&quot;], [&quot;Learning Hub&quot;, &quot;learn/index.html&quot;], [&quot;Real Estate&quot;, &quot;learn/real-estate/index.html&quot;], [&quot;Simulator&quot;, null]], &quot;top&quot;: [[&quot;Back to Real Estate lessons&quot;, &quot;learn/real-estate/index.html&quot;]], &quot;bottom&quot;: [], &quot;subnav&quot;: [], &quot;rule&quot;: null}"></script><!--/fw:chrome--><div class="wrap">
+  <header>
+    <h1>🏠 Rental Property Cash Flow Simulator</h1>
+    <p>See how rent, expenses, mortgage, and vacancy shape a rental property's cash flow and returns.</p>
+  </header>
+  <div class="disclaimer">⚠️ This simulator is for education only. It is not financial advice and does not predict future returns.</div>
+
+  <div class="curbar">
+    <label for="currency">💱 Currency</label>
+    <select id="currency">
+      <optgroup label="G10">
+        <option value="USD">USD — US dollar</option><option value="EUR">EUR — Euro</option><option value="JPY">JPY — Japanese yen</option><option value="GBP">GBP — British pound</option><option value="CHF">CHF — Swiss franc</option><option value="CAD">CAD — Canadian dollar</option><option value="AUD">AUD — Australian dollar</option><option value="NZD">NZD — New Zealand dollar</option><option value="SEK">SEK — Swedish krona</option><option value="NOK">NOK — Norwegian krone</option>
+      </optgroup>
+      <optgroup label="Europe">
+        <option value="UAH">UAH — Ukrainian hryvnia</option><option value="RON">RON — Romanian leu</option><option value="MDL">MDL — Moldovan leu</option><option value="PLN">PLN — Polish złoty</option><option value="CZK">CZK — Czech koruna</option><option value="HUF">HUF — Hungarian forint</option><option value="DKK">DKK — Danish krone</option><option value="ISK">ISK — Icelandic króna</option><option value="RSD">RSD — Serbian dinar</option><option value="BAM">BAM — Bosnia-Herzegovina mark</option><option value="MKD">MKD — Macedonian denar</option><option value="ALL">ALL — Albanian lek</option><option value="TRY">TRY — Turkish lira</option><option value="GEL">GEL — Georgian lari</option><option value="AMD">AMD — Armenian dram</option><option value="AZN">AZN — Azerbaijani manat</option><option value="RUB">RUB — Russian rouble</option>
+      </optgroup>
+      <optgroup label="Middle East">
+        <option value="AED">AED — UAE dirham</option><option value="SAR">SAR — Saudi riyal</option><option value="QAR">QAR — Qatari riyal</option><option value="KWD">KWD — Kuwaiti dinar</option><option value="BHD">BHD — Bahraini dinar</option><option value="OMR">OMR — Omani rial</option><option value="ILS">ILS — Israeli shekel</option><option value="JOD">JOD — Jordanian dinar</option>
+      </optgroup>
+      <optgroup label="Africa">
+        <option value="ZAR">ZAR — South African rand</option><option value="EGP">EGP — Egyptian pound</option><option value="NGN">NGN — Nigerian naira</option><option value="KES">KES — Kenyan shilling</option><option value="MAD">MAD — Moroccan dirham</option><option value="TND">TND — Tunisian dinar</option><option value="DZD">DZD — Algerian dinar</option><option value="GHS">GHS — Ghanaian cedi</option><option value="XOF">XOF — West African CFA franc</option><option value="XAF">XAF — Central African CFA franc</option>
+      </optgroup>
+    </select>
+    <p class="note">Switching currency converts every amount on this page at approximate exchange rates (UK government consular rates for December 2026) so the examples stay realistic. Rates move, so for real decisions enter actual local prices.</p>
+  </div>
+
+  <p style="font-weight:600;margin:0 0 8px">Try an example:</p>
+  <div class="examples">
+    <span class="chip" onclick="loadExample('solid')">Solid cash-flow deal</span>
+    <span class="chip" onclick="loadExample('marginal')">Marginal deal</span>
+    <span class="chip" onclick="loadExample('negative')">Negative cash flow</span>
+  </div>
+
+  <div class="grid">
+    <div class="card">
+      <h2>Property & financing</h2>
+      <div class="two">
+        <div><label>Purchase price ($)<span class="tip" title="The price you pay for the property.">?</span></label><input type="number" id="price" value="250000" step="5000"></div>
+        <div><label>Closing costs ($)<span class="tip" title="One-time fees to complete the purchase.">?</span></label><input type="number" id="closing" value="8000" step="500"></div>
+      </div>
+      <label>Down payment (%)<span class="tip" title="Cash you put down; the rest is the mortgage.">?</span></label>
+      <div class="rangeRow"><input type="range" id="down" min="0" max="100" value="25" step="5"><output id="downOut">25%</output></div>
+      <div class="two">
+        <div><label>Mortgage rate (%)<span class="tip" title="Annual interest rate on the loan.">?</span></label><input type="number" id="rate" value="7" step="0.1"></div>
+        <div><label>Loan term (years)<span class="tip" title="Length of the mortgage.">?</span></label><input type="number" id="term" value="30" step="1"></div>
+      </div>
+
+      <h2 style="margin-top:20px">Income & expenses</h2>
+      <div class="two">
+        <div><label>Monthly rent ($)<span class="tip" title="Full rent charged before vacancy.">?</span></label><input type="number" id="rent" value="2000" step="50"></div>
+        <div><label>Vacancy rate (%)<span class="tip" title="Share of the year the property sits empty.">?</span></label><input type="number" id="vac" value="6" step="1"></div>
+      </div>
+      <div class="two">
+        <div><label>Property tax / year ($)<span class="tip" title="Annual property taxes.">?</span></label><input type="number" id="tax" value="3000" step="100"></div>
+        <div><label>Insurance / year ($)<span class="tip" title="Annual insurance cost.">?</span></label><input type="number" id="ins" value="1200" step="100"></div>
+      </div>
+      <div class="two">
+        <div><label>Maintenance (% of rent)<span class="tip" title="Budget for repairs and upkeep.">?</span></label><input type="number" id="maint" value="8" step="1"></div>
+        <div><label>Management (% of rent)<span class="tip" title="Property manager fee, if any. 0 if self-managed.">?</span></label><input type="number" id="mgmt" value="8" step="1"></div>
+      </div>
+      <div class="btns">
+        <button class="primary" onclick="run()">Calculate</button>
+        <button class="ghost" onclick="resetAll()">Reset</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Results</h2>
+      <div class="cards3">
+        <div class="mini income"><div class="k">Monthly income</div><div class="v" id="rIncome">—</div></div>
+        <div class="mini expense"><div class="k">Monthly expenses</div><div class="v" id="rExp">—</div></div>
+        <div class="mini flow"><div class="k">Monthly cash flow</div><div class="v" id="rFlow">—</div></div>
+      </div>
+      <div class="resultGrid">
+        <div class="stat"><div class="k">Annual cash flow</div><div class="v" id="rAnnual">—</div></div>
+        <div class="stat"><div class="k">Cap rate</div><div class="v" id="rCap">—</div></div>
+        <div class="stat"><div class="k">Cash-on-cash return</div><div class="v" id="rCoC">—</div></div>
+        <div class="stat"><div class="k">Break-even rent</div><div class="v" id="rBE">—</div></div>
+        <div class="stat"><div class="k">Cash invested</div><div class="v" id="rCash">—</div></div>
+        <div class="stat"><div class="k">Monthly mortgage</div><div class="v" id="rMort">—</div></div>
+      </div>
+      <div class="verdict" id="verdict"></div>
+    </div>
+  </div>
+
+  <h2 class="section">Full Financing Cost Calculator — Already Built vs. Under Construction <span style="font-weight:400;color:var(--muted);font-size:.8rem">(Lesson 6A)</span></h2>
+  <p style="color:var(--muted);margin:0 0 14px;font-size:.92rem">The monthly mortgage payment is only part of what you pay. Add the bank's life insurance, administrative fees, the rent you keep paying while the building is finished, construction or finishing works, and furniture — then see the cash you really need and the real total.</p>
+
+  <div class="fc">
+    <p style="font-weight:600;margin:0 0 8px">Try an example:</p>
+    <div class="examples">
+      <span class="chip" onclick="fcLoad('built')">Already built — move in now</span>
+      <span class="chip" onclick="fcLoad('uc')">Under construction — renting meanwhile</span>
+      <span class="chip" onclick="fcLoad('ucInterest')">Under construction — bank charges interest during the build</span>
+    </div>
+
+    <div class="grid">
+      <div class="card">
+        <h3>Property status</h3>
+        <div class="seg" role="radiogroup" aria-label="Property status">
+          <label><input type="radio" name="fcStatus" value="built"> Already built</label>
+          <label><input type="radio" name="fcStatus" value="uc" checked> Under construction</label>
+        </div>
+
+        <h3>Bank mortgage</h3>
+        <div class="two">
+          <div><label for="fcPrice">Purchase price ($)<span class="tip" title="The price agreed with the seller or developer.">?</span></label><input type="number" id="fcPrice" value="200000" step="5000" min="0"></div>
+          <div><label for="fcDown">Down payment (%)<span class="tip" title="Your own cash; the bank lends the rest.">?</span></label><input type="number" id="fcDown" value="15" step="1" min="0" max="100"></div>
+        </div>
+        <div class="two">
+          <div><label for="fcRate">Mortgage rate (%)<span class="tip" title="Annual interest rate on the loan.">?</span></label><input type="number" id="fcRate" value="7" step="0.1" min="0"></div>
+          <div><label for="fcTerm">Loan term (years)<span class="tip" title="Length of the mortgage.">?</span></label><input type="number" id="fcTerm" value="30" step="1" min="1"></div>
+        </div>
+
+        <h3>Life insurance required by the bank</h3>
+        <div class="two">
+          <div><label for="fcIns">Premium (% of loan per year)<span class="tip" title="Yearly cost of the life insurance policy that repays the loan if the borrower dies. Ask your bank for its exact rate.">?</span></label><input type="number" id="fcIns" value="0.3" step="0.05" min="0"></div>
+          <div><label for="fcPeriod">Paid during<span class="tip" title="Some banks require the policy only for the first year; others for the whole loan term.">?</span></label>
+            <select id="fcPeriod"><option value="none">Not required</option><option value="first">1st year only</option><option value="whole" selected>Whole loan term</option></select></div>
+        </div>
+        <label for="fcBasis">Premium calculated on<span class="tip" title="Most policies follow the outstanding balance, so the premium shrinks as you repay. Some charge on the original loan amount every year.">?</span></label>
+        <select id="fcBasis"><option value="balance" selected>Outstanding loan balance (falls over time)</option><option value="original">Original loan amount (stays flat)</option></select>
+
+        <h3>Administrative costs</h3>
+        <div class="two">
+          <div><label for="fcAdminOne">One-time fees ($)<span class="tip" title="Loan analysis/origination fee, valuation, notary, land-registry and registration fees — paid once, at signing.">?</span></label><input type="number" id="fcAdminOne" value="2500" step="100" min="0"></div>
+          <div><label for="fcAdminM">Monthly loan admin fee ($)<span class="tip" title="Recurring account or loan-administration fee charged by the bank.">?</span></label><input type="number" id="fcAdminM" value="10" step="1" min="0"></div>
+        </div>
+        <label for="fcProp">Property insurance / year ($)<span class="tip" title="Building insurance the bank usually requires for the whole loan term.">?</span></label>
+        <input type="number" id="fcProp" value="150" step="10" min="0">
+
+        <fieldset id="fcConstr">
+          <h3>During construction <span style="font-weight:400;color:var(--muted)">(if applicable)</span></h3>
+          <div class="two">
+            <div><label for="fcMonths">Months until handover<span class="tip" title="Time until the developer hands over the keys. Plan for delays.">?</span></label><input type="number" id="fcMonths" value="18" step="1" min="0"></div>
+            <div><label for="fcRentC">Rent you pay meanwhile ($/month)<span class="tip" title="Rent for your current home while you wait. Enter 0 if you don't rent. If you buy to rent out, think of this as the rent you are not yet receiving.">?</span></label><input type="number" id="fcRentC" value="900" step="50" min="0"></div>
+          </div>
+          <label for="fcWorks">Construction / finishing works for the whole apartment ($)<span class="tip" title="What you pay on top of the mortgage to build or finish the apartment: developer instalments the loan does not cover, or finishing works (floors, bathroom, kitchen, doors) if it is delivered unfinished. 0 if not applicable.">?</span></label>
+          <input type="number" id="fcWorks" value="15000" step="500" min="0">
+          <label class="check"><input type="checkbox" id="fcCint"> The bank pays out the loan before handover, so I pay interest during construction</label>
+          <p class="note" id="fcConstrNote" hidden>Not applicable — an already-built property has no construction period.</p>
+        </fieldset>
+
+        <h3>Moving in</h3>
+        <label for="fcFurn">Furniture, appliances &amp; essentials ($)<span class="tip" title="Everything needed for normal living: furniture, kitchen appliances, lighting, curtains, bedding, kitchenware.">?</span></label>
+        <input type="number" id="fcFurn" value="12000" step="500" min="0">
+      </div>
+
+      <div class="card">
+        <h2>Results</h2>
+        <div class="cards3">
+          <div class="mini flow"><div class="k">Cash needed before move-in</div><div class="v" id="fcUp">—</div></div>
+          <div class="mini expense"><div class="k">Monthly cost, year 1</div><div class="v" id="fcM1">—</div></div>
+          <div class="mini income"><div class="k">Total over loan term</div><div class="v" id="fcTotal">—</div></div>
+        </div>
+        <div class="resultGrid">
+          <div class="stat"><div class="k">Mortgage (principal + interest)</div><div class="v" id="fcPmt">—</div></div>
+          <div class="stat"><div class="k">Monthly cost after year 1</div><div class="v" id="fcM2">—</div></div>
+          <div class="stat"><div class="k">Life insurance, year 1</div><div class="v" id="fcIns1">—</div></div>
+          <div class="stat"><div class="k">Life insurance, total</div><div class="v" id="fcInsT">—</div></div>
+          <div class="stat"><div class="k">Total interest</div><div class="v" id="fcInt">—</div></div>
+          <div class="stat"><div class="k">Admin &amp; property insurance</div><div class="v" id="fcAdm">—</div></div>
+          <div class="stat"><div class="k">Construction-period costs</div><div class="v" id="fcWait">—</div></div>
+          <div class="stat"><div class="k">Paid on top of the price</div><div class="v" id="fcExtra">—</div></div>
+        </div>
+        <p class="note" style="margin-top:10px">Monthly cost = mortgage + life insurance + loan admin fee + property insurance. Cash needed before move-in = down payment + one-time fees + construction-period costs + works + furniture.</p>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:20px">
+      <h2>Where the total goes</h2>
+      <div class="segbar" id="fcBar" role="img" aria-label="Breakdown of total cost"></div>
+      <table class="bdTable" id="fcTable"></table>
+      <div id="fcVerdict" class="verdictbox">—</div>
+    </div>
+  </div>
+  <div class="fcTip" id="fcTip" role="tooltip"></div>
+
+  <h2 class="section">Deal Worksheet Tools</h2>
+  <p style="color:var(--muted);margin:0 0 14px;font-size:.92rem">Four more checkers from the curriculum — build these into your own property Deal Worksheet.</p>
+
+  <div class="tools">
+
+    <div class="card">
+      <h2>1. Leverage Gain/Loss Visual <span style="font-weight:400;color:var(--muted);font-size:.8rem">(Lesson 1)</span></h2>
+      <div class="toolgrid">
+        <div><label>Purchase price ($)</label><input type="number" id="lvPrice" value="250000" step="5000"></div>
+        <div><label>Down payment (%)</label><input type="number" id="lvDown" value="25" step="5"></div>
+        <div><label>Price change (%)</label><input type="number" id="lvChange" value="5" step="1"></div>
+      </div>
+      <div class="btns"><button class="primary" onclick="calcLeverage()">See the amplification</button></div>
+      <div id="lvVerdict" class="verdictbox">Enter numbers and click "See the amplification".</div>
+    </div>
+
+    <div class="card">
+      <h2>2. Vacancy + Repair Stress Test <span style="font-weight:400;color:var(--muted);font-size:.8rem">(Lesson 11)</span></h2>
+      <div class="toolgrid">
+        <div><label>Current monthly cash flow ($)</label><input type="number" id="stCashflow" value="351" step="10"></div>
+        <div><label>Months of extra vacancy this year</label><input type="number" id="stVacMonths" value="2" step="1"></div>
+        <div><label>Monthly rent lost per vacant month ($)</label><input type="number" id="stRentLoss" value="1200" step="50"></div>
+        <div><label>One-time repair cost ($)</label><input type="number" id="stRepair" value="3500" step="100"></div>
+        <div><label>Cash reserves available ($)</label><input type="number" id="stReserves" value="11574" step="500"></div>
+      </div>
+      <div class="btns"><button class="primary" onclick="calcStressTest()">Run stress test</button></div>
+      <div id="stVerdict" class="verdictbox">Enter numbers and click "Run stress test".</div>
+    </div>
+
+    <div class="card">
+      <h2>3. Location Scorecard <span style="font-weight:400;color:var(--muted);font-size:.8rem">(Lesson 9)</span></h2>
+      <div class="scoreRow">Job market growth <select id="locJobs"><option value="0">0</option><option value="1">1</option><option value="2" selected>2</option></select></div>
+      <div class="scoreRow">Population/income growth <select id="locGrowth"><option value="0">0</option><option value="1">1</option><option value="2" selected>2</option></select></div>
+      <div class="scoreRow">Schools <select id="locSchools"><option value="0">0</option><option value="1" selected>1</option><option value="2">2</option></select></div>
+      <div class="scoreRow">Crime (low = higher score) <select id="locCrime"><option value="0">0</option><option value="1">1</option><option value="2" selected>2</option></select></div>
+      <div class="scoreRow">Supply/demand balance <select id="locSupply"><option value="0">0</option><option value="1" selected>1</option><option value="2">2</option></select></div>
+      <div class="btns"><button class="primary" onclick="calcLocation()">Score this location</button></div>
+      <div id="locVerdict" class="verdictbox">Adjust the scores and click "Score this location".</div>
+    </div>
+
+    <div class="card">
+      <h2>4. Self-Manage vs. Property Manager <span style="font-weight:400;color:var(--muted);font-size:.8rem">(Lesson 2)</span></h2>
+      <div class="toolgrid">
+        <div><label>Monthly gross rent ($)</label><input type="number" id="pmRent" value="2400" step="50"></div>
+        <div><label>Property manager fee (% of rent)</label><input type="number" id="pmFee" value="8" step="1"></div>
+        <div><label>Your time value ($/hour)</label><input type="number" id="pmHourly" value="30" step="5"></div>
+        <div><label>Estimated hours/month self-managing</label><input type="number" id="pmHours" value="6" step="1"></div>
+      </div>
+      <div class="btns"><button class="primary" onclick="calcPropManager()">Compare</button></div>
+      <div id="pmVerdict" class="verdictbox">Enter numbers and click "Compare".</div>
+    </div>
+
+  </div>
+
+  <h2 class="section">Learn the concepts</h2>
+  <details><summary>What is cash flow?</summary><p>Cash flow is the rent left over after paying all expenses, including the mortgage. Positive means money in your pocket; negative means you pay out of your own funds each month.</p></details>
+  <details><summary>What is cap rate?</summary><p>Cap rate is annual net operating income (income after operating expenses, before the mortgage) divided by the purchase price. It compares property returns ignoring financing.</p></details>
+  <details><summary>What is cash-on-cash return?</summary><p>Annual cash flow divided by the actual cash you invested (down payment plus closing costs). It shows the return on the money you personally put in.</p></details>
+  <details><summary>Why vacancy matters</summary><p>Properties sit empty between tenants, earning nothing while expenses continue. Ignoring vacancy makes a deal look better than it is — always budget for it.</p></details>
+  <details><summary>Common real estate mistakes</summary><p>Treating gross rent as profit, underestimating expenses and vacancy, over-leveraging, skipping reserves for big repairs, and accepting negative cash flow hoping for appreciation.</p></details>
+
+  <details><summary>Already built vs. under construction</summary><p>An already-built property can be lived in or rented out right away. A property under construction (bought "off-plan") is often cheaper on paper, but until handover you may keep paying rent, pay interest or developer instalments, pay for finishing works, and carry the risk of delays. Compare the full cost, not just the price.</p></details>
+  <details><summary>Costs beyond the mortgage payment</summary><p>Banks commonly require life insurance (for the 1st year or the whole loan term) and property insurance, and charge one-time fees (loan analysis, valuation, notary, registration) plus a monthly admin fee. On top come furniture and appliances needed for normal living.</p></details>
+
+  <div class="foot">Educational tool • No live data • No transactions • This is educational content, not financial advice.</div>
+</div>
+
+<script>
+const $=id=>document.getElementById(id);
+// --- Currency: display + conversion (rates = units per 1 GBP, UK consular rates Dec 2026; MDL from market rate) ---
+const PER_GBP={USD:1.36,EUR:1.25,JPY:218,GBP:1,CHF:1.14,CAD:1.94,AUD:2.06,NZD:2.49,SEK:14.0,NOK:13.4,
+  UAH:61.6,RON:6.70,MDL:25.1,PLN:5.60,CZK:30.5,HUF:460,DKK:9.30,ISK:170,RSD:146,BAM:2.43,MKD:77,ALL:112,TRY:69.3,GEL:3.55,AMD:490,AZN:2.31,RUB:112,
+  AED:5.00,SAR:5.10,QAR:4.95,KWD:0.43,BHD:0.51,OMR:0.52,ILS:4.55,JOD:0.97,
+  ZAR:23.6,EGP:74.8,NGN:1850,KES:178,MAD:13.8,TND:4.15,DZD:186,GHS:16.2,XOF:820,XAF:820};
+const perUSD=c=>PER_GBP[c]/PER_GBP.USD;
+let CUR='USD', fmtCache=null;
+function fmt(n){if(!fmtCache||fmtCache.c!==CUR)fmtCache={c:CUR,f:new Intl.NumberFormat('en-US',{style:'currency',currency:CUR,currencyDisplay:'symbol',maximumFractionDigits:0,minimumFractionDigits:0})};return fmtCache.f.format(n);}
+function curSymbol(){return new Intl.NumberFormat('en-US',{style:'currency',currency:CUR,currencyDisplay:'symbol'}).formatToParts(0).find(p=>p.type==='currency').value;}
+function niceRound(v){if(!v)return 0;const a=Math.abs(v),sig=a>=100?3:2,p=Math.pow(10,Math.floor(Math.log10(a))-sig+1);const r=Math.round(v/p)*p;return a>=10?Math.round(r):+r.toFixed(2);}
+function niceStep(v){if(v<=0)return 1;const p=Math.pow(10,Math.floor(Math.log10(v))),m=v/p;const s=(m<1.5?1:m<3.5?2:m<7.5?5:10)*p;return s>=1?Math.round(s):+s.toFixed(2);}
+function fitMini(){document.querySelectorAll('.mini .v').forEach(v=>{v.style.fontSize='';v.style.whiteSpace='';let f=1.3;while(v.scrollWidth>v.clientWidth&&f>0.75){f-=0.05;v.style.fontSize=f.toFixed(2)+'rem';}if(v.scrollWidth>v.clientWidth)v.style.whiteSpace='normal';});
+  document.querySelectorAll('.stat .v').forEach(v=>{v.style.fontSize='';let f=1.2;while(v.scrollWidth>v.clientWidth&&f>0.75){f-=0.05;v.style.fontSize=f.toFixed(2)+'rem';}});}
+const MONEY_IDS=['price','closing','rent','tax','ins','lvPrice','stCashflow','stRentLoss','stRepair','stReserves','pmRent','pmHourly','fcPrice','fcAdminOne','fcAdminM','fcProp','fcRentC','fcWorks','fcFurn'];
+const toLocal=usd=>niceRound(usd*perUSD(CUR));
+['price','closing','rate','term','rent','vac','tax','ins','maint','mgmt'].forEach(id=>$(id).addEventListener('input',run));
+$('down').addEventListener('input',()=>{$('downOut').textContent=$('down').value+'%';run();});
+
+function mortgagePayment(principal, annualRate, years){
+  const r=annualRate/100/12, n=years*12;
+  if(r===0) return principal/n;
+  return principal*r*Math.pow(1+r,n)/(Math.pow(1+r,n)-1);
+}
+
+function run(){
+  const price=+$('price').value||0, closing=+$('closing').value||0;
+  const down=+$('down').value, rate=+$('rate').value, term=+$('term').value||30;
+  const rent=+$('rent').value||0, vac=+$('vac').value, tax=+$('tax').value||0, ins=+$('ins').value||0;
+  const maintPct=+$('maint').value, mgmtPct=+$('mgmt').value;
+
+  const downAmt=price*down/100;
+  const loan=price-downAmt;
+  const mort=mortgagePayment(loan,rate,term);
+
+  const effRentM=rent*(1-vac/100);
+  const maintM=rent*maintPct/100;
+  const mgmtM=rent*mgmtPct/100;
+  const taxM=tax/12, insM=ins/12;
+  const opExM=taxM+insM+maintM+mgmtM;           // operating expenses (no mortgage)
+  const totalExpM=opExM+mort;                    // all monthly expenses
+  const cashFlowM=effRentM-totalExpM;
+
+  const noiAnnual=(effRentM-opExM)*12;           // net operating income
+  const capRate=price>0?noiAnnual/price*100:0;
+  const cashInvested=downAmt+closing;
+  const coc=cashInvested>0?(cashFlowM*12)/cashInvested*100:0;
+  const breakEven=opExM+mort;                    // rent needed to break even (before vacancy buffer)
+  const breakEvenRent=breakEven/(1-vac/100);     // gross rent to cover all costs after vacancy
+
+  $('rIncome').textContent=fmt(effRentM);
+  $('rExp').textContent=fmt(totalExpM);
+  const fe=$('rFlow'); fe.textContent=(cashFlowM>=0?'+':'')+fmt(cashFlowM);
+  $('rAnnual').textContent=(cashFlowM>=0?'+':'')+fmt(cashFlowM*12);
+  $('rAnnual').className='v '+(cashFlowM>=0?'pos':'neg');
+  $('rCap').textContent=capRate.toFixed(2)+'%';
+  $('rCoC').textContent=coc.toFixed(2)+'%';
+  $('rCoC').className='v '+(coc>=0?'pos':'neg');
+  $('rBE').textContent=fmt(breakEvenRent)+'/mo';
+  $('rCash').textContent=fmt(cashInvested);
+  $('rMort').textContent=fmt(mort);
+
+  const v=$('verdict');
+  requestAnimationFrame(fitMini);
+  if(cashFlowM>=200&&coc>=5&&capRate>=6){
+    v.className='verdict good';
+    v.innerHTML='✅ <strong>Strong deal.</strong> Positive cash flow of '+fmt(cashFlowM)+'/month, a '+capRate.toFixed(1)+'% cap rate, and '+coc.toFixed(1)+'% cash-on-cash. Still keep reserves for vacancies and big repairs.';
+  } else if(cashFlowM>=0){
+    v.className='verdict ok';
+    v.innerHTML='⚠️ <strong>Marginal deal.</strong> Cash flow is positive but thin ('+fmt(cashFlowM)+'/month, '+coc.toFixed(1)+'% cash-on-cash). A vacancy or repair could push it negative — negotiate a lower price or higher rent to build a margin of safety.';
+  } else {
+    v.className='verdict bad';
+    v.innerHTML='❌ <strong>Negative cash flow.</strong> You would pay '+fmt(-cashFlowM)+'/month out of pocket. Break-even rent is about '+fmt(breakEvenRent)+'/mo. Don\'t rely on appreciation to rescue a loss-making rental — reconsider the price, financing, or the deal itself.';
+  }
+}
+
+const examples={
+  solid:{price:220000,closing:7000,down:25,rate:6.5,term:30,rent:2200,vac:5,tax:2400,ins:1100,maint:8,mgmt:0},
+  marginal:{price:250000,closing:8000,down:25,rate:7,term:30,rent:2000,vac:6,tax:3000,ins:1200,maint:8,mgmt:8},
+  negative:{price:320000,closing:9000,down:15,rate:7.5,term:30,rent:1900,vac:8,tax:4200,ins:1500,maint:10,mgmt:10}
+};
+function loadExample(k){const e=examples[k];for(const id in e){$(id).value=MONEY_IDS.includes(id)?toLocal(e[id]):e[id];if(MONEY_IDS.includes(id))$(id).dataset.usd=e[id];}$('downOut').textContent=$('down').value+'%';run();}
+function resetAll(){loadExample('marginal');}
+$('downOut').textContent=$('down').value+'%';
+run();
+
+// --- Tool 1: Leverage Gain/Loss Visual ---
+function calcLeverage(){
+  const price=+$('lvPrice').value||0, downPct=+$('lvDown').value||1, changePct=+$('lvChange').value||0;
+  const downAmt=price*(downPct/100);
+  const dollarChange=price*(changePct/100);
+  const pctOnCash=downAmt>0?(dollarChange/downAmt*100):0;
+  const vb=$('lvVerdict');
+  vb.className='verdictbox '+(changePct>=0?'good':'bad');
+  vb.innerHTML='<strong>A '+changePct+'% price move ('+(dollarChange>=0?'+':'')+fmt(dollarChange)+') equals a '+(pctOnCash>=0?'+':'')+pctOnCash.toFixed(1)+'% move on your '+fmt(downAmt)+' cash down payment.</strong><br>'+
+    'The smaller your down payment percentage, the more any price move — up or down — is amplified on your actual cash invested.';
+}
+
+// --- Tool 2: Vacancy + Repair Stress Test ---
+function calcStressTest(){
+  const cashflow=+$('stCashflow').value||0, vacMonths=+$('stVacMonths').value||0;
+  const rentLoss=+$('stRentLoss').value||0, repair=+$('stRepair').value||0, reserves=+$('stReserves').value||0;
+  const baselineAnnual=cashflow*12;
+  const vacancyHit=vacMonths*rentLoss;
+  const stressedAnnual=baselineAnnual-vacancyHit-repair;
+  const shortfall=stressedAnnual<0?-stressedAnnual:0;
+  const reservesCover=reserves>=shortfall;
+  const vb=$('stVerdict');
+  let cls='verdictbox ',msg='<strong>Stressed annual cash flow: '+(stressedAnnual>=0?'+':'')+fmt(stressedAnnual)+'</strong> (baseline '+fmt(baselineAnnual)+' minus '+fmt(vacancyHit)+' extra vacancy and '+fmt(repair)+' repair).<br>';
+  if(shortfall===0){cls+='good';msg+='The property survives this stress scenario without dipping into reserves.';}
+  else if(reservesCover){cls+='warn';msg+='This creates a '+fmt(shortfall)+' shortfall, but your '+fmt(reserves)+' in reserves covers it — the property survives a bad year.';}
+  else{cls+='bad';msg+='This creates a '+fmt(shortfall)+' shortfall, and your '+fmt(reserves)+' in reserves is NOT enough to cover it — this deal has no margin of safety for a bad year like this.';}
+  vb.className=cls; vb.innerHTML=msg;
+}
+
+// --- Tool 3: Location Scorecard ---
+function calcLocation(){
+  const total=['locJobs','locGrowth','locSchools','locCrime','locSupply'].reduce((s,id)=>s+ (+$(id).value||0),0);
+  const vb=$('locVerdict');
+  let cls='verdictbox ',label;
+  if(total>=8){cls+='good';label='Strong location — solidly supports rental demand and appreciation.';}
+  else if(total>=5){cls+='warn';label='Moderate location — workable, but weigh the weaker factors carefully.';}
+  else{cls+='bad';label='Weak location — a great building here is still fighting a difficult market.';}
+  vb.className=cls;
+  vb.innerHTML='<strong>Location score: '+total+'/10</strong><br>'+label;
+}
+
+// --- Tool 4: Self-Manage vs. Property Manager ---
+function calcPropManager(){
+  const rent=+$('pmRent').value||0, feePct=+$('pmFee').value||0;
+  const hourly=+$('pmHourly').value||0, hours=+$('pmHours').value||0;
+  const fee=rent*(feePct/100);
+  const timeValue=hourly*hours;
+  const vb=$('pmVerdict');
+  let cls='verdictbox ',msg;
+  if(fee<timeValue){
+    cls+='good';
+    msg='<strong>Hiring a manager likely makes sense.</strong> The '+fmt(fee)+'/month fee costs less than the '+fmt(timeValue)+'/month your own time is worth at '+hours+' hours × '+fmt(hourly)+'/hr.';
+  } else {
+    cls+='warn';
+    msg='<strong>Self-managing may be worth it financially.</strong> The '+fmt(fee)+'/month fee costs more than the '+fmt(timeValue)+'/month your estimated time is worth — though distance, stress, and reliability still matter beyond the raw math.';
+  }
+  vb.className=cls; vb.innerHTML=msg;
+}
+
+calcLeverage(); calcStressTest(); calcLocation(); calcPropManager();
+// --- Full Financing Cost Calculator: built vs. under construction (Lesson 6A) ---
+const FC_IDS=['fcPrice','fcDown','fcRate','fcTerm','fcIns','fcPeriod','fcBasis','fcAdminOne','fcAdminM','fcProp','fcMonths','fcRentC','fcWorks','fcCint','fcFurn'];
+const fcStatus=()=>document.querySelector('input[name=fcStatus]:checked').value;
+function calcFinancing(){
+  const num=id=>Math.max(0,+$(id).value||0);
+  const price=num('fcPrice'), down=Math.min(100,num('fcDown')), rate=num('fcRate'), term=Math.max(1,num('fcTerm'));
+  const insRate=num('fcIns'), period=$('fcPeriod').value, basis=$('fcBasis').value;
+  const adminOne=num('fcAdminOne'), adminM=num('fcAdminM'), prop=num('fcProp'), furn=num('fcFurn');
+  const uc=fcStatus()==='uc';
+  $('fcConstr').disabled=!uc; $('fcConstrNote').hidden=uc;
+
+  const downAmt=price*down/100, loan=price-downAmt, n=Math.round(term*12), r=rate/100/12;
+  const pmt=loan>0?mortgagePayment(loan,rate,term):0;
+  // life insurance month by month, from the first repayment
+  let bal=loan, ins1=0, ins2=0, insAll=0;
+  for(let m=0;m<n;m++){
+    const prem=(basis==='balance'?bal:loan)*insRate/100/12;
+    if(m<12) ins1+=prem; else if(m<24) ins2+=prem;
+    insAll+=prem; bal-=pmt-bal*r;
+  }
+  const lifeTotal=period==='none'?0:period==='first'?ins1:insAll;
+  const interest=Math.max(0,pmt*n-loan);
+  const adminTotal=adminOne+adminM*n+prop*term;
+  const months=uc?num('fcMonths'):0;
+  const rentC=uc?num('fcRentC')*months:0;
+  const cint=uc&&$('fcCint').checked?loan*r*months:0;
+  const works=uc?num('fcWorks'):0;
+  const waitCost=rentC+cint;
+  const upfront=downAmt+adminOne+waitCost+works+furn;
+  const m1=pmt+(period==='none'?0:ins1/12)+adminM+prop/12;
+  const m2=pmt+(period==='whole'?ins2/12:0)+adminM+prop/12;
+  const total=price+interest+lifeTotal+adminTotal+waitCost+works+furn;
+  const extra=total-price;
+
+  $('fcUp').textContent=fmt(upfront);
+  $('fcM1').textContent=fmt(m1);
+  $('fcTotal').textContent=fmt(total);
+  $('fcPmt').textContent=fmt(pmt)+'/mo';
+  $('fcM2').textContent=fmt(m2)+'/mo';
+  $('fcIns1').textContent=period==='none'?fmt(0):fmt(ins1);
+  $('fcInsT').textContent=fmt(lifeTotal);
+  $('fcInt').textContent=fmt(interest);
+  $('fcAdm').textContent=fmt(adminTotal);
+  $('fcWait').textContent=fmt(waitCost);
+  $('fcExtra').textContent=fmt(extra)+(price>0?' (+'+Math.round(extra/price*100)+'%)':'');
+
+  // breakdown: one whole split into parts (fixed colour order)
+  const parts=[
+    {name:'Purchase price',v:price,c:'var(--series-1)'},
+    {name:'Mortgage interest',v:interest,c:'var(--series-2)'},
+    {name:'Life insurance',v:lifeTotal,c:'var(--series-3)'},
+    {name:'Admin fees & property insurance',v:adminTotal,c:'var(--series-4)',dark:true},
+    {name:'Rent & interest during construction',v:waitCost,c:'var(--series-5)'},
+    {name:'Construction / finishing works',v:works,c:'var(--series-6)'},
+    {name:'Furniture, appliances & essentials',v:furn,c:'var(--series-7)'}
+  ];
+  const bar=$('fcBar'); bar.innerHTML='';
+  parts.forEach(p=>{
+    if(p.v<=0||total<=0) return;
+    const share=p.v/total*100, txt=share>=1?Math.round(share)+'%':'<1%';
+    const b=document.createElement('div');
+    b.className='blk'+(p.dark?' dark':''); b.style.flex=p.v+' 0 0'; b.style.background=p.c; b.tabIndex=0;
+    const label=p.name+': '+fmt(p.v)+' ('+txt+' of total)';
+    b.setAttribute('aria-label',label);
+    b.innerHTML='<span class="lbl">'+txt+'</span>';
+    b.addEventListener('mousemove',e=>fcTip(label,e.clientX,e.clientY));
+    b.addEventListener('mouseleave',()=>fcTip(null));
+    b.addEventListener('focus',()=>{const rc=b.getBoundingClientRect();fcTip(label,rc.left+rc.width/2,rc.top);});
+    b.addEventListener('blur',()=>fcTip(null));
+    bar.appendChild(b);
+  });
+  requestAnimationFrame(()=>bar.querySelectorAll('.blk').forEach(b=>{const l=b.firstChild;b.classList.toggle('fits',l.offsetWidth+12<=b.clientWidth);}));
+  $('fcTable').innerHTML=parts.map(p=>'<tr class="'+(p.v>0?'':'zero')+'"><td><span class="sw" style="background:'+p.c+'"></span>'+p.name+'</td><td class="num">'+fmt(p.v)+'</td><td class="num">'+(total>0?(p.v/total*100).toFixed(1):'0.0')+'%</td></tr>').join('')+
+    '<tr class="total"><td>Total over loan term</td><td class="num">'+fmt(total)+'</td><td class="num">100%</td></tr>';
+
+  // verdict
+  const vb=$('fcVerdict'); let msg, cls='verdictbox ';
+  const insNote=period==='whole'&&ins1>0?' Life insurance for the whole term costs '+fmt(lifeTotal)+' — versus '+fmt(ins1)+' if your bank asked for the 1st year only, so check what your bank requires.':'';
+  if(uc){
+    cls+=(waitCost+works)>0?'warn':'good';
+    msg='<strong>Waiting '+months+' months for handover adds '+fmt(waitCost+works)+' before you can live in it or rent it out</strong> ('+fmt(rentC)+' rent'+(cint>0?', '+fmt(cint)+' interest during construction':'')+(works>0?', '+fmt(works)+' construction/finishing works':'')+'). '+
+      'Rule of thumb: an under-construction price is only a real discount if it is at least '+fmt(waitCost+works)+' below a comparable finished, ready-to-use property — and every month of delay raises that bar by '+fmt(num('fcRentC')+(cint>0?loan*r:0))+'.'+insNote;
+  } else {
+    cls+='good';
+    msg='<strong>You need '+fmt(upfront)+' in cash to move in or start renting it out</strong> — '+fmt(downAmt)+' down payment, '+fmt(adminOne)+' one-time fees and '+fmt(furn)+' for furniture and essentials. No construction wait: rent can start, or your own rent can stop, right away.'+insNote;
+  }
+  msg+='<br>Over the loan term you pay '+fmt(extra)+' on top of the '+fmt(price)+' price — mostly interest.';
+  vb.className=cls; vb.innerHTML=msg;
+  fitMini();
+}
+function fcTip(text,x,y){const t=$('fcTip'); if(!text){t.style.display='none';return;} t.textContent=text; t.style.display='block'; t.style.left=Math.min(x+12,innerWidth-t.offsetWidth-8)+'px'; t.style.top=(y-t.offsetHeight-10)+'px';}
+const fcExamples={
+  built:{status:'built',fcPrice:220000,fcDown:15,fcRate:7,fcTerm:30,fcIns:0.3,fcPeriod:'whole',fcBasis:'balance',fcAdminOne:2500,fcAdminM:10,fcProp:150,fcMonths:0,fcRentC:0,fcWorks:0,fcCint:false,fcFurn:12000},
+  uc:{status:'uc',fcPrice:200000,fcDown:15,fcRate:7,fcTerm:30,fcIns:0.3,fcPeriod:'whole',fcBasis:'balance',fcAdminOne:2500,fcAdminM:10,fcProp:150,fcMonths:18,fcRentC:900,fcWorks:15000,fcCint:false,fcFurn:12000},
+  ucInterest:{status:'uc',fcPrice:200000,fcDown:15,fcRate:7,fcTerm:30,fcIns:0.3,fcPeriod:'first',fcBasis:'balance',fcAdminOne:2500,fcAdminM:10,fcProp:150,fcMonths:24,fcRentC:900,fcWorks:15000,fcCint:true,fcFurn:12000}
+};
+function fcLoad(k){const e=fcExamples[k];
+  document.querySelector('input[name=fcStatus][value='+e.status+']').checked=true;
+  FC_IDS.forEach(id=>{if(id==='fcCint')$(id).checked=e[id];else{$(id).value=MONEY_IDS.includes(id)?toLocal(e[id]):e[id];if(MONEY_IDS.includes(id))$(id).dataset.usd=e[id];}});
+  calcFinancing();}
+FC_IDS.forEach(id=>{$(id).addEventListener('input',calcFinancing);$(id).addEventListener('change',calcFinancing);});
+document.querySelectorAll('input[name=fcStatus]').forEach(el=>el.addEventListener('change',calcFinancing));
+addEventListener('resize',()=>{calcFinancing();fitMini();});
+calcFinancing();
+
+// --- Currency switching ---
+document.querySelectorAll('label').forEach(l=>{
+  l.childNodes.forEach(n=>{
+    if(n.nodeType===3&&n.textContent.includes('($')){
+      const span=document.createElement('span'); span.innerHTML=n.textContent.replace('($','(<span class="cur">$</span>');
+      n.replaceWith(span);
+    }
+  });
+});
+MONEY_IDS.forEach(id=>{const el=$(id);el.dataset.usdStep=el.step||'1';el.dataset.usd=el.value;
+  el.addEventListener('input',()=>{el.dataset.usd=(+el.value||0)/perUSD(CUR);});});
+function setCurrency(code,convert){
+  CUR=code; fmtCache=null;
+  if(convert) MONEY_IDS.forEach(id=>{const el=$(id);const u=+el.dataset.usd||0; el.value=code==='USD'?(Math.abs(u)>=10?Math.round(u):+u.toFixed(2)):niceRound(u*perUSD(code));});
+  MONEY_IDS.forEach(id=>{$(id).step=niceStep(+$(id).dataset.usdStep*perUSD(code));});
+  const sym=curSymbol(); document.querySelectorAll('.cur').forEach(c=>c.textContent=sym);
+  $('currency').value=code;
+  try{localStorage.setItem('reSimCurrency',code);}catch(e){}
+  run(); calcLeverage(); calcStressTest(); calcLocation(); calcPropManager(); calcFinancing();
+}
+$('currency').addEventListener('change',e=>setCurrency(e.target.value,true));
+(function(){let saved=null;try{saved=localStorage.getItem('reSimCurrency');}catch(e){}
+  const c=saved&&PER_GBP[saved]?saved:'USD'; setCurrency(c,c!=='USD');})();
+</script></body>
+</html>

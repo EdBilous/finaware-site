@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!--fw:head-->
+<meta name="description" content="Learn seven asset classes with lessons and hands-on simulators.">
+<meta property="og:title" content="Bond Yield and Price Simulator">
+<meta property="og:description" content="Learn seven asset classes with lessons and hands-on simulators.">
+<meta property="og:image" content="https://edbilous.github.io/finaware-site/assets/img/og-image.png">
+<meta property="og:type" content="website">
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<!--/fw:head--><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bond Yield and Price Simulator</title>
+<style>
+  :root{--accent:#2f7d4f;--accent-dark:#1f5e3a;--bg:#f3f8f4;--card:#fff;--ink:#16291d;
+    --muted:#587062;--line:#dce8e0;--good:#1b998b;--warn:#e08a00;--bad:#d1495b;}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55}
+  .wrap{max-width:960px;margin:0 auto;padding:24px 16px 64px}
+  header h1{font-size:1.7rem;margin:0 0 4px}
+  header p{color:var(--muted);margin:0 0 18px}
+  .disclaimer{background:#fff8e6;border:1px solid #ffe2a8;color:#7a5b00;padding:10px 14px;border-radius:10px;font-size:.86rem;margin-bottom:22px}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+  @media(max-width:760px){.grid{grid-template-columns:1fr}}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;box-shadow:0 1px 3px rgba(22,41,29,.05)}
+  .card h2{font-size:1.05rem;margin:0 0 14px;color:var(--accent-dark)}
+  label{display:flex;align-items:center;gap:6px;font-size:.85rem;font-weight:600;margin:14px 0 5px}
+  label:first-of-type{margin-top:0}
+  .tip{display:inline-flex;align-items:center;justify-content:center;width:16px;height:16px;border-radius:50%;background:var(--accent);color:#fff;font-size:.66rem;cursor:help;font-weight:700}
+  input[type=number],select{width:100%;padding:9px 11px;border:1px solid var(--line);border-radius:8px;font-size:1rem;background:#fff}
+  input[type=range]{width:100%;accent-color:var(--accent)}
+  .rangeRow{display:flex;align-items:center;gap:10px}
+  .rangeRow output{min-width:54px;text-align:right;font-weight:700;color:var(--accent-dark);font-variant-numeric:tabular-nums}
+  .btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+  button{cursor:pointer;border:none;border-radius:9px;padding:11px 16px;font-size:.92rem;font-weight:600}
+  .primary{background:var(--accent);color:#fff}.ghost{background:#e8f1eb;color:var(--accent-dark)}
+  .resultGrid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+  .stat{background:#f3f8f4;border:1px solid var(--line);border-radius:11px;padding:14px}
+  .stat .k{font-size:.75rem;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.03em}
+  .stat .v{font-size:1.28rem;font-weight:700;margin-top:4px;font-variant-numeric:tabular-nums}
+  .pos{color:var(--good)}.neg{color:var(--bad)}
+  table{width:100%;border-collapse:collapse;margin-top:18px;font-size:.9rem}
+  th,td{padding:9px 8px;text-align:right;border-bottom:1px solid var(--line)}
+  th:first-child,td:first-child{text-align:left}
+  thead th{color:var(--muted);font-size:.78rem;text-transform:uppercase;letter-spacing:.02em}
+  .badge{display:inline-block;padding:2px 9px;border-radius:20px;font-size:.78rem;font-weight:700}
+  .b-disc{background:#e0f0e6;color:#1f5e3a}.b-prem{background:#fdeede;color:#9a5a00}.b-par{background:#e7eef3;color:#3a566e}
+  .riskbox{margin-top:18px;padding:12px 14px;border-radius:10px;font-size:.88rem}
+  .riskbox.hi{background:#fbeaed;border:1px solid #f3c6cf;color:#8c2230}
+  .riskbox.med{background:#fff8e6;border:1px solid #ffe2a8;color:#7a5b00}
+  .riskbox.low{background:#e0f0e6;border:1px solid #bfe0cd;color:#1f5e3a}
+  details{margin-top:14px;border:1px solid var(--line);border-radius:10px;padding:0 14px;background:var(--card)}
+  details summary{cursor:pointer;font-weight:600;padding:13px 0;color:var(--accent-dark)}
+  details p{margin:0 0 13px;color:var(--muted);font-size:.92rem}
+  .examples{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+  .chip{background:#e8f1eb;border:1px solid var(--line);border-radius:20px;padding:6px 13px;font-size:.82rem;cursor:pointer;color:var(--accent-dark);font-weight:600}
+  .chip:hover{background:var(--accent);color:#fff}
+  .foot{margin-top:30px;font-size:.8rem;color:var(--muted);text-align:center}
+  h2.section{font-size:1.15rem;margin:34px 0 8px}
+  .tools{display:flex;flex-direction:column;gap:18px;margin-top:14px}
+  .toolgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px 16px}
+  @media(max-width:620px){.toolgrid{grid-template-columns:1fr}}
+  .verdict{margin-top:14px;padding:12px 14px;border-radius:10px;font-size:.9rem;background:#f3f8f4;border:1px solid var(--line)}
+  .verdict.good{background:#e0f0e6;border-color:#bfe0cd;color:#1f5e3a}
+  .verdict.warn{background:#fff8e6;border-color:#ffe2a8;color:#7a5b00}
+  .verdict.bad{background:#fbeaed;border-color:#f3c6cf;color:#8c2230}
+  .rowline{display:grid;grid-template-columns:1.2fr 1fr 1fr 1fr;gap:8px;margin-top:8px}
+  @media(max-width:680px){.rowline{grid-template-columns:1fr}}
+  .rowline input{width:100%}
+</style>
+</head>
+<body>
+<!--fw:chrome--><script src="../../assets/js/chrome.js" data-root="../../" data-ctx="{&quot;section&quot;: &quot;learn&quot;, &quot;crumbs&quot;: [[&quot;Home&quot;, &quot;index.html&quot;], [&quot;Learning Hub&quot;, &quot;learn/index.html&quot;], [&quot;Bonds&quot;, &quot;learn/bonds/index.html&quot;], [&quot;Simulator&quot;, null]], &quot;top&quot;: [[&quot;Back to Bonds lessons&quot;, &quot;learn/bonds/index.html&quot;]], &quot;bottom&quot;: [[&quot;Next asset class: ETFs&quot;, &quot;learn/etfs/index.html&quot;]], &quot;subnav&quot;: [], &quot;rule&quot;: null}"></script><!--/fw:chrome--><div class="wrap">
+  <header>
+    <h1>🏛️ Bond Yield and Price Simulator</h1>
+    <p>See how coupon, market rates, and maturity shape a bond's price, yield, and income.</p>
+  </header>
+  <div class="disclaimer">⚠️ This simulator is for education only. It is not financial advice and does not predict future returns.</div>
+
+  <p style="font-weight:600;margin:0 0 8px">Try an example:</p>
+  <div class="examples">
+    <span class="chip" onclick="loadExample('gov')">Safe government bond</span>
+    <span class="chip" onclick="loadExample('corp')">Corporate bond</span>
+    <span class="chip" onclick="loadExample('longjunk')">Long high-risk bond</span>
+  </div>
+
+  <div class="grid">
+    <div class="card">
+      <h2>Your inputs</h2>
+      <label>Bond face value ($)<span class="tip" title="Amount repaid at maturity, usually $1,000.">?</span></label>
+      <input type="number" id="face" value="1000" min="1" step="100">
+      <label>Coupon rate (%)<span class="tip" title="Annual interest as a percentage of face value.">?</span></label>
+      <div class="rangeRow"><input type="range" id="coupon" min="0" max="12" value="5" step="0.25"><output id="couponOut">5%</output></div>
+      <label>Current market interest rate (%)<span class="tip" title="The yield investors currently demand for similar bonds.">?</span></label>
+      <div class="rangeRow"><input type="range" id="rate" min="0.5" max="12" value="5" step="0.25"><output id="rateOut">5%</output></div>
+      <label>Years to maturity<span class="tip" title="How long until the face value is repaid.">?</span></label>
+      <div class="rangeRow"><input type="range" id="years" min="1" max="30" value="10" step="1"><output id="yearsOut">10</output></div>
+      <label>Credit risk level<span class="tip" title="Higher risk means higher chance of default and usually higher yield demanded.">?</span></label>
+      <select id="risk"><option value="Low">Low (government / AAA-A)</option><option value="Medium" selected>Medium (BBB-BB)</option><option value="High">High (B and below / junk)</option></select>
+      <label>Amount invested ($)<span class="tip" title="How much you put in, used to scale total income.">?</span></label>
+      <input type="number" id="amount" value="10000" min="0" step="500">
+      <div class="btns">
+        <button class="primary" onclick="run()">Calculate</button>
+        <button class="ghost" onclick="resetAll()">Reset</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Results</h2>
+      <div class="resultGrid">
+        <div class="stat"><div class="k">Estimated price <span id="priceBadge"></span></div><div class="v" id="rPrice">—</div></div>
+        <div class="stat"><div class="k">Annual income (per bond)</div><div class="v" id="rCoupon">—</div></div>
+        <div class="stat"><div class="k">Current yield</div><div class="v" id="rCurYield">—</div></div>
+        <div class="stat"><div class="k">Yield to maturity (approx)</div><div class="v" id="rYTM">—</div></div>
+        <div class="stat"><div class="k">Total income to maturity*</div><div class="v" id="rTotInc">—</div></div>
+        <div class="stat"><div class="k">Est. duration (yrs)</div><div class="v" id="rDur">—</div></div>
+      </div>
+      <p style="font-size:.76rem;color:var(--muted);margin:12px 0 0">*Coupon income on your invested amount over the full term (price changes excluded if held to maturity).</p>
+      <div class="riskbox" id="riskbox" style="margin-top:16px"></div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:20px">
+    <h2>Interest-rate scenarios — what happens to this bond's price</h2>
+    <table>
+      <thead><tr><th>Scenario</th><th>Market rate</th><th>Est. price</th><th>Price change</th></tr></thead>
+      <tbody id="scnBody"></tbody>
+    </table>
+    <p style="font-size:.82rem;color:var(--muted);margin-top:10px">Bond prices move opposite to rates. Longer maturity = bigger swings. If you hold to maturity, you still receive the face value regardless of these price changes.</p>
+  </div>
+
+  <h2 class="section">Income Ladder Tools</h2>
+  <p style="color:var(--muted);margin:0 0 14px;font-size:.92rem">Four more checkers from the curriculum — build these into your own Income Ladder.</p>
+
+  <div class="tools">
+
+    <div class="card">
+      <h2>1. Nominal vs. Real Yield Calculator <span style="font-weight:400;color:var(--muted);font-size:.8rem">(Lesson 9)</span></h2>
+      <div class="toolgrid">
+        <div><label>Nominal yield (%)</label><input type="number" id="ryNom" value="5.2" step="0.1"></div>
+        <div><label>Expected inflation (%)</label><input type="number" id="ryInfl" value="3.0" step="0.1"></div>
+      </div>
+      <div class="btns"><button class="primary" onclick="calcRealYield()">Calculate</button></div>
+      <div id="ryVerdict" class="verdict">Enter numbers and click "Calculate".</div>
+    </div>
+
+    <div class="card">
+      <h2>2. Credit-Spread Explorer <span style="font-weight:400;color:var(--muted);font-size:.8rem">(Lesson 4 &amp; 8)</span></h2>
+      <div class="toolgrid">
+        <div><label>Government yield, same maturity (%)</label><input type="number" id="csGov" value="4.0" step="0.1"></div>
+        <div><label>Corporate bond yield (%)</label><input type="number" id="csCorp" value="5.2" step="0.1"></div>
+        <div><label>Corporate bond's credit rating</label>
+          <select id="csRating">
+            <option value="AAA">AAA</option><option value="AA">AA</option><option value="A" selected>A</option>
+            <option value="BBB">BBB</option><option value="BB">BB</option><option value="B">B</option><option value="CCC">CCC or below</option>
+          </select>
+        </div>
+      </div>
+      <div class="btns"><button class="primary" onclick="calcSpread()">Check the spread</button></div>
+      <div id="csVerdict" class="verdict">Enter numbers and click "Check the spread".</div>
+    </div>
+
+    <div class="card">
+      <h2>3. Yield-Curve Labeler <span style="font-weight:400;color:var(--muted);font-size:.8rem">(Lesson 7)</span></h2>
+      <div class="toolgrid">
+        <div><label>Short-term yield (%)</label><input type="number" id="ycShort" value="3.5" step="0.1"></div>
+        <div><label>Medium-term yield (%)</label><input type="number" id="ycMed" value="4.0" step="0.1"></div>
+        <div><label>Long-term yield (%)</label><input type="number" id="ycLong" value="4.4" step="0.1"></div>
+      </div>
+      <div class="btns"><button class="primary" onclick="calcCurve()">Label the curve</button></div>
+      <div id="ycVerdict" class="verdict">Enter numbers and click "Label the curve".</div>
+    </div>
+
+    <div class="card">
+      <h2>4. Bond Ladder Income Builder <span style="font-weight:400;color:var(--muted);font-size:.8rem">(Lesson 11 &amp; 13)</span></h2>
+      <p style="margin:0 0 4px;font-size:.85rem;color:var(--muted)">Enter up to four rungs: face value and coupon rate.</p>
+      <div class="rowline"><input placeholder="Rung name" id="lName1" value="Treasury 2yr"><input type="number" placeholder="Face value" id="lFace1" value="40000"><input type="number" placeholder="Coupon %" id="lCoupon1" value="3.8"><span></span></div>
+      <div class="rowline"><input placeholder="Rung name" id="lName2" value="Palisade Grid 3yr"><input type="number" placeholder="Face value" id="lFace2" value="40000"><input type="number" placeholder="Coupon %" id="lCoupon2" value="5.0"><span></span></div>
+      <div class="rowline"><input placeholder="Rung name" id="lName3" value="Palisade Grid 5yr"><input type="number" placeholder="Face value" id="lFace3" value="30000"><input type="number" placeholder="Coupon %" id="lCoupon3" value="5.4"><span></span></div>
+      <div class="rowline"><input placeholder="Rung name" id="lName4" value="Ferrow Industrial 4yr"><input type="number" placeholder="Face value" id="lFace4" value="10000"><input type="number" placeholder="Coupon %" id="lCoupon4" value="8.5"><span></span></div>
+      <div class="btns"><button class="primary" onclick="calcLadder()">Add up my ladder</button></div>
+      <div id="ladderVerdict" class="verdict">Enter your rungs and click "Add up my ladder".</div>
+    </div>
+
+  </div>
+
+  <h2 class="section">Learn the concepts</h2>
+  <details><summary>What is a bond?</summary><p>A bond is a loan to a government or company. It pays you regular interest (the coupon) and returns your original money (face value) at maturity.</p></details>
+  <details><summary>What is a coupon?</summary><p>The coupon is the bond's fixed annual interest, stated as a percentage of face value. A 5% coupon on a $1,000 bond pays $50 a year.</p></details>
+  <details><summary>What is yield?</summary><p>Yield is your actual return. Current yield is the coupon divided by the price you pay. Yield to maturity also includes any gain or loss from buying below or above face value, held to the end.</p></details>
+  <details><summary>Why bond prices fall when rates rise</summary><p>When new bonds pay more, your older lower-paying bond becomes less attractive, so its price drops until its yield matches the market. The reverse happens when rates fall.</p></details>
+  <details><summary>Common bond mistakes</summary><p>Assuming bonds can't lose value, ignoring the price you pay, reaching for high yields without weighing default risk, and holding long-duration bonds without expecting big price swings.</p></details>
+
+  <div class="foot">Educational tool • No live data • No trading • This is educational content, not financial advice.</div>
+</div>
+
+<script>
+const $=id=>document.getElementById(id);
+const fmt=n=>n.toLocaleString('en-US',{style:'currency',currency:'USD',maximumFractionDigits:0});
+const fmt2=n=>n.toLocaleString('en-US',{style:'currency',currency:'USD',maximumFractionDigits:2});
+const sliders=[['coupon','couponOut','%'],['rate','rateOut','%'],['years','yearsOut','']];
+sliders.forEach(([id,out,suf])=>$(id).addEventListener('input',()=>{$(out).textContent=$(id).value+suf;run();}));
+['face','amount'].forEach(id=>$(id).addEventListener('input',run));
+$('risk').addEventListener('change',run);
+
+// Present value bond price: coupons + face discounted at market rate
+function bondPrice(face, couponPct, ratePct, years){
+  const c=face*couponPct/100, r=ratePct/100;
+  if(r===0) return c*years+face;
+  let pv=0;
+  for(let t=1;t<=years;t++){ pv+=c/Math.pow(1+r,t); }
+  pv+=face/Math.pow(1+r,years);
+  return pv;
+}
+
+function run(){
+  const face=Math.max(1,+$('face').value||1000);
+  const coupon=+$('coupon').value, rate=+$('rate').value, years=+$('years').value;
+  const risk=$('risk').value;
+  const amount=Math.max(0,+$('amount').value||0);
+
+  const price=bondPrice(face,coupon,rate,years);
+  const annualCoupon=face*coupon/100;
+  const curYield=price>0?annualCoupon/price*100:0;
+  // approx YTM: coupon + amortized gain/loss to maturity, over average of price and face
+  const ytm=((annualCoupon+(face-price)/years)/((face+price)/2))*100;
+  const bonds=price>0?amount/price:0;
+  const totalIncome=annualCoupon*years*bonds;
+  // approx modified duration (years) — rough proxy via Macaulay-ish estimate
+  const r=rate/100;
+  let dur, weighted=0, pvsum=0;
+  const c=annualCoupon;
+  for(let t=1;t<=years;t++){const pv=c/Math.pow(1+r,t);weighted+=t*pv;pvsum+=pv;}
+  const pvFace=face/Math.pow(1+r,years);weighted+=years*pvFace;pvsum+=pvFace;
+  const macaulay=pvsum>0?weighted/pvsum:years;
+  dur=macaulay/(1+r); // modified duration
+
+  $('rPrice').textContent=fmt2(price);
+  $('rCoupon').textContent=fmt2(annualCoupon);
+  $('rCurYield').textContent=curYield.toFixed(2)+'%';
+  $('rYTM').textContent=ytm.toFixed(2)+'%';
+  $('rTotInc').textContent=fmt(totalIncome);
+  $('rDur').textContent=dur.toFixed(1);
+
+  // price badge
+  const pb=$('priceBadge');
+  if(price>face+0.5){pb.className='badge b-prem';pb.textContent='Premium';}
+  else if(price<face-0.5){pb.className='badge b-disc';pb.textContent='Discount';}
+  else{pb.className='badge b-par';pb.textContent='At par';}
+
+  // scenario table
+  const scns=[['Rates unchanged',rate],['Rates rise 1%',rate+1],['Rates rise 2%',rate+2],['Rates fall 1%',Math.max(0,rate-1)]];
+  const basePrice=price;
+  $('scnBody').innerHTML=scns.map(([name,r2])=>{
+    const p=bondPrice(face,coupon,r2,years);
+    const chg=(p-basePrice)/basePrice*100;
+    const cls=chg>0.05?'pos':(chg<-0.05?'neg':'');
+    return `<tr><td>${name}</td><td>${r2.toFixed(2)}%</td><td>${fmt2(p)}</td><td class="${cls}">${chg>=0?'+':''}${chg.toFixed(1)}%</td></tr>`;
+  }).join('');
+
+  // risk box
+  const rb=$('riskbox');
+  let cls='low',msg='';
+  const swing1=Math.abs((bondPrice(face,coupon,rate+1,years)-basePrice)/basePrice*100);
+  if(risk==='High'){cls='hi';msg='<strong>High credit risk.</strong> This bond pays more because there is a real chance the issuer fails to repay. Junk bonds can default — diversify and never rely on a single high-yield bond.';}
+  else if(swing1>=8||risk==='Medium'&&years>=15){cls='med';msg='<strong>Interest-rate sensitivity.</strong> With a duration near '+dur.toFixed(1)+' years, a 1% rate rise would move the price about '+swing1.toFixed(0)+'%. Longer bonds swing more — only an issue if you sell before maturity.';}
+  else{cls='low';msg='<strong>Relatively steady.</strong> Lower credit risk and/or shorter maturity mean smaller price swings. Held to maturity, you receive the face value back.';}
+  rb.className='riskbox '+cls; rb.innerHTML=msg;
+}
+
+const examples={
+  gov:{face:1000,coupon:4,rate:4,years:5,risk:'Low',amount:10000},
+  corp:{face:1000,coupon:5.5,rate:5,years:10,risk:'Medium',amount:10000},
+  longjunk:{face:1000,coupon:9,rate:7,years:25,risk:'High',amount:8000}
+};
+function loadExample(k){const e=examples[k];for(const id in e)$(id).value=e[id];
+  sliders.forEach(([id,out,suf])=>$(out).textContent=$(id).value+suf);run();}
+function resetAll(){loadExample('corp');}
+sliders.forEach(([id,out,suf])=>$(out).textContent=$(id).value+suf);
+run();
+
+// --- Tool 1: Nominal vs Real Yield ---
+function calcRealYield(){
+  const nom=+$('ryNom').value||0, infl=+$('ryInfl').value||0;
+  const real=nom-infl;
+  const vb=$('ryVerdict');
+  vb.className='verdict '+(real<0?'bad':(real<1?'warn':'good'));
+  vb.innerHTML='<strong>Real yield: '+(real>=0?'+':'')+real.toFixed(2)+'%</strong><br>'+
+    (real<0?'This bond is losing purchasing power even while paying interest — inflation is outrunning the coupon.':
+     real<1?'Barely ahead of inflation — a thin cushion for purchasing power.':
+     'A solid real gain in purchasing power above inflation.');
+}
+
+// --- Tool 2: Credit-Spread Explorer ---
+function calcSpread(){
+  const gov=+$('csGov').value||0, corp=+$('csCorp').value||0, rating=$('csRating').value;
+  const spread=corp-gov;
+  const typicalRanges={AAA:[0,0.3],AA:[0.2,0.6],A:[0.4,1.5],BBB:[1.0,2.5],BB:[2.5,4.5],B:[4.0,7.0],CCC:[7.0,15.0]};
+  const range=typicalRanges[rating];
+  const vb=$('csVerdict');
+  let cls='verdict ',msg;
+  if(spread>range[1]){
+    cls+='bad';
+    msg='<strong>Spread: '+spread.toFixed(2)+'%</strong> — wider than the typical range for a '+rating+'-rated bond ('+range[0]+'%–'+range[1]+'%). "The yield is much higher than similar bonds, but the rating is weak" is this path\'s clearest red flag — investigate the issuer\'s finances before buying.';
+  } else if(spread<range[0]){
+    cls+='warn';
+    msg='<strong>Spread: '+spread.toFixed(2)+'%</strong> — narrower than typical for '+rating+' ('+range[0]+'%–'+range[1]+'%). You may be under-compensated for the rating\'s risk tier — check if a similar, better-priced bond is available.';
+  } else {
+    cls+='good';
+    msg='<strong>Spread: '+spread.toFixed(2)+'%</strong> — within the typical range for a '+rating+'-rated bond ('+range[0]+'%–'+range[1]+'%). The extra yield looks like reasonable compensation for this rating tier.';
+  }
+  vb.className=cls; vb.innerHTML=msg;
+}
+
+// --- Tool 3: Yield-Curve Labeler ---
+function calcCurve(){
+  const s=+$('ycShort').value||0, m=+$('ycMed').value||0, l=+$('ycLong').value||0;
+  const vb=$('ycVerdict');
+  let label,cls='verdict ';
+  if(s>l+0.1){label='Inverted';cls+='warn';}
+  else if(Math.abs(s-l)<=0.15){label='Flat';cls+='warn';}
+  else {label='Normal';cls+='good';}
+  vb.className=cls;
+  vb.innerHTML='<strong>'+label+' yield curve.</strong><br>'+
+    (label==='Inverted'?'Short-term yields exceed long-term yields — unusual, and historically often watched as a possible signal of economic slowdown. Not a guarantee, but worth noting.':
+     label==='Flat'?'Short and long yields are similar — the market isn\'t offering much extra for locking up money longer right now.':
+     'Longer maturities pay more than shorter ones — the typical, expected shape of the curve.');
+}
+
+// --- Tool 4: Bond Ladder Income Builder ---
+function calcLadder(){
+  const rungs=[1,2,3,4].map(i=>({
+    name:$('lName'+i).value||('Rung '+i),
+    face:+$('lFace'+i).value||0,
+    coupon:+$('lCoupon'+i).value||0
+  })).filter(r=>r.face>0);
+  let totalFace=0, totalIncome=0;
+  const lines=rungs.map(r=>{
+    const income=r.face*(r.coupon/100);
+    totalFace+=r.face; totalIncome+=income;
+    return r.name+': '+fmt(r.face)+' face × '+r.coupon+'% = '+fmt(income)+'/yr';
+  });
+  const vb=$('ladderVerdict');
+  vb.className='verdict good';
+  vb.innerHTML='<strong>Total ladder: '+fmt(totalFace)+' invested, '+fmt(totalIncome)+'/year in coupon income</strong><br>'+lines.join('<br>');
+}
+
+calcRealYield(); calcSpread(); calcCurve(); calcLadder();
+</script></body>
+</html>

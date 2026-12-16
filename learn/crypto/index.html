@@ -1,0 +1,908 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<!--fw:head-->
+<meta name="description" content="Learn seven asset classes with lessons and hands-on simulators.">
+<meta property="og:title" content="Crypto: A Beginner&#x27;s Learning Path">
+<meta property="og:description" content="Learn seven asset classes with lessons and hands-on simulators.">
+<meta property="og:image" content="https://edbilous.github.io/finaware-site/assets/img/og-image.png">
+<meta property="og:type" content="website">
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<!--/fw:head--><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Crypto: A Beginner's Learning Path</title><style>
+:root { --accent: #6d4bd1; }
+* { box-sizing: border-box; }
+body { font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  line-height: 1.7; color: #1f2933; max-width: 820px; margin: 0 auto;
+  padding: 48px 28px 80px; background: #ffffff; }
+.cover { border-bottom: 4px solid var(--accent); padding-bottom: 22px; margin-bottom: 32px; }
+.cover h1 { font-size: 2.2rem; margin: 0 0 6px; color: #102a43; }
+.cover .sub { font-size: 1.05rem; color: #52606d; margin: 0; }
+.cover .badge { display:inline-block; margin-top:14px; background:var(--accent); color:#fff;
+  font-size:.78rem; font-weight:600; letter-spacing:.04em; padding:5px 12px; border-radius:20px; text-transform:uppercase; }
+h2 { color: #102a43; font-size: 1.5rem; margin-top: 2.4em; padding-top: .6em;
+  border-top: 1px solid #e4e7eb; }
+h2:first-of-type { border-top: none; }
+h3 { color: var(--accent); font-size: 1.1rem; margin-top: 1.6em; }
+strong { color: #102a43; }
+blockquote { background: #f5f7fa; border-left: 4px solid var(--accent);
+  margin: 1.2em 0; padding: 12px 18px; border-radius: 0 6px 6px 0; color: #3e4c59; }
+code { background:#f0f4f8; padding:1px 5px; border-radius:4px; font-size:.92em; }
+ul, ol { padding-left: 1.4em; }
+li { margin: .3em 0; }
+hr { border: none; border-top: 1px solid #e4e7eb; margin: 2.4em 0; }
+em { color: #52606d; }
+a { color: var(--accent); }
+@media print { body { padding: 0; } h2 { page-break-after: avoid; } }
+table { border-collapse: collapse; width: 100%; margin: 1em 0; font-size: .95em; }
+th, td { border: 1px solid #e4e7eb; padding: 8px 10px; text-align: left; }
+th { background: #f5f7fa; color: #102a43; }
+blockquote p { margin: 0; }
+
+/* ---- Lesson carousel ---- */
+html { scroll-behavior: smooth; }
+body.carousel { padding-top: 0; padding-bottom: 120px; }
+.lc-bar { position: sticky; top: 0; z-index: 20; background: rgba(255,255,255,.96);
+  backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+  margin: 0 -28px 28px; padding: 14px 28px 0; border-bottom: 1px solid #e4e7eb; }
+.lc-bar-row { display: flex; align-items: center; gap: 12px; justify-content: space-between; }
+.lc-course { font-size: .82rem; font-weight: 600; color: #52606d; letter-spacing: .02em;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+.lc-count { font-size: .82rem; font-weight: 700; color: var(--accent); white-space: nowrap; }
+.lc-jump { font: inherit; font-size: .85rem; color: #102a43; border: 1px solid #cbd2d9; border-radius: 8px;
+  padding: 6px 8px; background: #fff; max-width: 46%; cursor: pointer; }
+.lc-sim { font-size: .82rem; font-weight: 600; color: var(--accent); text-decoration: none; white-space: nowrap;
+  border: 1px solid var(--accent); border-radius: 8px; padding: 5px 10px; }
+.lc-sim:hover { background: var(--accent); color: #fff; }
+.lc-sim-cta { display: inline-block; margin: .4em 0 1.2em; background: var(--accent); color: #fff !important;
+  text-decoration: none; font-weight: 600; padding: 12px 20px; border-radius: 10px; }
+.lc-sim-cta:hover { filter: brightness(1.08); }
+@media (max-width: 640px) { .lc-course { display: none; } }
+.lc-progress { height: 4px; background: #e4e7eb; border-radius: 4px; margin-top: 12px; overflow: hidden; }
+.lc-progress > span { display: block; height: 100%; width: 0; background: var(--accent);
+  border-radius: 4px; transition: width .35s ease; }
+.lc-dots { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; padding: 10px 0 12px; }
+.lc-dot { width: 10px; height: 10px; border-radius: 50%; border: 0; padding: 0; cursor: pointer;
+  background: #d9e2ec; transition: transform .2s, background .2s; }
+.lc-dot.done { background: color-mix(in srgb, var(--accent) 45%, #ffffff); }
+.lc-dot.active { background: var(--accent); transform: scale(1.35); }
+.lc-dot:focus-visible, .lc-btn:focus-visible, .lc-jump:focus-visible { outline: 3px solid color-mix(in srgb, var(--accent) 40%, transparent); outline-offset: 2px; }
+.lc-viewport { overflow: hidden; }
+.lc-track { display: flex; align-items: flex-start; transition: transform .45s cubic-bezier(.22,.61,.36,1); will-change: transform; }
+.slide { flex: 0 0 100%; min-width: 100%; padding: 0 2px; visibility: hidden; }
+.slide.active { visibility: visible; }
+.slide:not(.active) { height: 0; overflow: hidden; }
+.slide > h2:first-child { margin-top: .2em; padding-top: 0; border-top: none; }
+.slide .lc-kicker { font-size: .78rem; font-weight: 700; text-transform: uppercase; letter-spacing: .08em;
+  color: var(--accent); margin: 0 0 -.4em; }
+.slide table { display: block; overflow-x: auto; }
+.lc-nav { position: fixed; left: 0; right: 0; bottom: 0; z-index: 20; background: rgba(255,255,255,.97);
+  border-top: 1px solid #e4e7eb; backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+.lc-nav-inner { max-width: 820px; margin: 0 auto; padding: 12px 28px calc(12px + env(safe-area-inset-bottom));
+  display: flex; gap: 12px; align-items: center; justify-content: space-between; }
+.lc-btn { font: inherit; font-weight: 600; font-size: .95rem; border-radius: 10px; padding: 10px 18px;
+  cursor: pointer; border: 1px solid #cbd2d9; background: #fff; color: #102a43; max-width: 48%;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.lc-btn.next { background: var(--accent); border-color: var(--accent); color: #fff; }
+.lc-btn:disabled { opacity: .35; cursor: default; }
+.lc-hint { font-size: .78rem; color: #9aa5b1; text-align: center; flex: 1; }
+@media (max-width: 640px) {
+  body.carousel { padding-left: 18px; padding-right: 18px; }
+  .lc-bar { margin: 0 -18px 22px; padding: 12px 18px 0; }
+  .lc-nav-inner { padding-left: 18px; padding-right: 18px; }
+  .lc-hint { display: none; }
+  .lc-btn { flex: 1; max-width: none; }
+  .lc-dot { width: 8px; height: 8px; }
+}
+@media (prefers-reduced-motion: reduce) { .lc-track, .lc-progress > span { transition: none; } html { scroll-behavior: auto; } }
+@media print {
+  .lc-bar, .lc-nav { display: none !important; }
+  .lc-viewport { overflow: visible; }
+  .lc-track { display: block; transform: none !important; }
+  .slide, .slide:not(.active) { visibility: visible; height: auto; overflow: visible; }
+  .slide + .slide { page-break-before: always; }
+}
+</style></head>
+<body class="carousel">
+<!--fw:chrome--><script src="../../assets/js/chrome.js" data-root="../../" data-ctx="{&quot;section&quot;: &quot;learn&quot;, &quot;crumbs&quot;: [[&quot;Home&quot;, &quot;index.html&quot;], [&quot;Learning Hub&quot;, &quot;learn/index.html&quot;], [&quot;Crypto&quot;, null]], &quot;top&quot;: [[&quot;Try the simulator&quot;, &quot;learn/crypto/simulator.html&quot;]], &quot;bottom&quot;: [], &quot;subnav&quot;: [], &quot;rule&quot;: null}"></script><!--/fw:chrome--><header class="lc-bar" aria-label="Lesson navigation">
+  <div class="lc-bar-row">
+    <span class="lc-course">Crypto: A Beginner&#x27;s Learning Path</span>
+    <select class="lc-jump" aria-label="Jump to lesson"></select>
+    <a class="lc-sim" href="simulator.html" title="Crypto Risk and Allocation Simulator">▶ Simulator</a>
+    <span class="lc-count" aria-live="polite"></span>
+  </div>
+  <div class="lc-progress" role="presentation"><span></span></div>
+  <div class="lc-dots" role="tablist" aria-label="Lessons"></div>
+</header>
+<main class="lc-viewport" aria-roledescription="carousel">
+<div class="lc-track">
+<section class="slide" id="slide-intro" data-title="Welcome" aria-roledescription="slide" aria-label="Welcome">
+<div class="cover">
+  <h1>Crypto: A Beginner's Learning Path</h1>
+  <p class="sub">15 practical lessons — understanding crypto without the hype</p>
+  <span class="badge">Learning Hub</span>
+</div>
+<p><em>This is educational content, not financial advice.</em></p>
+<p>Welcome. This curriculum explains cryptocurrency from zero, in plain language and without hype. Crypto is one of the riskiest asset classes, so these lessons emphasize understanding and risk management, not speculation. There are <strong>15 lessons</strong>. Lessons 1–13 are free. Lessons 14–15 are premium lessons on a research framework and portfolio construction.</p>
+<p>Each lesson follows a “learn → practice → decide” shape: a learning goal, why it matters, a plain-English explanation, key terms defined the moment they appear, a real example, a decision scenario where you choose an action and see the trade-offs, a small exercise, common mistakes, a red flag, one costly mistake to remember, an action to take before the next lesson, a simulator idea, key takeaways, and a preview of what’s next.</p>
+<p><strong>A running device: become a Crypto Scam Detective.</strong> Starting in Lesson 7, you’ll investigate a fictional project called <strong>MoonYield Protocol</strong> piece by piece — its team, its tokenomics, its marketing — building a running “red-flag tally” as you learn each new concept. By the Final Challenge, you’ll use that tally to render a verdict. The goal of this whole path isn’t excitement; it’s caution, skepticism, and a clear-eyed view of the real risks.</p>
+<blockquote>
+<p><strong>A short risk note, up front:</strong> Crypto is highly volatile and speculative. You can lose all of the money you invest. These lessons are educational, not encouragement to buy anything.</p>
+</blockquote>
+</section>
+<section class="slide" id="slide-lesson-1-what-is-cryptocurrency-and-where-this-path-will-take-you" data-title="Lesson 1 — What Is Cryptocurrency, and Where This Path Will Take You" aria-roledescription="slide" aria-label="Lesson 1 — What Is Cryptocurrency, and Where This Path Will Take You">
+<h2 id="lesson-1-what-is-cryptocurrency-and-where-this-path-will-take-you">Lesson 1 — What Is Cryptocurrency, and Where This Path Will Take You</h2>
+<p><strong>Learning goal:</strong> Understand what cryptocurrency is and see the full map of what you’ll learn.</p>
+<p><strong>Why this matters.</strong>
+You need to understand crypto’s volatility from lesson one, in plain numbers, because “it dropped 50%” sounds bad but “it now needs to double just to break even” is the number that actually changes how much of your money belongs here at all.</p>
+<p><strong>Plain-English explanation.</strong>
+A <strong>cryptocurrency</strong> is a digital form of money that exists only as records on a shared computer network — not as physical coins or notes, and not issued by any government or bank. Instead of a central authority keeping the books, thousands of computers around the world keep a shared, tamper-resistant record of who owns what. That shared record is called a <strong>blockchain</strong>.</p>
+<p>What makes crypto different from the dollars in a bank app is that no single company or government controls it. Transactions are verified by the network itself using cryptography (advanced math that secures the records — the “crypto” in cryptocurrency). This design is called <strong>decentralization</strong>.</p>
+<p>Crypto can be used as money, as a way to move value across borders, or as a speculative investment. It’s important to be clear-eyed: crypto is <strong>highly volatile</strong> and can lose large amounts of value quickly. These lessons will help you understand it soberly, including its real risks.</p>
+<p><strong>Your learning path.</strong> Lessons 2–4 cover the foundations: blockchain, Bitcoin, and Ethereum. Lessons 5–6 cover access and storage: wallets, private keys, and exchanges. Lessons 7–10 cover the ecosystem: stablecoins, tokenomics, DeFi, and NFTs — and starting with Lesson 7, you’ll investigate the fictional MoonYield Protocol alongside each new concept. Lessons 11–13 turn it into careful practice: evaluating projects, sizing positions, and managing risk. Lessons 14–15 are premium: a research framework and portfolio construction.</p>
+<p><strong>Important terms explained simply.</strong></p>
+<ul>
+<li><strong>Cryptocurrency:</strong> digital money recorded on a shared network, not issued by a government.</li>
+<li><strong>Blockchain:</strong> the shared, tamper-resistant record of transactions.</li>
+<li><strong>Decentralization:</strong> no single authority is in control.</li>
+<li><strong>Volatility:</strong> how sharply prices swing; crypto’s is very high.</li>
+</ul>
+<p><strong>Practical example — the loss-to-recovery math.</strong>
+Sending money abroad through a bank can take days and incur fees. Sending a cryptocurrency to someone on the other side of the world can happen in minutes, directly, without a bank in the middle. That’s part of the appeal — though the value of what you send can swing significantly while it’s in your wallet. Here’s the volatility math that matters most: if a coin falls 50%, it needs to <strong>double (a 100% gain)</strong> just to get back to even. If it falls 80%, it needs to gain <strong>400%</strong> just to break even. The deeper the drop, the more disproportionately large the recovery required.</p>
+<p><strong>Decision scenario.</strong>
+A coworker tells you they turned $500 into $5,000 in a month with a coin you’ve never heard of, and suggests you buy in immediately before you miss out. Do you:
+A. Buy in right away, since your coworker already proved it works.
+B. Treat one lucky, short-term outcome as a single data point, not proof of a repeatable strategy, and apply the same skeptical process this whole path is about to teach you before risking anything.
+<em>B. One person’s short-term win tells you almost nothing about the odds you’d actually be facing — survivorship bias is powerful, and crypto is full of stories like this, both true and exaggerated.</em></p>
+<p><strong>Mini exercise.</strong>
+If a cryptocurrency falls 50% in a month and then needs to recover, what percentage gain is required to get back to even? <em>Answer:</em> <strong>100%</strong> — a 50% loss needs a 100% gain to recover. This math is why volatility matters so much.</p>
+<p><strong>Common mistakes.</strong></p>
+<ul>
+<li>Treating crypto like a guaranteed path to riches; it’s highly speculative.</li>
+<li>Investing money you can’t afford to lose.</li>
+<li>Skipping the basics and buying based on social-media hype.</li>
+</ul>
+<p><strong>Red flag.</strong>
+Anyone presenting a single lucky story (theirs or someone else’s) as if it were a repeatable, low-risk strategy.</p>
+<p><strong>One mistake that costs money.</strong> Buying into a coin purely because someone you know made a quick profit, without doing any of the evaluation this path teaches.</p>
+<p><strong>Before you continue.</strong> Start a notes document titled “Crypto Scam Detective Case File.” You’ll open your first real case in Lesson 7.</p>
+<p><strong>Key takeaways.</strong>
+Cryptocurrency is decentralized digital money recorded on a blockchain. It can move value quickly and globally, but it’s highly volatile and risky. This path builds sober understanding, not speculation.</p>
+<p><strong>Suggested simulator idea.</strong>
+A “loss-to-recovery” tool: enter a percentage drop and see the gain required to break even, illustrating volatility’s bite.</p>
+<p><strong>Next lesson preview.</strong>
+Next we open up the core technology: the blockchain.</p>
+</section>
+<section class="slide" id="slide-lesson-2-blockchain-basics" data-title="Lesson 2 — Blockchain Basics" aria-roledescription="slide" aria-label="Lesson 2 — Blockchain Basics">
+<h2 id="lesson-2-blockchain-basics">Lesson 2 — Blockchain Basics</h2>
+<p><strong>Learning goal:</strong> Understand what a blockchain is and why it makes crypto possible.</p>
+<p><strong>Why this matters.</strong>
+You need the basic mechanics of a blockchain because later lessons will ask you to judge whether a project’s technology is real or just a claim — and that judgment starts with knowing what a working blockchain actually has to do.</p>
+<p><strong>Plain-English explanation.</strong>
+A <strong>blockchain</strong> is a shared digital ledger — a record book — that many computers keep copies of at once. Transactions are grouped into <strong>blocks</strong>, and each new block is linked to the one before it, forming a <strong>chain</strong>. Once information is added and confirmed, it’s extremely hard to change, because you’d have to alter every copy across the network simultaneously.</p>
+<p>This shared record solves a tricky problem: how do you agree on who owns what without a central authority? The network reaches agreement through a process called <strong>consensus</strong>, where participants validate transactions according to agreed rules. Two common methods are <strong>proof of work</strong> (computers compete to solve puzzles, used by Bitcoin) and <strong>proof of stake</strong> (participants lock up coins to earn the right to validate, used by Ethereum and many others).</p>
+<p>Because the ledger is public and shared, anyone can verify transactions, and no single party can secretly cheat. This transparency and tamper-resistance is the foundation crypto is built on.</p>
+<p><strong>Important terms explained simply.</strong></p>
+<ul>
+<li><strong>Blockchain:</strong> a shared, linked record of transactions kept by many computers.</li>
+<li><strong>Block:</strong> a batch of transactions added to the chain.</li>
+<li><strong>Consensus:</strong> how the network agrees on what’s true.</li>
+<li><strong>Proof of work / proof of stake:</strong> two methods of reaching consensus.</li>
+</ul>
+<p><strong>Practical example — block-builder visual.</strong>
+Imagine a shared spreadsheet that thousands of people hold identical copies of. Every time someone sends money, the transaction is announced, checked against the rules, and added to everyone’s copy at once, in blocks: Block 1 [3 transactions] → Block 2 [5 transactions, linked to Block 1] → Block 3 [2 transactions, linked to Block 2]. If one person tried to fake a balance in Block 1 after the fact, Blocks 2 and 3 (and every other copy) wouldn’t match anymore, and the change would be rejected.</p>
+<p><strong>Decision scenario.</strong>
+A project claims to be “a blockchain” but you discover its transaction record is actually kept on a single company’s private server, with no other computers verifying it. Does this fit the definition this lesson just taught you?
+A. Yes, close enough — it still calls itself a blockchain.
+B. No — without multiple independent parties keeping and verifying copies, there’s no real consensus mechanism, which is the whole point of a blockchain’s tamper-resistance.
+<em>B. This is your first taste of the skepticism this path is built around: the label “blockchain” doesn’t guarantee the actual decentralized, verifiable structure the word implies.</em></p>
+<p><strong>Mini exercise.</strong>
+Why is it hard to fake a transaction on a blockchain? <em>Answer:</em> because the record is copied across many computers and linked block-to-block, so you’d have to change all copies at once — practically impossible on a large network.</p>
+<p><strong>Common mistakes.</strong></p>
+<ul>
+<li>Thinking “blockchain” and “Bitcoin” are the same thing; blockchain is the underlying technology.</li>
+<li>Assuming blockchains are fully private; most are public and transparent.</li>
+<li>Believing blockchains can never be attacked; smaller networks can be more vulnerable.</li>
+</ul>
+<p><strong>Red flag.</strong>
+A project calling itself “decentralized” or “a blockchain” while actually running on infrastructure controlled by one company or person.</p>
+<p><strong>One mistake that costs money.</strong> Trusting a project’s “blockchain” label at face value without ever checking who actually verifies its transactions.</p>
+<p><strong>Before you continue.</strong> Add to your Case File: “Real blockchains have multiple independent verifiers. I will check this before trusting any ‘decentralized’ claim.”</p>
+<p><strong>Key takeaways.</strong>
+A blockchain is a shared, tamper-resistant ledger maintained by many computers that agree via consensus (proof of work or proof of stake). Its transparency and resistance to tampering make decentralized money possible.</p>
+<p><strong>Suggested simulator idea.</strong>
+A block-builder visual: add transactions to blocks, link them, and show how altering an old block breaks the chain.</p>
+<p><strong>Next lesson preview.</strong>
+Next, the original and best-known cryptocurrency: Bitcoin.</p>
+</section>
+<section class="slide" id="slide-lesson-3-bitcoin" data-title="Lesson 3 — Bitcoin" aria-roledescription="slide" aria-label="Lesson 3 — Bitcoin">
+<h2 id="lesson-3-bitcoin">Lesson 3 — Bitcoin</h2>
+<p><strong>Learning goal:</strong> Understand what Bitcoin is and why it’s considered the foundation of crypto.</p>
+<p><strong>Why this matters.</strong>
+You need a real benchmark before judging any other coin, because nearly every project you’ll ever evaluate gets implicitly compared to Bitcoin’s track record, supply design, and volatility.</p>
+<p><strong>Plain-English explanation.</strong>
+<strong>Bitcoin</strong> was the first cryptocurrency, launched in 2009, and remains the largest and most well-known. It was designed as a form of digital money outside the control of any government or bank, with a fixed, limited supply.</p>
+<p>A defining feature is its <strong>scarcity</strong>: there will only ever be <strong>21 million bitcoins</strong>, written into the rules and unchangeable. New coins are released slowly through <strong>mining</strong> (the proof-of-work process where computers compete to validate transactions and earn new bitcoin), and the rate of new coins halves roughly every four years in an event called the <strong>halving</strong>. Because supply is capped, supporters compare Bitcoin to “digital gold” — a scarce store of value.</p>
+<p>Bitcoin is the most established and widely held crypto, but it’s still highly volatile, with history including dramatic rises and severe crashes. It’s often the first crypto people buy and a benchmark the rest of the market is measured against.</p>
+<p><strong>Important terms explained simply.</strong></p>
+<ul>
+<li><strong>Bitcoin:</strong> the first and largest cryptocurrency, with a capped supply.</li>
+<li><strong>Scarcity:</strong> Bitcoin’s fixed limit of 21 million coins.</li>
+<li><strong>Mining:</strong> the proof-of-work process that validates transactions and creates new bitcoin.</li>
+<li><strong>Halving:</strong> the roughly four-year event that cuts the rate of new coins in half.</li>
+</ul>
+<p><strong>Practical example — scarcity and halving visual.</strong>
+Unlike a government that can print more money, no one can create more than 21 million bitcoins. Picture the issuance curve: a lot of new bitcoin released in the early years, then half as much every ~4 years — 50, then 25, then 12.5 coins per block, and so on, shrinking toward zero as the 21 million cap approaches. This fixed, shrinking supply is why some investors view it as a hedge against inflation. But “digital gold” still swings wildly — Bitcoin has fallen by more than 50% multiple times in its history, so its store-of-value role comes with severe short-term volatility.</p>
+<p><strong>Decision scenario.</strong>
+A new project advertises itself as “better than Bitcoin” because it has “unlimited supply so it can never run out for users.” Does unlimited supply make it a stronger store of value than Bitcoin’s capped 21 million?
+A. Yes, unlimited supply means more availability, which sounds better.
+B. No — unlimited supply is the opposite of what makes Bitcoin scarce and valued as “digital gold”; more issuance over time tends to dilute value, not strengthen it.
+<em>B. This is a common marketing spin worth recognizing: framing inflationary supply as a “feature” rather than the dilution risk it actually represents (more on this in Lesson 8’s tokenomics).</em></p>
+<p><strong>Mini exercise.</strong>
+Bitcoin’s maximum supply is 21 million. If new coin creation halves every ~4 years, is the supply growing faster or slower over time? <em>Answer:</em> <strong>slower</strong> — issuance keeps shrinking toward the cap.</p>
+<p><strong>Common mistakes.</strong></p>
+<ul>
+<li>Assuming Bitcoin’s price only goes up; it has had severe crashes.</li>
+<li>Confusing Bitcoin (one specific coin) with crypto in general.</li>
+<li>Buying at a peak during hype, then panic-selling in a crash.</li>
+</ul>
+<p><strong>Red flag.</strong>
+A new project claiming to be “better than Bitcoin” primarily because it has unlimited or much larger supply — that’s usually a dilution risk dressed up as an advantage.</p>
+<p><strong>One mistake that costs money.</strong> Assuming Bitcoin’s historical price recovery pattern guarantees future recoveries after any crash, in any coin.</p>
+<p><strong>Before you continue.</strong> In your Case File, write one line: “Reference point: Bitcoin — capped supply, established track record, still very volatile.”</p>
+<p><strong>Key takeaways.</strong>
+Bitcoin is the first and largest cryptocurrency, defined by a capped 21-million supply and proof-of-work mining. It’s seen by some as “digital gold,” but remains highly volatile.</p>
+<p><strong>Suggested simulator idea.</strong>
+A scarcity visual: show the shrinking issuance of new bitcoin over halving cycles approaching the 21-million cap.</p>
+<p><strong>Next lesson preview.</strong>
+Next, the platform that expanded what crypto can do: Ethereum.</p>
+</section>
+<section class="slide" id="slide-lesson-4-ethereum" data-title="Lesson 4 — Ethereum" aria-roledescription="slide" aria-label="Lesson 4 — Ethereum">
+<h2 id="lesson-4-ethereum">Lesson 4 — Ethereum</h2>
+<p><strong>Learning goal:</strong> Understand Ethereum and how it extended crypto beyond simple payments.</p>
+<p><strong>Why this matters.</strong>
+You need to understand smart contracts because most of the ecosystem you’ll meet later — DeFi, NFTs, and yes, MoonYield Protocol’s fictional pitch — is built on exactly this kind of code, and you can’t evaluate any of it without knowing what a smart contract actually is.</p>
+<p><strong>Plain-English explanation.</strong>
+<strong>Ethereum</strong> is the second-largest crypto network, but it does more than act as money. Ethereum is a platform for <strong>smart contracts</strong> — programs that run automatically on the blockchain when their conditions are met, with no middleman. This turns the blockchain into a kind of global computer that can host applications.</p>
+<p>Ethereum’s own currency is called <strong>Ether (ETH)</strong>, used to pay for transactions and computing on the network. The small fee you pay to use Ethereum is called <strong>gas</strong>. Because Ethereum can run programs, it became the foundation for entire categories of crypto applications — decentralized finance, digital collectibles, and more (covered in later lessons).</p>
+<p>Ethereum uses <strong>proof of stake</strong>, which is far more energy-efficient than Bitcoin’s mining. Like all crypto, ETH is volatile, but Ethereum’s role as a platform makes it central to much of the broader crypto ecosystem.</p>
+<p><strong>Important terms explained simply.</strong></p>
+<ul>
+<li><strong>Ethereum:</strong> a blockchain platform for running programs, not just payments.</li>
+<li><strong>Smart contract:</strong> code that runs automatically on the blockchain when conditions are met.</li>
+<li><strong>Ether (ETH):</strong> Ethereum’s currency, used to pay for transactions.</li>
+<li><strong>Gas:</strong> the fee for using the Ethereum network.</li>
+</ul>
+<p><strong>Practical example — the vending-machine demo.</strong>
+Imagine a vending machine that automatically gives you a drink when you insert the right coins — no shopkeeper needed. A smart contract works similarly: it might automatically send funds to a seller the moment a buyer’s payment arrives, enforcing the deal in code. Now picture a <em>broken</em> vending machine: you insert coins, but a bug in its mechanism means it never releases the drink, and no shopkeeper is there to fix it or give a refund. That’s smart-contract risk in miniature — the code runs exactly as written, bugs included, with no one to appeal to.</p>
+<p><strong>Decision scenario.</strong>
+A project’s marketing says “our smart contract handles everything automatically, so there’s no risk of human error.” Is “no human error” the same as “no risk”?
+A. Yes — automation removes risk.
+B. No — automated code can still contain bugs, and once deployed, a flawed smart contract can fail or be exploited exactly as written, with no one able to manually intervene or reverse it.
+<em>B. Automation removes </em>some* kinds of risk (fraud by a middleman) while potentially introducing others (an unfixable bug) — it’s a trade, not a pure risk reduction.*</p>
+<p><strong>Mini exercise.</strong>
+What do you pay to run a transaction or smart contract on Ethereum? <em>Answer:</em> <strong>gas</strong> (a network fee, paid in ETH).</p>
+<p><strong>Common mistakes.</strong></p>
+<ul>
+<li>Thinking Ethereum is just “another Bitcoin”; it’s a programmable platform.</li>
+<li>Ignoring gas fees, which can be significant when the network is busy.</li>
+<li>Assuming smart contracts are flawless; bugs and scams exist in poorly written ones.</li>
+</ul>
+<p><strong>Red flag.</strong>
+Marketing that equates “runs on smart contracts” with “impossible to have bugs or be exploited.” Audited, mature contracts reduce this risk; the mere existence of a smart contract does not.</p>
+<p><strong>One mistake that costs money.</strong> Trusting an unaudited smart contract with a large sum because “it’s automated, so it must be safe.”</p>
+<p><strong>Before you continue.</strong> In your Case File, note: “Smart contracts remove middlemen, not risk. I will ask whether a project’s contracts have been independently audited.”</p>
+<p><strong>Key takeaways.</strong>
+Ethereum is a programmable blockchain that runs smart contracts, powered by its currency Ether and gas fees. It underpins much of the crypto ecosystem and uses energy-efficient proof of stake — but ETH is still volatile.</p>
+<p><strong>Suggested simulator idea.</strong>
+A smart-contract demo: set a simple “if payment received, release funds” rule and watch it execute step by step.</p>
+<p><strong>Next lesson preview.</strong>
+Next, how you actually hold crypto safely: wallets and private keys.</p>
+</section>
+<section class="slide" id="slide-lesson-5-wallets-and-private-keys" data-title="Lesson 5 — Wallets and Private Keys" aria-roledescription="slide" aria-label="Lesson 5 — Wallets and Private Keys">
+<h2 id="lesson-5-wallets-and-private-keys">Lesson 5 — Wallets and Private Keys</h2>
+<p><strong>Learning goal:</strong> Understand how crypto is stored and the critical importance of keys.</p>
+<p><strong>Why this matters.</strong>
+You need to understand private keys because one careless mistake — a screenshot, a phishing link, a shared seed phrase — can permanently and irreversibly lose your funds, with no bank or company able to reverse it.</p>
+<p><strong>Plain-English explanation.</strong>
+A <strong>crypto wallet</strong> doesn’t actually “hold” coins the way a physical wallet holds cash. Instead, it stores your <strong>keys</strong> — the secret codes that prove you own crypto on the blockchain and let you move it. Your <strong>public key</strong> (or address) is like an account number you can share to receive funds. Your <strong>private key</strong> is like the password and signature combined: anyone who has it can spend your crypto.</p>
+<p>This leads to crypto’s most important safety rule: <strong>whoever controls the private key controls the coins.</strong> If you lose your private key, your crypto is gone forever — there’s no “forgot password” button. If someone steals it, they can take everything, irreversibly.</p>
+<p>Wallets come in two broad types. <strong>Hot wallets</strong> are connected to the internet (apps, exchange accounts) — convenient but more exposed to hackers. <strong>Cold wallets</strong> are kept offline (a dedicated hardware device or paper) — far safer for larger amounts. Many wallets give you a <strong>seed phrase</strong> (a list of words) to back up and recover your keys; guard it like the keys themselves.</p>
+<p><strong>Important terms explained simply.</strong></p>
+<ul>
+<li><strong>Wallet:</strong> software or hardware that stores your crypto keys.</li>
+<li><strong>Public key / address:</strong> what you share to receive crypto.</li>
+<li><strong>Private key:</strong> the secret that lets you spend crypto — never share it.</li>
+<li><strong>Hot vs. cold wallet:</strong> online (convenient) vs. offline (safer).</li>
+<li><strong>Seed phrase:</strong> backup words that can restore your wallet.</li>
+</ul>
+<p><strong>Practical example.</strong>
+Someone keeps a small amount of crypto in a phone app (hot wallet) for everyday use, and the bulk of their holdings on an offline hardware device (cold wallet) locked in a safe. They wrote their seed phrase on paper and stored it separately — never as a photo or text file. If their phone is hacked, only the small amount is at risk.</p>
+<p><strong>Decision scenario.</strong>
+You get a message, apparently from your exchange’s support team, asking you to enter your seed phrase into a form to “verify your wallet” after a supposed security issue. Do you:
+A. Enter it — better safe than sorry, and it’s asking nicely.
+B. Refuse and independently contact the exchange through its official app or website, since no legitimate service ever needs your seed phrase to “verify” anything.
+<em>B. This is one of the single most common scam patterns in all of crypto. Legitimate services never ask for your private key or seed phrase, under any pretext.</em></p>
+<p><strong>Mini exercise.</strong>
+You receive a message asking for your private key or seed phrase to “verify your wallet.” What should you do? <em>Answer:</em> <strong>never share it</strong> — no legitimate service ever needs it; this is a scam.</p>
+<p><strong>Common mistakes.</strong></p>
+<ul>
+<li>Sharing or storing a private key or seed phrase carelessly (photos, cloud notes).</li>
+<li>Keeping large amounts in hot wallets or on exchanges long-term.</li>
+<li>Losing the seed phrase, making recovery impossible.</li>
+</ul>
+<p><strong>Red flag.</strong>
+Any message, pop-up, or “support” request asking for your private key or seed phrase, no matter how official it looks.</p>
+<p><strong>One mistake that costs money.</strong> Typing a seed phrase into a website or form because a message claimed it was necessary to “verify” or “unlock” a wallet.</p>
+<p><strong>Before you continue.</strong> In your Case File, write: “I will never type my seed phrase into anything except my own wallet’s official recovery screen.”</p>
+<p><strong>Key takeaways.</strong>
+Wallets store your keys, not coins. The private key (and seed phrase) is everything — lose it and funds are gone; expose it and they can be stolen. Use cold storage for larger amounts and never share secrets.</p>
+<p><strong>Suggested simulator idea.</strong>
+A private-key safety quiz: present scenarios (a message asking for your seed phrase, a hot vs. cold choice) and score safe behavior.</p>
+<p><strong>Next lesson preview.</strong>
+Next, where most people buy and sell crypto: exchanges.</p>
+</section>
+<section class="slide" id="slide-lesson-6-exchanges" data-title="Lesson 6 — Exchanges" aria-roledescription="slide" aria-label="Lesson 6 — Exchanges">
+<h2 id="lesson-6-exchanges">Lesson 6 — Exchanges</h2>
+<p><strong>Learning goal:</strong> Understand crypto exchanges and how to use them with care.</p>
+<p><strong>Why this matters.</strong>
+You need to understand custody because when your crypto sits on someone else’s exchange, you’re trusting that company the same way you’d trust a bank — except most crypto exchanges don’t carry the same insurance and protections a bank does.</p>
+<p><strong>Plain-English explanation.</strong>
+A <strong>crypto exchange</strong> is a marketplace where you buy, sell, and trade cryptocurrencies, usually using regular money (like dollars) to start. There are two main kinds. A <strong>centralized exchange (CEX)</strong> is run by a company that holds your funds and matches buyers and sellers — convenient and beginner-friendly, but you’re trusting the company. A <strong>decentralized exchange (DEX)</strong> lets people trade directly from their own wallets through smart contracts, with no company in the middle — more control, but more complexity.</p>
+<p>A key principle: when your crypto sits on a centralized exchange, the exchange technically controls the keys, not you — captured in the saying <strong>“not your keys, not your coins.”</strong> History includes exchanges that were hacked or collapsed, taking customer funds with them. For that reason, many people move crypto they intend to hold long-term off exchanges into their own wallet (Lesson 5).</p>
+<p>When choosing an exchange, look at its security track record, regulation, fees, and reputation. Exchanges charge <strong>trading fees</strong> and sometimes withdrawal fees, which add up.</p>
+<p><strong>Important terms explained simply.</strong></p>
+<ul>
+<li><strong>Exchange:</strong> a marketplace for buying and selling crypto.</li>
+<li><strong>Centralized exchange (CEX):</strong> company-run; convenient but custodial.</li>
+<li><strong>Decentralized exchange (DEX):</strong> wallet-to-wallet trading via smart contracts.</li>
+<li><strong>“Not your keys, not your coins”:</strong> if you don’t control the keys, you don’t fully control the crypto.</li>
+</ul>
+<p><strong>Practical example.</strong>
+A beginner buys their first crypto on a reputable centralized exchange using a debit card. For a small amount they’re trading often, they leave it there. But for the larger portion they plan to hold for years, they withdraw it to their own wallet — so a future exchange hack or failure can’t take it.</p>
+<p><strong>Decision scenario.</strong>
+You’ve accumulated a meaningful amount of crypto on a centralized exchange over a year, intending to hold it long-term. Do you:
+A. Leave it all on the exchange, since it’s convenient and you trust the brand.
+B. Withdraw the long-term portion to your own wallet, applying “not your keys, not your coins” to funds you don’t need to trade actively.
+<em>B. Convenience and brand trust don’t remove custodial risk — exchange failures and hacks have happened to well-known names before, and the “not your keys” principle exists precisely for money you’re not actively trading.</em></p>
+<p><strong>Mini exercise.</strong>
+Your crypto is on a centralized exchange. Who controls the private keys? <em>Answer:</em> <strong>the exchange</strong>, not you — which is why long-term holdings are often moved to a personal wallet.</p>
+<p><strong>Common mistakes.</strong></p>
+<ul>
+<li>Leaving large, long-term holdings on an exchange.</li>
+<li>Ignoring an exchange’s security and regulatory track record.</li>
+<li>Overlooking fees, which erode returns with frequent trading.</li>
+</ul>
+<p><strong>Red flag.</strong>
+An exchange with no visible regulatory information, no security track record, and unusually generous trading incentives to lure in new depositors.</p>
+<p><strong>One mistake that costs money.</strong> Leaving a large, long-term holding sitting on an exchange with no plan to ever move it to self-custody.</p>
+<p><strong>Before you continue.</strong> In your Case File, note whether you’d classify your own (real or hypothetical) crypto holdings as “actively trading” (fine on an exchange) or “long-term hold” (belongs in your own wallet).</p>
+<p><strong>Key takeaways.</strong>
+Exchanges are where you buy and sell crypto — centralized ones are convenient but custodial, decentralized ones give more control. Remember “not your keys, not your coins,” and move long-term holdings to your own wallet. Check security, regulation, and fees.</p>
+<p><strong>Suggested simulator idea.</strong>
+A custodial vs. self-custody decision tool: enter how you plan to use a holding (active trading vs. long-term) and get a recommendation with the reasoning shown.</p>
+<p><strong>Next lesson preview.</strong>
+Next, the crypto designed <em>not</em> to swing: stablecoins — and the opening of your first Scam Detective case.</p>
+</section>
+<section class="slide" id="slide-lesson-7-stablecoins" data-title="Lesson 7 — Stablecoins" aria-roledescription="slide" aria-label="Lesson 7 — Stablecoins">
+<h2 id="lesson-7-stablecoins">Lesson 7 — Stablecoins</h2>
+<p><strong>Learning goal:</strong> Understand stablecoins and the role they play in the crypto world.</p>
+<p><strong>Why this matters.</strong>
+You need to know that “stable” is a design goal, not a guarantee, because the word itself has lulled investors into treating some genuinely risky products as if they were cash equivalents.</p>
+<p><strong>Case file opened: MoonYield Protocol.</strong> Starting now, you’ll investigate a fictional project called <strong>MoonYield Protocol</strong>, piece by piece, as each new lesson gives you a new tool to evaluate it. Here’s your first clue: MoonYield’s marketing promises “a stablecoin-backed vault paying a guaranteed 40% annual yield, fully stable and risk-free.” Keep that phrase in mind as you read this lesson.</p>
+<p><strong>Plain-English explanation.</strong>
+A <strong>stablecoin</strong> is a cryptocurrency designed to hold a steady value, usually pegged to a regular currency like the U.S. dollar — so one stablecoin aims to always be worth about $1. They exist because most crypto is too volatile to use as everyday money or as a safe place to park funds.</p>
+<p>There are different designs. <strong>Fiat-backed stablecoins</strong> are supposed to hold real dollars (or safe assets) in reserve, one for each coin — the most common and straightforward type. <strong>Crypto-backed stablecoins</strong> are backed by other cryptocurrencies held as collateral. <strong>Algorithmic stablecoins</strong> try to maintain their peg through automated rules rather than reserves — and these have a troubled history, including a famous collapse, so they carry extra risk.</p>
+<p>Stablecoins are widely used to move money between cryptocurrencies without converting back to cash, to park funds during volatility, and in decentralized finance. But “stable” is not “guaranteed” — a stablecoin can lose its peg if its reserves are doubted or its design fails.</p>
+<p><strong>Important terms explained simply.</strong></p>
+<ul>
+<li><strong>Stablecoin:</strong> crypto designed to hold a steady value (often $1).</li>
+<li><strong>Peg:</strong> the target value a stablecoin tries to maintain.</li>
+<li><strong>Fiat-backed:</strong> held value matched by real currency reserves.</li>
+<li><strong>Algorithmic:</strong> maintained by rules, not reserves; historically riskier.</li>
+<li><strong>De-peg:</strong> when a stablecoin loses its target value.</li>
+</ul>
+<p><strong>Practical example — de-peg scenario.</strong>
+An investor sells a volatile coin during a sharp drop and moves the proceeds into a dollar-pegged stablecoin instead of cashing out to a bank. Their value is now roughly stable at $1 per coin — until, in a stress scenario, doubts about the stablecoin’s reserves spread and it trades down to $0.85. That’s a de-peg: the “stable” asset just lost 15% of its value in a supposedly safe parking spot.</p>
+<p><strong>Decision scenario — Case File, Clue 1.</strong>
+MoonYield Protocol claims its vault is “stablecoin-backed” and “fully stable and risk-free,” while advertising a 40% annual yield. Based on this lesson alone, what should the word “guaranteed” paired with a stablecoin claim make you think?
+A. Since it’s stablecoin-backed, a 40% yield is safe because the underlying asset doesn’t swing in price.
+B. A stablecoin being low-volatility says nothing about whether a 40% yield is achievable or sustainable — those are two separate claims, and pairing “stable” with “guaranteed 40%” is already a mismatch worth flagging.
+<em>B. Add this to your red-flag tally: Clue 1 — an implausibly high “guaranteed” yield attached to a “stable” asset, conflating two unrelated claims.</em></p>
+<p><strong>Mini exercise.</strong>
+A stablecoin is meant to equal $1 but trades at $0.92. What’s happening? <em>Answer:</em> it has <strong>de-pegged</strong> — a warning sign that its backing or design may be in trouble.</p>
+<p><strong>Common mistakes.</strong></p>
+<ul>
+<li>Assuming all stablecoins are equally safe; backing and transparency vary widely.</li>
+<li>Trusting algorithmic stablecoins as if they were fully backed.</li>
+<li>Treating a stablecoin as risk-free; de-pegs can and do happen.</li>
+</ul>
+<p><strong>Red flag.</strong>
+Any product pairing the word “stable” with a “guaranteed” high yield — as you just saw with MoonYield Protocol, these are two different claims being blurred together.</p>
+<p><strong>One mistake that costs money.</strong> Treating “stablecoin-backed” as proof of safety for a high-yield product, without separately verifying the yield claim itself.</p>
+<p><strong>Before you continue.</strong> In your Case File, log: “MoonYield Protocol — Red Flag Tally: 1 (implausible guaranteed yield on a ‘stable’ product).”</p>
+<p><strong>Key takeaways.</strong>
+Stablecoins aim to hold a steady value (usually $1) and are used to park funds and move within crypto. Fiat-backed are most common; algorithmic are riskier. “Stable” isn’t “guaranteed” — pegs can break.</p>
+<p><strong>Suggested simulator idea.</strong>
+A peg-stability demo: compare a volatile coin’s swings to a stablecoin’s near-flat line, and show a de-peg scenario.</p>
+<p><strong>Next lesson preview.</strong>
+Next, how to read the economics of a crypto project: tokenomics — Case File, Clue 2.</p>
+</section>
+<section class="slide" id="slide-lesson-8-tokenomics" data-title="Lesson 8 — Tokenomics" aria-roledescription="slide" aria-label="Lesson 8 — Tokenomics">
+<h2 id="lesson-8-tokenomics">Lesson 8 — Tokenomics</h2>
+<p><strong>Learning goal:</strong> Understand tokenomics — the economics that drive a crypto token’s value.</p>
+<p><strong>Why this matters.</strong>
+You need to understand tokenomics because a token’s price per coin tells you almost nothing on its own — the supply and distribution behind that price are what actually determine whether it can hold value.</p>
+<p><strong>Plain-English explanation.</strong>
+<strong>Tokenomics</strong> (token + economics) describes how a cryptocurrency’s supply, distribution, and uses are designed — the factors that affect whether its value can hold up over time. Just as you’d examine a company’s finances before buying its stock, you examine a token’s economics before buying it.</p>
+<p>Key questions: What is the <strong>supply</strong>? Is it capped (like Bitcoin’s 21 million) or unlimited? Is it <strong>inflationary</strong> (more coins created over time, which can dilute value) or <strong>deflationary</strong> (supply shrinks)? How are tokens <strong>distributed</strong> — fairly, or concentrated among insiders who could dump them? Does the token have real <strong>utility</strong> (a genuine use, like paying fees or powering an app), or is its only purpose speculation?</p>
+<p>You’ll also hear about <strong>market cap</strong> (price × circulating supply) and <strong>fully diluted valuation</strong> (price × total eventual supply). A low price per token can be misleading if there are trillions of coins. Strong tokenomics — sensible supply, fair distribution, and real utility — is a sign of a more serious project.</p>
+<p><strong>Important terms explained simply.</strong></p>
+<ul>
+<li><strong>Tokenomics:</strong> the supply, distribution, and uses that shape a token’s value.</li>
+<li><strong>Supply (capped/inflationary/deflationary):</strong> how many coins exist and how that changes.</li>
+<li><strong>Distribution:</strong> who holds the tokens and how fairly they were spread.</li>
+<li><strong>Utility:</strong> a token’s real-world use beyond speculation.</li>
+<li><strong>Market cap vs. fully diluted valuation:</strong> value of current vs. all eventual coins.</li>
+</ul>
+<p><strong>Practical example — market cap vs. token price calculator.</strong>
+Two tokens trade at $0.01 each. Token A has 1 billion coins (market cap $10 million) with real use in an active app and a fair distribution. Token B has 100 billion coins (market cap $1 billion), most held by a few insiders, with no real use. Despite the identical price, A’s tokenomics look far healthier; B’s concentration and lack of utility are warning signs.</p>
+<p><strong>Decision scenario — Case File, Clue 2.</strong>
+You dig into MoonYield Protocol’s token (ticker: MOON). It trades at $0.002 — “so cheap!” the marketing says. But total supply is 500 billion tokens, with 60% held by the founding team’s wallets, unlocked and sellable immediately. What does the market cap and distribution tell you?
+A. $0.002 is extremely cheap, so this looks like a bargain with huge upside.
+B. Market cap is $0.002 × 500 billion = $1 billion — not cheap at all — and with 60% insider-held and immediately sellable, there’s a serious concentration risk: the founders could sell into the market at any time.
+<em>B. Add this to your tally: Clue 2 — a deceptively low per-token price masking a large market cap, plus heavy, immediately-sellable insider concentration.</em></p>
+<p><strong>Mini exercise.</strong>
+A token trades at $2 with 50 million coins in circulation. What’s its market cap? <em>Answer:</em> $2 × 50,000,000 = <strong>$100 million</strong>.</p>
+<p><strong>Common mistakes.</strong></p>
+<ul>
+<li>Judging a token “cheap” by its price per coin instead of market cap and supply.</li>
+<li>Ignoring how concentrated ownership is among insiders.</li>
+<li>Buying tokens with no real utility, purely on hype.</li>
+</ul>
+<p><strong>Red flag.</strong>
+A token marketed as “cheap” based on its per-coin price alone, with a huge total supply and heavy, unlocked insider ownership — exactly what MoonYield Protocol’s MOON token shows.</p>
+<p><strong>One mistake that costs money.</strong> Buying a token because its price per coin “feels cheap,” without ever calculating the actual market cap or checking who holds the rest of the supply.</p>
+<p><strong>Before you continue.</strong> In your Case File, update: “MoonYield Protocol — Red Flag Tally: 2 (Clue 1: implausible guaranteed yield; Clue 2: misleading cheap price + 60% insider concentration).”</p>
+<p><strong>Key takeaways.</strong>
+Tokenomics is the economics behind a token: supply, distribution, and utility. Judge value by market cap, not price per coin, and favor fair distribution and genuine use over speculation.</p>
+<p><strong>Suggested simulator idea.</strong>
+A tokenomics explorer: enter price, circulating and total supply, and insider share, and it shows market cap, fully diluted value, and a concentration flag.</p>
+<p><strong>Next lesson preview.</strong>
+Next, a major use of crypto: decentralized finance (DeFi) — Case File, Clue 3.</p>
+</section>
+<section class="slide" id="slide-lesson-9-defi-basics" data-title="Lesson 9 — DeFi Basics" aria-roledescription="slide" aria-label="Lesson 9 — DeFi Basics">
+<h2 id="lesson-9-defi-basics">Lesson 9 — DeFi Basics</h2>
+<p><strong>Learning goal:</strong> Understand decentralized finance and its rewards and risks.</p>
+<p><strong>Why this matters.</strong>
+You need to know that sky-high advertised yields are themselves a risk signal, not a reward signal, because in DeFi, extraordinary returns almost always come from extraordinary — often hidden — risk.</p>
+<p><strong>Plain-English explanation.</strong>
+<strong>DeFi (decentralized finance)</strong> is a set of financial services — lending, borrowing, trading, earning interest — built on blockchains using smart contracts, with no banks or brokers in the middle. Instead of a bank approving a loan, code does it automatically based on rules and collateral.</p>
+<p>Common DeFi activities include <strong>lending</strong> your crypto to earn interest, <strong>borrowing</strong> against crypto you post as collateral, providing funds to <strong>liquidity pools</strong> that power decentralized exchanges (earning a share of fees), and <strong>yield farming</strong> (moving funds between protocols to chase returns). The appeal is openness — anyone with a wallet can use it — and sometimes higher yields than traditional finance.</p>
+<p>But the risks are serious and different. <strong>Smart-contract risk</strong> means a bug or exploit can drain funds instantly. There’s no customer service or deposit insurance. Some high advertised yields are unsustainable or outright scams. And complexity means it’s easy to make costly mistakes. DeFi can be powerful, but it demands caution and real understanding.</p>
+<p><strong>Important terms explained simply.</strong></p>
+<ul>
+<li><strong>DeFi:</strong> financial services built on blockchains without middlemen.</li>
+<li><strong>Lending/borrowing:</strong> earning interest on crypto, or borrowing against it.</li>
+<li><strong>Liquidity pool:</strong> pooled funds that power decentralized trading, earning fees.</li>
+<li><strong>Yield farming:</strong> chasing returns by moving funds across protocols.</li>
+<li><strong>Smart-contract risk:</strong> the danger that buggy or exploited code loses funds.</li>
+</ul>
+<p><strong>Practical example — risk-vs-yield warning simulator.</strong>
+A user lends a stablecoin through a well-established DeFi protocol and earns a modest, market-consistent 4-6% automatically, set by supply and demand in the code. Compare that to a brand-new, unaudited protocol advertising 150% APY: the yield has to come from somewhere — often new depositors’ funds paying earlier depositors, a classic unsustainable pattern, or compensation for a very real chance of an exploit.</p>
+<p><strong>Decision scenario — Case File, Clue 3.</strong>
+MoonYield Protocol’s “vault” is actually a DeFi lending pool, unaudited, launched three weeks ago, advertising the 40% guaranteed yield from Lesson 7. Typical established stablecoin lending yields elsewhere run 4-8%. What does the gap tell you?
+A. MoonYield must have found a smarter strategy that other protocols haven’t discovered yet.
+B. A yield 5-10x higher than comparable, established, audited protocols — from a 3-week-old, unaudited protocol — is a massive red flag, not an opportunity others simply missed.
+<em>B. Add this to your tally: Clue 3 — an implausible yield gap versus established comparable protocols, from an unaudited, brand-new contract.</em></p>
+<p><strong>Mini exercise.</strong>
+A DeFi protocol advertises a 200% annual yield. What should that mostly signal to you? <em>Answer:</em> <strong>extreme risk</strong> (or a likely scam) — sky-high yields almost always come with sky-high or hidden risks.</p>
+<p><strong>Common mistakes.</strong></p>
+<ul>
+<li>Chasing very high yields without understanding where they come from.</li>
+<li>Underestimating smart-contract and scam risk.</li>
+<li>Using DeFi protocols you can’t evaluate, with money you can’t afford to lose.</li>
+</ul>
+<p><strong>Red flag.</strong>
+A yield dramatically higher than comparable, established protocols, especially from a brand-new or unaudited contract — precisely MoonYield Protocol’s situation.</p>
+<p><strong>One mistake that costs money.</strong> Depositing funds into an unaudited, brand-new protocol purely because its advertised yield is much higher than anywhere else.</p>
+<p><strong>Before you continue.</strong> In your Case File, update: “MoonYield Protocol — Red Flag Tally: 3 (adding: implausible yield gap vs. established protocols, unaudited, 3 weeks old).”</p>
+<p><strong>Key takeaways.</strong>
+DeFi offers open, automated financial services (lending, borrowing, trading) without middlemen, sometimes with higher yields. But it carries serious smart-contract, scam, and complexity risks, with no safety net. Approach with caution and understanding.</p>
+<p><strong>Suggested simulator idea.</strong>
+A risk-vs-yield tool: pick a DeFi yield level and see an honest risk label and what could go wrong.</p>
+<p><strong>Next lesson preview.</strong>
+Next, digital ownership and collectibles: NFTs.</p>
+</section>
+<section class="slide" id="slide-lesson-10-nfts-and-digital-assets" data-title="Lesson 10 — NFTs and Digital Assets" aria-roledescription="slide" aria-label="Lesson 10 — NFTs and Digital Assets">
+<h2 id="lesson-10-nfts-and-digital-assets">Lesson 10 — NFTs and Digital Assets</h2>
+<p><strong>Learning goal:</strong> Understand NFTs and how they differ from cryptocurrencies.</p>
+<p><strong>Why this matters.</strong>
+You need to understand liquidity and ownership rights before buying an NFT, because “I own this” and “I can sell this for what I paid” are two very different promises, and NFTs often only deliver the first one.</p>
+<p><strong>Plain-English explanation.</strong>
+An <strong>NFT (non-fungible token)</strong> is a unique digital item recorded on a blockchain — proof that you own a specific one-of-a-kind thing, like a piece of digital art, a collectible, or an in-game item. “Non-fungible” means not interchangeable: one bitcoin equals any other bitcoin (fungible), but each NFT is distinct (non-fungible), like how one painting isn’t the same as another.</p>
+<p>NFTs use the blockchain to record ownership and authenticity, so anyone can verify who owns an item and that it’s the genuine one. Uses include digital art, gaming items, music, event tickets, and membership passes. The blockchain provides a public, verifiable record of ownership and history.</p>
+<p>Be cautious: NFT prices have been <strong>extremely volatile and speculative</strong>, with many items losing nearly all their value after hype faded. Owning an NFT often doesn’t grant copyright or legal rights to the underlying work — just the token. Treat NFTs as a high-risk, often illiquid corner of crypto, not a reliable investment.</p>
+<p><strong>Important terms explained simply.</strong></p>
+<ul>
+<li><strong>NFT (non-fungible token):</strong> a unique digital item recorded on a blockchain.</li>
+<li><strong>Fungible vs. non-fungible:</strong> interchangeable (a coin) vs. unique (a specific NFT).</li>
+<li><strong>Authenticity:</strong> the blockchain’s verifiable proof of ownership and originality.</li>
+<li><strong>Illiquid:</strong> hard to sell quickly at a fair price.</li>
+</ul>
+<p><strong>Practical example.</strong>
+An artist sells a digital artwork as an NFT. The blockchain records the buyer as the owner of that specific token, and that record is public and verifiable. But the buyer should understand: they own the token, copies of the image may still exist freely online, and if interest fades, reselling the NFT at a good price may be very difficult.</p>
+<p><strong>Decision scenario.</strong>
+MoonYield Protocol also sells a companion NFT collection, marketed as “guaranteed to appreciate as the protocol grows.” Applying this lesson, what’s misleading about that phrase?
+A. Nothing — NFTs tied to a growing protocol should track its success.
+B. “Guaranteed to appreciate” contradicts everything about NFT illiquidity and speculation covered in this lesson — no NFT’s resale value is guaranteed by anything, and the phrase itself is a red flag echoing the same pattern as Lesson 7’s “guaranteed yield.”
+<em>B. Add this to your tally: Clue 4 — a “guaranteed appreciation” claim on an inherently illiquid, speculative NFT collection.</em></p>
+<p><strong>Mini exercise.</strong>
+Is one bitcoin fungible or non-fungible? <em>Answer:</em> <strong>fungible</strong> — any bitcoin is interchangeable with any other, unlike a unique NFT.</p>
+<p><strong>Common mistakes.</strong></p>
+<ul>
+<li>Buying NFTs expecting reliable price gains; most are highly speculative.</li>
+<li>Assuming an NFT grants copyright; usually it doesn’t.</li>
+<li>Overlooking how hard NFTs can be to sell (illiquidity).</li>
+</ul>
+<p><strong>Red flag.</strong>
+Any NFT marketed with “guaranteed” appreciation language — no legitimate NFT project can honestly make that promise.</p>
+<p><strong>One mistake that costs money.</strong> Buying an NFT expecting to resell it easily at a profit, without checking whether there’s a genuine, active resale market for similar items.</p>
+<p><strong>Before you continue.</strong> In your Case File, update: “MoonYield Protocol — Red Flag Tally: 4 (adding: ‘guaranteed appreciation’ NFT claim).”</p>
+<p><strong>Key takeaways.</strong>
+NFTs are unique, blockchain-recorded digital items proving ownership and authenticity. They power digital art, games, and collectibles, but are highly speculative, often illiquid, and usually don’t convey legal rights to the work.</p>
+<p><strong>Suggested simulator idea.</strong>
+A fungible-vs-non-fungible sorter: drag items (a coin, a unique artwork) into the right category, with a note on liquidity risk.</p>
+<p><strong>Next lesson preview.</strong>
+Now we shift to careful practice, starting with how to evaluate a project — where you’ll close the MoonYield Protocol case.</p>
+</section>
+<section class="slide" id="slide-lesson-11-evaluating-a-crypto-project" data-title="Lesson 11 — Evaluating a Crypto Project" aria-roledescription="slide" aria-label="Lesson 11 — Evaluating a Crypto Project">
+<h2 id="lesson-11-evaluating-a-crypto-project">Lesson 11 — Evaluating a Crypto Project</h2>
+<p><strong>Learning goal:</strong> Learn a careful, skeptical process for evaluating any crypto project.</p>
+<p><strong>Why this matters.</strong>
+You need a formal checklist, not just accumulated suspicion, because turning your Case File’s four clues into a structured evaluation is what makes this a repeatable skill instead of a one-time hunch.</p>
+<p><strong>Plain-English explanation.</strong>
+Because crypto is full of hype and scams, evaluating a project means being deliberately skeptical and asking hard questions before risking money.</p>
+<p>Start with the <strong>problem and purpose</strong>: what real problem does this project solve, and does it need a blockchain at all? Then the <strong>team</strong>: are they known and credible, or anonymous with grand promises? Look at the <strong>tokenomics</strong> (Lesson 8): supply, distribution, and genuine utility. Read the <strong>whitepaper</strong> (the project’s explanation of how it works) and check whether the technology actually exists and works, or is just a promise. Gauge <strong>adoption</strong>: are real people using it, or is the activity just speculation?</p>
+<p>Watch for <strong>red flags</strong>: guaranteed returns, pressure to buy quickly, anonymous teams making big claims, heavy insider ownership, copied code, and communities that ban all criticism. Many “projects” are pump-and-dump schemes or outright frauds. A healthy dose of skepticism protects you — if you can’t understand how a project creates value, don’t invest.</p>
+<p><strong>Important terms explained simply.</strong></p>
+<ul>
+<li><strong>Whitepaper:</strong> the document explaining a project’s purpose and design.</li>
+<li><strong>Utility:</strong> the token’s genuine use beyond speculation.</li>
+<li><strong>Adoption:</strong> real-world usage, not just trading activity.</li>
+<li><strong>Red flags:</strong> warning signs of hype or fraud (guaranteed returns, anonymous teams, hype-only communities).</li>
+</ul>
+<p><strong>Practical example.</strong>
+An investor considers two projects. Project A has a public, experienced team, a working product people actually use, clear tokenomics, and an honest whitepaper acknowledging risks. Project B has an anonymous team, promises “guaranteed 10x returns,” pressures people to buy now, and bans questions in its chat. The investor avoids B entirely — every signal screams scam — and researches A further before risking only a small amount.</p>
+<p><strong>Decision scenario — Case File closed: the verdict.</strong>
+You now check MoonYield Protocol’s team page: it lists no real names, only avatars and first names, with no verifiable track record. Its community chat bans anyone who asks about the audit. Combine this with your Red Flag Tally from Lessons 7-10 (guaranteed yield on a “stable” product, misleading price with 60% insider concentration, an implausible yield gap on an unaudited 3-week-old contract, and a “guaranteed appreciation” NFT claim). What’s your verdict: invest, watch, or avoid?
+A. Invest a small amount — the yield is tempting and you could exit quickly if something looks wrong.
+B. Avoid entirely — an anonymous team, a censored community, and four independent red flags across tokenomics, DeFi mechanics, and NFT marketing is not an edge case requiring more research; it’s a textbook pattern.
+<em>B. This is the point of the whole exercise: no single clue was necessarily fatal alone, but four independent, reinforcing red flags plus an anonymous team and a censored community is exactly the profile this lesson describes as “every signal screams scam.”</em></p>
+<p><strong>Mini exercise.</strong>
+A project promises “guaranteed returns” and pressures you to buy immediately. What does this most likely indicate? <em>Answer:</em> a <strong>scam</strong> — guarantees and urgency are classic fraud signals.</p>
+<p><strong>Common mistakes.</strong></p>
+<ul>
+<li>Investing based on social-media hype or fear of missing out.</li>
+<li>Skipping research on the team, technology, and tokenomics.</li>
+<li>Ignoring red flags because of excitement or community pressure.</li>
+</ul>
+<p><strong>Red flag.</strong>
+An anonymous team combined with a community that bans questions or criticism — the two together are far more damning than either alone.</p>
+<p><strong>One mistake that costs money.</strong> Deciding to “invest a small amount to test it out” in a project with multiple independent red flags, treating small position size as a substitute for actually avoiding a bad bet.</p>
+<p><strong>Before you continue.</strong> Close your Case File with a final written verdict on MoonYield Protocol and the specific evidence behind it — you’ll need this exact skill for the Final Challenge.</p>
+<p><strong>Key takeaways.</strong>
+Evaluate crypto projects skeptically: real problem, credible team, sound tokenomics, working technology, genuine adoption. Watch for red flags like guaranteed returns and anonymous teams. If you can’t see how it creates value, don’t invest.</p>
+<p><strong>Suggested simulator idea.</strong>
+A red-flag checklist tool: tick off a project’s traits and get a risk score with specific warnings, using MoonYield Protocol’s four clues as a worked example.</p>
+<p><strong>Next lesson preview.</strong>
+Next, the single most important risk skill: position sizing.</p>
+</section>
+<section class="slide" id="slide-lesson-12-position-sizing" data-title="Lesson 12 — Position Sizing" aria-roledescription="slide" aria-label="Lesson 12 — Position Sizing">
+<h2 id="lesson-12-position-sizing">Lesson 12 — Position Sizing</h2>
+<p><strong>Learning goal:</strong> Learn how much of your money, if any, belongs in crypto.</p>
+<p><strong>Why this matters.</strong>
+You need position sizing because even a project that passes every check in Lesson 11 can still fail — this lesson is about surviving being wrong, not just being right more often.</p>
+<p><strong>Plain-English explanation.</strong>
+<strong>Position sizing</strong> means deciding how much money to put into an investment relative to your total wealth. For crypto — given its extreme volatility — this is the most important risk decision you’ll make. The goal is to size your crypto so that even a total loss wouldn’t damage your financial life.</p>
+<p>A widely cited guideline among cautious investors is to limit crypto to a <strong>small percentage of your overall portfolio</strong> — often something like 1% to 5% for those who choose to invest at all — and only money you can afford to lose entirely. The exact figure is personal, but the principle is firm: crypto should never be money you need for rent, emergencies, or near-term goals.</p>
+<p>Sizing protects you from crypto’s brutal swings. If crypto is 3% of your wealth and it drops 80%, you lose about 2.4% of your total — painful but survivable. If it’s 80% of your wealth and drops 80%, you’ve lost most of everything. The size of the bet, not just the asset, determines how much damage a crash can do.</p>
+<p><strong>Important terms explained simply.</strong></p>
+<ul>
+<li><strong>Position sizing:</strong> how much you invest relative to your total wealth.</li>
+<li><strong>Allocation:</strong> the percentage of your portfolio in a given asset.</li>
+<li><strong>Money you can afford to lose:</strong> funds whose total loss wouldn’t harm your life.</li>
+<li><strong>Asymmetric risk:</strong> large possible loss versus the amount you commit.</li>
+</ul>
+<p><strong>Practical example — max-loss tolerance calculator.</strong>
+Two investors both believe in crypto. Investor A puts 3% of their portfolio in. Investor B puts in 70%. Crypto then falls 75%. Investor A loses about 2.25% of total wealth and shrugs it off. Investor B loses over half of everything and may be financially devastated. Same asset, same crash — the difference is entirely position sizing.</p>
+<p><strong>Decision scenario.</strong>
+Imagine you’d decided to “invest a small amount to test out” MoonYield Protocol from Lesson 11, despite its four red flags, putting in 15% of your total savings because “it’s not that much.” The protocol turns out to be a total loss. Was 15% actually a small, safe position size?
+A. Yes, 15% still leaves 85% of your wealth intact.
+B. No — 15% in a single, already-red-flagged project is far above the 1-5% cautious guideline for crypto as a whole asset class, let alone one unvetted project within it; a total loss here is a serious, avoidable dent in your finances.
+<em>B. Position sizing isn’t just about crypto vs. non-crypto — it applies within your crypto allocation too, and a project with Lesson 11’s red flags shouldn’t get any meaningful allocation at all.</em></p>
+<p><strong>Mini exercise.</strong>
+Your total portfolio is $50,000 and you cap crypto at 4%. How much is that? <em>Answer:</em> 4% × $50,000 = <strong>$2,000</strong>.</p>
+<p><strong>Common mistakes.</strong></p>
+<ul>
+<li>Putting in far more than you can afford to lose.</li>
+<li>Increasing your position after big price rises (chasing).</li>
+<li>Using essential or borrowed money for crypto.</li>
+</ul>
+<p><strong>Red flag.</strong>
+Any single crypto position — especially a new, unproven, or already-flagged project — sized large enough that its total loss would be financially painful.</p>
+<p><strong>One mistake that costs money.</strong> Rationalizing an oversized position in a single risky project as “not that much” relative to total wealth, without doing the actual percentage math.</p>
+<p><strong>Before you continue.</strong> Write down your own personal crypto cap as a percentage of total wealth, and a separate, smaller cap for any single unproven project within that allocation.</p>
+<p><strong>Key takeaways.</strong>
+Position sizing is crypto’s most important risk decision. Keep crypto a small percentage of your wealth, use only money you can afford to lose, and never risk essential funds. The size of the bet determines how survivable a crash is.</p>
+<p><strong>Suggested simulator idea.</strong>
+A position-size tool: enter total wealth, crypto allocation, and a crash percentage, and see the impact on your whole portfolio.</p>
+<p><strong>Next lesson preview.</strong>
+Next, the broader toolkit for managing crypto risk.</p>
+</section>
+<section class="slide" id="slide-lesson-13-risk-management" data-title="Lesson 13 — Risk Management" aria-roledescription="slide" aria-label="Lesson 13 — Risk Management">
+<h2 id="lesson-13-risk-management">Lesson 13 — Risk Management</h2>
+<p><strong>Learning goal:</strong> Pull together practical habits for managing crypto’s many risks.</p>
+<p><strong>Why this matters.</strong>
+You need a full set of habits, not just one good rule, because volatility, theft, scams, and your own emotions are four separate risks, and a defense against only one of them still leaves you exposed to the other three.</p>
+<p><strong>Plain-English explanation.</strong>
+Beyond position sizing, managing crypto risk means building habits that protect you from volatility, theft, scams, and your own emotions. No single habit is enough; together they form a defense.</p>
+<p><strong>Manage volatility</strong> by sizing small (Lesson 12), considering <strong>dollar-cost averaging</strong> (investing a fixed amount on a schedule rather than all at once), and being mentally prepared for drops of 50% or more. <strong>Manage security</strong> by using strong passwords, two-factor authentication, cold storage for larger holdings, and never sharing your private key or seed phrase. <strong>Manage scams</strong> by staying skeptical, verifying everything, and ignoring “guaranteed” returns and urgent pitches (exactly the MoonYield Protocol pattern from Lessons 7-11). <strong>Manage yourself</strong> by having a plan, avoiding decisions driven by fear or greed, and never investing borrowed or essential money.</p>
+<p>It also helps to <strong>take some profits</strong> on the way up rather than waiting for a perfect top, and to keep records for taxes (crypto gains are usually taxable). The overriding principle: in crypto, protecting against catastrophic loss matters more than maximizing gains.</p>
+<p><strong>Important terms explained simply.</strong></p>
+<ul>
+<li><strong>Dollar-cost averaging:</strong> investing fixed amounts on a schedule to smooth out volatility.</li>
+<li><strong>Two-factor authentication (2FA):</strong> a second login step for security.</li>
+<li><strong>Cold storage:</strong> keeping crypto offline for safety.</li>
+<li><strong>Taking profits:</strong> selling some on the way up to lock in gains.</li>
+</ul>
+<p><strong>Practical example.</strong>
+A careful investor caps crypto at 3% of their wealth, buys a fixed small amount monthly (dollar-cost averaging) instead of a lump sum, keeps most holdings in a hardware wallet with 2FA on their exchange, sells a portion after a large run-up to lock in some gains, and ignores every “guaranteed return” message — including, hypothetically, one from MoonYield Protocol. When a 70% crash comes, they’re shaken but financially fine — their habits did their job.</p>
+<p><strong>Decision scenario.</strong>
+Rank these four habits by which would have protected you fastest from the MoonYield Protocol case: (1) position sizing, (2) skepticism toward guaranteed returns, (3) cold storage, (4) two-factor authentication. Which two are most directly relevant to that specific case?
+<em>A reasonable answer: (2) skepticism toward guaranteed returns is what let you catch every clue in the case file in the first place; (1) position sizing is what would have limited the damage if you’d ignored the red flags anyway. Cold storage and 2FA matter enormously for </em>custody* risk (Lessons 5-6) but wouldn’t have helped you catch a scam’s marketing claims — this is why the lesson insists you need all four habits, not just your favorite one.*</p>
+<p><strong>Mini exercise.</strong>
+Why might dollar-cost averaging help in a volatile market? <em>Answer:</em> it spreads purchases over time, so you buy more when prices are low and less when high, reducing the risk of investing everything at a bad moment.</p>
+<p><strong>Common mistakes.</strong></p>
+<ul>
+<li>Investing a lump sum at a hype-driven peak.</li>
+<li>Neglecting security and falling victim to hacks or scams.</li>
+<li>Letting fear and greed, rather than a plan, drive decisions.</li>
+</ul>
+<p><strong>Red flag.</strong>
+Having only one risk habit in place (say, cold storage) and assuming it covers you against every kind of crypto risk (like a scam’s false marketing).</p>
+<p><strong>One mistake that costs money.</strong> Being excellent about wallet security while having no skepticism process at all for evaluating new projects — one strong habit doesn’t substitute for the others.</p>
+<p><strong>Before you continue.</strong> Write your own four-habit checklist (volatility, security, scams, yourself) with one concrete action for each.</p>
+<p><strong>Key takeaways.</strong>
+Crypto risk management combines small position sizes, dollar-cost averaging, strong security, scam skepticism, emotional discipline, and taking some profits. The priority is avoiding catastrophic loss, not chasing maximum gains.</p>
+<p><strong>Suggested simulator idea.</strong>
+A risk-habit scorecard: select your practices (sizing, DCA, cold storage, profit-taking) and get a resilience score against a simulated crash.</p>
+<p><strong>Next lesson preview.</strong>
+You’ve finished the free path. Lessons 14–15 are premium: a research framework, then portfolio construction.</p>
+<hr />
+<h3 id="checkpoint-before-you-continue-after-lesson-13">✅ Checkpoint — Before You Continue (After Lesson 13)</h3>
+<ul>
+<li>Can you explain what a blockchain is and name one thing that would make you doubt a “decentralized” claim?</li>
+<li>Can you list all four MoonYield Protocol red flags from your Case File, from memory?</li>
+<li>Can you calculate a token’s market cap from its price and circulating supply?</li>
+<li>Can you calculate the dollar impact of a crash on a specific position size?</li>
+<li>Do you have your own written four-habit risk checklist (volatility, security, scams, yourself)?</li>
+</ul>
+<p>If any of these feel shaky, revisit Lessons 7–13 before continuing — the premium lessons assume you can do all five comfortably.</p>
+</section>
+<section class="slide" id="slide-lesson-14-premium-a-crypto-research-framework" data-title="Lesson 14 — Premium: A Crypto Research Framework" aria-roledescription="slide" aria-label="Lesson 14 — Premium: A Crypto Research Framework">
+<h2 id="lesson-14-premium-a-crypto-research-framework">Lesson 14 — Premium: A Crypto Research Framework</h2>
+<blockquote>
+<p><strong>Premium lesson.</strong> A structured, repeatable framework for researching any crypto asset before investing.</p>
+</blockquote>
+<p><strong>Learning goal:</strong> Apply a thorough, skeptical research process to evaluate a crypto asset end to end.</p>
+<p><strong>Why this matters.</strong>
+You need a layered framework, not just a mental list of red flags, because a genuinely strong project should be able to survive every layer of scrutiny — and a project that quietly fails even one layer, like MoonYield Protocol did on nearly all of them, doesn’t deserve your money regardless of how it performs on the others.</p>
+<p><strong>Plain-English explanation.</strong>
+A research framework turns scattered checks into a disciplined process. Work through these layers in order, and only proceed if each one passes.</p>
+<p><strong>Layer 1 — Purpose and category.</strong> What is it (a currency, a platform, a DeFi protocol, a token), and what real problem does it solve? Does it genuinely need a blockchain? Reject vague or buzzword-only answers.</p>
+<p><strong>Layer 2 — Technology and team.</strong> Does the technology actually work today (not just in a whitepaper)? Is the code open and audited? Is the team credible and public, with a track record? Anonymous teams making big promises are a major risk.</p>
+<p><strong>Layer 3 — Tokenomics.</strong> Examine supply (capped or inflationary), distribution (fair or insider-heavy), and utility (real use or pure speculation). Judge value by market cap and fully diluted valuation, not price per coin.</p>
+<p><strong>Layer 4 — Adoption and ecosystem.</strong> Are real users and developers active? Is there genuine usage, partnerships, and a growing ecosystem — or just trading volume and hype?</p>
+<p><strong>Layer 5 — Risks and red flags.</strong> List what could go wrong: competition, regulation, security history, concentration, and scam signals. Then decide a tiny, affordable position size (Lesson 12) — or pass entirely.</p>
+<p><strong>Important terms explained simply.</strong></p>
+<ul>
+<li><strong>Audit:</strong> an independent review of a project’s code for flaws.</li>
+<li><strong>Fully diluted valuation:</strong> the value if all eventual tokens existed.</li>
+<li><strong>Ecosystem:</strong> the apps, users, and developers built around a project.</li>
+<li><strong>Concentration:</strong> how much is held by a few insiders.</li>
+</ul>
+<p><strong>Practical example (worked) — running MoonYield Protocol through all five layers.</strong>
+<strong>Layer 1:</strong> MoonYield claims to “solve DeFi yield inefficiency” — vague, buzzword-heavy, no concrete mechanism explained. <strong>Fails.</strong> <strong>Layer 2:</strong> No audit, anonymous team. <strong>Fails.</strong> <strong>Layer 3:</strong> $1 billion market cap disguised behind a $0.002 price, 60% insider-held and unlocked. <strong>Fails.</strong> <strong>Layer 4:</strong> No verifiable real users beyond speculative trading; community bans questions. <strong>Fails.</strong> <strong>Layer 5:</strong> Four independent red flags already tallied across Lessons 7-10. <strong>Fails.</strong> MoonYield Protocol fails all five layers — a rare, unambiguous case, useful precisely because it shows what “everything wrong at once” looks like. Compare that to a hypothetical platform token that passes Layers 1-2 and 4 but has middling Layer 3 tokenomics (partly inflationary but transparent) — that one might earn a small, affordable position, not a full rejection.</p>
+<p><strong>Mini exercise.</strong>
+A token’s price is low but its fully diluted valuation is enormous because of a huge future supply. What does this warn you about? <em>Answer:</em> future <strong>dilution</strong> — many more coins are coming, which can weigh on the price regardless of today’s low per-coin figure.</p>
+<p><strong>Common mistakes.</strong></p>
+<ul>
+<li>Skipping layers because the price is rising and you fear missing out.</li>
+<li>Trusting whitepapers and promises over working technology and real adoption.</li>
+<li>Failing to set a strict, small position size even after good research.</li>
+</ul>
+<p><strong>Red flag.</strong>
+A project that fails more than one layer of this framework simultaneously — as opposed to a single, explainable weak spot in an otherwise solid project.</p>
+<p><strong>One mistake that costs money.</strong> Stopping the research process after a project passes one or two favorite layers, without checking the rest.</p>
+<p><strong>Before you continue.</strong> Run a real or hypothetical crypto asset of your choosing through all five layers, writing a pass/fail note for each.</p>
+<p><strong>Key takeaways.</strong>
+Research crypto in layers: purpose, technology and team, tokenomics, adoption, then risks. Demand real substance at each step, judge value properly, and only ever commit a small, affordable amount. Most candidates should be rejected.</p>
+<p><strong>Suggested simulator idea.</strong>
+A layered research scorecard: rate an asset on each layer and get an overall quality grade plus a suggested maximum position size, using MoonYield Protocol as a built-in worked example.</p>
+<p><strong>Next lesson preview.</strong>
+Finally, how to fit crypto sensibly into a broader portfolio.</p>
+</section>
+<section class="slide" id="slide-lesson-15-premium-crypto-portfolio-construction" data-title="Lesson 15 — Premium: Crypto Portfolio Construction" aria-roledescription="slide" aria-label="Lesson 15 — Premium: Crypto Portfolio Construction">
+<h2 id="lesson-15-premium-crypto-portfolio-construction">Lesson 15 — Premium: Crypto Portfolio Construction</h2>
+<blockquote>
+<p><strong>Premium lesson.</strong> Building a disciplined crypto allocation within a healthy overall portfolio.</p>
+</blockquote>
+<p><strong>Learning goal:</strong> Construct and maintain a crypto allocation that fits responsibly within your wider finances.</p>
+<p><strong>Why this matters.</strong>
+You need a structure decided in advance, because the temptation to abandon your own rules is strongest exactly when prices are most exciting — which is precisely when a predetermined cap protects you from yourself.</p>
+<p><strong>Plain-English explanation.</strong>
+Crypto portfolio construction starts from the outside in: first your overall financial health, then crypto’s small place within it, then the mix inside the crypto slice.</p>
+<p><strong>Set the overall cap.</strong> Decide what percentage of your <em>total</em> portfolio crypto may occupy — for most cautious investors a small single-digit percentage — using only money you can afford to lose, and only after essentials (emergency fund, no high-interest debt) are handled.</p>
+<p><strong>Structure the crypto slice.</strong> Within that small allocation, diversify by quality and risk. A common cautious approach is a <strong>core-and-satellite</strong> design inside crypto: a majority in the most established assets (such as Bitcoin and Ethereum), a smaller portion in a few well-researched larger projects, and only a tiny, optional sliver in highly speculative tokens — if any (and certainly nothing that fails Lesson 14’s framework the way MoonYield Protocol did). Some keep part in stablecoins as dry powder and to reduce volatility.</p>
+<p><strong>Maintain with rules.</strong> Use dollar-cost averaging to build the position, rebalance periodically back to your targets (which naturally trims winners and tops up laggards), take some profits after large run-ups, and keep strict security and tax records. Above all, stick to your overall cap even when prices soar — rising prices tempt people to over-allocate at exactly the riskiest moments.</p>
+<p><strong>Important terms explained simply.</strong></p>
+<ul>
+<li><strong>Overall cap:</strong> the maximum percentage of total wealth in crypto.</li>
+<li><strong>Core-and-satellite (within crypto):</strong> mostly established coins, with small speculative satellites.</li>
+<li><strong>Dry powder:</strong> stablecoins or cash held ready to deploy.</li>
+<li><strong>Rebalancing:</strong> restoring target percentages periodically.</li>
+</ul>
+<p><strong>Practical example (worked).</strong>
+An investor with a solid emergency fund and no high-interest debt caps crypto at 4% of a $100,000 portfolio — $4,000. Within that: about 55% Bitcoin, 30% Ethereum, 10% across two well-researched larger projects (each having passed all five layers of Lesson 14’s framework), and 5% in a stablecoin as dry powder. Notably, zero percent goes to anything resembling MoonYield Protocol. They build the position with monthly purchases, rebalance to these targets twice a year, and sell a slice if crypto grows beyond 6% of total wealth. When crypto crashes 70%, they lose under 3% of total wealth — uncomfortable but fully survivable — and their disciplined structure lets them rebalance calmly rather than panic.</p>
+<p><strong>Decision scenario.</strong>
+Your crypto allocation has grown from your 4% target to 9% of total wealth after a strong rally, and a new, exciting project (with real hype but only middling research results) is tempting you to add a satellite position anyway, using some of the gains. Do you:
+A. Add the new position — you’re “playing with house money” from the rally.
+B. First rebalance back toward your 4% target (locking in some gains), and only then consider whether the new project earns a small satellite slot on its own research merits — not because there happen to be paper gains sitting around.
+<em>B. This is the discipline the whole lesson is built around: “house money” is still real money, and a rally is exactly when the temptation to abandon your own cap is strongest.</em></p>
+<p><strong>Mini exercise.</strong>
+Crypto has grown from your 4% target to 7% of your portfolio after a rally. What does a rebalancing rule tell you to do? <em>Answer:</em> <strong>trim</strong> crypto back toward 4%, locking in some gains and restoring your risk level.</p>
+<p><strong>Common mistakes.</strong></p>
+<ul>
+<li>Letting crypto grow into an outsized share of wealth during a bull run.</li>
+<li>Over-concentrating the crypto slice in tiny speculative tokens.</li>
+<li>Abandoning the plan — over-buying in euphoria or panic-selling in crashes.</li>
+</ul>
+<p><strong>Red flag.</strong>
+Justifying a new, weakly-researched position with “it’s just gains, not my original money” — money is money regardless of its source.</p>
+<p><strong>One mistake that costs money.</strong> Skipping a scheduled rebalance during a euphoric rally because everything is going up, only to give back the unrealized gains in the following crash.</p>
+<p><strong>Before you continue.</strong> Write your own complete crypto structure: overall cap, core-and-satellite split, and your rebalancing rule — including a specific trigger percentage.</p>
+<p><strong>Key takeaways.</strong>
+Build crypto from the outside in: a strict overall cap of money you can lose, a diversified core-and-satellite mix favoring established assets, and firm maintenance rules (DCA, rebalancing, profit-taking, security). Sticking to your cap through the swings is the whole game.</p>
+<p><strong>Suggested simulator idea.</strong>
+A crypto-portfolio builder: set an overall cap and an internal mix, simulate a boom-and-crash, and show the effect on total wealth with rebalancing on or off.</p>
+</section>
+<section class="slide" id="slide-final-challenge-reject-or-approve-a-fictional-project" data-title="Final Challenge — Reject or Approve a Fictional Project" aria-roledescription="slide" aria-label="Final Challenge — Reject or Approve a Fictional Project">
+<h2 id="final-challenge-reject-or-approve-a-fictional-project">Final Challenge — Reject or Approve a Fictional Project</h2>
+<p>Time to run your Scam Detective skills on a fresh case, entirely on your own.</p>
+<p><strong>The scenario — meet “SolarChain Energy Token” (ticker: SCET).</strong> Its marketing describes a blockchain platform that “tokenizes real-world solar energy credits, letting anyone invest in renewable infrastructure.” Here’s what you find:</p>
+<ul>
+<li><strong>Team:</strong> Publicly named founders with verifiable LinkedIn profiles and a prior (unrelated) startup, though none has direct solar-industry experience.</li>
+<li><strong>Technology:</strong> A working testnet application, not yet independently audited, that lets users see simulated energy-credit transactions.</li>
+<li><strong>Tokenomics:</strong> 2 billion token supply, price $0.05 (market cap $100 million); 25% held by the founding team with a 2-year lockup (not immediately sellable); remainder distributed through a public sale.</li>
+<li><strong>Adoption:</strong> A pilot partnership announced with one regional solar cooperative; a few thousand active testnet users; no live mainnet product yet.</li>
+<li><strong>Marketing:</strong> Describes the token as “a promising way to participate in renewable energy’s growth,” with a disclaimer that “returns are not guaranteed and the platform is in early development.”</li>
+<li><strong>Community:</strong> An active public forum where technical questions and skeptical comments are visible and answered by the team, including some unresolved criticism.</li>
+</ul>
+<p><strong>Your task.</strong> Apply the Lesson 14 five-layer framework (purpose, technology and team, tokenomics, adoption, risks) to SCET, and render a verdict: reject, watch, or approve for a small, research-backed position. Write out your reasoning layer by layer before reading the guided answer.</p>
+<p><strong>A guided answer (compare after you’ve written your own):</strong>
+<strong>Layer 1 (purpose):</strong> Concrete and specific — tokenizing real-world energy credits is a clear, checkable claim, not a buzzword. <strong>Passes.</strong> <strong>Layer 2 (technology and team):</strong> Named, checkable team; working testnet; no audit yet, which is a genuine gap but not a fatal one for an early-stage project — worth monitoring, not an automatic rejection. <strong>Passes with a caveat.</strong> <strong>Layer 3 (tokenomics):</strong> Market cap is a real $100 million, clearly disclosed rather than hidden behind a low per-token price; insider allocation is locked for 2 years rather than immediately sellable — a meaningfully healthier structure than MoonYield Protocol’s. <strong>Passes.</strong> <strong>Layer 4 (adoption):</strong> Early-stage — one pilot partnership and testnet-only usage. Real, but limited. <strong>Passes with a caveat.</strong> <strong>Layer 5 (risks):</strong> Honest disclaimers, no guaranteed-return language, and a community that tolerates visible criticism — the opposite of MoonYield Protocol’s censored chat. <strong>Passes.</strong> <strong>Verdict: watch, with room for a small, research-backed position</strong> if you have personal risk tolerance for early-stage projects — this is a fundamentally different risk profile than an outright rejection like MoonYield Protocol, precisely because it fails no layer outright and shows none of the four red-flag patterns from your Case File. The absence of an audit is the one item worth tracking before increasing any position size.</p>
+</section>
+<section class="slide" id="slide-youve-completed-the-crypto-path" data-title="You’ve Completed the Crypto Path" aria-roledescription="slide" aria-label="You’ve Completed the Crypto Path">
+<h2 id="youve-completed-the-crypto-path">You’ve Completed the Crypto Path</h2>
+<p>You now understand what crypto is, how blockchains, Bitcoin, and Ethereum work, how wallets and exchanges function, the roles of stablecoins, tokenomics, DeFi, and NFTs, and — most importantly — how to evaluate projects and manage the substantial risks. You built a full Red Flag Tally on the fictional MoonYield Protocol across five lessons, and closed the path by independently evaluating a fresh case in the Final Challenge.</p>
+<p><strong>Badges you’ve earned on this path:</strong> Crypto Risk Spotter · Private-Key Guardian · Scam Detective · Position-Sizing Disciplinarian · Custody Decision-Maker · Research Framework Analyst (premium).</p>
+<p>Practice with the companion <a href="simulator.html"><strong>Crypto Risk and Allocation Simulator</strong></a> to see how position sizing and volatility affect your overall wealth.</p>
+<p><a class="lc-sim-cta" href="simulator.html">Open the Crypto Risk and Allocation Simulator →</a></p>
+<p><em>Reminder: This is educational content, not financial advice. Cryptocurrency is highly volatile and speculative; you can lose all of the money you invest. Consider your own situation carefully and, if needed, consult a qualified professional.</em></p>
+</section>
+</div>
+</main>
+<nav class="lc-nav" aria-label="Previous and next lesson"><div class="lc-nav-inner">
+  <button type="button" class="lc-btn prev">← Previous</button>
+  <span class="lc-hint">Use ← → keys or swipe</span>
+  <button type="button" class="lc-btn next">Next →</button>
+</div></nav>
+<script>
+(function () {
+  var track = document.querySelector('.lc-track');
+  var slides = Array.prototype.slice.call(track.querySelectorAll('.slide'));
+  var n = slides.length;
+  var dotsWrap = document.querySelector('.lc-dots');
+  var jump = document.querySelector('.lc-jump');
+  var bar = document.querySelector('.lc-progress > span');
+  var count = document.querySelector('.lc-count');
+  var prev = document.querySelector('.lc-btn.prev');
+  var next = document.querySelector('.lc-btn.next');
+  var key = 'lc:' + location.pathname;
+  var cur = 0, seen = 0;
+  try { seen = parseInt(localStorage.getItem(key + ':max') || '0', 10) || 0; } catch (e) {}
+
+  slides.forEach(function (s, i) {
+    var t = s.getAttribute('data-title');
+    var d = document.createElement('button');
+    d.className = 'lc-dot'; d.type = 'button';
+    d.setAttribute('aria-label', 'Go to ' + t); d.title = t;
+    d.addEventListener('click', function () { go(i); });
+    dotsWrap.appendChild(d);
+    var o = document.createElement('option'); o.value = i; o.textContent = t; jump.appendChild(o);
+  });
+  var dots = dotsWrap.children;
+
+  function short(t) { return t.length > 34 ? t.slice(0, 32) + '…' : t; }
+
+  function go(i, opts) {
+    i = Math.max(0, Math.min(n - 1, i));
+    cur = i; if (i > seen) seen = i;
+    track.style.transform = 'translateX(' + (-100 * i) + '%)';
+    slides.forEach(function (s, k) {
+      s.classList.toggle('active', k === i);
+      s.setAttribute('aria-hidden', k === i ? 'false' : 'true');
+      if (k === i) s.removeAttribute('inert'); else s.setAttribute('inert', '');
+    });
+    for (var k = 0; k < dots.length; k++) {
+      dots[k].classList.toggle('active', k === i);
+      dots[k].classList.toggle('done', k <= seen && k !== i);
+      dots[k].setAttribute('aria-current', k === i ? 'step' : 'false');
+    }
+    jump.value = i;
+    bar.style.width = (n > 1 ? (i / (n - 1)) * 100 : 100) + '%';
+    count.textContent = (i + 1) + ' / ' + n;
+    prev.disabled = i === 0; next.disabled = i === n - 1;
+    prev.textContent = i > 0 ? '← ' + short(slides[i - 1].getAttribute('data-title')) : '← Previous';
+    next.textContent = i < n - 1 ? short(slides[i + 1].getAttribute('data-title')) + ' →' : 'Finished ✓';
+    try { localStorage.setItem(key, i); localStorage.setItem(key + ':max', seen); } catch (e) {}
+    if (history.replaceState) history.replaceState(null, '', '#' + (i + 1));
+    if (!(opts && opts.noScroll)) window.scrollTo({ top: 0, behavior: 'auto' });
+  }
+
+  prev.addEventListener('click', function () { go(cur - 1); });
+  next.addEventListener('click', function () { go(cur + 1); });
+  jump.addEventListener('change', function () { go(parseInt(jump.value, 10)); });
+
+  document.addEventListener('keydown', function (e) {
+    var t = e.target.tagName;
+    if (t === 'INPUT' || t === 'TEXTAREA' || t === 'SELECT' || e.altKey || e.ctrlKey || e.metaKey) return;
+    if (e.key === 'ArrowRight') { e.preventDefault(); go(cur + 1); }
+    else if (e.key === 'ArrowLeft') { e.preventDefault(); go(cur - 1); }
+    else if (e.key === 'Home' && e.shiftKey) { go(0); }
+    else if (e.key === 'End' && e.shiftKey) { go(n - 1); }
+  });
+
+  // Swipe (ignored inside horizontally scrollable tables and when mostly vertical)
+  var sx = 0, sy = 0, tracking = false;
+  track.addEventListener('touchstart', function (e) {
+    if (e.touches.length !== 1) { tracking = false; return; }
+    var el = e.target.closest ? e.target.closest('table') : null;
+    tracking = !(el && el.scrollWidth > el.clientWidth);
+    sx = e.touches[0].clientX; sy = e.touches[0].clientY;
+  }, { passive: true });
+  track.addEventListener('touchend', function (e) {
+    if (!tracking) return; tracking = false;
+    var dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy;
+    if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.5) go(cur + (dx < 0 ? 1 : -1));
+  }, { passive: true });
+
+  // In-page links (e.g. "see Lesson 6") jump to the right slide
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href^="#"]');
+    if (!a) return;
+    var target = document.getElementById(decodeURIComponent(a.getAttribute('href').slice(1)));
+    var s = target && target.closest('.slide');
+    if (s) { e.preventDefault(); go(slides.indexOf(s)); if (target !== s) target.scrollIntoView(); }
+  });
+
+  // Start: URL hash > saved position > first slide
+  var start = 0;
+  var h = decodeURIComponent(location.hash.slice(1));
+  var hs = h && document.getElementById(h);
+  if (/^\d+$/.test(h)) start = parseInt(h, 10) - 1;
+  else if (hs && hs.closest('.slide')) start = slides.indexOf(hs.closest('.slide'));
+  else { try { start = parseInt(localStorage.getItem(key) || '0', 10) || 0; } catch (e) {} }
+  go(start, { noScroll: true });
+})();
+</script></body></html>

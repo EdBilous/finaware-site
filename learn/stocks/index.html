@@ -1,0 +1,960 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<!--fw:head-->
+<meta name="description" content="Learn seven asset classes with lessons and hands-on simulators.">
+<meta property="og:title" content="Stocks: A Beginner&#x27;s Learning Path">
+<meta property="og:description" content="Learn seven asset classes with lessons and hands-on simulators.">
+<meta property="og:image" content="https://edbilous.github.io/finaware-site/assets/img/og-image.png">
+<meta property="og:type" content="website">
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<!--/fw:head--><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stocks: A Beginner's Learning Path</title><style>
+:root { --accent: #1f7a8c; }
+* { box-sizing: border-box; }
+body { font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  line-height: 1.7; color: #1f2933; max-width: 820px; margin: 0 auto;
+  padding: 48px 28px 80px; background: #ffffff; }
+.cover { border-bottom: 4px solid var(--accent); padding-bottom: 22px; margin-bottom: 32px; }
+.cover h1 { font-size: 2.2rem; margin: 0 0 6px; color: #102a43; }
+.cover .sub { font-size: 1.05rem; color: #52606d; margin: 0; }
+.cover .badge { display:inline-block; margin-top:14px; background:var(--accent); color:#fff;
+  font-size:.78rem; font-weight:600; letter-spacing:.04em; padding:5px 12px; border-radius:20px; text-transform:uppercase; }
+h2 { color: #102a43; font-size: 1.5rem; margin-top: 2.4em; padding-top: .6em;
+  border-top: 1px solid #e4e7eb; }
+h2:first-of-type { border-top: none; }
+h3 { color: var(--accent); font-size: 1.1rem; margin-top: 1.6em; }
+strong { color: #102a43; }
+blockquote { background: #f5f7fa; border-left: 4px solid var(--accent);
+  margin: 1.2em 0; padding: 12px 18px; border-radius: 0 6px 6px 0; color: #3e4c59; }
+code { background:#f0f4f8; padding:1px 5px; border-radius:4px; font-size:.92em; }
+ul, ol { padding-left: 1.4em; }
+li { margin: .3em 0; }
+hr { border: none; border-top: 1px solid #e4e7eb; margin: 2.4em 0; }
+em { color: #52606d; }
+a { color: var(--accent); }
+@media print { body { padding: 0; } h2 { page-break-after: avoid; } }
+table { border-collapse: collapse; width: 100%; margin: 1em 0; font-size: .95em; }
+th, td { border: 1px solid #e4e7eb; padding: 8px 10px; text-align: left; }
+th { background: #f5f7fa; color: #102a43; }
+blockquote p { margin: 0; }
+
+/* ---- Lesson carousel ---- */
+html { scroll-behavior: smooth; }
+body.carousel { padding-top: 0; padding-bottom: 120px; }
+.lc-bar { position: sticky; top: 0; z-index: 20; background: rgba(255,255,255,.96);
+  backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+  margin: 0 -28px 28px; padding: 14px 28px 0; border-bottom: 1px solid #e4e7eb; }
+.lc-bar-row { display: flex; align-items: center; gap: 12px; justify-content: space-between; }
+.lc-course { font-size: .82rem; font-weight: 600; color: #52606d; letter-spacing: .02em;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+.lc-count { font-size: .82rem; font-weight: 700; color: var(--accent); white-space: nowrap; }
+.lc-jump { font: inherit; font-size: .85rem; color: #102a43; border: 1px solid #cbd2d9; border-radius: 8px;
+  padding: 6px 8px; background: #fff; max-width: 46%; cursor: pointer; }
+.lc-sim { font-size: .82rem; font-weight: 600; color: var(--accent); text-decoration: none; white-space: nowrap;
+  border: 1px solid var(--accent); border-radius: 8px; padding: 5px 10px; }
+.lc-sim:hover { background: var(--accent); color: #fff; }
+.lc-sim-cta { display: inline-block; margin: .4em 0 1.2em; background: var(--accent); color: #fff !important;
+  text-decoration: none; font-weight: 600; padding: 12px 20px; border-radius: 10px; }
+.lc-sim-cta:hover { filter: brightness(1.08); }
+@media (max-width: 640px) { .lc-course { display: none; } }
+.lc-progress { height: 4px; background: #e4e7eb; border-radius: 4px; margin-top: 12px; overflow: hidden; }
+.lc-progress > span { display: block; height: 100%; width: 0; background: var(--accent);
+  border-radius: 4px; transition: width .35s ease; }
+.lc-dots { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; padding: 10px 0 12px; }
+.lc-dot { width: 10px; height: 10px; border-radius: 50%; border: 0; padding: 0; cursor: pointer;
+  background: #d9e2ec; transition: transform .2s, background .2s; }
+.lc-dot.done { background: color-mix(in srgb, var(--accent) 45%, #ffffff); }
+.lc-dot.active { background: var(--accent); transform: scale(1.35); }
+.lc-dot:focus-visible, .lc-btn:focus-visible, .lc-jump:focus-visible { outline: 3px solid color-mix(in srgb, var(--accent) 40%, transparent); outline-offset: 2px; }
+.lc-viewport { overflow: hidden; }
+.lc-track { display: flex; align-items: flex-start; transition: transform .45s cubic-bezier(.22,.61,.36,1); will-change: transform; }
+.slide { flex: 0 0 100%; min-width: 100%; padding: 0 2px; visibility: hidden; }
+.slide.active { visibility: visible; }
+.slide:not(.active) { height: 0; overflow: hidden; }
+.slide > h2:first-child { margin-top: .2em; padding-top: 0; border-top: none; }
+.slide .lc-kicker { font-size: .78rem; font-weight: 700; text-transform: uppercase; letter-spacing: .08em;
+  color: var(--accent); margin: 0 0 -.4em; }
+.slide table { display: block; overflow-x: auto; }
+.lc-nav { position: fixed; left: 0; right: 0; bottom: 0; z-index: 20; background: rgba(255,255,255,.97);
+  border-top: 1px solid #e4e7eb; backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+.lc-nav-inner { max-width: 820px; margin: 0 auto; padding: 12px 28px calc(12px + env(safe-area-inset-bottom));
+  display: flex; gap: 12px; align-items: center; justify-content: space-between; }
+.lc-btn { font: inherit; font-weight: 600; font-size: .95rem; border-radius: 10px; padding: 10px 18px;
+  cursor: pointer; border: 1px solid #cbd2d9; background: #fff; color: #102a43; max-width: 48%;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.lc-btn.next { background: var(--accent); border-color: var(--accent); color: #fff; }
+.lc-btn:disabled { opacity: .35; cursor: default; }
+.lc-hint { font-size: .78rem; color: #9aa5b1; text-align: center; flex: 1; }
+@media (max-width: 640px) {
+  body.carousel { padding-left: 18px; padding-right: 18px; }
+  .lc-bar { margin: 0 -18px 22px; padding: 12px 18px 0; }
+  .lc-nav-inner { padding-left: 18px; padding-right: 18px; }
+  .lc-hint { display: none; }
+  .lc-btn { flex: 1; max-width: none; }
+  .lc-dot { width: 8px; height: 8px; }
+}
+@media (prefers-reduced-motion: reduce) { .lc-track, .lc-progress > span { transition: none; } html { scroll-behavior: auto; } }
+@media print {
+  .lc-bar, .lc-nav { display: none !important; }
+  .lc-viewport { overflow: visible; }
+  .lc-track { display: block; transform: none !important; }
+  .slide, .slide:not(.active) { visibility: visible; height: auto; overflow: visible; }
+  .slide + .slide { page-break-before: always; }
+}
+</style></head>
+<body class="carousel">
+<!--fw:chrome--><script src="../../assets/js/chrome.js" data-root="../../" data-ctx="{&quot;section&quot;: &quot;learn&quot;, &quot;crumbs&quot;: [[&quot;Home&quot;, &quot;index.html&quot;], [&quot;Learning Hub&quot;, &quot;learn/index.html&quot;], [&quot;Stocks&quot;, null]], &quot;top&quot;: [[&quot;Try the simulator&quot;, &quot;learn/stocks/simulator.html&quot;]], &quot;bottom&quot;: [], &quot;subnav&quot;: [], &quot;rule&quot;: null}"></script><!--/fw:chrome--><header class="lc-bar" aria-label="Lesson navigation">
+  <div class="lc-bar-row">
+    <span class="lc-course">Stocks: A Beginner&#x27;s Learning Path</span>
+    <select class="lc-jump" aria-label="Jump to lesson"></select>
+    <a class="lc-sim" href="simulator.html" title="Stock Investment Simulator">▶ Simulator</a>
+    <span class="lc-count" aria-live="polite"></span>
+  </div>
+  <div class="lc-progress" role="presentation"><span></span></div>
+  <div class="lc-dots" role="tablist" aria-label="Lessons"></div>
+</header>
+<main class="lc-viewport" aria-roledescription="carousel">
+<div class="lc-track">
+<section class="slide" id="slide-intro" data-title="Welcome" aria-roledescription="slide" aria-label="Welcome">
+<div class="cover">
+  <h1>Stocks: A Beginner's Learning Path</h1>
+  <p class="sub">15 practical lessons — from zero to your first investing plan</p>
+  <span class="badge">Learning Hub</span>
+</div>
+<p><em>This is educational content, not financial advice.</em></p>
+<p>Welcome. This curriculum teaches you stocks from the ground up in plain language. There are <strong>15 lessons</strong>. Lessons 1–13 are free and open. Lessons 14–15 are premium lessons that go deeper into analyzing a single company and building a long-term strategy.</p>
+<p>Each lesson follows a “learn → practice → decide” shape: a learning goal, why it matters in real life, a plain-English explanation, key terms defined the moment they appear, a real example, a decision scenario where you choose an action and see the trade-offs, a small calculation or checklist, common mistakes, red flags, one action to take before the next lesson, an idea for a hands-on simulator, key takeaways, and a preview of what comes next.</p>
+<p><strong>A running example.</strong> Throughout this path you’ll follow one fictional company, <strong>CoffeeCo</strong> (ticker: <strong>BREW</strong>), a mid-size coffee-shop chain. You’ll use it to practice ownership math, read its financial statements, judge its valuation, and eventually decide whether it deserves a spot on your watchlist. By Lesson 13 you’ll also have started your own <strong>Stock Watchlist</strong> — a short list of companies with real reasons attached, not just tickers you’ve heard of.</p>
+</section>
+<section class="slide" id="slide-lesson-1-what-is-a-stock-and-where-this-path-will-take-you" data-title="Lesson 1 — What Is a Stock, and Where This Path Will Take You" aria-roledescription="slide" aria-label="Lesson 1 — What Is a Stock, and Where This Path Will Take You">
+<h2 id="lesson-1-what-is-a-stock-and-where-this-path-will-take-you">Lesson 1 — What Is a Stock, and Where This Path Will Take You</h2>
+<p><strong>Learning goal:</strong> Understand what a stock actually is, and see the full map of everything you are about to learn.</p>
+<p><strong>Why this matters.</strong>
+A low share price does not mean a stock is cheap, and a high one does not mean it is expensive — you’ll need the rest of this path to judge that. But before any of it makes sense, you need the one idea everything else rests on: a share is real ownership of a real business, not a lottery ticket with a ticker symbol.</p>
+<p><strong>Plain-English explanation.</strong>
+A stock is a small piece of ownership in a company. When you buy one share of a company, you own a tiny slice of that whole business — its products, its buildings, its profits, and its future. If the company becomes more valuable over time, your slice usually becomes more valuable too. If the company struggles, your slice can lose value.</p>
+<p>Companies sell stock to raise money. Instead of borrowing from a bank, a company can sell pieces of itself to the public and use that cash to grow. In return, the people who buy those pieces — the shareholders — get to share in the company’s success.</p>
+<p>You make money from stocks in two ways. First, the share price can rise, so you can sell later for more than you paid. Second, some companies pay out a portion of their profits to shareholders as <strong>dividends</strong> (regular cash payments to owners). Not all companies pay dividends, but many established ones do.</p>
+<p><strong>Meet CoffeeCo.</strong> CoffeeCo is a mid-size coffee-shop chain with 1,000,000 shares outstanding. You’ll follow this one company across the whole path — first to understand ownership, later to read its financial statements, judge its valuation, and decide whether it belongs on your watchlist.</p>
+<p><strong>Your learning path.</strong> Here is where we are going:</p>
+<ul>
+<li>Lessons 2–5 build your foundation: how the stock market works, the types of stocks, why prices move, and how risk and return are connected.</li>
+<li>Lessons 6–7 teach you to read a company: its financial statements and the simple ratios used to judge whether a stock is cheap or expensive.</li>
+<li>Lessons 8–10 cover income and styles: dividends, growth investing, and value investing.</li>
+<li>Lessons 11–13 turn knowledge into action: building a portfolio, avoiding common mistakes, and writing your first investment plan.</li>
+<li>Lessons 14–15 are premium: a full company analysis walkthrough and a complete long-term strategy.</li>
+</ul>
+<p><strong>Important terms explained simply.</strong></p>
+<ul>
+<li><strong>Share:</strong> one unit of ownership in a company.</li>
+<li><strong>Shareholder:</strong> a person who owns shares.</li>
+<li><strong>Dividend:</strong> a cash payment some companies make to shareholders, usually every few months.</li>
+<li><strong>Stock exchange:</strong> the marketplace where shares are bought and sold (more in Lesson 2).</li>
+</ul>
+<p><strong>Practical example.</strong>
+CoffeeCo is divided into 1,000,000 shares. You buy 100 shares. You now own 100 / 1,000,000 = 0.01% of the entire company. If CoffeeCo earns $1,000,000 in profit this year and decides to pay half of it to owners, that pool is $500,000. Your share of that payout would be 0.01% × $500,000 = <strong>$50</strong>.</p>
+<p><strong>Decision scenario.</strong>
+You have $500 to invest for the first time. Which is the more sound starting move?
+A. Put it all into one exciting stock you just heard about.
+B. Split it, in small amounts, across a few companies whose businesses you can explain in one sentence.
+<em>There’s no universal answer, but B builds the habit this whole path is trying to teach you: understand what you own before you own it. We’ll return to this trade-off in Lesson 5 (risk) and Lesson 11 (portfolios).</em></p>
+<p><strong>Mini exercise.</strong>
+A company has 5,000,000 shares. You own 250. What percentage of the company do you own?
+<em>Answer:</em> 250 ÷ 5,000,000 = 0.005%.</p>
+<p><strong>Common mistakes.</strong></p>
+<ul>
+<li>Thinking a stock is just a number on a screen. It is part-ownership of a real business.</li>
+<li>Believing you need a lot of money to start. Many people begin with small, regular amounts.</li>
+<li>Expecting fast, guaranteed profit. Stocks reward patience, not urgency.</li>
+</ul>
+<p><strong>Red flag.</strong>
+“Everyone is talking about this stock” is not a reason to own it. If you can’t say what the business actually does and how it makes money, you don’t yet understand what you’d be buying.</p>
+<p><strong>One mistake that costs money.</strong> Buying a stock because the price is low in dollar terms (a “$3 stock feels cheap”) without ever checking what that $3 buys in earnings, assets, or growth.</p>
+<p><strong>Before you continue.</strong> Start your <strong>Stock Watchlist</strong> with one line: <em>CoffeeCo (BREW) — coffee-shop chain, 1,000,000 shares. Reason to watch: following it through this course to learn ownership, statements, and valuation.</em> You’ll add to this list as you learn.</p>
+<p><strong>Key takeaways.</strong>
+A stock is partial ownership of a company. You earn through price growth and sometimes dividends. This path moves from foundations, to reading companies, to investing styles, to building your own plan.</p>
+<p><strong>Suggested simulator idea.</strong>
+An ownership calculator: enter total company shares, how many you own, and a sample annual profit, and it shows your ownership percentage and your dollar slice of that profit — try it with CoffeeCo’s numbers above.</p>
+<p><strong>Next lesson preview.</strong>
+Next we open the doors of the stock market itself — who is buying and selling, and how a price gets set.</p>
+</section>
+<section class="slide" id="slide-lesson-2-how-the-stock-market-works" data-title="Lesson 2 — How the Stock Market Works" aria-roledescription="slide" aria-label="Lesson 2 — How the Stock Market Works">
+<h2 id="lesson-2-how-the-stock-market-works">Lesson 2 — How the Stock Market Works</h2>
+<p><strong>Learning goal:</strong> Understand where stocks are traded and how buyers and sellers set a price.</p>
+<p><strong>Why this matters.</strong>
+You need to understand bid, ask, and order types because the type of order you place can change the price you actually pay — sometimes by more than you’d expect on a fast-moving day.</p>
+<p><strong>Plain-English explanation.</strong>
+A stock market is a giant, organized marketplace where people buy and sell shares. The two best-known U.S. examples are the <strong>New York Stock Exchange (NYSE)</strong> and the <strong>Nasdaq</strong>, but most countries have their own.</p>
+<p>When a company first sells shares to the public, it does so through an <strong>IPO (Initial Public Offering)</strong> — the first time its shares are available to ordinary investors. CoffeeCo had its IPO eight years ago at $18 per share. After that, those shares trade between investors on the <strong>secondary market</strong>, which is what most people mean by “the stock market.” When you buy a share, you usually buy it from another investor, not from the company.</p>
+<p>Prices are set by supply and demand. If more people want to buy a stock than sell it, the price rises. If more want to sell than buy, it falls. At any moment there is a <strong>bid</strong> (the highest price a buyer will pay) and an <strong>ask</strong> (the lowest price a seller will accept). The small gap between them is the <strong>spread</strong>.</p>
+<p>You buy and sell through a <strong>broker</strong> — a company (today usually an app or website) that places your orders on the exchange. You deposit money into a <strong>brokerage account</strong>, then use it to buy shares.</p>
+<p><strong>Important terms explained simply.</strong></p>
+<ul>
+<li><strong>IPO:</strong> a company’s first public sale of shares.</li>
+<li><strong>Broker / brokerage account:</strong> the service and account you use to buy and sell stocks.</li>
+<li><strong>Bid / ask:</strong> the best buy price and the best sell price right now.</li>
+<li><strong>Spread:</strong> the difference between bid and ask.</li>
+<li><strong>Liquidity:</strong> how easily a stock can be bought or sold without moving its price much.</li>
+</ul>
+<p><strong>Practical example.</strong>
+You want to buy CoffeeCo (BREW) shares. The screen shows a bid of $49.98 and an ask of $50.00. If you place a <strong>market order</strong> (buy at the best available price right now), you’ll likely pay about $50.00. If you place a <strong>limit order</strong> (buy only at a price you choose or better), you could set $49.90 and wait to see if a seller meets you there.</p>
+<p><strong>Decision scenario.</strong>
+CoffeeCo just announced surprise news 20 minutes ago and the spread has widened to $48.50 bid / $51.50 ask (usually it’s a few cents). Do you:
+A. Place a market order to get in immediately.
+B. Place a limit order near the recent “normal” price and wait.
+<em>A wide spread like this usually signals a temporary flood of uncertainty. A market order right now could fill far from where you expected. B trades speed for price control — often the safer choice when a spread has suddenly widened.</em></p>
+<p><strong>Mini exercise.</strong>
+The bid is $20.10 and the ask is $20.20. What is the spread? <em>Answer:</em> $0.10. A wide spread is a sign of lower liquidity.</p>
+<p><strong>Common mistakes.</strong></p>
+<ul>
+<li>Using market orders on thinly traded stocks, where the price can jump unexpectedly.</li>
+<li>Confusing the company with the market: after the IPO, your trades are with other investors.</li>
+<li>Trading constantly. Each trade can carry costs and taxes.</li>
+</ul>
+<p><strong>Red flag.</strong>
+A spread that is unusually wide compared to normal is a sign something is unsettled — low liquidity, breaking news, or a thinly traded stock. Slow down before trading into it.</p>
+<p><strong>One mistake that costs money.</strong> Placing a market order on a low-liquidity stock during a volatile moment and getting filled far worse than the price you saw on screen.</p>
+<p><strong>Before you continue.</strong> Note next to your CoffeeCo watchlist entry: “Typical spread: a few cents — liquid and easy to trade.” You’ll compare this to less-liquid stocks later.</p>
+<p><strong>Key takeaways.</strong>
+Stocks trade on exchanges through brokers. Prices come from supply and demand, shown as a bid and an ask. Limit orders give you price control; market orders give you speed.</p>
+<p><strong>Suggested simulator idea.</strong>
+An order-book mini game: show a bid/ask, let the user choose market vs. limit order, then reveal the fill price — including a “breaking news” mode where the spread suddenly widens.</p>
+<p><strong>Next lesson preview.</strong>
+Not all stocks are alike. Next we sort them into useful categories.</p>
+</section>
+<section class="slide" id="slide-lesson-3-types-of-stocks" data-title="Lesson 3 — Types of Stocks" aria-roledescription="slide" aria-label="Lesson 3 — Types of Stocks">
+<h2 id="lesson-3-types-of-stocks">Lesson 3 — Types of Stocks</h2>
+<p><strong>Learning goal:</strong> Recognize the main categories of stocks so you can tell what kind of company you are buying.</p>
+<p><strong>Why this matters.</strong>
+You need to understand stock types because a “growth” stock and a “defensive” stock can behave in almost opposite ways in the same year. Buying without knowing which type you hold means you don’t know what to expect from it.</p>
+<p><strong>Plain-English explanation.</strong>
+Stocks can be grouped in several useful ways.</p>
+<p>By <strong>size</strong> (called <strong>market capitalization</strong>, or “market cap” — the total value of all a company’s shares): large-cap companies are big and established, mid-caps are medium-sized and often still growing, and small-caps are smaller and usually riskier but with more room to grow.</p>
+<p>By <strong>behavior</strong>: <strong>growth stocks</strong> are companies expanding quickly and reinvesting their profits (they rarely pay dividends), while <strong>value stocks</strong> are steadier companies that may look underpriced relative to what they earn. <strong>Income stocks</strong> pay reliable dividends. <strong>Cyclical stocks</strong> rise and fall with the economy (like airlines or carmakers); <strong>defensive stocks</strong> stay steadier in good and bad times (like utilities or food companies).</p>
+<p>There are also two main share classes: <strong>common stock</strong> (what most people own; it usually carries voting rights) and <strong>preferred stock</strong> (which usually pays a fixed dividend and gets paid before common shareholders, but typically has no vote).</p>
+<p><strong>Important terms explained simply.</strong></p>
+<ul>
+<li><strong>Market capitalization (market cap):</strong> share price × number of shares = the company’s total value.</li>
+<li><strong>Growth stock:</strong> fast-expanding company, profits reinvested.</li>
+<li><strong>Value stock:</strong> steady company that may be priced below its worth.</li>
+<li><strong>Cyclical vs. defensive:</strong> sensitive to the economy vs. relatively steady through it.</li>
+<li><strong>Common vs. preferred:</strong> voting ownership vs. fixed-dividend priority ownership.</li>
+</ul>
+<p><strong>Practical example.</strong>
+A large utility company that provides electricity is usually a <strong>defensive, income</strong> stock — people pay their power bills in good times and bad, and the company pays a steady dividend. A young software company growing 40% a year is usually a <strong>growth</strong> stock — exciting, but more volatile. CoffeeCo sits somewhere in between: people keep buying coffee in most economic conditions (somewhat defensive), it pays a modest dividend (income), and at $50/share × 1,000,000 shares = $50,000,000 market cap, it’s a <strong>small-cap</strong>.</p>
+<p><strong>Decision scenario — classify the company.</strong>
+A company sells fast-fashion clothing, doubles revenue most years, pays no dividend, and its stock swings 40%+ in a year. Is it: (A) defensive/income, (B) growth, (C) cyclical/value? <em>Answer:</em> B — fast expansion, no dividend, high volatility are the classic growth signature. Now classify CoffeeCo using the paragraph above before moving on.</p>
+<p><strong>Mini exercise.</strong>
+CoffeeCo trades at $50 and has 1,000,000 shares. What is its market cap? <em>Answer:</em> $50 × 1,000,000 = <strong>$50,000,000</strong> (a small-cap by most definitions).</p>
+<p><strong>Common mistakes.</strong></p>
+<ul>
+<li>Assuming small-cap automatically means “better returns.” Smaller often means higher risk.</li>
+<li>Buying only exciting growth stories and ignoring steadier companies.</li>
+<li>Ignoring market cap entirely — it tells you a lot about a company’s stage and risk.</li>
+</ul>
+<p><strong>Red flag.</strong>
+A stock marketed as “safe” that is actually a small, cyclical, no-dividend company. The label people use in conversation isn’t always the label the numbers support — check size, dividend, and volatility yourself.</p>
+<p><strong>One mistake that costs money.</strong> Treating every “steady-sounding” company (coffee, food, retail) as automatically defensive without checking its actual debt, dividend, and volatility.</p>
+<p><strong>Before you continue.</strong> Update your watchlist: “CoffeeCo — small-cap, modestly defensive, pays a small dividend.” Add one more company you’ve heard of and classify it the same way.</p>
+<p><strong>Key takeaways.</strong>
+Sort stocks by size, by behavior (growth, value, income, cyclical, defensive), and by share class. Knowing the type sets your expectations for risk, growth, and dividends.</p>
+<p><strong>Suggested simulator idea.</strong>
+A “classify the company” quiz: show traits (fast growth, pays dividend, tied to economy) for several fictional companies including CoffeeCo, and let the user label each stock type, then reveal the answer with reasoning.</p>
+<p><strong>Next lesson preview.</strong>
+Now that you know the types, why do their prices move at all? That’s next.</p>
+</section>
+<section class="slide" id="slide-lesson-4-why-stock-prices-move" data-title="Lesson 4 — Why Stock Prices Move" aria-roledescription="slide" aria-label="Lesson 4 — Why Stock Prices Move">
+<h2 id="lesson-4-why-stock-prices-move">Lesson 4 — Why Stock Prices Move</h2>
+<p><strong>Learning goal:</strong> Understand the real forces behind a rising or falling share price.</p>
+<p><strong>Why this matters.</strong>
+You need to understand what moves prices because otherwise every headline feels like a reason to act. Most day-to-day moves are noise; a few — like earnings and rate changes — actually matter.</p>
+<p><strong>Plain-English explanation.</strong>
+A stock’s price reflects what buyers and sellers collectively believe a company is worth <em>right now</em>, including their guesses about its future. Prices move when those beliefs change.</p>
+<p>The biggest long-term driver is <strong>earnings</strong> — how much profit the company makes. If profits grow, the company is worth more, and the price tends to follow over time. Prices also react to <strong>news</strong>: a new product, a lawsuit, a change in leadership, or quarterly <strong>earnings reports</strong> (the regular updates companies publish about their results).</p>
+<p>Bigger forces matter too. <strong>Interest rates</strong> (the cost of borrowing money, set largely by central banks) affect all stocks: when rates rise, future profits are worth a little less today, and prices often dip. The overall <strong>economy</strong>, inflation, and even general mood — <strong>market sentiment</strong> — push prices around in the short term.</p>
+<p>In the short run, prices can swing on emotion and headlines. In the long run, they tend to follow the actual performance of the business.</p>
+<p><strong>Important terms explained simply.</strong></p>
+<ul>
+<li><strong>Earnings:</strong> a company’s profit.</li>
+<li><strong>Earnings report:</strong> the quarterly update on a company’s results.</li>
+<li><strong>Interest rates:</strong> the cost of borrowing money; they influence all asset prices.</li>
+<li><strong>Market sentiment:</strong> the overall mood of investors (fear or optimism).</li>
+<li><strong>Valuation:</strong> the market’s judgment of what a company is worth (more in Lesson 7).</li>
+</ul>
+<p><strong>Practical example.</strong>
+CoffeeCo was expected to earn $2.00 per share this quarter and instead reports $2.40 — much better than expected. Investors rush to buy, and the price jumps the next morning. A rival coffee chain meets expectations exactly but warns that next year will be weaker; its price falls even though today’s results were fine. <strong>Markets price the future, not just the present.</strong></p>
+<p><strong>Decision scenario.</strong>
+CoffeeCo just reported earnings that beat expectations, and the stock jumped 8% overnight. Do you:
+A. Buy immediately, assuming the good news means more gains ahead.
+B. Wait and re-read the report to see whether the beat looks durable or one-time.
+<em>A single beat, even a real one, doesn’t tell you whether growth continues. B keeps you anchored to the business instead of the headline — you’ll get better tools for this in Lessons 6–7.</em></p>
+<p><strong>Mini exercise.</strong>
+CoffeeCo trades at $50 and earns $2.50 per share, so the price is 20 times earnings. If earnings grow to $3.00 and investors keep paying 20 times, what is the new price? <em>Answer:</em> 20 × $3.00 = <strong>$60</strong>.</p>
+<p><strong>Common mistakes.</strong></p>
+<ul>
+<li>Reacting to every headline. Most daily moves are noise.</li>
+<li>Confusing a falling price with a “bad company” — sometimes it’s a good company at a temporarily lower price.</li>
+<li>Believing you can reliably time short-term swings. Very few people can.</li>
+</ul>
+<p><strong>Red flag.</strong>
+A stock jumping sharply on unusually heavy trading with no real news behind it. Fast, unexplained moves are often speculation, not new information about the business.</p>
+<p><strong>One mistake that costs money.</strong> Chasing a stock right after a big price jump, buying at the top of the excitement instead of asking whether the move reflects something durable.</p>
+<p><strong>Before you continue.</strong> Watch for CoffeeCo’s next simulated earnings report in Lesson 6 and 14 — you’ll use these same numbers again.</p>
+<p><strong>Key takeaways.</strong>
+Prices move on changing expectations — driven long-term by earnings, and short-term by news, interest rates, and sentiment. Focus on the business, not the daily noise.</p>
+<p><strong>Suggested simulator idea.</strong>
+An “earnings surprise” tool: set expected vs. actual earnings and a price-to-earnings multiple for CoffeeCo, and watch the modeled price react.</p>
+<p><strong>Next lesson preview.</strong>
+If prices move, there’s risk. Next we connect risk to reward — the heart of investing.</p>
+</section>
+<section class="slide" id="slide-lesson-5-risk-and-return" data-title="Lesson 5 — Risk and Return" aria-roledescription="slide" aria-label="Lesson 5 — Risk and Return">
+<h2 id="lesson-5-risk-and-return">Lesson 5 — Risk and Return</h2>
+<p><strong>Learning goal:</strong> Understand how risk and potential reward are linked, and how to think about risk sensibly.</p>
+<p><strong>Why this matters.</strong>
+You need to understand risk and drawdowns because a “safe-looking” stock can still fall 30% in a bad year — and how you react to that drop, more than the drop itself, usually determines your long-term result.</p>
+<p><strong>Plain-English explanation.</strong>
+In investing, <strong>return</strong> is what you earn (or lose), and <strong>risk</strong> is the uncertainty around that return. The core rule is simple: higher potential returns almost always come with higher risk. There is no safe path to high returns.</p>
+<p>For stocks, the most visible risk is <strong>volatility</strong> — how much the price swings up and down. A volatile stock might gain 30% one year and lose 25% the next. Volatility is uncomfortable, but for long-term investors it is the price of admission for higher growth.</p>
+<p>The most powerful tool to manage risk is <strong>diversification</strong> — spreading your money across many different stocks (and other assets) so that no single one can sink you. If you own 30 companies and one fails, you lose a slice, not everything.</p>
+<p>Your <strong>time horizon</strong> (how long until you need the money) shapes how much risk you can take. Money you need next year should not be in volatile stocks. Money you won’t touch for 20 years can ride out the swings.</p>
+<p><strong>Important terms explained simply.</strong></p>
+<ul>
+<li><strong>Return:</strong> your gain or loss, usually shown as a percentage.</li>
+<li><strong>Volatility:</strong> how much a price swings up and down.</li>
+<li><strong>Diversification:</strong> spreading money across many investments to reduce risk.</li>
+<li><strong>Time horizon:</strong> how long until you need the money.</li>
+<li><strong>Drawdown:</strong> the drop from a peak value to a low point, and the recovery is the gain needed to get back to that peak.</li>
+</ul>
+<p><strong>Practical example.</strong>
+Investor A puts all $10,000 into one small company. Investor B spreads $10,000 across 25 companies. If one company collapses to zero, Investor A loses everything; Investor B loses about $400 (one twenty-fifth) and the rest of the portfolio carries on. Same bad event, very different outcome.</p>
+<p><strong>Decision scenario.</strong>
+CoffeeCo falls 30% after a disappointing quarter, from $50 to $35. Do you:
+A. Sell to stop further losses.
+B. Hold, if your original reasons for owning it (Lessons 6–7) still check out.
+C. Buy more, if the drop looks temporary and the price now looks cheap.
+<em>There’s no single right answer — it depends on whether the business fundamentals changed or just the price did. Notice the math either way: recovering from a 30% drop requires roughly a 43% gain, since $35 → $50 is a 42.9% increase. Losses are more expensive to undo than they look.</em></p>
+<p><strong>Mini exercise.</strong>
+You invest $1,000 and it grows to $1,150 in a year. What’s your return? <em>Answer:</em> ($1,150 − $1,000) ÷ $1,000 = <strong>15%</strong>. Now: a stock drops from $50 to $35 — what’s the drawdown, and what gain is needed to recover to $50? <em>Answer:</em> drawdown = ($50 − $35) ÷ $50 = 30%; recovery needed = ($50 − $35) ÷ $35 ≈ <strong>42.9%</strong>.</p>
+<p><strong>Common mistakes.</strong></p>
+<ul>
+<li>Chasing the highest possible return without accepting the matching risk.</li>
+<li>Putting everything into one stock you “believe in.”</li>
+<li>Investing money you’ll need very soon in volatile stocks.</li>
+</ul>
+<p><strong>Red flag.</strong>
+Not understanding that a drop and its recovery are not symmetric — a 50% loss needs a 100% gain just to break even. If a plan doesn’t account for this, it’s underestimating risk.</p>
+<p><strong>One mistake that costs money.</strong> Selling after a drawdown purely out of fear, locking in the loss right before (or right after) the recovery that a diversified, patient investor would have captured.</p>
+<p><strong>Before you continue.</strong> Checkpoint time — see below.</p>
+<p><strong>Key takeaways.</strong>
+Risk and return rise together. Volatility is normal for stocks. Diversify to survive bad surprises, and match your risk to your time horizon.</p>
+<p><strong>Suggested simulator idea.</strong>
+A drawdown-and-recovery calculator: enter a peak price and a low price, and it shows the percentage drop and the percentage gain required to recover — plus a diversification demo comparing 1, 5, or 25 stocks with one randomly “failing.”</p>
+<p><strong>Next lesson preview.</strong>
+To judge a company, you need to read its numbers. Next: financial statements made simple.</p>
+<hr />
+<h3 id="checkpoint-before-you-continue-after-lesson-5">✅ Checkpoint — Before You Continue (After Lesson 5)</h3>
+<p>Before moving into company analysis, make sure you can answer these without looking back:</p>
+<ul>
+<li>Can you explain what a stock is, in one sentence, using CoffeeCo as the example?</li>
+<li>Can you name the main source of stock returns (price growth and dividends)?</li>
+<li>Can you name the main risk (volatility, and the danger of concentrating in one stock)?</li>
+<li>Can you calculate a simple ownership percentage and a market cap?</li>
+<li>Can you explain when a growth stock might fit an investor’s goals, and when it might not?</li>
+</ul>
+<p>If any of these feel shaky, skim back before continuing — Lessons 6 and 7 build directly on this foundation.</p>
+</section>
+<section class="slide" id="slide-lesson-6-reading-financial-statements-the-simple-version" data-title="Lesson 6 — Reading Financial Statements (the Simple Version)" aria-roledescription="slide" aria-label="Lesson 6 — Reading Financial Statements (the Simple Version)">
+<h2 id="lesson-6-reading-financial-statements-the-simple-version">Lesson 6 — Reading Financial Statements (the Simple Version)</h2>
+<p><strong>Learning goal:</strong> Learn the three main financial statements and what each one tells you.</p>
+<p><strong>Why this matters.</strong>
+You need to understand financial statements because a company can look exciting in the news while quietly losing money, piling on debt, or running out of cash — and the statements are where that shows up first.</p>
+<p><strong>Plain-English explanation.</strong>
+Every public company publishes three core financial statements. You don’t need an accounting degree — just know what each answers.</p>
+<p>The <strong>income statement</strong> answers: <em>Did the company make money?</em> It shows <strong>revenue</strong> (total sales), subtracts costs, and ends with <strong>net income</strong> (the profit left over, also called the “bottom line”).</p>
+<p>The <strong>balance sheet</strong> answers: <em>What does the company own and owe?</em> It lists <strong>assets</strong> (what it owns), <strong>liabilities</strong> (what it owes), and <strong>equity</strong> (the owners’ share — assets minus liabilities).</p>
+<p>The <strong>cash flow statement</strong> answers: <em>Is real cash coming in?</em> A company can report profit on paper but still run low on actual cash, so this statement tracks money genuinely moving in and out, especially <strong>operating cash flow</strong> (cash from the core business).</p>
+<p>Together they tell you whether a company is profitable, financially sturdy, and generating real cash.</p>
+<p><strong>Important terms explained simply.</strong></p>
+<ul>
+<li><strong>Revenue:</strong> total money from sales (the “top line”).</li>
+<li><strong>Net income:</strong> profit after all costs (the “bottom line”).</li>
+<li><strong>Assets / liabilities / equity:</strong> what’s owned / what’s owed / the owners’ share.</li>
+<li><strong>Operating cash flow:</strong> cash produced by the core business.</li>
+</ul>
+<p><strong>Practical example.</strong>
+CoffeeCo reports $500,000 revenue and $420,000 in total costs this quarter. Net income is $80,000. Its balance sheet shows $1,000,000 in assets and $600,000 in liabilities, so equity is $400,000. Its cash flow statement shows $90,000 of operating cash flow — slightly more than its paper profit, a healthy sign that the profit is “real.”</p>
+<p><strong>Decision scenario — build a simple company health score.</strong>
+Score CoffeeCo (0–2 points each, 8 max) on: (1) is net income positive? (2) is operating cash flow ≥ net income? (3) is equity clearly positive (assets well above liabilities)? (4) has revenue grown versus last year? Using the numbers above: net income positive (+2), cash flow $90,000 &gt; net income $80,000 (+2), equity $400,000 versus $600,000 liabilities — positive but leveraged (+1), revenue growth unknown this quarter (+0 for now, revisit in Lesson 14). Running score so far: <strong>5/8</strong>, “reasonably healthy, needs a trend check.”</p>
+<p><strong>Mini exercise.</strong>
+A company has $2,000,000 in assets and $1,200,000 in liabilities. What is its equity? <em>Answer:</em> $2,000,000 − $1,200,000 = <strong>$800,000</strong>.</p>
+<p><strong>Common mistakes.</strong></p>
+<ul>
+<li>Looking only at revenue. Growing sales with no profit can be a trap.</li>
+<li>Ignoring debt on the balance sheet. Too much can be dangerous.</li>
+<li>Trusting paper profit without checking cash flow.</li>
+</ul>
+<p><strong>Red flag.</strong>
+Net income that is consistently higher than operating cash flow, quarter after quarter. It can mean the “profit” isn’t turning into real cash.</p>
+<p><strong>One mistake that costs money.</strong> Investing based on a glowing revenue headline without ever checking net income, debt, or cash flow.</p>
+<p><strong>Before you continue.</strong> Add to your CoffeeCo watchlist notes: “Health score so far: 5/8 — profitable, cash flow backs up profit, moderate debt.” You’ll finish this score in Lesson 14.</p>
+<p><strong>Key takeaways.</strong>
+Income statement = profit. Balance sheet = strength. Cash flow statement = real cash. Read all three to see the full picture.</p>
+<p><strong>Suggested simulator idea.</strong>
+A “build-a-company” tool: enter revenue, costs, assets, and debt, and it computes net income, equity, and a simple 0–8 company health score with plain-language flags.</p>
+<p><strong>Next lesson preview.</strong>
+Numbers in hand, how do you tell if a stock is cheap or expensive? Next: valuation ratios.</p>
+</section>
+<section class="slide" id="slide-lesson-7-valuation-ratios" data-title="Lesson 7 — Valuation Ratios" aria-roledescription="slide" aria-label="Lesson 7 — Valuation Ratios">
+<h2 id="lesson-7-valuation-ratios">Lesson 7 — Valuation Ratios</h2>
+<p><strong>Learning goal:</strong> Use a few simple ratios to judge whether a stock is reasonably priced.</p>
+<p><strong>Why this matters.</strong>
+You need to understand valuation ratios because a low share price does not automatically mean a cheap company. Without this concept, you may buy weak companies only because they look inexpensive — or pass on strong companies that are actually a bargain at a higher price.</p>
+<p><strong>Plain-English explanation.</strong>
+A high share price doesn’t mean “expensive,” and a low one doesn’t mean “cheap.” A $500 stock can be a bargain and a $5 stock can be overpriced. To compare fairly, investors use <strong>ratios</strong> that relate price to the company’s fundamentals.</p>
+<p>The most common is the <strong>P/E ratio (price-to-earnings)</strong> — the share price divided by earnings per share. It tells you how many dollars you pay for each dollar of annual profit. A P/E of 20 means you pay $20 for $1 of yearly earnings. Lower can mean cheaper, but a low P/E can also signal trouble, and high-growth companies often deserve higher P/Es.</p>
+<p>Other useful ones: the <strong>P/B ratio (price-to-book)</strong> compares price to the company’s equity (“book value”); the <strong>dividend yield</strong> shows the annual dividend as a percentage of the price; and the <strong>PEG ratio</strong> divides the P/E by the growth rate to judge whether a high P/E is justified by fast growth.</p>
+<p>Ratios are most useful when <strong>compared</strong> — to the company’s own history, to competitors, or to its industry average.</p>
+<p><strong>Three levels of depth.</strong></p>
+<ul>
+<li><strong>Simple:</strong> the P/E tells you how many dollars you pay for one dollar of yearly profit.</li>
+<li><strong>Practical:</strong> a lower P/E can mean a better deal — or a warning sign — so it only means something next to a peer or a history.</li>
+<li><strong>Analytical:</strong> compare CoffeeCo’s P/E to two coffee-chain peers side by side (below) before drawing any conclusion.</li>
+</ul>
+<p><strong>Important terms explained simply.</strong></p>
+<ul>
+<li><strong>Earnings per share (EPS):</strong> net income divided by the number of shares.</li>
+<li><strong>P/E ratio:</strong> price ÷ EPS — dollars paid per dollar of profit.</li>
+<li><strong>P/B ratio:</strong> price ÷ book value per share.</li>
+<li><strong>Dividend yield:</strong> annual dividend ÷ price, as a percentage.</li>
+<li><strong>PEG ratio:</strong> P/E ÷ growth rate.</li>
+</ul>
+<p><strong>Practical example — peer comparison table.</strong>
+CoffeeCo trades at $50 with EPS of $2.50 → P/E of 20. Two coffee-chain peers:</p>
+<table>
+<thead>
+<tr class="header">
+<th>Company</th>
+<th>Price</th>
+<th>EPS</th>
+<th>P/E</th>
+<th>Dividend yield</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>CoffeeCo (BREW)</td>
+<td>$50</td>
+<td>$2.50</td>
+<td>20</td>
+<td>2.0%</td>
+</tr>
+<tr class="even">
+<td>BrewMart (BMRT)</td>
+<td>$30</td>
+<td>$1.00</td>
+<td>30</td>
+<td>0.5%</td>
+</tr>
+<tr class="odd">
+<td>DailyGrind (DGND)</td>
+<td>$22</td>
+<td>$2.00</td>
+<td>11</td>
+<td>4.0%</td>
+</tr>
+</tbody>
+</table>
+<p>Even though BrewMart has a lower price tag, you pay <em>more</em> per dollar of earnings for it (P/E 30) than for CoffeeCo (P/E 20). DailyGrind looks cheaper still on P/E, but its higher dividend yield paired with a much lower P/E is exactly the kind of gap that deserves a closer look (Lesson 8 and Lesson 10) before assuming it’s simply a bargain.</p>
+<p><strong>Decision scenario.</strong>
+Using the table above, which company would you investigate first as a possible “too cheap to be true” case, and which would you investigate as a possible “priced for perfection” case? <em>A reasonable read: DailyGrind’s unusually low P/E and high yield is worth checking for trouble (Lesson 8’s dividend-sustainability idea); BrewMart’s high P/E needs the growth in Lesson 9 to justify it.</em></p>
+<p><strong>Mini exercise.</strong>
+CoffeeCo costs $50 and pays a $1.00 annual dividend. What is its dividend yield? <em>Answer:</em> $1.00 ÷ $50 = <strong>2%</strong>.</p>
+<p><strong>Common mistakes.</strong></p>
+<ul>
+<li>Judging “cheap” by the price tag instead of by ratios.</li>
+<li>Comparing P/E ratios across very different industries.</li>
+<li>Forgetting that a very low P/E can be a warning sign, not a bargain.</li>
+</ul>
+<p><strong>Red flag.</strong>
+A P/E that is dramatically lower than every peer with no clear explanation. That’s not automatically a bargain — check Lesson 6’s health score and Lesson 8’s payout ratio before assuming it’s cheap for no reason.</p>
+<p><strong>One mistake that costs money.</strong> Buying the stock with the lowest P/E in a peer table without asking <em>why</em> it’s the lowest.</p>
+<p><strong>Before you continue.</strong> Add the peer table to your watchlist notes so you can compare new companies against it later.</p>
+<p><strong>Key takeaways.</strong>
+Ratios relate price to fundamentals so you can compare fairly. P/E is the starting point; pair it with P/B, dividend yield, and growth. Always compare against peers and history.</p>
+<p><strong>Suggested simulator idea.</strong>
+A ratio calculator with a built-in peer-comparison table: enter price, EPS, dividend, and growth for up to three companies side by side, and it returns P/E, dividend yield, and PEG with a plain-language verdict for each.</p>
+<p><strong>Next lesson preview.</strong>
+Some stocks pay you to hold them. Next: how dividends work.</p>
+</section>
+<section class="slide" id="slide-lesson-8-dividends" data-title="Lesson 8 — Dividends" aria-roledescription="slide" aria-label="Lesson 8 — Dividends">
+<h2 id="lesson-8-dividends">Lesson 8 — Dividends</h2>
+<p><strong>Learning goal:</strong> Understand how dividends work and how they contribute to your returns.</p>
+<p><strong>Why this matters.</strong>
+You need to understand payout sustainability because an unusually high dividend yield often isn’t a gift — it can be the market’s way of warning you the payment is about to be cut.</p>
+<p><strong>Plain-English explanation.</strong>
+A <strong>dividend</strong> is a cash payment a company makes to its shareholders out of its profits, usually every three months. Not every company pays one — fast-growing companies often reinvest all profits instead — but many mature, profitable companies share earnings this way.</p>
+<p>The key measure is the <strong>dividend yield</strong>: the annual dividend divided by the share price. A $50 stock paying $2 per year yields 4%. The <strong>payout ratio</strong> — the share of profit paid out as dividends — tells you how sustainable that payment is. A payout ratio near 100% leaves little room for error; a moderate one (say 30–60%) is usually healthier.</p>
+<p>A powerful habit is <strong>reinvesting</strong> dividends: using each payment to buy more shares, which then pay their own dividends. Over many years this <strong>compounding</strong> (earning returns on your past returns) can meaningfully grow your holding.</p>
+<p>Watch the <strong>ex-dividend date</strong> — to receive the next dividend, you must own the stock before this date.</p>
+<p><strong>Important terms explained simply.</strong></p>
+<ul>
+<li><strong>Dividend yield:</strong> annual dividend ÷ share price.</li>
+<li><strong>Payout ratio:</strong> percentage of profit paid out as dividends.</li>
+<li><strong>Dividend reinvestment:</strong> using dividends to buy more shares automatically.</li>
+<li><strong>Compounding:</strong> earning returns on your previous returns.</li>
+<li><strong>Ex-dividend date:</strong> the cutoff to qualify for the next payment.</li>
+</ul>
+<p><strong>Practical example.</strong>
+You own 200 shares of CoffeeCo at $50, paying $1.00 per share per year — that’s $200 a year in dividends. If you reinvest, you buy 4 more shares ($200 ÷ $50). Next year you own 204 shares and earn slightly more, even before any price change. The snowball has started.</p>
+<p><strong>Decision scenario — dividend sustainability check.</strong>
+Recall DailyGrind from Lesson 7: P/E of 11 and a 4% dividend yield, versus CoffeeCo’s P/E of 20 and 2% yield. DailyGrind earns $2.00 EPS and pays $0.88 per share. Is that payout ratio comfortable or a warning sign? <em>Answer:</em> $0.88 ÷ $2.00 = 44% payout ratio — actually reasonable. So DailyGrind’s low P/E and high yield are not automatically a red flag; the payout ratio holds up. Compare that to a company paying out 95%+ of earnings as dividends — that one deserves real suspicion.</p>
+<p><strong>Mini exercise.</strong>
+CoffeeCo earns $2.50 per share and pays $1.00 in dividends. What is its payout ratio? <em>Answer:</em> $1.00 ÷ $2.50 = <strong>40%</strong> — comfortably sustainable.</p>
+<p><strong>Common mistakes.</strong></p>
+<ul>
+<li>Chasing very high yields. An unusually high yield often signals a falling price or a dividend about to be cut.</li>
+<li>Ignoring the payout ratio’s sustainability.</li>
+<li>Forgetting dividends are usually taxable in the year received (in taxable accounts).</li>
+</ul>
+<p><strong>Red flag.</strong>
+A payout ratio near or above 100%, especially alongside flat or falling earnings. That combination often precedes a dividend cut.</p>
+<p><strong>One mistake that costs money.</strong> Buying a stock purely for its high headline yield without checking whether the payout ratio and cash flow can actually support it.</p>
+<p><strong>Before you continue.</strong> Add a “dividend sustainability” column to your watchlist: yield, payout ratio, and a one-word verdict (sustainable / watch / risky) for each entry.</p>
+<p><strong>Key takeaways.</strong>
+Dividends are cash paid from profits. Yield shows the rate; payout ratio shows sustainability. Reinvesting harnesses compounding. Be wary of yields that look too good.</p>
+<p><strong>Suggested simulator idea.</strong>
+A dividend-compounding tool: enter shares, price, yield, payout ratio, and years, flag payout ratios above 80% as risky, and compare reinvesting vs. taking the cash.</p>
+<p><strong>Next lesson preview.</strong>
+Next we explore the first of two big investing styles: growth investing.</p>
+</section>
+<section class="slide" id="slide-lesson-9-growth-investing" data-title="Lesson 9 — Growth Investing" aria-roledescription="slide" aria-label="Lesson 9 — Growth Investing">
+<h2 id="lesson-9-growth-investing">Lesson 9 — Growth Investing</h2>
+<p><strong>Learning goal:</strong> Understand the growth-investing approach, its appeal, and its risks.</p>
+<p><strong>Why this matters.</strong>
+You need to separate a good story from good numbers, because the market will happily pay a high price for an exciting narrative — right up until the narrative changes.</p>
+<p><strong>Plain-English explanation.</strong>
+<strong>Growth investing</strong> means buying companies expected to expand their revenue and profits much faster than average. Think of firms opening new markets, launching popular products, or scaling new technology. Growth investors accept paying a higher price today (a high P/E) in exchange for the chance of much larger profits later.</p>
+<p>Growth companies usually reinvest their earnings rather than pay dividends, so the return comes almost entirely from the rising share price. This can be powerful — a company that keeps growing for years can multiply your investment. But it cuts both ways: when a fast-growing company disappoints, its price can fall sharply, because the high price assumed continued rapid growth.</p>
+<p>Successful growth investing leans on judging whether growth is <strong>durable</strong> — backed by real demand, a strong product, and a competitive edge — rather than just hype.</p>
+<p><strong>Important terms explained simply.</strong></p>
+<ul>
+<li><strong>Growth investing:</strong> buying fast-expanding companies for future gains.</li>
+<li><strong>Revenue growth:</strong> how fast sales are increasing.</li>
+<li><strong>Reinvestment:</strong> using profits to fund more growth instead of paying dividends.</li>
+<li><strong>Competitive edge (“moat”):</strong> an advantage that protects a company from rivals.</li>
+</ul>
+<p><strong>Practical example — story vs. numbers.</strong>
+A fictional software company, <strong>NimbusTech</strong>, grows revenue 35% a year, pays no dividend, and trades at a high P/E of 40. The story: “the next big thing in workplace software.” The numbers: three straight years of accelerating revenue, expanding profit margins, and a genuine product moat (high switching costs for customers). If growth continues, today’s high price can look cheap in hindsight. Compare that to a similarly hyped company whose story sounds identical but whose revenue growth is actually slowing and margins are shrinking — same excitement, very different numbers.</p>
+<p><strong>Decision scenario.</strong>
+Two companies are both described in the news as “the next big thing.” Company X: revenue growth accelerating for 3 years, expanding margins, P/E of 40. Company Y: revenue growth decelerating for 2 straight quarters, shrinking margins, P/E of 45. Which deserves more scrutiny before buying? <em>Answer:</em> Company Y — the price assumes continued rapid growth, but the numbers say growth and profitability are already fading. The story sounds the same; the numbers do not agree.</p>
+<p><strong>Mini exercise.</strong>
+NimbusTech’s revenue goes from $100M to $135M in a year. What’s the growth rate? <em>Answer:</em> ($135 − $100) ÷ $100 = <strong>35%</strong>.</p>
+<p><strong>Common mistakes.</strong></p>
+<ul>
+<li>Paying any price for a popular story without asking if the growth can last.</li>
+<li>Assuming past rapid growth will continue forever.</li>
+<li>Underestimating how far high-priced stocks can fall when they disappoint.</li>
+</ul>
+<p><strong>Red flag.</strong>
+A high-P/E “growth” company whose revenue growth rate is actually slowing quarter over quarter. The price often hasn’t caught up to that change yet.</p>
+<p><strong>One mistake that costs money.</strong> Buying purely on narrative — “everyone says this is the future” — without checking whether the growth numbers back up the story.</p>
+<p><strong>Before you continue.</strong> If you add a growth stock to your watchlist, write down the actual revenue growth trend (accelerating, steady, or slowing) next to it — not just the story.</p>
+<p><strong>Key takeaways.</strong>
+Growth investing targets fast-expanding companies and accepts higher prices and volatility. Returns come from rising prices, not dividends. Focus on whether the growth is durable, and check the numbers against the story.</p>
+<p><strong>Suggested simulator idea.</strong>
+A “story vs. numbers” comparison tool: show two companies with similar hype but different growth/margin trends, and let the user pick which deserves more scrutiny, then reveal the trend data.</p>
+<p><strong>Next lesson preview.</strong>
+Next is growth’s classic counterpart: value investing.</p>
+</section>
+<section class="slide" id="slide-lesson-10-value-investing" data-title="Lesson 10 — Value Investing" aria-roledescription="slide" aria-label="Lesson 10 — Value Investing">
+<h2 id="lesson-10-value-investing">Lesson 10 — Value Investing</h2>
+<p><strong>Learning goal:</strong> Understand value investing and how to look for reasonably priced, solid companies.</p>
+<p><strong>Why this matters.</strong>
+You need a way to tell a genuine bargain from a slow-motion decline, because both look identical on the surface: a falling price and a low valuation ratio.</p>
+<p><strong>Plain-English explanation.</strong>
+<strong>Value investing</strong> means buying solid companies that appear to be priced below what they’re really worth — paying 70 cents for a dollar of value, in the famous phrase. Value investors hunt for good businesses temporarily out of favor: maybe the industry is unpopular, the company had a bad quarter, or the whole market dropped.</p>
+<p>The central idea is the <strong>margin of safety</strong> — buying with enough of a discount that even if you’re somewhat wrong, you’re protected. Value investors lean on the ratios from Lesson 7 (especially a low P/E or P/B relative to peers) and on steady fundamentals: consistent profits, manageable debt, and real cash flow.</p>
+<p>Value investing requires patience. A cheap stock can stay cheap for a long time before the market recognizes its worth — or the cheapness may be deserved (a “value trap”). The skill is telling a temporary discount from a permanent decline.</p>
+<p><strong>Important terms explained simply.</strong></p>
+<ul>
+<li><strong>Value investing:</strong> buying solid companies for less than their estimated worth.</li>
+<li><strong>Intrinsic value:</strong> an estimate of what a company is truly worth.</li>
+<li><strong>Margin of safety:</strong> buying well below your value estimate to reduce risk.</li>
+<li><strong>Value trap:</strong> a cheap stock that’s cheap for good reason and keeps falling.</li>
+</ul>
+<p><strong>Practical example.</strong>
+CoffeeCo normally trades around a P/E of 20. After a temporary, fixable problem (a bad weather season hurt one quarter’s foot traffic), its price drops from $50 to $38 and its P/E falls to about 15 — cheaper than its history and its peers. A value investor checks Lesson 6’s health score, confirms the problem really is temporary (weather, not a collapsing business), that profits and cash flow remain solid, and that debt is manageable, then buys at the discount and waits.</p>
+<p><strong>Decision scenario.</strong>
+CoffeeCo at $38 (down from $50) still shows: positive net income, operating cash flow above net income, manageable debt, and the drop was tied to one bad-weather quarter, not a structural problem. A rival coffee chain also dropped to a similar discount, but its cash flow has gone negative and debt is rising. Which looks like a genuine value opportunity, and which looks like a value trap? <em>Answer:</em> CoffeeCo — a low price plus healthy fundamentals is the value case; the rival’s low price plus deteriorating fundamentals is the value-trap warning sign.</p>
+<p><strong>Mini exercise.</strong>
+You estimate CoffeeCo is worth $50 per share; it trades at $38. What is your margin of safety? <em>Answer:</em> ($50 − $38) ÷ $50 = <strong>24%</strong>.</p>
+<p><strong>Common mistakes.</strong></p>
+<ul>
+<li>Buying a stock only because it “looks cheap” without checking why.</li>
+<li>Mistaking a declining business for a bargain (the value trap).</li>
+<li>Running out of patience before the market catches up.</li>
+</ul>
+<p><strong>Red flag.</strong>
+A falling stock price paired with falling cash flow and rising debt. That combination is the signature of a value trap, not a bargain.</p>
+<p><strong>One mistake that costs money.</strong> Averaging down (buying more as the price falls) into a company whose fundamentals are actually deteriorating, not just its price.</p>
+<p><strong>Before you continue.</strong> Add a “margin of safety” note to any watchlist entry you consider undervalued, along with one sentence on why the discount looks temporary rather than deserved.</p>
+<p><strong>Key takeaways.</strong>
+Value investing buys good companies at a discount, protected by a margin of safety. Use ratios and fundamentals, and be sure the discount is temporary, not deserved.</p>
+<p><strong>Suggested simulator idea.</strong>
+A margin-of-safety calculator: enter your estimated value and the current price, and it shows the discount and a simple buy/wait signal — paired with a value-trap checklist (cash flow trend, debt trend, reason for the drop).</p>
+<p><strong>Next lesson preview.</strong>
+You’ve learned the styles. Now let’s combine stocks into a portfolio.</p>
+<hr />
+<h3 id="checkpoint-before-you-continue-after-lesson-10">✅ Checkpoint — Before You Continue (After Lesson 10)</h3>
+<ul>
+<li>Can you explain the difference between growth and value investing in one sentence each?</li>
+<li>Can you name what protects a value investor from being wrong (margin of safety)?</li>
+<li>Can you calculate a P/E ratio and a payout ratio from basic numbers?</li>
+<li>Can you tell a genuine bargain from a value trap using cash flow and debt trends?</li>
+<li>Looking at your watchlist so far, does it lean toward story-driven picks or numbers-backed picks?</li>
+</ul>
+</section>
+<section class="slide" id="slide-lesson-11-building-a-portfolio" data-title="Lesson 11 — Building a Portfolio" aria-roledescription="slide" aria-label="Lesson 11 — Building a Portfolio">
+<h2 id="lesson-11-building-a-portfolio">Lesson 11 — Building a Portfolio</h2>
+<p><strong>Learning goal:</strong> Learn how to combine stocks into a balanced portfolio that matches your goals.</p>
+<p><strong>Why this matters.</strong>
+You need to understand concentration risk because owning ten stocks you like is not the same as being diversified — if they all move together, you’ve just found ten ways to make the same bet.</p>
+<p><strong>Plain-English explanation.</strong>
+A <strong>portfolio</strong> is the full collection of investments you own. Building one well is less about picking a single winner and more about combining holdings so they work together and don’t all rise and fall at the same time.</p>
+<p>The big lever is <strong>asset allocation</strong> — how you divide money among types of investments (stocks, bonds, cash) and, within stocks, across sectors and sizes. A younger investor with a long horizon might hold mostly stocks; someone near retirement might hold more bonds for stability.</p>
+<p><strong>Diversification</strong> (Lesson 5) lives here in practice: spread across <strong>sectors</strong> (technology, healthcare, energy, consumer goods) and company sizes so one bad area can’t sink you. Over time, your winners grow into a larger slice than you intended, so periodic <strong>rebalancing</strong> — trimming what’s grown too big and topping up what’s shrunk — keeps your plan on track.</p>
+<p>For many beginners, a low-cost <strong>index fund or ETF</strong> (a single fund holding hundreds of stocks at once) provides instant diversification and is a sensible core. You can add individual stocks around that core as you learn.</p>
+<p><strong>Important terms explained simply.</strong></p>
+<ul>
+<li><strong>Portfolio:</strong> all your investments together.</li>
+<li><strong>Asset allocation:</strong> how you split money across stocks, bonds, and cash.</li>
+<li><strong>Sector:</strong> a slice of the economy (e.g., technology, healthcare).</li>
+<li><strong>Rebalancing:</strong> restoring your target mix periodically.</li>
+<li><strong>Index fund / ETF:</strong> a fund holding many stocks at once for instant diversification.</li>
+</ul>
+<p><strong>Practical example.</strong>
+You invest $10,000 with a target of 80% stocks and 20% bonds. A year later, stocks have surged and your mix is 88% stocks / 12% bonds — more risk than you intended. You rebalance by moving some money from stocks into bonds to return to 80/20. This also gently nudges you to sell high and buy low.</p>
+<p><strong>Decision scenario — concentration-risk test.</strong>
+Your watchlist so far has CoffeeCo, BrewMart, and DailyGrind. All three are coffee-shop chains. You put equal money into all three, feeling diversified because it’s “three companies.” Is this real diversification? <em>Answer:</em> No — all three share the same sector risk (coffee demand, commodity coffee-bean prices, consumer discretionary spending). A bad season for coffee shops in general would hit all three at once. Real diversification needs different sectors, not just different tickers.</p>
+<p><strong>Mini exercise.</strong>
+You want 60% stocks and 40% bonds with $20,000. How much goes to each? <em>Answer:</em> stocks $12,000, bonds $8,000.</p>
+<p><strong>Common mistakes.</strong></p>
+<ul>
+<li>Owning ten stocks that are all in the same sector — that’s not real diversification.</li>
+<li>Never rebalancing, so risk quietly creeps higher.</li>
+<li>Over-trading and overcomplicating instead of keeping a simple, steady plan.</li>
+</ul>
+<p><strong>Red flag.</strong>
+More than roughly 25–30% of your stock money concentrated in one sector — even if it’s spread across several company names within that sector.</p>
+<p><strong>One mistake that costs money.</strong> Believing you’re diversified because you hold several tickers, when they’re all exposed to the same underlying risk.</p>
+<p><strong>Before you continue.</strong> Run the concentration-risk test on your own watchlist: what percentage sits in one sector? If it’s high, note it as something to address in Lesson 13’s plan.</p>
+<p><strong>Key takeaways.</strong>
+A portfolio is your investments working together. Set an allocation that fits your horizon, diversify across sectors and sizes, and rebalance periodically. A low-cost index fund is a strong core.</p>
+<p><strong>Suggested simulator idea.</strong>
+A portfolio-builder tool: set allocations across sectors and asset types; it flags concentration whenever one sector exceeds a threshold and shows a diversification score.</p>
+<p><strong>Next lesson preview.</strong>
+Before you invest, learn the traps. Next: the most common beginner mistakes.</p>
+</section>
+<section class="slide" id="slide-lesson-12-common-mistakes-to-avoid" data-title="Lesson 12 — Common Mistakes to Avoid" aria-roledescription="slide" aria-label="Lesson 12 — Common Mistakes to Avoid">
+<h2 id="lesson-12-common-mistakes-to-avoid">Lesson 12 — Common Mistakes to Avoid</h2>
+<p><strong>Learning goal:</strong> Recognize the most frequent beginner mistakes so you can sidestep them.</p>
+<p><strong>Why this matters.</strong>
+You need to see these patterns named in advance because in the moment, FOMO and panic don’t feel like mistakes — they feel like obviously the right call.</p>
+<p><strong>Plain-English explanation.</strong>
+Most investing damage doesn’t come from picking the “wrong” stock — it comes from predictable behavior mistakes. Knowing them in advance is half the battle.</p>
+<p>The biggest is letting <strong>emotions</strong> drive decisions: buying out of excitement when prices are high (<strong>FOMO</strong>, the fear of missing out) and panic-selling when prices fall. This reverses the goal — you end up buying high and selling low.</p>
+<p>Other classics: <strong>over-trading</strong> (frequent buying and selling that piles up costs and taxes); <strong>chasing performance</strong> (piling into whatever just went up); <strong>failing to diversify</strong> (betting too much on one stock); <strong>trying to time the market</strong> (guessing the perfect moment to buy or sell, which almost no one does reliably); and <strong>ignoring fees</strong>, which quietly erode returns over decades.</p>
+<p>The antidotes are a written plan, automatic regular investing, broad diversification, and the patience to do very little most of the time.</p>
+<p><strong>Important terms explained simply.</strong></p>
+<ul>
+<li><strong>FOMO:</strong> fear of missing out, which drives buying at high prices.</li>
+<li><strong>Panic selling:</strong> selling in fear during a drop, locking in losses.</li>
+<li><strong>Market timing:</strong> trying to guess the best moments to buy and sell.</li>
+<li><strong>Over-trading:</strong> trading so often that costs and taxes pile up.</li>
+</ul>
+<p><strong>Practical example.</strong>
+CoffeeCo doubles and dominates the headlines after a viral product launch. An investor buys at the top out of FOMO. Weeks later it falls 30% as the hype fades, and the same investor panic-sells near the bottom — a real loss caused entirely by emotion, not by the company’s actual business. A planned, diversified investor would have kept buying steadily and ignored the noise.</p>
+<p><strong>Decision scenario.</strong>
+CoffeeCo just jumped 25% in a week on hype, unrelated to anything in its financial statements. Your plan says you rebalance every January and don’t chase headlines. Do you:
+A. Buy more now to “not miss out.”
+B. Stick to your written plan and revisit at the next scheduled rebalance.
+<em>B is the boring, disciplined answer — and the one this whole lesson is built to defend. A plan only works if you follow it when it’s tempting not to.</em></p>
+<p><strong>Mini exercise.</strong>
+You invest $200 every month no matter what the price is. What is this disciplined habit called? <em>Answer:</em> <strong>dollar-cost averaging</strong> — it removes the need to time the market.</p>
+<p><strong>Common mistakes.</strong>
+(That’s the whole lesson.) The meta-mistake is believing <em>you</em> are immune to these. Everyone feels the pull; a plan is what protects you.</p>
+<p><strong>Red flag.</strong>
+Feeling a strong urge to break your own written rules “just this once.” That urge is exactly what the rules were written to survive.</p>
+<p><strong>One mistake that costs money.</strong> Buying a stock only because its price just fell, assuming a drop always means a discount — sometimes a falling price is the market correctly pricing in bad news.</p>
+<p><strong>Before you continue.</strong> Re-read your watchlist entries. Cross out any where your only real reason is “the price is moving” rather than something from Lessons 6–10.</p>
+<p><strong>Key takeaways.</strong>
+The biggest risks are behavioral: emotion, over-trading, chasing winners, and timing the market. Beat them with a written plan, automation, diversification, and patience.</p>
+<p><strong>Suggested simulator idea.</strong>
+A “behavior cost” simulator: compare steady monthly investing vs. emotional buying/selling over a bumpy CoffeeCo-style price path, and show the dollar cost of chasing hype and panic-selling.</p>
+<p><strong>Next lesson preview.</strong>
+Time to put it all together. Next: writing your first investment plan.</p>
+</section>
+<section class="slide" id="slide-lesson-13-your-first-investment-plan" data-title="Lesson 13 — Your First Investment Plan" aria-roledescription="slide" aria-label="Lesson 13 — Your First Investment Plan">
+<h2 id="lesson-13-your-first-investment-plan">Lesson 13 — Your First Investment Plan</h2>
+<p><strong>Learning goal:</strong> Turn everything you’ve learned into a simple, written plan you can actually follow.</p>
+<p><strong>Why this matters.</strong>
+You need a written plan because it is the thing you’ll actually read during a scary market drop — not the twelve lessons you half-remember.</p>
+<p><strong>Plain-English explanation.</strong>
+A good plan is short, clear, and boring on purpose. It answers a few questions so that when markets get noisy, you already know what to do.</p>
+<p>Start with your <strong>goal</strong> and <strong>time horizon</strong>: what is the money for, and when will you need it? Next, set your <strong>asset allocation</strong> (Lesson 11) to match that horizon. Then decide <strong>how much</strong> you’ll invest and <strong>how often</strong> — ideally an automatic, regular amount, which gives you <strong>dollar-cost averaging</strong> (investing a fixed sum on a schedule, so you buy more shares when prices are low and fewer when high).</p>
+<p>Decide <em>what</em> you’ll buy — for most beginners, a low-cost broad index fund as the core, perhaps with a few individual stocks you understand. Write down your <strong>rules</strong>: when you’ll rebalance, and a promise not to panic-sell during normal drops. Finally, note that drops are normal and part of the deal.</p>
+<p>Before any of this, two non-investing steps usually come first: pay off high-interest debt and keep an emergency fund (a few months of expenses in cash), so you’re never forced to sell investments at a bad time.</p>
+<p><strong>Important terms explained simply.</strong></p>
+<ul>
+<li><strong>Investment plan:</strong> your written rules for what, how much, and how often to invest.</li>
+<li><strong>Dollar-cost averaging:</strong> investing a fixed amount on a regular schedule.</li>
+<li><strong>Emergency fund:</strong> cash savings for surprises, so you don’t sell investments in a pinch.</li>
+<li><strong>Rebalancing rule:</strong> your pre-decided schedule for restoring your target mix.</li>
+</ul>
+<p><strong>Practical example.</strong>
+A simple first plan: <em>“Goal: long-term growth, 20-year horizon. Allocation: 80% broad stock index fund, 20% bond fund. Invest $300 automatically on the 1st of each month. Rebalance every January. I will not sell during market drops. Emergency fund of $6,000 is already set aside.”</em> That’s a complete, followable plan in five sentences.</p>
+<p><strong>Decision scenario — finalize your watchlist.</strong>
+Pull together everything you’ve tagged across Lessons 1–12: CoffeeCo (health score, valuation vs. peers, payout ratio, margin-of-safety note), plus anything else you added. For each entry, write one sentence answering: <em>“Would I currently rate this watch, buy, or avoid — and why?”</em> This is the real deliverable of the free path: not a list of tickers, but a list of reasoned judgments.</p>
+<p><strong>Mini exercise.</strong>
+Write one sentence stating your goal and time horizon. Example: <em>“I’m investing for a house down payment in about 8 years.”</em> This single sentence shapes every other choice.</p>
+<p><strong>Common mistakes.</strong></p>
+<ul>
+<li>Investing before having an emergency fund or while carrying high-interest debt.</li>
+<li>Having no written rules, so emotion fills the gap.</li>
+<li>Making the plan so complicated you can’t stick to it.</li>
+</ul>
+<p><strong>Red flag.</strong>
+A plan with no written rule for what you’ll do during a drop. If the plan doesn’t say, emotion will decide for you — usually at the worst moment.</p>
+<p><strong>One mistake that costs money.</strong> Skipping the emergency fund, then being forced to sell investments at a loss during an unrelated personal emergency.</p>
+<p><strong>Before you continue.</strong> Write your one-page plan today, even in rough form. You’ll use it as the backbone of Lesson 15.</p>
+<p><strong>Key takeaways.</strong>
+A plan turns knowledge into action: goal, horizon, allocation, amount, schedule, what to buy, and rules. Keep it simple, automate it, and protect it with an emergency fund.</p>
+<p><strong>Suggested simulator idea.</strong>
+A plan-builder wizard: enter goal, horizon, monthly amount, and allocation; it projects a range of outcomes and prints your written plan alongside your finalized watchlist.</p>
+<p><strong>Next lesson preview.</strong>
+You’ve completed the free path. Lessons 14–15 are premium: a full company analysis, then a complete long-term strategy.</p>
+<hr />
+<h3 id="checkpoint-before-you-continue-after-lesson-13">✅ Checkpoint — Before You Continue (After Lesson 13)</h3>
+<ul>
+<li>Can you state your goal and time horizon in one sentence?</li>
+<li>Can you name your target asset allocation and explain why it fits your horizon?</li>
+<li>Does your watchlist include a reasoned watch/buy/avoid note for every entry — not just tickers?</li>
+<li>Have you run the concentration-risk test on your own list?</li>
+<li>Do you have a written rule for what you’ll do during the next market drop?</li>
+</ul>
+</section>
+<section class="slide" id="slide-lesson-14-premium-analyzing-a-single-company-step-by-step" data-title="Lesson 14 — Premium: Analyzing a Single Company, Step by Step" aria-roledescription="slide" aria-label="Lesson 14 — Premium: Analyzing a Single Company, Step by Step">
+<h2 id="lesson-14-premium-analyzing-a-single-company-step-by-step">Lesson 14 — Premium: Analyzing a Single Company, Step by Step</h2>
+<blockquote>
+<p><strong>Premium lesson.</strong> This lesson goes deeper, walking through a complete, repeatable process for analyzing one company before you invest — using CoffeeCo, the company you’ve followed since Lesson 1.</p>
+</blockquote>
+<p><strong>Learning goal:</strong> Follow a structured, repeatable checklist to evaluate any individual company.</p>
+<p><strong>Why this matters.</strong>
+You need one repeatable process, used the same way every time, because without it every company gets judged by whatever the news happens to say that week.</p>
+<p><strong>Plain-English explanation.</strong>
+Analyzing a company means answering three questions in order: <em>Is it a good business? Is it financially healthy? Is the price reasonable?</em> Only if all three pass does it deserve your money.</p>
+<p><strong>Step 1 — Understand the business.</strong> In one sentence, how does it make money? Who are its customers and competitors? Does it have a <strong>moat</strong> (a durable advantage — a strong brand, a network of users, lower costs, or high switching costs) that protects its profits? CoffeeCo: sells coffee and food through 400 company-owned shops; customers are daily commuters; its moat is modest — brand loyalty and prime locations, but low switching costs (a rival coffee shop is often across the street).</p>
+<p><strong>Step 2 — Check financial health.</strong> Using Lesson 6, look at three years of numbers: Is <strong>revenue</strong> growing? Is the company consistently profitable (<strong>net income</strong>)? Does <strong>operating cash flow</strong> back up the profits? Is debt manageable (compare total debt to equity and to cash flow)? Steady, improving trends matter more than any single quarter.</p>
+<p><strong>Step 3 — Judge the valuation.</strong> Using Lesson 7, compare the <strong>P/E</strong>, <strong>P/B</strong>, and <strong>dividend yield</strong> to the company’s own history and its competitors. Estimate a rough <strong>intrinsic value</strong> and ask whether today’s price offers a <strong>margin of safety</strong>. A wonderful business at a crazy price is still a poor investment.</p>
+<p><strong>Step 4 — Risks and red flags.</strong> What could go wrong? Heavy reliance on one customer or product, rising debt, shrinking margins, accounting that’s hard to follow, or constant management turnover are all warnings.</p>
+<p><strong>Important terms explained simply.</strong></p>
+<ul>
+<li><strong>Moat:</strong> a durable competitive advantage.</li>
+<li><strong>Margin (profit margin):</strong> profit as a percentage of revenue.</li>
+<li><strong>Debt-to-equity:</strong> total debt divided by equity; a quick gauge of leverage.</li>
+<li><strong>Intrinsic value:</strong> your own estimate of the company’s true worth.</li>
+</ul>
+<p><strong>Practical example (worked, full CoffeeCo analysis).</strong>
+Revenue rising from $400M → $460M → $530M over three years (steady growth); net income margins around 12% and stable; operating cash flow consistently above net income (healthy — matches the Lesson 6 health-score signal); debt-to-equity of 0.4 (modest). It trades at a P/E of 16 versus the peer average of about 22 (BrewMart 30, DailyGrind 11 — see Lesson 7) and its own historical 20. You estimate intrinsic value near $60; it trades at $50. <strong>Company health score, completed:</strong> revenue growth confirmed (+2), bringing the running score from Lesson 6 to <strong>7/8</strong> — “confident, financially sound.” <strong>Verdict:</strong> good business, healthy finances, and a roughly 17% margin of safety ($60 − $50) ÷ $60 — a candidate worth a position, sized sensibly. This is what turns a watchlist line into an actual decision.</p>
+<p><strong>Mini exercise.</strong>
+CoffeeCo has net income of $60M on revenue of $500M this year. What is its profit margin? <em>Answer:</em> $60 ÷ $500 = <strong>12%</strong>. Now ask: is that margin steady or shrinking over three years? That trend is the real signal.</p>
+<p><strong>Common mistakes.</strong></p>
+<ul>
+<li>Falling for a great story while skipping the financial-health and valuation steps.</li>
+<li>Using one year of data instead of three to spot trends.</li>
+<li>Ignoring red flags because you already “like” the company.</li>
+</ul>
+<p><strong>Red flag.</strong>
+Any single step (business quality, financial health, or valuation) that clearly fails — no amount of strength in the other two should override it.</p>
+<p><strong>One mistake that costs money.</strong> Skipping straight to the price and margin-of-safety math without first confirming the business itself is sound — a cheap price on a broken business is not a bargain.</p>
+<p><strong>Before you continue.</strong> Finalize the CoffeeCo entry in your watchlist with the full four-step verdict above. This is your template — reuse it for every future company.</p>
+<p><strong>Key takeaways.</strong>
+Analyze in order: business quality, financial health, valuation, then risks. Demand all three of “good business, healthy, fairly priced,” and insist on a margin of safety. Use three years of data and watch trends.</p>
+<p><strong>Suggested simulator idea.</strong>
+A guided company-analysis worksheet: enter three years of revenue, income, cash flow, and debt, plus valuation ratios, and it scores the company across the four steps and completes the 0–8 company health score from Lesson 6.</p>
+<p><strong>Next lesson preview.</strong>
+Finally, we assemble everything into a complete long-term strategy.</p>
+</section>
+<section class="slide" id="slide-lesson-15-premium-building-a-long-term-strategy" data-title="Lesson 15 — Premium: Building a Long-Term Strategy" aria-roledescription="slide" aria-label="Lesson 15 — Premium: Building a Long-Term Strategy">
+<h2 id="lesson-15-premium-building-a-long-term-strategy">Lesson 15 — Premium: Building a Long-Term Strategy</h2>
+<blockquote>
+<p><strong>Premium lesson.</strong> This capstone combines every prior lesson into a durable, lifelong approach to investing in stocks.</p>
+</blockquote>
+<p><strong>Learning goal:</strong> Design a complete long-term strategy you can run for decades with confidence.</p>
+<p><strong>Why this matters.</strong>
+You need a system, not a string of one-off decisions, because the goal isn’t to be right about one stock — it’s to still be investing sensibly ten and twenty years from now.</p>
+<p><strong>Plain-English explanation.</strong>
+A long-term strategy is a personal system that makes good decisions automatic and keeps emotion out. It rests on a few durable principles.</p>
+<p><strong>Start with structure, not stock picks.</strong> Decide your <strong>asset allocation</strong> based on your goals and time horizon, and let that — not headlines — drive most of your results. Choose a <strong>core-and-satellite</strong> design: a large core of low-cost, broadly diversified index funds, surrounded by a smaller “satellite” of individual stocks you’ve analyzed (Lesson 14) and genuinely understand.</p>
+<p><strong>Automate and contribute relentlessly.</strong> Set up automatic monthly investing (<strong>dollar-cost averaging</strong>). Over decades, consistent contributions plus <strong>compounding</strong> usually matter more than clever timing. Time <em>in</em> the market beats timing the market.</p>
+<p><strong>Control what you can: costs, taxes, and behavior.</strong> Favor low-fee funds; use tax-advantaged accounts where available; and write rules that prevent panic-selling. Rebalance on a fixed schedule (say, once a year) rather than on emotion.</p>
+<p><strong>Review, don’t tinker.</strong> Check your plan once or twice a year against your goals, not against the daily market. Adjust your allocation gradually as your life and horizon change — for example, shifting toward more bonds as a goal approaches.</p>
+<p><strong>Important terms explained simply.</strong></p>
+<ul>
+<li><strong>Core-and-satellite:</strong> a diversified index core plus a small set of chosen individual stocks.</li>
+<li><strong>Compounding:</strong> returns earning further returns over time — the engine of long-term wealth.</li>
+<li><strong>Tax-advantaged account:</strong> an account that reduces or defers taxes on investment gains.</li>
+<li><strong>Glide path:</strong> gradually shifting toward safer assets as a goal nears.</li>
+</ul>
+<p><strong>Practical example (worked).</strong>
+A 35-year-old investing for retirement sets: 90% stocks (70% broad index funds as the core, 20% analyzed individual stocks as satellites — CoffeeCo among them, after passing the full Lesson 14 analysis) and 10% bonds. They invest $500 automatically each month, rebalance every January, and never sell during downturns. They plan a <strong>glide path</strong>: each year near retirement, shift a few percent from stocks to bonds. The strategy fits on one page and needs only an annual review — yet it harnesses decades of compounding and disciplined contributions.</p>
+<p><strong>Decision scenario.</strong>
+Your Lesson 13 plan said 80% stocks / 20% bonds. Two years later, a satellite stock you analyzed has grown to 15% of your entire portfolio, all by itself. Do you: A. let it ride because it’s doing well, or B. trim it back at your scheduled rebalance to restore diversification? <em>B — the whole point of the core-and-satellite structure is that no single satellite quietly becomes the entire strategy.</em></p>
+<p><strong>Mini exercise.</strong>
+Using rough compounding intuition: at about a 7% average annual return, money roughly doubles every ~10 years (the “rule of 72”: 72 ÷ 7 ≈ 10). How many times might an investment double over 30 years? <em>Answer:</em> about <strong>three times</strong> — a strong illustration of why time horizon matters most.</p>
+<p><strong>Common mistakes.</strong></p>
+<ul>
+<li>Constantly tinkering with the strategy instead of letting it run.</li>
+<li>Letting fees and taxes quietly erode decades of returns.</li>
+<li>Abandoning the plan during a downturn — exactly when discipline matters most.</li>
+</ul>
+<p><strong>Red flag.</strong>
+A satellite position that has grown so large it now behaves like your entire portfolio’s fate. That’s a structure problem, not a stock-picking problem.</p>
+<p><strong>One mistake that costs money.</strong> Letting a single winning stock grow unchecked until one company’s fortunes decide your whole retirement outcome.</p>
+<p><strong>Before you continue.</strong> Update your one-page plan from Lesson 13 into its final form: allocation, core-and-satellite split, contribution schedule, rebalancing rule, and the panic-selling rule. Print or save it somewhere you’ll actually see it again.</p>
+<p><strong>Key takeaways.</strong>
+A long-term strategy is structure plus automation plus discipline: set an allocation, build core-and-satellite, contribute automatically, control costs and behavior, and review (don’t tinker) once or twice a year. Let compounding and time do the heavy lifting.</p>
+<p><strong>Suggested simulator idea.</strong>
+A long-term strategy projector: enter allocation, monthly contribution, expected return, and years, and show a range of outcomes with a glide-path option toward the goal date, flagging if any single satellite position exceeds a concentration threshold.</p>
+</section>
+<section class="slide" id="slide-final-challenge-watch-buy-or-avoid" data-title="Final Challenge — Watch, Buy, or Avoid?" aria-roledescription="slide" aria-label="Final Challenge — Watch, Buy, or Avoid?">
+<h2 id="final-challenge-watch-buy-or-avoid">Final Challenge — Watch, Buy, or Avoid?</h2>
+<p>You’ve followed CoffeeCo through the whole path. Now test the skill on a company you haven’t seen before: <strong>Nimbus Robotics (ticker: NMBS)</strong>, a fictional warehouse-robotics maker.</p>
+<p><strong>The data:</strong></p>
+<ul>
+<li>Business: sells automated warehouse robots to logistics companies; two large customers account for 45% of revenue; faces three well-funded competitors.</li>
+<li>Revenue: $180M → $210M → $310M over three years (accelerating).</li>
+<li>Net income margin: 4% this year, up from break-even two years ago, but still thin.</li>
+<li>Operating cash flow: below net income for the last two quarters.</li>
+<li>Debt-to-equity: 1.3 (higher than CoffeeCo’s 0.4).</li>
+<li>Valuation: P/E of 55, versus a peer average of 30.</li>
+<li>Story in the news: “the next big thing in warehouse automation,” heavy media coverage, price up 60% in two months.</li>
+</ul>
+<p><strong>Your task:</strong> Using the Lesson 14 four-step framework, rate Nimbus Robotics <strong>watch, buy, or avoid</strong>, and write two or three sentences defending your verdict using the numbers above, not the headline.</p>
+<p><strong>A guided answer (compare after you’ve written your own):</strong>
+Step 1 (business): real product, but concentrated customers and real competition — a thin, not absent, moat. Step 2 (financial health): revenue growth is genuinely strong, but margins are thin, cash flow is lagging net income (a Lesson 6 red flag), and debt-to-equity is elevated. Step 3 (valuation): P/E of 55 against a peer average of 30 prices in a lot of future success that hasn’t shown up in cash flow yet. Step 4 (risk): customer concentration plus a hype-driven 60% run-up is exactly the Lesson 9 “story vs. numbers” gap. Reasonable verdict: <strong>watch, not buy</strong> — real business, real growth, but the price and thin cash flow leave little margin of safety right now. Revisit if cash flow catches up to net income and the price cools.</p>
+</section>
+<section class="slide" id="slide-youve-completed-the-stocks-path" data-title="You’ve Completed the Stocks Path" aria-roledescription="slide" aria-label="You’ve Completed the Stocks Path">
+<h2 id="youve-completed-the-stocks-path">You’ve Completed the Stocks Path</h2>
+<p>You now understand what stocks are, how markets price them, how to read and value a company, the major investing styles, how to build and protect a portfolio, and how to run a long-term strategy. You’ve also built a real <strong>Stock Watchlist</strong>, reasoned through CoffeeCo from ownership math to a full company analysis, and tested that same process on an unfamiliar company in the Final Challenge.</p>
+<p><strong>Badges you’ve earned on this path:</strong> Ownership Explainer · Order-Type Strategist · Company Classifier · Health-Score Analyst · Valuation Detective · Dividend Sustainability Checker · Concentration Risk Aware · Watchlist Builder · Company Analyst (premium).</p>
+<p>The next step is practice: use the companion <a href="simulator.html"><strong>Stock Investment Simulator</strong></a> to test these ideas with no real money at risk.</p>
+<p><a class="lc-sim-cta" href="simulator.html">Open the Stock Investment Simulator →</a></p>
+<p><em>Reminder: This is educational content, not financial advice. Investing involves risk, including the possible loss of money you invest. Consider your own situation and, if needed, consult a qualified professional.</em></p>
+</section>
+</div>
+</main>
+<nav class="lc-nav" aria-label="Previous and next lesson"><div class="lc-nav-inner">
+  <button type="button" class="lc-btn prev">← Previous</button>
+  <span class="lc-hint">Use ← → keys or swipe</span>
+  <button type="button" class="lc-btn next">Next →</button>
+</div></nav>
+<script>
+(function () {
+  var track = document.querySelector('.lc-track');
+  var slides = Array.prototype.slice.call(track.querySelectorAll('.slide'));
+  var n = slides.length;
+  var dotsWrap = document.querySelector('.lc-dots');
+  var jump = document.querySelector('.lc-jump');
+  var bar = document.querySelector('.lc-progress > span');
+  var count = document.querySelector('.lc-count');
+  var prev = document.querySelector('.lc-btn.prev');
+  var next = document.querySelector('.lc-btn.next');
+  var key = 'lc:' + location.pathname;
+  var cur = 0, seen = 0;
+  try { seen = parseInt(localStorage.getItem(key + ':max') || '0', 10) || 0; } catch (e) {}
+
+  slides.forEach(function (s, i) {
+    var t = s.getAttribute('data-title');
+    var d = document.createElement('button');
+    d.className = 'lc-dot'; d.type = 'button';
+    d.setAttribute('aria-label', 'Go to ' + t); d.title = t;
+    d.addEventListener('click', function () { go(i); });
+    dotsWrap.appendChild(d);
+    var o = document.createElement('option'); o.value = i; o.textContent = t; jump.appendChild(o);
+  });
+  var dots = dotsWrap.children;
+
+  function short(t) { return t.length > 34 ? t.slice(0, 32) + '…' : t; }
+
+  function go(i, opts) {
+    i = Math.max(0, Math.min(n - 1, i));
+    cur = i; if (i > seen) seen = i;
+    track.style.transform = 'translateX(' + (-100 * i) + '%)';
+    slides.forEach(function (s, k) {
+      s.classList.toggle('active', k === i);
+      s.setAttribute('aria-hidden', k === i ? 'false' : 'true');
+      if (k === i) s.removeAttribute('inert'); else s.setAttribute('inert', '');
+    });
+    for (var k = 0; k < dots.length; k++) {
+      dots[k].classList.toggle('active', k === i);
+      dots[k].classList.toggle('done', k <= seen && k !== i);
+      dots[k].setAttribute('aria-current', k === i ? 'step' : 'false');
+    }
+    jump.value = i;
+    bar.style.width = (n > 1 ? (i / (n - 1)) * 100 : 100) + '%';
+    count.textContent = (i + 1) + ' / ' + n;
+    prev.disabled = i === 0; next.disabled = i === n - 1;
+    prev.textContent = i > 0 ? '← ' + short(slides[i - 1].getAttribute('data-title')) : '← Previous';
+    next.textContent = i < n - 1 ? short(slides[i + 1].getAttribute('data-title')) + ' →' : 'Finished ✓';
+    try { localStorage.setItem(key, i); localStorage.setItem(key + ':max', seen); } catch (e) {}
+    if (history.replaceState) history.replaceState(null, '', '#' + (i + 1));
+    if (!(opts && opts.noScroll)) window.scrollTo({ top: 0, behavior: 'auto' });
+  }
+
+  prev.addEventListener('click', function () { go(cur - 1); });
+  next.addEventListener('click', function () { go(cur + 1); });
+  jump.addEventListener('change', function () { go(parseInt(jump.value, 10)); });
+
+  document.addEventListener('keydown', function (e) {
+    var t = e.target.tagName;
+    if (t === 'INPUT' || t === 'TEXTAREA' || t === 'SELECT' || e.altKey || e.ctrlKey || e.metaKey) return;
+    if (e.key === 'ArrowRight') { e.preventDefault(); go(cur + 1); }
+    else if (e.key === 'ArrowLeft') { e.preventDefault(); go(cur - 1); }
+    else if (e.key === 'Home' && e.shiftKey) { go(0); }
+    else if (e.key === 'End' && e.shiftKey) { go(n - 1); }
+  });
+
+  // Swipe (ignored inside horizontally scrollable tables and when mostly vertical)
+  var sx = 0, sy = 0, tracking = false;
+  track.addEventListener('touchstart', function (e) {
+    if (e.touches.length !== 1) { tracking = false; return; }
+    var el = e.target.closest ? e.target.closest('table') : null;
+    tracking = !(el && el.scrollWidth > el.clientWidth);
+    sx = e.touches[0].clientX; sy = e.touches[0].clientY;
+  }, { passive: true });
+  track.addEventListener('touchend', function (e) {
+    if (!tracking) return; tracking = false;
+    var dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy;
+    if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.5) go(cur + (dx < 0 ? 1 : -1));
+  }, { passive: true });
+
+  // In-page links (e.g. "see Lesson 6") jump to the right slide
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href^="#"]');
+    if (!a) return;
+    var target = document.getElementById(decodeURIComponent(a.getAttribute('href').slice(1)));
+    var s = target && target.closest('.slide');
+    if (s) { e.preventDefault(); go(slides.indexOf(s)); if (target !== s) target.scrollIntoView(); }
+  });
+
+  // Start: URL hash > saved position > first slide
+  var start = 0;
+  var h = decodeURIComponent(location.hash.slice(1));
+  var hs = h && document.getElementById(h);
+  if (/^\d+$/.test(h)) start = parseInt(h, 10) - 1;
+  else if (hs && hs.closest('.slide')) start = slides.indexOf(hs.closest('.slide'));
+  else { try { start = parseInt(localStorage.getItem(key) || '0', 10) || 0; } catch (e) {} }
+  go(start, { noScroll: true });
+})();
+</script></body></html>

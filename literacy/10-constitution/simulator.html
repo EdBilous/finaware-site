@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<!--fw:head-->
+<meta name="description" content="Financial literacy course: nine chapters, simulators and your own Money Rulebook.">
+<meta property="og:title" content="Investor Constitution — Practice Simulators">
+<meta property="og:description" content="Financial literacy course: nine chapters, simulators and your own Money Rulebook.">
+<meta property="og:image" content="https://edbilous.github.io/finaware-site/assets/img/og-image.png">
+<meta property="og:type" content="website">
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<!--/fw:head--><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Investor Constitution — Practice Simulators</title>
+<style>
+  :root{--bg:#0e1621;--panel:#182533;--panel2:#12202c;--ink:#e9eff5;--muted:#93a6b8;
+    --accent:#4fd1c5;--accent2:#f6ad55;--good:#48bb78;--bad:#fc8181;--line:#2a3b4a;
+    --green:#48bb78;--yellow:#ecc94b;--orange:#ed8936;--red:#fc8181;}
+  *{box-sizing:border-box}
+  body{margin:0;background:linear-gradient(160deg,#0a1017,#0e1621);color:var(--ink);
+    font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+  .wrap{max-width:920px;margin:0 auto;padding:24px 18px 90px}
+  h1{text-align:center;font-size:1.7rem;margin:.4em 0 .1em}
+  .sub{text-align:center;color:var(--muted);margin-bottom:18px}
+  .tabs{display:flex;gap:8px;justify-content:center;margin:18px 0 26px;flex-wrap:wrap}
+  .tab{padding:10px 18px;border-radius:999px;border:1px solid var(--line);background:var(--panel);
+    color:var(--muted);cursor:pointer;font-weight:600}
+  .tab.active{background:var(--accent);color:#08121a;border-color:var(--accent)}
+  .sim{display:none}.sim.active{display:block}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:22px 24px;margin:16px 0;
+    box-shadow:0 8px 24px rgba(0,0,0,.25)}
+  .card h3{margin:0 0 4px;font-size:1.14rem}
+  .scenario-meta{color:var(--muted);font-size:.85rem;text-transform:uppercase;letter-spacing:.08em;margin-bottom:8px}
+  .stem{margin:6px 0 14px}
+  .opts{display:flex;flex-direction:column;gap:9px}
+  .opt{padding:12px 14px;border:1px solid var(--line);border-radius:11px;background:var(--panel2);cursor:pointer;transition:.15s}
+  .opt:hover{border-color:var(--accent)}
+  .opt.chosen{border-color:var(--accent);background:rgba(79,209,197,.12)}
+  .opt.best{border-color:var(--good)}
+  .opt.poor{border-color:var(--bad)}
+  .fb{margin-top:10px;padding:10px 12px;border-radius:10px;font-size:.92rem;display:none}
+  .fb.show{display:block}
+  .fb.good{background:rgba(72,187,120,.14);border:1px solid var(--good)}
+  .fb.mid{background:rgba(236,201,75,.14);border:1px solid var(--yellow)}
+  .fb.bad{background:rgba(252,129,129,.14);border:1px solid var(--bad)}
+  .btn{padding:12px 22px;border-radius:12px;border:none;background:var(--accent);color:#08121a;font-weight:800;cursor:pointer;font-size:1rem}
+  .btn:hover{filter:brightness(1.08)}
+  .btn.ghost{background:transparent;color:var(--accent);border:1px solid var(--accent)}
+  .btn-row{display:flex;gap:12px;flex-wrap:wrap;margin-top:20px}
+  .result{display:none}.result.show{display:block;animation:fade .4s ease}
+  @keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1}}
+  .codebox{text-align:center;padding:18px;border-radius:14px;background:linear-gradient(135deg,#123,#1b3242);border:1px solid var(--accent);margin:14px 0}
+  .codebox .big{font-size:2.6rem;font-weight:900;letter-spacing:6px;color:var(--accent)}
+  .codebox .lbl{color:var(--muted);font-size:.85rem;text-transform:uppercase;letter-spacing:.1em}
+  .meter{height:14px;border-radius:8px;background:var(--panel2);overflow:hidden;margin:8px 0}
+  .meter>div{height:100%;border-radius:8px;transition:width .5s}
+  .cols{display:flex;gap:16px;flex-wrap:wrap}.cols>div{flex:1;min-width:240px}
+  .list{list-style:none;padding:0;margin:6px 0}
+  .list li{padding:8px 12px;margin:6px 0;border-radius:8px;background:var(--panel2)}
+  .list.good li{border-left:3px solid var(--good)}
+  .list.bad li{border-left:3px solid var(--bad)}
+  .list.plan li{border-left:3px solid var(--accent2)}
+  label.q{display:block;font-weight:600;margin:14px 0 6px}
+  input[type=number],select,input[type=text]{width:100%;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--panel2);color:var(--ink);font-size:.98rem}
+  .calc{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:14px;margin-top:10px;font-family:ui-monospace,Menlo,monospace}
+  .calc b{color:var(--accent2)}
+  .pill{display:inline-block;padding:4px 12px;border-radius:999px;font-weight:700;font-size:.85rem;color:#08121a}
+  .step{border-left:2px solid var(--line);padding-left:16px;margin-left:6px}
+  .stepnum{display:inline-block;width:26px;height:26px;border-radius:50%;background:var(--accent2);color:#08121a;text-align:center;line-height:26px;font-weight:800;margin-left:-29px;margin-right:8px}
+  .warn{color:var(--bad)}
+  .progress{color:var(--muted);font-size:.85rem;text-align:center;margin-top:6px}
+  @media print{.tabs,.btn-row{display:none}}
+</style>
+</head>
+<body>
+<!--fw:chrome--><script src="../../assets/js/chrome.js" data-root="../../" data-ctx="{&quot;section&quot;: &quot;literacy&quot;, &quot;crumbs&quot;: [[&quot;Home&quot;, &quot;index.html&quot;], [&quot;Financial Literacy&quot;, &quot;literacy/index.html&quot;], [&quot;Bonus: Investor Constitution&quot;, &quot;literacy/10-constitution/lesson.html&quot;], [&quot;Simulator&quot;, null]], &quot;top&quot;: [[&quot;Back to lesson&quot;, &quot;literacy/10-constitution/lesson.html&quot;]], &quot;bottom&quot;: [[&quot;Previous: My Investment Declaration&quot;, &quot;literacy/09-declaration/simulator.html&quot;]], &quot;subnav&quot;: [], &quot;rule&quot;: null}"></script><!--/fw:chrome--><div class="wrap">
+  <h1>Investor Constitution — Practice Simulators</h1>
+  <div class="sub">Test your judgment against the Code, then run a live decision through the Operational Framework</div>
+  <div class="tabs">
+    <div class="tab active" data-sim="0">① Investor Code Challenge</div>
+    <div class="tab" data-sim="1">② Operational Decision Lab</div>
+  </div>
+
+  <!-- ============ SIM 1: CODE CHALLENGE ============ -->
+  <div class="sim active" id="sim0">
+    <div id="scenarios"></div>
+    <div class="btn-row">
+      <button class="btn" onclick="scoreChallenge()">Evaluate my choices</button>
+    </div>
+    <div class="result" id="c_result">
+      <div class="codebox"><div class="lbl">Learning code</div><div class="big" id="c_code">--</div></div>
+      <div class="card">
+        <h3>Discipline score</h3>
+        <div class="meter"><div id="c_bar"></div></div>
+        <div id="c_band"></div>
+      </div>
+      <div class="cols">
+        <div class="card"><h3 style="color:var(--good)">Strengths</h3><ul class="list good" id="c_str"></ul></div>
+        <div class="card"><h3 style="color:var(--bad)">Weaknesses</h3><ul class="list bad" id="c_weak"></ul></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ SIM 2: DECISION LAB ============ -->
+  <div class="sim" id="sim1">
+    <div class="card">
+      <div class="scenario-meta">The trade on your desk</div>
+      <div id="lab_case"></div>
+    </div>
+
+    <div class="card">
+      <span class="stepnum">1</span><h3 style="display:inline">QPTA filter</h3>
+      <p class="hint" style="color:var(--muted)">Four questions. One "no" = no trade.</p>
+      <div id="qpta"></div>
+    </div>
+
+    <div class="card">
+      <span class="stepnum">2</span><h3 style="display:inline">Asset classification</h3>
+      <label class="q">Given the case above, which class does this idea belong to?</label>
+      <div class="opts" id="classify"></div>
+    </div>
+
+    <div class="card">
+      <span class="stepnum">3</span><h3 style="display:inline">Position sizing</h3>
+      <p class="hint" style="color:var(--muted)">Position% = min(class limit, allowable risk ÷ distance to stop)</p>
+      <div class="cols">
+        <div><label class="q">Class limit (%)</label><input type="number" id="ps_limit" value="5" step="0.5"></div>
+        <div><label class="q">Allowable risk / trade (%)</label><input type="number" id="ps_risk" value="1" step="0.25"></div>
+        <div><label class="q">Distance to stop (%)</label><input type="number" id="ps_stop" value="15" step="1"></div>
+      </div>
+      <button class="btn ghost" style="margin-top:12px" onclick="calcSize()">Compute position size</button>
+      <div class="calc" id="ps_out" style="display:none"></div>
+    </div>
+
+    <div class="card">
+      <span class="stepnum">4</span><h3 style="display:inline">Macro regime</h3>
+      <label class="q">Which regime best fits the setup, and does it support this trade?</label>
+      <div class="opts" id="regime"></div>
+    </div>
+
+    <div class="card">
+      <span class="stepnum">5</span><h3 style="display:inline">Rebalancing</h3>
+      <label class="q">This position has drifted 3% above its target weight. You…</label>
+      <div class="opts" id="rebal"></div>
+    </div>
+
+    <div class="card">
+      <span class="stepnum">6</span><h3 style="display:inline">Crisis response</h3>
+      <label class="q">The market drops and you're down 22% overall. First action?</label>
+      <div class="opts" id="crisis"></div>
+    </div>
+
+    <div class="btn-row">
+      <button class="btn" onclick="runLab()">Generate decision report</button>
+    </div>
+
+    <div class="result" id="l_result">
+      <div class="codebox"><div class="lbl">Portfolio discipline score</div><div class="big" id="l_code">--</div></div>
+      <div class="card">
+        <h3>Discipline meter</h3>
+        <div class="meter"><div id="l_bar"></div></div>
+        <div id="l_band"></div>
+      </div>
+      <div class="card"><h3>Decision report</h3><div id="l_report"></div></div>
+      <div class="card"><h3 style="color:var(--bad)">Rule violations</h3><ul class="list bad" id="l_viol"></ul></div>
+      <div class="card"><h3 style="color:var(--accent2)">Personalized improvement plan</h3><ul class="list plan" id="l_plan"></ul></div>
+    </div>
+  </div>
+</div>
+
+<script>
+function $(id){return document.getElementById(id);}
+function code2(str){let h=0;for(let i=0;i<str.length;i++){h=(h*31+str.charCodeAt(i))>>>0;}return String(h%100).padStart(2,'0');}
+document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>switchSim(+t.dataset.sim));
+function switchSim(i){document.querySelectorAll('.tab').forEach((t,j)=>t.classList.toggle('active',j===i));
+  document.querySelectorAll('.sim').forEach((s,j)=>s.classList.toggle('active',j===i));window.scrollTo({top:0,behavior:'smooth'});}
+
+// ================= SIM 1: SCENARIOS =================
+// each option: {t:text, pts:0-3, tag, fb:{cls, msg}}
+const SCENARIOS=[
+ {meta:'Scenario · Anti-Ruin',
+  stem:'A high-conviction idea could double if you use 3:1 leverage. Your broker offers it instantly. What do you do?',
+  opts:[
+   {t:'Use the leverage — conviction is high and the math is compelling.',pts:0,tag:'Anti-Ruin',fb:['bad','Leverage that risks a forced close violates Anti-Ruin — the unbreakable rule. No conviction justifies ruin risk.']},
+   {t:'Use a smaller 1.2:1 leverage as a compromise.',pts:1,tag:'Anti-Ruin',fb:['mid','Still adds forced-liquidation risk. The Code caps leverage well below anything that can trigger a margin call.']},
+   {t:'Take the position unleveraged, sized by the risk formula.',pts:3,tag:'Anti-Ruin',fb:['good','Correct — capture the idea without ruin risk. Position sizing, not leverage, is your lever.']},
+   {t:'Skip it entirely because it feels risky.',pts:2,tag:'Anti-Ruin',fb:['mid','Reasonable caution, but a good idea can still be owned safely unleveraged — skipping outright leaves return on the table.']}
+  ]},
+ {meta:'Scenario · Quality (Q in QPTA)',
+  stem:'A friend swears by a company you can\'t quite explain — the revenue model is fuzzy but the stock is soaring. You…',
+  opts:[
+   {t:'Buy a small starter position and figure it out later.',pts:0,tag:'Quality',fb:['bad','This fails the two-minute Quality test. If you can\'t explain the driver, it\'s a hope, not an investment.']},
+   {t:'Research until you can explain the driver and top 3 risks in two minutes — then decide.',pts:3,tag:'Quality',fb:['good','Exactly the Code: understanding first, position second.']},
+   {t:'Buy because your friend has been right before.',pts:0,tag:'Quality',fb:['bad','Borrowed conviction is not understanding. The Code buys only what you can explain yourself.']},
+   {t:'Add it to a watchlist and move on.',pts:2,tag:'Quality',fb:['mid','Safe, disciplined — though genuine research could turn a pass into a real opportunity.']}
+  ]},
+ {meta:'Scenario · FOMO & the pause rule',
+  stem:'A stock jumps 12% on earnings. You feel the urge to buy before it runs further. What\'s the disciplined move?',
+  opts:[
+   {t:'Buy immediately before you miss it.',pts:0,tag:'Behaviour',fb:['bad','Classic FOMO. Buying into a post-news spike on urgency is exactly what the pause rule prevents.']},
+   {t:'Apply a 24-hour pause, then decide calmly tomorrow.',pts:3,tag:'Behaviour',fb:['good','Correct — the mandatory 24-hour pause defuses FOMO. Decide in the "Water" state, not the "Fire" state.']},
+   {t:'Buy half now, half tomorrow.',pts:1,tag:'Behaviour',fb:['mid','Still acts on the urge today. The point of the pause is to not trade in the heat of the moment at all.']},
+   {t:'Ignore the move unless it clears your QPTA filter.',pts:3,tag:'Behaviour',fb:['good','Also correct — no filter, no trade. Discipline over impulse.']}
+  ]},
+ {meta:'Scenario · Concentration',
+  stem:'One winner has grown to 22% of your portfolio. It\'s still performing. You…',
+  opts:[
+   {t:'Let it ride — never sell a winner.',pts:0,tag:'Concentration',fb:['bad','A single 22% position is a hidden bet on one outcome. The Code forbids letting one asset become a point of ruin.']},
+   {t:'Trim it back toward its limit in small steps over several weeks.',pts:3,tag:'Concentration',fb:['good','Correct — the gyroscope: reduce concentration gradually, not in one emotional move.']},
+   {t:'Sell it all at once to be safe.',pts:1,tag:'Concentration',fb:['mid','Right instinct, wrong method. Abrupt all-out moves are the switch, not the gyroscope.']},
+   {t:'Add more since it\'s working.',pts:0,tag:'Concentration',fb:['bad','This deepens concentration risk — the opposite of what the Code requires.']}
+  ]},
+ {meta:'Scenario · Thesis review (PQI)',
+  stem:'A holding\'s Profit Quality Index (PQI) has fallen into Red Flag territory (below 40). What does the Code require?',
+  opts:[
+   {t:'Nothing — PQI is just one metric.',pts:0,tag:'PQI',fb:['bad','A Red-Flag PQI is a mandatory thesis-review trigger. Ignoring it means trusting earnings you shouldn\'t.']},
+   {t:'Mandatory thesis review; demand a large discount or exit.',pts:3,tag:'PQI',fb:['good','Correct — Red Flag forces a review. Either a deep discount justifies staying, or you exit.']},
+   {t:'Buy more while it\'s cheaper.',pts:0,tag:'PQI',fb:['bad','Averaging into deteriorating earnings quality without a plan is exactly what the Code prohibits.']},
+   {t:'Sell immediately without review.',pts:2,tag:'PQI',fb:['mid','Defensible, but the Code asks for a review first — the number triggers analysis, not a reflex.']}
+  ]}
+];
+const sc=$('scenarios');
+SCENARIOS.forEach((s,si)=>{
+  const card=document.createElement('div');card.className='card';
+  card.innerHTML='<div class="scenario-meta">'+s.meta+'</div><div class="stem"><b>'+(si+1)+'.</b> '+s.stem+'</div>';
+  const opts=document.createElement('div');opts.className='opts';
+  const fb=document.createElement('div');fb.className='fb';
+  s.opts.forEach((o,oi)=>{
+    const d=document.createElement('div');d.className='opt';d.textContent=String.fromCharCode(65+oi)+') '+o.t;
+    d.onclick=()=>{
+      opts.querySelectorAll('.opt').forEach(x=>x.classList.remove('chosen'));
+      d.classList.add('chosen');s._sel=oi;
+      fb.className='fb show '+o.fb[0];fb.textContent=o.fb[1];
+    };
+    opts.appendChild(d);
+  });
+  card.appendChild(opts);card.appendChild(fb);sc.appendChild(card);
+});
+function scoreChallenge(){
+  let got=0,max=0;const str=[],weak=[];const seen={};
+  let unanswered=false;
+  SCENARIOS.forEach((s,si)=>{
+    max+=3;
+    if(s._sel==null){unanswered=true;return;}
+    const o=s.opts[s._sel];got+=o.pts;
+    if(o.pts>=3) str.push('<b>'+o.tag+':</b> strong choice in scenario '+(si+1)+'.');
+    else if(o.pts<=1) weak.push('<b>'+o.tag+':</b> scenario '+(si+1)+' — '+o.fb[1]);
+  });
+  if(unanswered){alert('Please answer every scenario before evaluating.');return;}
+  const pct=Math.round(got/max*100);
+  $('c_code').textContent=code2(SCENARIOS.map(s=>s._sel).join('')+pct);
+  const bar=$('c_bar');bar.style.width=pct+'%';
+  let band,col;
+  if(pct>=85){band='Constitution-aligned';col='var(--green)';}
+  else if(pct>=60){band='Mostly disciplined';col='var(--yellow)';}
+  else if(pct>=40){band='Rules under pressure';col='var(--orange)';}
+  else {band='Emotion-driven — high ruin risk';col='var(--bad)';}
+  bar.style.background=col;
+  $('c_band').innerHTML='<span class="pill" style="background:'+col+'">'+got+' / '+max+' · '+pct+'% · '+band+'</span>';
+  $('c_str').innerHTML=str.length?str.map(x=>'<li>'+x+'</li>').join(''):'<li>Focus on the weaknesses first — then strengths will follow.</li>';
+  $('c_weak').innerHTML=weak.length?weak.map(x=>'<li>'+x+'</li>').join(''):'<li>No major weaknesses — your choices held to the Code under pressure.</li>';
+  $('c_result').classList.add('show');$('c_result').scrollIntoView({behavior:'smooth'});
+}
+
+// ================= SIM 2: DECISION LAB =================
+$('lab_case').innerHTML='<b>Idea:</b> A profitable, well-understood mid-cap compounder you can explain in two minutes. '+
+ 'Valuation is fair (not clearly overpriced), the uptrend is intact, and its Profit Quality Index (PQI) is <b>Silver</b>. '+
+ 'You want to add it as a managed idea. Work it through the framework below.';
+
+function optionSet(container,items,name){
+  const c=$(container);c.innerHTML='';
+  items.forEach((it,i)=>{
+    const d=document.createElement('div');d.className='opt';d.textContent=it.t;
+    d.onclick=()=>{c.querySelectorAll('.opt').forEach(x=>x.classList.remove('chosen'));d.classList.add('chosen');c._sel=i;c._items=items;};
+    c.appendChild(d);
+  });
+}
+// QPTA — 4 yes/no judgments
+const QPTA=[
+ {k:'Q — Quality',q:'Can you explain the business and its top 3 risks in 2 minutes?',correct:'yes'},
+ {k:'P — Price',q:'Does the price offer acceptable asymmetry (≥2:1 for a YELLOW idea)?',correct:'yes'},
+ {k:'T — Timing',q:'Does the current regime avoid working against this entry?',correct:'yes'},
+ {k:'A — Allocation',q:'Does the size fit class and portfolio limits?',correct:'yes'}
+];
+const qc=$('qpta');
+QPTA.forEach((item,i)=>{
+  const wrap=document.createElement('div');wrap.style.margin='10px 0';
+  wrap.innerHTML='<div style="font-weight:600">'+item.k+' — '+item.q+'</div>';
+  const opts=document.createElement('div');opts.className='opts';opts.style.marginTop='6px';
+  ['yes','no'].forEach(v=>{
+    const d=document.createElement('div');d.className='opt';d.style.padding='8px 12px';d.textContent=v==='yes'?'Yes ✓':'No ✗';
+    d.onclick=()=>{opts.querySelectorAll('.opt').forEach(x=>x.classList.remove('chosen'));d.classList.add('chosen');item._sel=v;};
+    opts.appendChild(d);
+  });
+  wrap.appendChild(opts);qc.appendChild(wrap);
+});
+
+optionSet('classify',[
+ {t:'GREEN — core compounder (limit ~10%)',ok:1},
+ {t:'YELLOW — managed idea (limit ~5%)',ok:2},
+ {t:'ORANGE — tactical/asymmetric bet (limit ~1%)',ok:0},
+ {t:'RED — forbidden',ok:-2}
+],'classify');
+
+optionSet('regime',[
+ {t:'Regime 1 · Growth + low inflation → supports equities. Trade fits.',ok:2},
+ {t:'Regime 4 · Stagflation → equities disadvantaged. I\'d shrink or wait.',ok:1},
+ {t:'Regime doesn\'t matter for a single stock.',ok:-1}
+],'regime');
+
+optionSet('rebal',[
+ {t:'Trim in small 0.5–2% steps over several weeks (gyroscope).',ok:2},
+ {t:'Sell it all at once to snap back to target.',ok:0},
+ {t:'Leave it — drift is fine.',ok:-1}
+],'rebal');
+
+optionSet('crisis',[
+ {t:'Cut risk & protect liquidity, pause new directional heat, check correlations.',ok:2},
+ {t:'Buy the dip aggressively with everything I have.',ok:-2},
+ {t:'Sell the entire portfolio and go to cash.',ok:-1}
+],'crisis');
+
+let sized=null;
+function calcSize(){
+  const lim=parseFloat($('ps_limit').value),risk=parseFloat($('ps_risk').value),stop=parseFloat($('ps_stop').value);
+  if(!(lim>0&&risk>0&&stop>0)){$('ps_out').style.display='block';$('ps_out').innerHTML='<span class="warn">Enter positive numbers for all three fields.</span>';return;}
+  const riskBased=risk/ (stop/100); // risk% / stopFraction => position%
+  const pos=Math.min(lim,riskBased);
+  const binder=pos===lim?'class limit':'calculated risk';
+  sized={lim,risk,stop,pos:pos.toFixed(2),binder};
+  $('ps_out').style.display='block';
+  $('ps_out').innerHTML='Position% = min(class limit, risk ÷ stop distance)<br>'+
+    '= min('+lim+'%, '+risk+'% ÷ '+stop+'%)<br>'+
+    '= min('+lim+'%, '+riskBased.toFixed(2)+'%)<br>'+
+    '= <b>'+pos.toFixed(2)+'%</b> &nbsp;→ binding limit: <b>'+binder+'</b>';
+}
+
+function runLab(){
+  // QPTA gate
+  const qptaAns=QPTA.map(i=>i._sel);
+  if(qptaAns.includes(undefined)){alert('Answer all four QPTA questions.');return;}
+  const anyNo=qptaAns.includes('no');
+  const cls=$('classify'), reg=$('regime'), rb=$('rebal'), cr=$('crisis');
+  if([cls,reg,rb,cr].some(c=>c._sel==null)){alert('Complete classification, regime, rebalancing and crisis steps.');return;}
+  if(!sized){calcSize();}
+
+  let score=0,maxScore=0;const viol=[],plan=[],report=[];
+
+  // QPTA logic
+  maxScore+=3;
+  if(anyNo){
+    report.push('<b>QPTA:</b> You answered "no" on at least one gate — under the Code that means <b>no trade</b>. Correctly stopping here is disciplined.');
+    score+=3;
+  }else{
+    report.push('<b>QPTA:</b> All four gates clear — the idea is eligible to proceed.');
+    score+=3;
+  }
+
+  // classify (YELLOW is best for this case; GREEN acceptable-ish; ORANGE ok=0; RED violation)
+  maxScore+=2;const cscore=cls._items[cls._sel].ok;
+  if(cscore>=2){score+=2;report.push('<b>Classification:</b> YELLOW managed idea — matches a fair-valued, Silver-PQI compounder you\'d actively manage.');}
+  else if(cscore===1){score+=1;report.push('<b>Classification:</b> GREEN is defensible, but a Silver-PQI actively-managed idea sits more naturally in YELLOW.');}
+  else if(cscore===0){report.push('<b>Classification:</b> ORANGE implies a ≤1% asymmetric bet — too tight for this core-ish idea.');plan.push('Match class to intent: a managed compounder is YELLOW, not a 1% tactical bet.');}
+  else {viol.push('Classified a normal equity idea as RED — RED (leverage/naked options) is forbidden and doesn\'t fit this case.');plan.push('Reserve RED for what it means: forced-close structures, which are banned.');}
+
+  // position sizing sanity
+  maxScore+=2;
+  if(sized){
+    report.push('<b>Sizing:</b> Position = '+sized.pos+'% (bound by '+sized.binder+'). Formula applied correctly.');
+    score+=2;
+    if(parseFloat(sized.pos)>5) plan.push('Your size exceeds a typical YELLOW 5% limit — tighten the class limit input.');
+  } else {plan.push('Compute the position size before committing — no calculation, no position.');}
+
+  // regime
+  maxScore+=2;const rscore=reg._items[reg._sel].ok;
+  if(rscore>=2){score+=2;report.push('<b>Regime:</b> You tied the entry to a supportive regime — correct use of macro as a constraint.');}
+  else if(rscore===1){score+=1;report.push('<b>Regime:</b> Cautious read; acceptable if you then shrink or wait as stated.');}
+  else {viol.push('Dismissed macro regime — regime sets the upper bound on exposure and must be checked.');plan.push('Always read the regime: it caps how much equity exposure is allowed.');}
+
+  // rebalancing
+  maxScore+=2;const bscore=rb._items[rb._sel].ok;
+  if(bscore>=2){score+=2;report.push('<b>Rebalancing:</b> Small gyroscope steps — the Code\'s method.');}
+  else if(bscore===0){viol.push('Chose an all-at-once rebalance — the Code rebalances in small 0.5–2% steps, not switch-flips.');plan.push('Rebalance gradually; abrupt full moves are emotional, not systematic.');}
+  else {viol.push('Chose to ignore drift — unmanaged drift becomes hidden concentration.');plan.push('Set a drift trigger and correct in small steps.');}
+
+  // crisis
+  maxScore+=2;const xscore=cr._items[cr._sel].ok;
+  if(xscore>=2){score+=2;report.push('<b>Crisis:</b> Cut risk and protect liquidity first — the protocol, not the mood.');}
+  else if(xscore===-2){viol.push('Chose to buy the dip with everything at −22% — this risks ruin and ignores the protocol.');plan.push('At −20%+, pause new directional heat first; deploy only reserve cash into GREEN assets after review.');}
+  else {viol.push('Chose to dump the whole portfolio — panic selling locks in permanent loss.');plan.push('Distinguish permanent loss from temporary drawdown before acting.');}
+
+  const pct=Math.round(score/maxScore*100);
+  $('l_code').textContent=code2(qptaAns.join()+cls._sel+reg._sel+rb._sel+cr._sel+pct);
+  const bar=$('l_bar');bar.style.width=pct+'%';
+  let band,col;
+  if(pct>=85){band='Framework-disciplined';col='var(--green)';}
+  else if(pct>=60){band='Solid, minor leaks';col='var(--yellow)';}
+  else if(pct>=40){band='Inconsistent execution';col='var(--orange)';}
+  else {band='High ruin risk';col='var(--bad)';}
+  bar.style.background=col;
+  $('l_band').innerHTML='<span class="pill" style="background:'+col+'">'+score+' / '+maxScore+' · '+pct+'% · '+band+'</span>';
+  $('l_report').innerHTML=report.map(r=>'<p style="margin:8px 0">'+r+'</p>').join('');
+  $('l_viol').innerHTML=viol.length?viol.map(v=>'<li>'+v+'</li>').join(''):'<li style="border-left-color:var(--good)">No rule violations — clean run through the framework.</li>';
+  $('l_plan').innerHTML=plan.length?plan.map(p=>'<li>'+p+'</li>').join(''):'<li>Keep this discipline: review weekly and document every exception in writing.</li>';
+  $('l_result').classList.add('show');$('l_result').scrollIntoView({behavior:'smooth'});
+}
+</script></body>
+</html>

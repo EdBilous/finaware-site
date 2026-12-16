@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!--fw:head-->
+<meta name="description" content="Learn seven asset classes with lessons and hands-on simulators.">
+<meta property="og:title" content="Crypto Risk and Allocation Simulator">
+<meta property="og:description" content="Learn seven asset classes with lessons and hands-on simulators.">
+<meta property="og:image" content="https://edbilous.github.io/finaware-site/assets/img/og-image.png">
+<meta property="og:type" content="website">
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<!--/fw:head--><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Crypto Risk and Allocation Simulator</title>
+<style>
+  :root{--accent:#6d4bd1;--accent-dark:#4f33a8;--bg:#f5f3fb;--card:#fff;--ink:#1d1733;
+    --muted:#675a87;--line:#e6e1f2;--good:#1b998b;--warn:#e08a00;--bad:#d1495b;--extreme:#8c1d2f;}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55}
+  .wrap{max-width:960px;margin:0 auto;padding:24px 16px 64px}
+  header h1{font-size:1.7rem;margin:0 0 4px}
+  header p{color:var(--muted);margin:0 0 18px}
+  .disclaimer{background:#fff8e6;border:1px solid #ffe2a8;color:#7a5b00;padding:10px 14px;border-radius:10px;font-size:.86rem;margin-bottom:16px}
+  .bigwarn{background:#fbeaed;border:1px solid #f0bcc5;color:#8c1d2f;padding:12px 14px;border-radius:10px;font-size:.88rem;margin-bottom:22px;font-weight:600}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+  @media(max-width:760px){.grid{grid-template-columns:1fr}}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;box-shadow:0 1px 3px rgba(29,23,51,.05)}
+  .card h2{font-size:1.05rem;margin:0 0 14px;color:var(--accent-dark)}
+  label{display:flex;align-items:center;gap:6px;font-size:.85rem;font-weight:600;margin:14px 0 5px}
+  label:first-of-type{margin-top:0}
+  .tip{display:inline-flex;align-items:center;justify-content:center;width:16px;height:16px;border-radius:50%;background:var(--accent);color:#fff;font-size:.66rem;cursor:help;font-weight:700}
+  input[type=number]{width:100%;padding:9px 11px;border:1px solid var(--line);border-radius:8px;font-size:1rem}
+  input[type=range]{width:100%;accent-color:var(--accent)}
+  .rangeRow{display:flex;align-items:center;gap:10px}
+  .rangeRow output{min-width:54px;text-align:right;font-weight:700;color:var(--accent-dark);font-variant-numeric:tabular-nums}
+  .btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+  button{cursor:pointer;border:none;border-radius:9px;padding:11px 16px;font-size:.92rem;font-weight:600}
+  .primary{background:var(--accent);color:#fff}.ghost{background:#efeaf8;color:var(--accent-dark)}
+  .resultGrid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+  .stat{background:#f7f5fc;border:1px solid var(--line);border-radius:11px;padding:14px}
+  .stat .k{font-size:.75rem;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.03em}
+  .stat .v{font-size:1.28rem;font-weight:700;margin-top:4px;font-variant-numeric:tabular-nums}
+  .pos{color:var(--good)}.neg{color:var(--bad)}
+  .riskmeter{margin-top:18px;padding:16px;border-radius:12px;text-align:center;color:#fff}
+  .riskmeter.Low{background:var(--good)}.riskmeter.Medium{background:var(--warn)}
+  .riskmeter.High{background:var(--bad)}.riskmeter.Extreme{background:var(--extreme)}
+  .riskmeter .lvl{font-size:1.5rem;font-weight:800;letter-spacing:.02em}
+  .riskmeter .desc{font-size:.86rem;opacity:.95;margin-top:4px}
+  .bar2{display:flex;height:30px;border-radius:8px;overflow:hidden;margin-top:18px;border:1px solid var(--line)}
+  .bar2 .crypto{background:var(--accent);color:#fff}.bar2 .rest{background:#c7bfe0;color:#4f33a8}
+  .bar2 div{display:flex;align-items:center;justify-content:center;font-size:.78rem;font-weight:700;transition:width .4s}
+  .split{display:flex;height:24px;border-radius:7px;overflow:hidden;margin-top:8px;border:1px solid var(--line)}
+  .split .stable{background:#1b998b;color:#fff}.split .vol{background:#d1495b;color:#fff}
+  .split div{display:flex;align-items:center;justify-content:center;font-size:.72rem;font-weight:700}
+  details{margin-top:14px;border:1px solid var(--line);border-radius:10px;padding:0 14px;background:var(--card)}
+  details summary{cursor:pointer;font-weight:600;padding:13px 0;color:var(--accent-dark)}
+  details p{margin:0 0 13px;color:var(--muted);font-size:.92rem}
+  .examples{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+  .chip{background:#efeaf8;border:1px solid var(--line);border-radius:20px;padding:6px 13px;font-size:.82rem;cursor:pointer;color:var(--accent-dark);font-weight:600}
+  .chip:hover{background:var(--accent);color:#fff}
+  .foot{margin-top:30px;font-size:.8rem;color:var(--muted);text-align:center}
+  h2.section{font-size:1.15rem;margin:34px 0 8px}
+  .legend{display:flex;gap:14px;flex-wrap:wrap;margin-top:8px;font-size:.78rem;color:var(--muted)}
+  .legend span{display:inline-flex;align-items:center;gap:5px}.dot{width:10px;height:10px;border-radius:3px;display:inline-block}
+  .tools{display:flex;flex-direction:column;gap:18px;margin-top:14px}
+  .toolgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px 16px}
+  @media(max-width:620px){.toolgrid{grid-template-columns:1fr}}
+  .verdict{margin-top:14px;padding:12px 14px;border-radius:10px;font-size:.9rem;background:#f7f5fc;border:1px solid var(--line)}
+  .verdict.good{background:#e9f7f4;border-color:#bfe6df;color:#0f5c52}
+  .verdict.warn{background:#fff8e6;border-color:#ffe2a8;color:#7a5b00}
+  .verdict.bad{background:#fbeaed;border-color:#f3c6cf;color:#8c2230}
+  .checklist{display:flex;flex-direction:column;gap:8px;margin-top:10px}
+  .checklist label{display:flex;align-items:center;gap:8px;font-weight:500;font-size:.88rem;margin:0}
+  .checklist input[type=checkbox]{width:auto;accent-color:var(--accent)}
+</style>
+</head>
+<body>
+<!--fw:chrome--><script src="../../assets/js/chrome.js" data-root="../../" data-ctx="{&quot;section&quot;: &quot;learn&quot;, &quot;crumbs&quot;: [[&quot;Home&quot;, &quot;index.html&quot;], [&quot;Learning Hub&quot;, &quot;learn/index.html&quot;], [&quot;Crypto&quot;, &quot;learn/crypto/index.html&quot;], [&quot;Simulator&quot;, null]], &quot;top&quot;: [[&quot;Back to Crypto lessons&quot;, &quot;learn/crypto/index.html&quot;]], &quot;bottom&quot;: [[&quot;Next asset class: Real Estate&quot;, &quot;learn/real-estate/index.html&quot;]], &quot;subnav&quot;: [], &quot;rule&quot;: null}"></script><!--/fw:chrome--><div class="wrap">
+  <header>
+    <h1>🪙 Crypto Risk and Allocation Simulator</h1>
+    <p>See how position size, volatility, and drawdowns affect your crypto and your whole portfolio.</p>
+  </header>
+  <div class="disclaimer">⚠️ This simulator is for education only. It is not financial advice and does not predict future returns.</div>
+  <div class="bigwarn">Crypto is extremely volatile and speculative. You can lose all the money you put in. Only ever invest money you can afford to lose entirely.</div>
+
+  <p style="font-weight:600;margin:0 0 8px">Try an example:</p>
+  <div class="examples">
+    <span class="chip" onclick="loadExample('cautious')">Cautious (3%)</span>
+    <span class="chip" onclick="loadExample('moderate')">Moderate (10%)</span>
+    <span class="chip" onclick="loadExample('reckless')">Over-exposed (60%)</span>
+  </div>
+
+  <div class="grid">
+    <div class="card">
+      <h2>Your inputs</h2>
+      <label>Total portfolio value ($)<span class="tip" title="All your investable wealth.">?</span></label>
+      <input type="number" id="total" value="50000" min="0" step="1000">
+      <label>Crypto allocation (% of portfolio)<span class="tip" title="How much of your total wealth goes into crypto.">?</span></label>
+      <div class="rangeRow"><input type="range" id="alloc" min="0" max="100" value="5" step="1"><output id="allocOut">5%</output></div>
+      <label>Stablecoin share (% of crypto)<span class="tip" title="Portion of the crypto slice kept in steadier stablecoins.">?</span></label>
+      <div class="rangeRow"><input type="range" id="stable" min="0" max="100" value="20" step="5"><output id="stableOut">20%</output></div>
+      <label>Expected annual return (%)<span class="tip" title="An assumed yearly return. Highly uncertain for crypto.">?</span></label>
+      <div class="rangeRow"><input type="range" id="ret" min="-50" max="80" value="15" step="5"><output id="retOut">15%</output></div>
+      <label>Annual volatility (%)<span class="tip" title="How sharply crypto swings. Often 60-90%+ for crypto.">?</span></label>
+      <div class="rangeRow"><input type="range" id="vol" min="0" max="100" value="70" step="5"><output id="volOut">70%</output></div>
+      <label>Investment period (years)<span class="tip" title="How long you stay invested.">?</span></label>
+      <div class="rangeRow"><input type="range" id="years" min="1" max="20" value="5" step="1"><output id="yearsOut">5</output></div>
+      <label>Crash / drawdown scenario (%)<span class="tip" title="A sudden drop in the volatile crypto portion, to stress-test your portfolio.">?</span></label>
+      <div class="rangeRow"><input type="range" id="draw" min="0" max="95" value="75" step="5"><output id="drawOut">75%</output></div>
+      <div class="btns">
+        <button class="primary" onclick="run()">Calculate</button>
+        <button class="ghost" onclick="resetAll()">Reset</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Results</h2>
+      <div class="resultGrid">
+        <div class="stat"><div class="k">Crypto position size</div><div class="v" id="rPos">—</div></div>
+        <div class="stat"><div class="k">Volatile crypto amount</div><div class="v" id="rVol">—</div></div>
+        <div class="stat"><div class="k">Base-case future value</div><div class="v" id="rBase">—</div></div>
+        <div class="stat"><div class="k">Downside future value</div><div class="v neg" id="rDown">—</div></div>
+        <div class="stat"><div class="k">Loss in a crash</div><div class="v neg" id="rCrash">—</div></div>
+        <div class="stat"><div class="k">Hit to total portfolio</div><div class="v neg" id="rHit">—</div></div>
+      </div>
+
+      <p style="font-size:.8rem;color:var(--muted);margin:16px 0 4px;font-weight:600">Crypto vs. rest of portfolio</p>
+      <div class="bar2" id="bar2"></div>
+      <p style="font-size:.8rem;color:var(--muted);margin:14px 0 4px;font-weight:600">Inside the crypto slice</p>
+      <div class="split" id="split"></div>
+      <div class="legend"><span><span class="dot" style="background:#1b998b"></span>Stablecoins</span><span><span class="dot" style="background:#d1495b"></span>Volatile crypto</span></div>
+
+      <div class="riskmeter" id="riskmeter"><div class="lvl" id="riskLvl">—</div><div class="desc" id="riskDesc"></div></div>
+    </div>
+  </div>
+
+  <h2 class="section">Scam Detective Tools</h2>
+  <p style="color:var(--muted);margin:0 0 14px;font-size:.92rem">Four more checkers from the curriculum — practice the skepticism the MoonYield Protocol case was built to teach.</p>
+
+  <div class="tools">
+
+    <div class="card">
+      <h2>1. Project Red-Flag Checklist <span style="font-weight:400;color:var(--muted);font-size:.8rem">(Lessons 7–11)</span></h2>
+      <div class="checklist">
+        <label><input type="checkbox" id="rfAnon"> Anonymous or unverifiable team</label>
+        <label><input type="checkbox" id="rfGuarantee"> "Guaranteed" or unusually high returns promised</label>
+        <label><input type="checkbox" id="rfUrgency"> Pressure to buy quickly / limited-time urgency</label>
+        <label><input type="checkbox" id="rfNoUtility"> No clear real-world utility beyond speculation</label>
+        <label><input type="checkbox" id="rfConcentration"> Heavy insider ownership, especially if unlocked</label>
+        <label><input type="checkbox" id="rfNoCriticism"> Community bans questions or criticism</label>
+      </div>
+      <div class="btns"><button class="primary" onclick="calcRedFlags()">Score this project</button></div>
+      <div id="rfVerdict" class="verdict">Check any that apply and click "Score this project".</div>
+    </div>
+
+    <div class="card">
+      <h2>2. Position-Sizing / Max-Loss Calculator <span style="font-weight:400;color:var(--muted);font-size:.8rem">(Lesson 12)</span></h2>
+      <div class="toolgrid">
+        <div><label>Total portfolio value ($)</label><input type="number" id="mlTotal" value="50000" step="1000"></div>
+        <div><label>% allocated to this one position</label><input type="number" id="mlPct" value="15" step="1"></div>
+      </div>
+      <div class="btns"><button class="primary" onclick="calcMaxLoss()">Calculate worst case</button></div>
+      <div id="mlVerdict" class="verdict">Enter numbers and click "Calculate worst case".</div>
+    </div>
+
+    <div class="card">
+      <h2>3. Volatility Loss/Recovery Calculator <span style="font-weight:400;color:var(--muted);font-size:.8rem">(Lesson 1)</span></h2>
+      <div class="toolgrid">
+        <div><label>Percentage drop (%)</label><input type="number" id="lrDrop" value="50" step="1" min="0" max="99"></div>
+      </div>
+      <div class="btns"><button class="primary" onclick="calcRecovery()">Calculate</button></div>
+      <div id="lrVerdict" class="verdict">Enter a drop percentage and click "Calculate".</div>
+    </div>
+
+    <div class="card">
+      <h2>4. Market Cap Sanity Check <span style="font-weight:400;color:var(--muted);font-size:.8rem">(Lesson 8)</span></h2>
+      <div class="toolgrid">
+        <div><label>Token price ($)</label><input type="number" id="mcPrice" value="0.002" step="0.0001"></div>
+        <div><label>Circulating supply</label><input type="number" id="mcSupply" value="500000000000" step="1000000"></div>
+        <div><label>% held by insiders</label><input type="number" id="mcInsider" value="60" step="1"></div>
+      </div>
+      <div class="btns"><button class="primary" onclick="calcMarketCap()">Calculate market cap</button></div>
+      <div id="mcVerdict" class="verdict">Enter numbers and click "Calculate market cap".</div>
+    </div>
+
+  </div>
+
+  <h2 class="section">Learn the concepts</h2>
+  <details><summary>What is cryptocurrency?</summary><p>Decentralized digital money recorded on a blockchain, not issued by any government. It can move value globally but is highly volatile.</p></details>
+  <details><summary>What is volatility?</summary><p>How sharply a price swings. Crypto's volatility is far higher than stocks — drops of 50–80% have happened repeatedly. A 50% loss requires a 100% gain just to recover.</p></details>
+  <details><summary>What is drawdown?</summary><p>A drop from a peak to a low point. Crypto drawdowns of 70–90% have occurred. This simulator lets you stress-test such a crash against your whole portfolio.</p></details>
+  <details><summary>Why position sizing matters</summary><p>The size of your bet decides how survivable a crash is. At 3% of wealth, an 80% crash costs ~2.4% of your total. At 60%, the same crash is devastating. Keep crypto small.</p></details>
+  <details><summary>Common crypto mistakes</summary><p>Investing money you can't afford to lose, over-allocating during hype, chasing "guaranteed" returns, neglecting security, and panic-selling in crashes.</p></details>
+
+  <div class="foot">Educational tool • No live data • No trading • This is educational content, not financial advice.</div>
+</div>
+
+<script>
+const $=id=>document.getElementById(id);
+const fmt=n=>n.toLocaleString('en-US',{style:'currency',currency:'USD',maximumFractionDigits:0});
+const sliders=[['alloc','allocOut','%'],['stable','stableOut','%'],['ret','retOut','%'],['vol','volOut','%'],['years','yearsOut',''],['draw','drawOut','%']];
+sliders.forEach(([id,out,suf])=>$(id).addEventListener('input',()=>{$(out).textContent=$(id).value+suf;run();}));
+$('total').addEventListener('input',run);
+
+function run(){
+  const total=Math.max(0,+$('total').value||0);
+  const alloc=+$('alloc').value, stablePct=+$('stable').value, ret=+$('ret').value;
+  const vol=+$('vol').value, years=+$('years').value, draw=+$('draw').value;
+
+  const cryptoPos=total*alloc/100;
+  const stableAmt=cryptoPos*stablePct/100;
+  const volAmt=cryptoPos-stableAmt;
+
+  // base case: only volatile portion grows at ret; stablecoins roughly flat
+  const baseVol=volAmt*Math.pow(1+ret/100,years);
+  const baseValue=baseVol+stableAmt;
+  // downside: volatile portion compounds at (ret - vol), floored at -95%/yr effect
+  const downRate=Math.max(-0.6,(ret-vol)/100);
+  const downVol=volAmt*Math.pow(1+downRate,years);
+  const downValue=Math.max(0,downVol)+stableAmt;
+
+  // crash: instant drawdown applied to volatile portion only
+  const crashVol=volAmt*(1-draw/100);
+  const crashCryptoValue=crashVol+stableAmt;
+  const crashLoss=cryptoPos-crashCryptoValue;
+  const portfolioHit=total>0?crashLoss/total*100:0;
+
+  $('rPos').textContent=fmt(cryptoPos);
+  $('rVol').textContent=fmt(volAmt);
+  $('rBase').textContent=fmt(baseValue);
+  $('rDown').textContent=fmt(downValue);
+  $('rCrash').textContent='-'+fmt(crashLoss);
+  $('rHit').textContent='-'+portfolioHit.toFixed(1)+'%';
+
+  // bars
+  $('bar2').innerHTML=`<div class="crypto" style="width:${alloc}%">${alloc>=6?alloc+'% crypto':''}</div>`+
+    `<div class="rest" style="width:${100-alloc}%">${(100-alloc)>=10?(100-alloc)+'% rest':''}</div>`;
+  $('split').innerHTML=`<div class="stable" style="width:${stablePct}%">${stablePct>=12?stablePct+'%':''}</div>`+
+    `<div class="vol" style="width:${100-stablePct}%">${(100-stablePct)>=12?(100-stablePct)+'%':''}</div>`;
+
+  // risk level based on allocation and resulting portfolio hit
+  let lvl,desc;
+  if(alloc<=5){lvl='Low';desc='Crypto is a small slice. Even a severe crash costs only about '+portfolioHit.toFixed(1)+'% of your total — survivable.';}
+  else if(alloc<=15){lvl='Medium';desc='A noticeable allocation. A crash would cost about '+portfolioHit.toFixed(1)+'% of your wealth. Make sure this is money you can afford to lose.';}
+  else if(alloc<=35){lvl='High';desc='Large exposure. A crash here costs about '+portfolioHit.toFixed(1)+'% of your total — a serious blow. Consider trimming toward a small single-digit percentage.';}
+  else{lvl='Extreme';desc='Dangerous over-exposure. A crash would erase about '+portfolioHit.toFixed(1)+'% of your entire wealth. Crypto should rarely exceed a small single-digit share of a portfolio.';}
+  const rm=$('riskmeter'); rm.className='riskmeter '+lvl;
+  $('riskLvl').textContent='Risk: '+lvl; $('riskDesc').textContent=desc;
+}
+
+const examples={
+  cautious:{total:50000,alloc:3,stable:25,ret:15,vol:70,years:5,draw:75},
+  moderate:{total:50000,alloc:10,stable:20,ret:20,vol:75,years:5,draw:75},
+  reckless:{total:50000,alloc:60,stable:5,ret:25,vol:85,years:5,draw:80}
+};
+function loadExample(k){const e=examples[k];for(const id in e)$(id).value=e[id];
+  sliders.forEach(([id,out,suf])=>$(out).textContent=$(id).value+suf);run();}
+function resetAll(){loadExample('cautious');}
+sliders.forEach(([id,out,suf])=>$(out).textContent=$(id).value+suf);
+run();
+
+// --- Tool 1: Project Red-Flag Checklist ---
+function calcRedFlags(){
+  const ids=['rfAnon','rfGuarantee','rfUrgency','rfNoUtility','rfConcentration','rfNoCriticism'];
+  const count=ids.filter(id=>$(id).checked).length;
+  const vb=$('rfVerdict');
+  let cls='verdict ',msg;
+  if(count>=3){cls+='bad';msg='<strong>'+count+' of 6 red flags checked — avoid.</strong> Multiple independent red flags reinforcing each other (as with MoonYield Protocol in the curriculum) is a textbook scam pattern, not a coincidence.';}
+  else if(count>=1){cls+='warn';msg='<strong>'+count+' of 6 red flags checked — investigate further.</strong> One flag alone isn\'t always fatal, but it deserves a real answer before you invest anything.';}
+  else{cls+='good';msg='<strong>0 red flags checked.</strong> That\'s a good sign, but remember: passing this checklist is necessary, not sufficient — still run the full Lesson 14 five-layer framework before investing.';}
+  vb.className=cls; vb.innerHTML=msg;
+}
+
+// --- Tool 2: Position-Sizing / Max-Loss Calculator ---
+function calcMaxLoss(){
+  const total=+$('mlTotal').value||0, pct=+$('mlPct').value||0;
+  const amount=total*(pct/100);
+  const vb=$('mlVerdict');
+  let cls='verdict ',msg;
+  if(pct>10){cls+='bad';msg='<strong>'+fmt(amount)+' at risk ('+pct+'% of total wealth).</strong> This is well above the widely cited 1–5% cautious guideline for crypto as a whole. A total loss here would be a serious, painful hit.';}
+  else if(pct>5){cls+='warn';msg='<strong>'+fmt(amount)+' at risk ('+pct+'% of total wealth).</strong> On the higher end of typical guidelines — make sure this is genuinely money you could lose entirely without consequence.';}
+  else{cls+='good';msg='<strong>'+fmt(amount)+' at risk ('+pct+'% of total wealth).</strong> Within the commonly cited cautious range for crypto exposure. A total loss would be painful but survivable.';}
+  vb.className=cls; vb.innerHTML=msg;
+}
+
+// --- Tool 3: Volatility Loss/Recovery Calculator ---
+function calcRecovery(){
+  const drop=Math.min(99,Math.max(0,+$('lrDrop').value||0));
+  const recovery=drop<100?(drop/(100-drop))*100:Infinity;
+  const vb=$('lrVerdict');
+  vb.className='verdict '+(drop>=50?'bad':(drop>=25?'warn':'good'));
+  vb.innerHTML='<strong>A '+drop+'% drop requires a '+recovery.toFixed(1)+'% gain to fully recover.</strong><br>'+
+    (drop>=50?'Losses this large require disproportionately huge recoveries — this is why position sizing (keeping any one crypto bet small) matters so much.':
+     'Still worth remembering: losses and the gains needed to undo them are never symmetric.');
+}
+
+// --- Tool 4: Market Cap Sanity Check ---
+function calcMarketCap(){
+  const price=+$('mcPrice').value||0, supply=+$('mcSupply').value||0, insider=+$('mcInsider').value||0;
+  const marketCap=price*supply;
+  const insiderValue=marketCap*(insider/100);
+  const vb=$('mcVerdict');
+  let cls='verdict ',msg='<strong>Market cap: '+fmt(marketCap)+'</strong><br>A "cheap-looking" price of $'+price+' does not mean a small project once you multiply by the full supply. ';
+  if(insider>=40){cls+='bad';msg+='With '+insider+'% held by insiders (worth roughly '+fmt(insiderValue)+'), this is a serious concentration risk if those tokens are unlocked and sellable.';}
+  else if(insider>=15){cls+='warn';msg+='With '+insider+'% held by insiders (roughly '+fmt(insiderValue)+'), check whether this allocation is locked up or immediately sellable.';}
+  else{cls+='good';msg+='Insider concentration at '+insider+'% is relatively modest, though it\'s still worth checking the lock-up terms.';}
+  vb.className=cls; vb.innerHTML=msg;
+}
+
+calcRedFlags(); calcMaxLoss(); calcRecovery(); calcMarketCap();
+</script></body>
+</html>

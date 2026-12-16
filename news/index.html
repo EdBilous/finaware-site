@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<!--fw:head-->
+<meta property="og:title" content="Financial News | Finaware">
+<meta property="og:description" content="Daily, Saturday and Sunday market briefs and weekly reports from Finaware.">
+<meta property="og:image" content="https://edbilous.github.io/finaware-site/assets/img/og-image.png">
+<meta property="og:type" content="website">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<!--/fw:head--><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Financial News | Finaware</title>
+<meta name="description" content="Daily, Saturday and Sunday market briefs and weekly reports from Finaware.">
+<link rel="stylesheet" href="../assets/css/site.css">
+</head>
+<body class="fw-page" data-section="news" data-view="news">
+<!--fw:chrome--><script src="../assets/js/chrome.js" data-root="../" data-ctx="{&quot;section&quot;: &quot;news&quot;, &quot;crumbs&quot;: [[&quot;Home&quot;, &quot;index.html&quot;], [&quot;Financial News&quot;, null]], &quot;top&quot;: [], &quot;bottom&quot;: [], &quot;subnav&quot;: [], &quot;rule&quot;: null}"></script><!--/fw:chrome--><header class="band"><div class="wrap">
+  <h1 class="display">Financial News</h1>
+  <p>What moved markets today, the week recapped on Saturday and researched on Sunday. The weekly report goes deeper into macro, liquidity and risk.</p>
+</div></header>
+<main class="wrap page">
+  <div class="toolbar">
+    <div class="seg" role="tablist" aria-label="Report type">
+      <button role="tab" data-tab="free" aria-selected="true" aria-controls="news-panel">Free briefs</button>
+      <button role="tab" data-tab="paid" aria-selected="false" aria-controls="news-panel">Paid weekly</button>
+    </div>
+    <div class="seg" id="type-filter" role="group" aria-label="Brief type">
+      <button data-type="all" aria-pressed="true">All</button>
+      <button data-type="daily" aria-pressed="false">Daily</button>
+      <button data-type="saturday" aria-pressed="false">Saturday</button>
+      <button data-type="sunday" aria-pressed="false">Sunday Weekly</button>
+    </div>
+    <label class="visually-hidden" for="month">Month</label>
+    <select id="month" class="select"><option value="all">All months</option></select>
+  </div>
+  <div id="news-panel" role="tabpanel" aria-live="polite"><p class="empty">Loading reports…</p></div>
+</main>
+<script src="../assets/js/site.js" data-root="../"></script></body>
+</html>

@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Daily brief, 5 August 2026 | Finaware</title>
+<meta charset="utf-8">
+<!--fw:head-->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Gold jumps, Shopify soars as record rally pauses. Shopify soared 25% on a blowout quarter, while SpaceX and AMD fell despite beating estimates. Gold…">
+<meta property="og:title" content="Daily brief, 5 August 2026 | Finaware">
+<meta property="og:description" content="Gold jumps, Shopify soars as record rally pauses. Shopify soared 25% on a blowout quarter, while SpaceX and AMD fell despite beating estimates. Gold…">
+<meta property="og:image" content="https://edbilous.github.io/finaware-site/assets/img/og-image.png">
+<meta property="og:type" content="website">
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<!--/fw:head--><style>
+@page { size: 1280px 720px; margin: 0; }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: "DejaVu Sans", sans-serif; color: #FFFFFF; }
+.slide {
+  width: 1280px; height: 720px;
+  background: #0E1A2B;
+  page-break-after: always;
+  position: relative;
+  padding: 60px 80px;
+  overflow: hidden;
+}
+.slide:last-child { page-break-after: avoid; }
+.footer-l { position: absolute; bottom: 28px; left: 80px; font-size: 14px; color: #5A6B7E; }
+.footer-r { position: absolute; bottom: 28px; right: 80px; font-size: 14px; color: #5A6B7E; }
+.kicker { font-size: 16px; letter-spacing: 4px; color: #F5A623; font-weight: bold; margin-bottom: 16px; }
+.headline { font-size: 40px; font-weight: bold; line-height: 1.15; margin-bottom: 14px; }
+.rule { width: 90px; height: 4px; background: #F5A623; margin-bottom: 26px; }
+.body { font-size: 22px; line-height: 1.55; color: #D7DEE6; max-width: 1040px; }
+.why { margin-top: 30px; border-left: 5px solid #F5A623; background: rgba(245,166,35,0.08); padding: 18px 26px; max-width: 1040px; }
+.why .wlabel { font-size: 14px; letter-spacing: 3px; color: #F5A623; font-weight: bold; margin-bottom: 7px; }
+.why .wtext { font-size: 21px; line-height: 1.4; color: #FFFFFF; }
+.pos { color: #2ECC71; } .neg { color: #E74C3C; }
+.gray { color: #9AA8B8; }
+
+/* Cover */
+.cover { padding-top: 150px; }
+.cover .brand { font-size: 20px; letter-spacing: 6px; color: #F5A623; font-weight: bold; margin-bottom: 26px; }
+.cover h1 { font-size: 78px; font-weight: bold; line-height: 1.05; margin-bottom: 24px; }
+.cover .date { font-size: 26px; color: #9AA8B8; margin-bottom: 44px; }
+.cover .mood { font-size: 30px; color: #FFFFFF; border-left: 6px solid #F5A623; padding-left: 22px; line-height: 1.3; }
+
+/* Dashboard */
+.grid { display: flex; flex-wrap: wrap; gap: 18px; margin-top: 8px; }
+.card { width: 258px; background: #16273C; border-radius: 12px; padding: 20px 22px; }
+.card .aname { font-size: 16px; color: #9AA8B8; margin-bottom: 10px; }
+.card .aval { font-size: 28px; font-weight: bold; margin-bottom: 8px; }
+.card .achg { font-size: 19px; font-weight: bold; }
+.dash-summary { margin-top: 28px; font-size: 23px; color: #FFFFFF; }
+.dash-note { margin-top: 10px; font-size: 15px; color: #5A6B7E; max-width: 1080px; }
+
+/* Number of the day */
+.num-wrap { display: flex; flex-direction: column; align-items: center; justify-content: center; height: 540px; text-align: center; }
+.num-wrap .bignum { font-size: 200px; font-weight: bold; color: #2ECC71; line-height: 1; }
+.num-wrap .numctx { font-size: 28px; color: #D7DEE6; margin-top: 30px; max-width: 900px; line-height: 1.4; }
+
+/* Spotlight */
+.spot-wrap { display: flex; margin-top: 26px; }
+.spot-left { width: 430px; padding-top: 16px; }
+.spot-left .ticker { font-size: 92px; font-weight: bold; line-height: 1; }
+.spot-left .move { font-size: 56px; font-weight: bold; margin-top: 14px; }
+.spot-left .price { font-size: 22px; color: #9AA8B8; margin-top: 12px; }
+.spot-right { flex: 1; padding-left: 50px; padding-top: 10px; }
+
+/* Winners & Losers */
+.wl-wrap { display: flex; gap: 40px; margin-top: 14px; }
+.wl-col { flex: 1; }
+.wl-head { font-size: 18px; letter-spacing: 3px; font-weight: bold; margin-bottom: 16px; }
+.wl-item { background: #16273C; border-radius: 10px; padding: 16px 20px; margin-bottom: 14px; }
+.wl-row { display: flex; justify-content: space-between; align-items: baseline; }
+.wl-tkr { font-size: 23px; font-weight: bold; }
+.wl-pct { font-size: 20px; font-weight: bold; }
+.wl-rsn { font-size: 17px; color: #9AA8B8; margin-top: 5px; }
+
+/* Macro inset */
+.inset { margin-top: 28px; background: #16273C; border-radius: 12px; padding: 22px 28px; max-width: 1040px; }
+.inset .ilabel { font-size: 14px; letter-spacing: 3px; color: #F5A623; font-weight: bold; margin-bottom: 8px; }
+.inset .itext { font-size: 21px; line-height: 1.5; color: #D7DEE6; }
+.macro-callout { margin-top: 24px; font-size: 30px; font-weight: bold; color: #2ECC71; }
+
+/* Sector bars */
+.sec-wrap { margin-top: 10px; }
+.sec-take { margin-top: 26px; font-size: 22px; color: #FFFFFF; }
+.sec-note { margin-top: 8px; font-size: 14px; color: #5A6B7E; }
+
+/* Watch list */
+.watch-row { display: flex; align-items: center; margin-top: 22px; }
+.chip { width: 150px; text-align: center; background: rgba(245,166,35,0.15); color: #F5A623; font-weight: bold; font-size: 16px; border-radius: 20px; padding: 9px 0; margin-right: 30px; }
+.watch-text { font-size: 23px; color: #FFFFFF; }
+
+/* Takeaways */
+.take { display: flex; margin-top: 30px; align-items: flex-start; }
+.tnum { font-size: 44px; font-weight: bold; color: #F5A623; width: 80px; }
+.ttext { font-size: 25px; line-height: 1.4; padding-top: 8px; max-width: 950px; }
+.disclaimer { position: absolute; bottom: 62px; left: 80px; font-size: 16px; color: #5A6B7E; }
+</style>
+</head>
+<body>
+<!--fw:chrome--><script src="../../assets/js/chrome.js" data-root="../../" data-ctx="{&quot;section&quot;: &quot;news&quot;, &quot;crumbs&quot;: [[&quot;Home&quot;, &quot;index.html&quot;], [&quot;Financial News&quot;, &quot;news/index.html&quot;], [&quot;Free briefs&quot;, &quot;news/index.html#free&quot;], [&quot;5 August 2026&quot;, null]], &quot;top&quot;: [], &quot;bottom&quot;: [[&quot;Newer&quot;, &quot;news/free/2026-08-06.html&quot;], [&quot;Older&quot;, &quot;news/free/2026-08-04.html&quot;]], &quot;subnav&quot;: [], &quot;rule&quot;: null}"></script><!--/fw:chrome-->
+<!-- SLIDE 1: COVER -->
+<div class="slide cover">
+  <div class="brand">OPTIVUS · DAILY</div>
+  <h1>Daily Market Brief</h1>
+  <div class="date">Wednesday, August 5, 2026</div>
+  <div class="mood">Gold jumps, Shopify soars<br>as record rally pauses.</div>
+  <div class="footer-l">Daily Market Brief · August 5, 2026</div>
+  <div class="footer-r">1/15</div>
+</div>
+
+<!-- SLIDE 2: DASHBOARD -->
+<div class="slide">
+  <div class="kicker">MARKET DASHBOARD</div>
+  <div class="headline">The day in numbers</div>
+  <div class="rule"></div>
+  <div class="grid">
+    <div class="card"><div class="aname">Dow Jones</div><div class="aval">+0.7%</div><div class="achg pos">▲ near record</div></div>
+    <div class="card"><div class="aname">S&amp;P 500</div><div class="aval">~flat</div><div class="achg gray">≈ pared gains</div></div>
+    <div class="card"><div class="aname">Nasdaq</div><div class="aval">−0.5%</div><div class="achg neg">▼ slipped</div></div>
+    <div class="card"><div class="aname">Brent oil</div><div class="aval">~$80</div><div class="achg pos">▲ resumed climb</div></div>
+    <div class="card"><div class="aname">Gold</div><div class="aval">~$4,310</div><div class="achg pos">▲ jumped 4%</div></div>
+    <div class="card"><div class="aname">Bitcoin</div><div class="aval">~$64,800</div><div class="achg gray">≈ steady</div></div>
+    <div class="card"><div class="aname">10Y Treasury</div><div class="aval">4.6%</div><div class="achg gray">≈ steady</div></div>
+  </div>
+  <div class="dash-summary">Gold spiked and Shopify soared, but the Nasdaq slipped after AI-spending jitters.</div>
+  <div class="dash-note">Oil, gold and bitcoin are approximate for today.</div>
+  <div class="footer-l">Daily Market Brief · August 5, 2026</div>
+  <div class="footer-r">2/15</div>
+</div>
+
+<!-- SLIDE 3: STORY OF THE DAY -->
+<div class="slide">
+  <div class="kicker">STORY OF THE DAY</div>
+  <div class="headline">Shopify soars on a blowout quarter</div>
+  <div class="rule"></div>
+  <div class="body">Shopify's stock jumped as much as 25% after Q2 revenue hit $3.58 billion, up 34% from a year ago and well above the $3.45 billion Wall Street expected. Gross merchandise volume climbed 32% to $115.6 billion, and the company guided for even faster growth next quarter. Free cash flow margin held at 18%, easing worries about profitability.</div>
+  <div class="why"><div class="wlabel">WHY IT MATTERS</div><div class="wtext">A strong e-commerce quarter shows consumer spending is holding up even with markets near record highs.</div></div>
+  <div class="footer-l">Daily Market Brief · August 5, 2026</div>
+  <div class="footer-r">3/15</div>
+</div>
+
+<!-- SLIDE 4: NUMBER OF THE DAY -->
+<div class="slide">
+  <div class="kicker">NUMBER OF THE DAY</div>
+  <div class="num-wrap">
+    <div class="bignum">+4%</div>
+    <div class="numctx">Gold's jump Wednesday — its sharpest one-day move in weeks — as a softer dollar and fading bets on a September Fed rate hike sent the metal toward $4,300 an ounce.</div>
+  </div>
+  <div class="footer-l">Daily Market Brief · August 5, 2026</div>
+  <div class="footer-r">4/15</div>
+</div>
+
+<!-- SLIDE 5: STORY 2 -->
+<div class="slide">
+  <div class="kicker">STORY #2</div>
+  <div class="headline">SpaceX and AMD slide despite strong beats</div>
+  <div class="rule"></div>
+  <div class="body">SpaceX's first earnings report as a public company topped estimates, but shares fell as much as 12% after AI capital spending hit $18.4 billion for the quarter, six times a year ago. AMD posted record data-center revenue, up 107%, yet fell nearly 9% as investors judged the results against sky-high expectations and flat margin guidance.</div>
+  <div class="why"><div class="wlabel">WHY IT MATTERS</div><div class="wtext">Beating estimates isn't enough anymore — investors now want proof that AI spending is paying off.</div></div>
+  <div class="footer-l">Daily Market Brief · August 5, 2026</div>
+  <div class="footer-r">5/15</div>
+</div>
+
+<!-- SLIDE 6: STORY 3 -->
+<div class="slide">
+  <div class="kicker">STORY #3</div>
+  <div class="headline">Disney beats as parks and streaming carry the quarter</div>
+  <div class="rule"></div>
+  <div class="body">Disney's adjusted profit of $2.06 a share topped the $1.86 Wall Street expected, even as revenue came in just shy of forecasts. Theme parks grew 10% on higher attendance and spending, while streaming revenue rose 11% on subscriber gains and price hikes. "Toy Story 5" has already topped $1 billion at the box office.</div>
+  <div class="why"><div class="wlabel">WHY IT MATTERS</div><div class="wtext">Disney's turnaround shows legacy media companies can still win when parks and streaming both click.</div></div>
+  <div class="footer-l">Daily Market Brief · August 5, 2026</div>
+  <div class="footer-r">6/15</div>
+</div>
+
+<!-- SLIDE 7: SPOTLIGHT -->
+<div class="slide">
+  <div class="kicker">STOCK SPOTLIGHT</div>
+  <div class="headline">Shopify</div>
+  <div class="rule"></div>
+  <div class="spot-wrap">
+    <div class="spot-left">
+      <div class="ticker">SHOP</div>
+      <div class="move pos">+25%</div>
+      <div class="price">best day in years</div>
+    </div>
+    <div class="spot-right">
+      <div class="body">Shopify's Q2 revenue jumped 34% to $3.58 billion, blowing past estimates, while gross merchandise volume rose 32% to $115.6 billion. The company guided for even faster (low-30s%) revenue growth next quarter, well above what analysts had expected, prompting a wave of bullish analyst notes and erasing most of the stock's earlier-year slide.</div>
+    </div>
+  </div>
+  <div class="footer-l">Daily Market Brief · August 5, 2026</div>
+  <div class="footer-r">7/15</div>
+</div>
+
+<!-- SLIDE 8: WINNERS & LOSERS -->
+<div class="slide">
+  <div class="kicker">WINNERS &amp; LOSERS</div>
+  <div class="headline">Who moved today</div>
+  <div class="rule"></div>
+  <div class="wl-wrap">
+    <div class="wl-col">
+      <div class="wl-head pos">▲ GAINERS</div>
+      <div class="wl-item"><div class="wl-row"><div class="wl-tkr">Shopify</div><div class="wl-pct pos">+25%</div></div><div class="wl-rsn">Blowout Q2 beat &amp; guidance</div></div>
+      <div class="wl-item"><div class="wl-row"><div class="wl-tkr">Disney</div><div class="wl-pct pos">+4%</div></div><div class="wl-rsn">Parks, streaming beat</div></div>
+      <div class="wl-item"><div class="wl-row"><div class="wl-tkr">Arista Networks</div><div class="wl-pct pos">+14%</div></div><div class="wl-rsn">Strong revenue forecast</div></div>
+    </div>
+    <div class="wl-col">
+      <div class="wl-head neg">▼ LOSERS</div>
+      <div class="wl-item"><div class="wl-row"><div class="wl-tkr">SpaceX</div><div class="wl-pct neg">−10%</div></div><div class="wl-rsn">AI capex surged 6x</div></div>
+      <div class="wl-item"><div class="wl-row"><div class="wl-tkr">AMD</div><div class="wl-pct neg">−8%</div></div><div class="wl-rsn">Margin, valuation worries</div></div>
+      <div class="wl-item"><div class="wl-row"><div class="wl-tkr">Insulet</div><div class="wl-pct neg">−17%</div></div><div class="wl-rsn">Cut sales outlook</div></div>
+    </div>
+  </div>
+  <div class="sec-note" style="margin-top:18px;">Shopify, Disney, SpaceX and AMD sourced; ranges reflect intraday moves.</div>
+  <div class="footer-l">Daily Market Brief · August 5, 2026</div>
+  <div class="footer-r">8/15</div>
+</div>
+
+<!-- SLIDE 9: MACRO CORNER -->
+<div class="slide">
+  <div class="kicker">MACRO CORNER</div>
+  <div class="headline">Hiring cooled off sharply in July</div>
+  <div class="rule"></div>
+  <div class="body">Private employers added just 44,000 jobs in July, ADP reported — well below the roughly 70,000 expected and a steep slowdown from June's 95,000 gain. Nearly all the growth came from healthcare, while leisure and hospitality actually cut jobs.</div>
+  <div class="inset"><div class="ilabel">THINK OF IT THIS WAY</div><div class="itext">Hiring is like a car slowing down at a yellow light: still moving forward, but clearly easing off the gas as employers turn more cautious.</div></div>
+  <div class="macro-callout">Private payrolls: +44,000 — weakest gain since January</div>
+  <div class="footer-l">Daily Market Brief · August 5, 2026</div>
+  <div class="footer-r">9/15</div>
+</div>
+
+<!-- SLIDE 10: CHART OF THE DAY -->
+<div class="slide">
+  <div class="kicker">CHART OF THE DAY</div>
+  <div class="headline">Gold jumps as stocks take a breather</div>
+  <div class="rule"></div>
+  <svg width="1060" height="400" viewBox="0 0 1060 400">
+    <!-- zero axis at y=250; scale ~35px per 1% -->
+    <line x1="60" y1="250" x2="1000" y2="250" stroke="#3D5A80" stroke-width="2"/>
+    <text x="48" y="256" fill="#9AA8B8" font-size="15" text-anchor="end">0%</text>
+    <line x1="60" y1="110" x2="1000" y2="110" stroke="#1E2F45" stroke-width="1"/>
+    <text x="48" y="116" fill="#5A6B7E" font-size="13" text-anchor="end">+5%</text>
+    <line x1="60" y1="290" x2="1000" y2="290" stroke="#1E2F45" stroke-width="1"/>
+    <text x="48" y="296" fill="#5A6B7E" font-size="13" text-anchor="end">-1%</text>
+
+    <!-- Gold +4.1 -> h144, top y=106 (green hero) -->
+    <rect x="290" y="106" width="220" height="144" rx="6" fill="#2ECC71"/>
+    <text x="400" y="92" fill="#2ECC71" font-size="24" font-weight="bold" text-anchor="middle">+4.1%</text>
+    <text x="400" y="272" fill="#D7DEE6" font-size="22" font-weight="bold" text-anchor="middle">Gold</text>
+
+    <!-- Nasdaq -0.5 -> h18, bottom y=268 -->
+    <rect x="580" y="250" width="220" height="18" rx="6" fill="#E74C3C"/>
+    <text x="690" y="290" fill="#E74C3C" font-size="24" font-weight="bold" text-anchor="middle">−0.5%</text>
+    <text x="690" y="238" fill="#D7DEE6" font-size="22" font-weight="bold" text-anchor="middle">Nasdaq</text>
+  </svg>
+  <div class="body" style="margin-top:10px; font-size:21px;">Gold rallied 4% while the Nasdaq slipped — a classic risk-off/risk-on split within the same session. <span class="gray">(single-session % move)</span></div>
+  <div class="footer-l">Daily Market Brief · August 5, 2026</div>
+  <div class="footer-r">10/15</div>
+</div>
+
+<!-- SLIDE 11: SECTOR PULSE -->
+<div class="slide">
+  <div class="kicker">SECTOR PULSE</div>
+  <div class="headline">Best and worst sectors</div>
+  <div class="rule"></div>
+  <div class="sec-wrap">
+    <svg width="1060" height="330" viewBox="0 0 1060 330">
+      <line x1="530" y1="14" x2="530" y2="316" stroke="#3D5A80" stroke-width="2"/>
+      <!-- Best (right, green) -->
+      <text x="512" y="44" fill="#D7DEE6" font-size="20" text-anchor="end">Consumer Disc.</text>
+      <rect x="530" y="22" width="170" height="34" rx="6" fill="#2ECC71"/>
+      <text x="712" y="44" fill="#2ECC71" font-size="19" font-weight="bold">Shopify's beat</text>
+      <text x="512" y="94" fill="#D7DEE6" font-size="20" text-anchor="end">Comm. Services</text>
+      <rect x="530" y="72" width="150" height="34" rx="6" fill="#2ECC71"/>
+      <text x="692" y="94" fill="#2ECC71" font-size="19" font-weight="bold">Disney beat</text>
+      <text x="512" y="144" fill="#D7DEE6" font-size="20" text-anchor="end">Industrials</text>
+      <rect x="530" y="122" width="95" height="34" rx="6" fill="#2ECC71"/>
+      <text x="637" y="144" fill="#2ECC71" font-size="19" font-weight="bold">Parks strength</text>
+      <!-- Worst (left, red) -->
+      <text x="548" y="194" fill="#D7DEE6" font-size="20">Info Technology</text>
+      <rect x="380" y="172" width="150" height="34" rx="6" fill="#E74C3C"/>
+      <text x="368" y="194" fill="#E74C3C" font-size="19" font-weight="bold" text-anchor="end">SpaceX, AMD slide</text>
+      <text x="548" y="244" fill="#D7DEE6" font-size="20">Health Care</text>
+      <rect x="430" y="222" width="100" height="34" rx="6" fill="#E74C3C"/>
+      <text x="418" y="244" fill="#E74C3C" font-size="19" font-weight="bold" text-anchor="end">Insulet cut</text>
+      <text x="548" y="294" fill="#D7DEE6" font-size="20">Energy</text>
+      <rect x="460" y="272" width="70" height="34" rx="6" fill="#E74C3C"/>
+      <text x="448" y="294" fill="#E74C3C" font-size="19" font-weight="bold" text-anchor="end">Range-bound</text>
+    </svg>
+  </div>
+  <div class="sec-take">Earnings, not oil, drove today's split — winners and losers were stock-specific.</div>
+  <div class="sec-note">Directional estimates, not confirmed closing figures.</div>
+  <div class="footer-l">Daily Market Brief · August 5, 2026</div>
+  <div class="footer-r">11/15</div>
+</div>
+
+<!-- SLIDE 12: GLOBAL SNAPSHOT -->
+<div class="slide">
+  <div class="kicker">GLOBAL SNAPSHOT</div>
+  <div class="headline">Asia rallies hard on Hormuz hopes</div>
+  <div class="rule"></div>
+  <div class="body">South Korea's Kospi jumped about 3.8% and Japan's Nikkei 225 rose roughly 3.7%, as Asian markets cheered progress toward reopening the Strait of Hormuz alongside Wall Street's record run. Europe was calmer by comparison: Germany's DAX added about 0.3%, while France's CAC 40 and Britain's FTSE 100 were little changed.</div>
+  <div class="why"><div class="wlabel">WHY IT MATTERS</div><div class="wtext">Asia's outsized reaction shows how tightly regional markets are tracking both the AI trade and Middle East diplomacy.</div></div>
+  <div class="footer-l">Daily Market Brief · August 5, 2026</div>
+  <div class="footer-r">12/15</div>
+</div>
+
+<!-- SLIDE 13: CRYPTO & COMMODITIES -->
+<div class="slide">
+  <div class="kicker">CRYPTO &amp; COMMODITIES</div>
+  <div class="headline">Gold's best day in weeks</div>
+  <div class="rule"></div>
+  <div class="grid">
+    <div class="card"><div class="aname">Bitcoin</div><div class="aval">~$64,800</div><div class="achg gray">≈ steady</div></div>
+    <div class="card"><div class="aname">Ethereum</div><div class="aval">~$1,880</div><div class="achg gray">≈ modest gain</div></div>
+    <div class="card"><div class="aname">Brent oil</div><div class="aval">~$80</div><div class="achg pos">▲ resumed climb</div></div>
+    <div class="card"><div class="aname">Gold</div><div class="aval">~$4,310</div><div class="achg pos">▲ jumped 4%</div></div>
+  </div>
+  <div class="dash-summary">Gold posted its sharpest one-day gain in weeks as the dollar softened and rate-hike bets eased.</div>
+  <div class="dash-note">Bitcoin, Ethereum, oil and gold are approximate for today.</div>
+  <div class="footer-l">Daily Market Brief · August 5, 2026</div>
+  <div class="footer-r">13/15</div>
+</div>
+
+<!-- SLIDE 14: WHAT TO WATCH TOMORROW -->
+<div class="slide">
+  <div class="kicker">WHAT TO WATCH TOMORROW</div>
+  <div class="headline">On the calendar</div>
+  <div class="rule"></div>
+  <div class="watch-row"><div class="chip">Thu</div><div class="watch-text">Weekly jobless claims — first labor read after today's soft ADP print</div></div>
+  <div class="watch-row"><div class="chip">Thu</div><div class="watch-text">Datadog earnings before the open</div></div>
+  <div class="watch-row"><div class="chip">Thu</div><div class="watch-text">Warner Bros. Discovery and ConocoPhillips also report</div></div>
+  <div class="watch-row"><div class="chip">Fri</div><div class="watch-text">BLS July jobs report — the week's key data point</div></div>
+  <div class="footer-l">Daily Market Brief · August 5, 2026</div>
+  <div class="footer-r">14/15</div>
+</div>
+
+<!-- SLIDE 15: TAKEAWAYS -->
+<div class="slide" style="page-break-after: auto;">
+  <div class="kicker">KEY TAKEAWAYS</div>
+  <div class="headline">Three things to remember</div>
+  <div class="rule"></div>
+  <div class="take"><div class="tnum">01</div><div class="ttext">Shopify soared 25% on a blowout quarter, while SpaceX and AMD fell despite beating estimates.</div></div>
+  <div class="take"><div class="tnum">02</div><div class="ttext">Gold jumped 4%, its best day in weeks, as the dollar softened and rate-hike bets eased.</div></div>
+  <div class="take"><div class="tnum">03</div><div class="ttext">July private hiring slowed sharply to just 44,000 jobs, well below expectations.</div></div>
+  <div class="disclaimer">Not financial advice. For information only.</div>
+  <div class="footer-l">Daily Market Brief · August 5, 2026</div>
+  <div class="footer-r">15/15</div>
+</div></body>
+</html>

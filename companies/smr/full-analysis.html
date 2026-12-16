@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<!--fw:head-->
+<meta name="description" content="NuScale Power (SMR): Full Company Analysis. Archetype: Externally-dependent , with a secondary pre-commercial technology-adoption flavor.">
+<meta property="og:title" content="NuScale Power Corporation (SMR) — Full Company Analysis">
+<meta property="og:description" content="NuScale Power (SMR): Full Company Analysis. Archetype: Externally-dependent , with a secondary pre-commercial technology-adoption flavor.">
+<meta property="og:image" content="https://edbilous.github.io/finaware-site/assets/img/og-image.png">
+<meta property="og:type" content="website">
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<!--/fw:head--><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NuScale Power Corporation (SMR) — Full Company Analysis</title>
+<style>
+  :root {
+    --bg: #fbfaf7;
+    --text: #1f2320;
+    --muted: #5b6660;
+    --accent: #8a3b2f;
+    --accent-light: #f4e9df;
+    --border: #ddd6c9;
+    --green: #2f6b3a;
+    --red: #a3352a;
+  }
+  * { box-sizing: border-box; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: Georgia, 'Iowan Old Style', 'Times New Roman', serif;
+    line-height: 1.65;
+    margin: 0;
+    padding: 0;
+  }
+  .wrap { max-width: 900px; margin: 0 auto; padding: 48px 32px 96px; }
+  h1 {
+    font-size: 1.9rem;
+    border-bottom: 3px solid var(--accent);
+    padding-bottom: 14px;
+    margin-bottom: 8px;
+    color: var(--accent);
+  }
+  h2 {
+    font-size: 1.35rem;
+    margin-top: 2.6em;
+    padding-top: 0.4em;
+    border-top: 1px solid var(--border);
+    color: var(--accent);
+  }
+  h3 {
+    font-size: 1.08rem;
+    margin-top: 1.8em;
+    color: #6b4a2f;
+  }
+  p, li { font-size: 0.99rem; }
+  em { color: var(--muted); }
+  hr { border: none; border-top: 1px solid var(--border); margin: 2.2em 0; }
+  table {
+    border-collapse: collapse;
+    width: 100%;
+    margin: 1.4em 0;
+    font-size: 0.86rem;
+    background: #fff;
+  }
+  th, td {
+    border: 1px solid var(--border);
+    padding: 8px 10px;
+    text-align: left;
+    vertical-align: top;
+  }
+  th {
+    background: var(--accent-light);
+    color: var(--accent);
+    font-weight: 700;
+  }
+  tr:nth-child(even) td { background: #f7f4ee; }
+  code {
+    background: #efe9dd;
+    padding: 1px 5px;
+    border-radius: 3px;
+    font-size: 0.88em;
+  }
+  blockquote {
+    border-left: 4px solid var(--accent);
+    margin: 1em 0;
+    padding: 0.2em 1.2em;
+    color: var(--muted);
+    background: var(--accent-light);
+  }
+  strong { color: #43302a; }
+  a { color: var(--accent); }
+  ::selection { background: var(--accent-light); }
+</style>
+</head>
+<body>
+<!--fw:chrome--><script src="../../assets/js/chrome.js" data-root="../../" data-ctx="{&quot;section&quot;: &quot;companies&quot;, &quot;crumbs&quot;: [[&quot;Home&quot;, &quot;index.html&quot;], [&quot;Company Analysis&quot;, &quot;companies/index.html&quot;], [&quot;SMR&quot;, &quot;companies/smr/index.html&quot;], [&quot;Full Company Analysis&quot;, null]], &quot;top&quot;: [[&quot;All companies&quot;, &quot;companies/index.html&quot;]], &quot;bottom&quot;: [], &quot;subnav&quot;: [[&quot;Full Analysis&quot;, &quot;companies/smr/full-analysis.html&quot;, true], [&quot;Fair Price&quot;, &quot;companies/smr/fair-price.html&quot;, false]], &quot;rule&quot;: null}"></script><!--/fw:chrome--><div class="wrap">
+<h1>NuScale Power Corporation (NYSE: SMR) — Full Company Analysis (Steps 0–10)</h1>
+<p><em>Prepared per <code>Company_Analysis_Prompt.md</code> ("Anatomy of a Good Analysis"). This is independent analysis for informational purposes only — it is not investment advice or a solicitation to buy or sell any security. Figures are sourced from NuScale's FY2025 10-K, Q1 2026 10-Q, the prior independent <code>Fair_Price_Analysis</code> valuation flow (05_Final_Valuation_Report and supporting agent JSONs), and live market data (stockanalysis.com). Report date: July 23, 2026.</em></p>
+<hr />
+<h2>Executive summary</h2>
+<p>NuScale is the only company with an NRC-approved small modular reactor design, but it has never had a commercial customer under a binding, priced construction contract, never reported a GAAP profit, and funds its losses almost entirely through rapid share issuance. Its entire near-term commercial future has been handed to a single partner, ENTRA1, whose negotiation with the Tennessee Valley Authority for up to six 12-module plants remains unsigned. An independent four-anchor and scenario-weighted valuation converges tightly around <strong>$2.69–$3.02/share fair value</strong>, roughly 65–70% below the current price of <strong>$8.52–$8.67</strong>, and the alpha-filtered expected return is deeply negative in every modeled scenario — including the bull case. Combined with Low business clarity (Layer 7), an unclassifiable basket (Section 2), and a QPTA test that fails on all four checks (Section 8), this analysis's verdict is <strong>Forbidden at the current price</strong>, with a defined path (a signed, priced contract) that would immediately change the picture.</p>
+<hr />
+<h2>0. Archetype classification (internal use only)</h2>
+<p><strong>Archetype: Externally-dependent</strong>, with a secondary <strong>pre-commercial technology-adoption</strong> flavor.</p>
+<p>NuScale already cleared its main <em>regulatory</em> hurdle — it holds two NRC Standard Design Approvals (12-module 50 MWe design in 2020; 6-unit 77 MWe design in May 2025) — so the open external variable isn't "will the regulator approve this," it's "will a customer actually sign and finance an order." Since August 2025, NuScale ceded exclusive global commercialization rights to a partner, <strong>ENTRA1 Energy LLC</strong>: NuScale needs ENTRA1's consent to pursue most opportunities on its own. ENTRA1 is currently negotiating with the <strong>Tennessee Valley Authority (TVA)</strong> for up to six 12-module plants — a deal NuScale does not control the outcome or timing of. The company's only actual contracted customer, <strong>RoPower</strong> (Romania), is likewise at the mercy of a foreign utility's investment decision and EU/Romanian project financing.</p>
+<p>This calibrates expectations correctly: don't score NuScale on trailing revenue or margins (they're structurally close to zero pre-commercialization and swing wildly on contract timing), and don't dismiss it as "just a story stock" either — a real, checkable external event (a signed ENTRA1/TVA contract, or RoPower reaching FID) would change the picture. Layer 7 signals below are genuine leading indicators, not noise.</p>
+<hr />
+<h2>1. The seven layers of the onion</h2>
+<h3>Layer 1 — The essence of the business</h3>
+<p><strong>One sentence (24 words):</strong> NuScale makes money by licensing the only NRC-approved small modular reactor design and selling decades-long service contracts to utilities that want carbon-free baseload power.</p>
+<p><strong>Analogy:</strong> It's like Rolls-Royce's jet-engine model — sell the equipment, then earn high-margin service revenue for the life of the asset — except the "engine" is a nuclear reactor module, each sale cycle runs years and requires a government's permission to operate for 60 years, and today NuScale is still selling <em>engineering hours toward one prospective customer</em>, not delivered engines.</p>
+<p><strong>Economic formula:</strong>
+<code>Revenue = (NPMs sold × price per module) + (installed NPM-fleet × annual service revenue per module)</code>
+In the current pre-commercial stage this collapses to a much thinner formula: <code>Revenue = licensing fees + FEED/engineering hours billed × rate</code>, almost entirely tied to one project (RoPower/Doicești, Romania) and one subcontractor relationship (Fluor). The "real" formula above doesn't turn on until a plant is actually under contract and being built — which hasn't happened yet.</p>
+<h3>Layer 2 — How the money actually flows</h3>
+<ul>
+<li><strong>What creates the narrative:</strong> "First and only NRC-approved SMR," the global "nuclear renaissance" (31 countries pledged to triple nuclear capacity by 2050 per McKinsey GEP 2025), and AI/data-center power-demand headlines. ENTRA1's negotiation with TVA for up to six 12-module plants is the single biggest narrative driver.</li>
+<li><strong>What creates the cash:</strong> Almost entirely (a) equity issuance — $1.33B gross raised via ATM programs in 2025 alone, with a new $1B 2026 ATM authorized in February 2026 — and (b) engineering/licensing fees from the single RoPower/Fluor FEED Phase 2 contract in Romania. FY2025 total revenue was $31.5M; it fell to just $0.565M in Q1 2026 (down from $13.4M in Q1 2025) on "project timing."</li>
+<li><strong>What creates the multiple:</strong> Optionality on an unsigned, ENTRA1-brokered multi-gigawatt order book (TVA-scale), not current financials. At a $3.17B market cap against $18.7M trailing-twelve-month revenue, the market is pricing a future backlog, not the business as it exists today.</li>
+</ul>
+<p><strong>The gap:</strong> narrative and multiple are priced for a company with a fleet order in hand; the cash reality is one foreign customer still in front-end engineering, plus a running equity-dilution machine funding losses.</p>
+<h3>Layer 3 — Health metrics</h3>
+<p><strong>North Star Metric:</strong> <em>Contracted/FID'd NPM capacity (MWe under a binding, priced contract)</em> — not trailing revenue. Quarterly revenue is close to meaningless as a leading indicator right now: it reflects the billing pace of one engineering contract and can fall 96% year-over-year (as it did in Q1 2026) with zero change to the actual investment thesis. The crowd watches revenue/EPS headlines and reacts to the swings; what it misses is that the only number that matters — signed, financed order volume — doesn't appear on the income statement at all until construction revenue begins.</p>
+<p><strong>ROIC vs. WACC:</strong> Not meaningful in the traditional sense — NuScale has never had positive operating income (loss from operations: -$689.6M FY2025, -$138.7M FY2024, -$57.5M Q1 2026) and holds a large net cash position, so a standard ROIC calculation is deeply and structurally negative (there's no positive NOPAT to annualize). Estimated WACC for a small-cap, unprofitable industrial with beta 2.25 is roughly 10–12%. <strong>Spread: deeply negative</strong>, by design at this stage — the company is pre-commercial and burning cash, which isn't disqualifying on its own, but it means Layers 6–7 (does the eventual payoff justify the burn?) have to carry the entire investment case.</p>
+<p><strong>ROE:</strong> Deeply negative — FY2025 net loss of $664.5M against an equity base that ended the year around $1.1B, with an accumulated deficit of $776.9M as of March 31, 2026.</p>
+<p><strong>Beta:</strong> 2.25 — the stock moves roughly 2.25x the market's swings, consistent with a 52-week range of $7.21–$57.42 (an ~8x band in one year).</p>
+<h3>Layer 4 — The hidden variable</h3>
+<p>What actually moves SMR stock is <strong>contract-conversion news flow from a partner NuScale doesn't control</strong>, amplified by sector sentiment and a very high beta — not quarterly revenue, which is already known to be tiny and volatile.</p>
+<p><strong>Four to six interlocking drivers, each with its own causal chain:</strong></p>
+<ol>
+<li><strong>ENTRA1/TVA conversion.</strong> ENTRA1 signs a binding, priced contract with TVA → validates a multi-gigawatt backlog for the first time → analysts re-rate the stock from "optionality" to "backlog-based" valuation → share price re-rates sharply upward. (This mechanism, in reverse, plausibly explains the drop from a 52-week high of $57.42 to $8.67 today: the hype ran ahead of a signed deal.)</li>
+<li><strong>RoPower FID/construction start.</strong> Nuclearelectrica/RoPower reaches Final Investment Decision on the Doicești, Romania site → first real-world proof an NPM gets built and connected → de-risks execution and non-US regulatory risk → stock re-rates on "proof of concept," independent of TVA.</li>
+<li><strong>ATM dilution pace.</strong> Every dollar raised via the ATM program funds cash burn and milestone payments (e.g., the $259.9M cash payment to ENTRA1 in Q1 2026) rather than buying revenue today → share count grows (+24% from 277.1M shares at Dec 2024 to 343.1M at March 2026) → per-share value is diluted even as the cash balance looks large, partially offsetting any NPM-order-driven upside.</li>
+<li><strong>Federal/DOE policy tailwinds.</strong> US government support (DOE cost-share history exceeding $578M, the Nuclear Fuel Cycle Consortium under the Defense Production Act, potential federal financing for long-lead-time nuclear components per May 2026 Reuters reporting) → lowers customers' financing risk → raises the probability that negotiations convert into signed orders.</li>
+<li><strong>"Nuclear renaissance"/AI-datacenter basket trading.</strong> SMR often trades as part of a nuclear/AI-power basket alongside OKLO and XE rather than on company-specific news (all three fell &gt;8% together on July 16, 2026 amid AI-chip profit-taking) — meaning a chunk of the stock's moves are sector-sentiment noise, not NuScale-specific signal.</li>
+<li><strong>Beta amplification.</strong> At 2.25 beta, broad market drawdowns or rallies move SMR roughly 2x+ as hard as the index, independent of anything company-specific.</li>
+</ol>
+<p><strong>The thesis breaks if:</strong> (A) ENTRA1's TVA negotiation stalls, is terminated, or ENTRA1 instead backs a competing reactor design; (B) RoPower's Doicești project is delayed past FID or cancelled (there is precedent — the UAMPS/CFPP Idaho project was terminated in 2023 after years of joint investment); (C) cash burn requires dilution faster than the order backlog grows, permanently impairing per-share value; (D) a competing SMR/advanced-reactor design achieves comparable regulatory approval and wins the contracts NuScale is counting on.</p>
+<h3>Layer 5 — The business cycle</h3>
+<p>NuScale sits at the intersection of the <strong>power-infrastructure capex cycle</strong>, a nascent <strong>technology-adoption cycle</strong> (SMRs as a category), and a <strong>policy cycle</strong> (decarbonization/energy-security support).</p>
+<ol>
+<li><strong>Phase now:</strong> Very early technology-adoption / pre-commercialization. NuScale is the regulatory first-mover, but zero NPMs are operating anywhere in the world, and the SMR industry broadly is still in a "hype-to-proof" stage (new ETFs, consortiums, and policy announcements, but no Western SMR is yet grid-connected).</li>
+<li><strong>What happens to the business in this phase:</strong> continued cash burn, ATM-funded dilution, milestone payments to commercialization partners, and vulnerability to project cancellations (as already happened once, with UAMPS/CFPP).</li>
+<li><strong>What happens to the stock in this phase:</strong> extreme volatility driven by sentiment and contract-news headlines rather than fundamentals — an 8x high-to-low range in the past year.</li>
+<li><strong>Next phase:</strong> transition from "story stock" to "backlog stock" — triggered by a binding, <em>priced</em> construction contract (TVA/ENTRA1 or RoPower FID), not another teaming agreement or MOU.</li>
+<li><strong>Earliest signal of transition:</strong> a public FID announcement or an EPC-priced, financed contract — as distinct from the teaming/FEED-phase announcements that have driven past price spikes.</li>
+</ol>
+<p><strong>Classification:</strong> Best described as <strong>pre-commercial technology-adoption risk</strong>, closer in practice to hard-cyclical than soft-cyclical: if the order cycle doesn't turn, revenue and backlog can stay near zero indefinitely (not merely fall 10–30%), and the risk is closer to permanent capital impairment than a cyclical earnings dip. <strong>Cyclicals (and this company) are not bought on hype-driven price peaks</strong> — the same discipline from Layer 5's classic trap applies here in spirit, even though the mechanism is technology-adoption rather than a commodity cycle.</p>
+<h3>Layer 6 — Competitive moat and the external thesis-killer</h3>
+<p><strong>Primary moat: regulatory approval + patent portfolio.</strong> NuScale is the only company with an NRC Standard Design Approval for an SMR (two SDAs: the 12-module 50 MWe design in 2020, the 6-unit 77 MWe design in May 2025), built on more than $1.8B invested since 2007 (including $578.3M+ in DOE cost-share funding) and 513 issued patents (268 pending).</p>
+<ol>
+<li><strong>What it's made of:</strong> a combination of regulatory approval, IP/patents, and a first-mover engineering data package — not brand, not network effects, not customer switching costs (there are essentially no installed customers yet to switch away from).</li>
+<li><strong>What a competitor would need to do to overcome it:</strong> complete its own multi-year NRC (or foreign-equivalent) design certification. Per the 10-K, several competing SMR/advanced-reactor designs already have NRC applications under review, and commercial SMRs already operate in China and Russia — so this isn't a moat with no rivals in the pipeline.</li>
+<li><strong>Time and money:</strong> NuScale's own approval took roughly 13 years and $1.8B+. A well-capitalized competitor, especially with the NRC's more recent SMR-review streamlining, could plausibly reach a comparable domestic approval in something closer to 5–10 years — meaningful, but not a permanent moat.</li>
+</ol>
+<p><strong>Destruction scenario:</strong> the moat stops mattering if a competing SMR/advanced-reactor design achieves comparable approval and is the one selected by ENTRA1, TVA, or another anchor customer — i.e., if regulatory approval turns out not to be the actual bottleneck standing between "no orders" and "orders." Earliest erosion signal: a rival securing an NRC construction permit, or ENTRA1/TVA choosing a different reactor technology.</p>
+<p><strong>External thesis-killers (each independently sufficient to break the thesis):</strong>
+- <em>If ENTRA1 fails to convert its exclusive partnership into a signed, financed order (e.g., the TVA deal) within roughly the next 2–3 years, or backs a competing technology, the regulatory-approval moat stops translating into revenue regardless of NuScale's own execution</em> — checkable via NuScale/ENTRA1 8-Ks and TVA's public board disclosures.
+- <em>If RoPower's Doicești project is delayed past FID or cancelled, NuScale reverts to having zero contracted commercial customers</em> — checkable via Nuclearelectrica's (Bucharest Exchange) disclosures and Romanian energy-ministry announcements. This is not hypothetical: the company's only prior anchor customer relationship (UAMPS/CFPP, Idaho) was terminated in 2023.</p>
+<h3>Layer 7 — Synthesis and business clarity</h3>
+<p><strong>One thesis (49 words / 3 sentences):</strong> NuScale licenses the only NRC-approved small modular reactor plus decades of service revenue, but today's cash is one Romanian project and equity issuance, not delivered orders. The stock price moves on ENTRA1's unsigned TVA-scale backlog news, not earnings. The thesis breaks if that backlog fails to convert or RoPower stalls.</p>
+<p><strong>Ideal buying scenario (specific, numeric):</strong> attractive on price and timing when (1) ENTRA1 announces a signed, binding, <em>priced</em> order — not another teaming/negotiation update — such as the TVA deal, with disclosed contract value or MWe capacity; and (2) normalized quarterly cash burn (excluding one-time milestone payments like the $259.9M ENTRA1 payment in Q1 2026) stays under roughly $150M so the current ~$890M cash-and-investments balance implies multiple years of runway without further ATM dilution outpacing backlog growth. Until both conditions are met, the stock is trading on unconfirmed optionality, not a priceable business.</p>
+<p><strong>Business clarity score: Low.</strong></p>
+<p>The mechanism (Layers 1–2, 4, 6) can be explained in plain language and every driver is individually checkable — that part is done honestly. But the score is Low, not Medium, because the two things that would make this "understood with gaps" (Medium) instead of "genuinely unclear" (Low) — an actual revenue base and a hidden variable NuScale itself controls — are both missing: revenue is near-zero and swings 96% quarter to quarter on one project's billing schedule, and the entire commercial future has been handed to a partner (ENTRA1) whose negotiations are opaque and unconfirmed. Per the framework's hard rule, <strong>Low clarity means do not open a new position now</strong> — this is a name to watch and re-visit once Layer 6/7b signals actually fire, not one to size today.</p>
+<h3>Layer 7b — From clarity to monitoring: leading signals</h3>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Metric</th>
+<th>Source</th>
+<th>Frequency</th>
+<th>Lead time</th>
+<th>Bull threshold</th>
+<th>Bear threshold</th>
+<th>Current state (as of Jul 2026)</th>
+<th>Edge vs. consensus</th>
+<th>False-positive risk</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>ENTRA1/TVA contract conversion (signed MWe/value)</td>
+<td>NuScale &amp; ENTRA1 8-Ks; TVA board disclosures (public federal utility)</td>
+<td>After each earnings call + each TVA board meeting (~quarterly)</td>
+<td>Weeks ahead of NuScale's own 10-Q disclosure</td>
+<td>Signed, binding, priced contract for ≥1 twelve-module plant (924 MWe)</td>
+<td>Negotiations publicly paused/terminated, or ENTRA1 selects a rival technology</td>
+<td>Per the Q1 2026 earnings call (May 2026): negotiations still described as "advancing," nothing signed</td>
+<td>TVA's public board materials are rarely tracked by retail/generalist investors who react only to NuScale's own press releases</td>
+<td>An MOU or "framework agreement" can look like a deal — confirm it includes price/financing terms, not just intent</td>
+</tr>
+<tr>
+<td>2</td>
+<td>RoPower/Doicești FID or construction start</td>
+<td>Nuclearelectrica (Bucharest Exchange) disclosures; Romanian energy-ministry statements</td>
+<td>Quarterly, aligned to Nuclearelectrica's reporting calendar</td>
+<td>1–2 quarters ahead of NuScale's own 10-Q revenue recognition</td>
+<td>FID announced with committed project financing</td>
+<td>Project delayed past current FEED Phase 2 target, or cancelled (precedent: UAMPS/CFPP, 2023)</td>
+<td>Fluor still under FEED Phase 2 contract; no FID as of Q1 2026</td>
+<td>Foreign-exchange/foreign-language filings most US retail investors don't monitor</td>
+<td>FEED-phase progress can sound like a construction milestone but is only an engineering study — confirm capital commitment</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Normalized cash burn &amp; dilution pace</td>
+<td>Company 10-Q "Liquidity and Capital Resources"</td>
+<td>Quarterly, each 10-Q/10-K</td>
+<td>None vs. the filing, but faster than waiting for annual EPS dilution to show up</td>
+<td>Normalized quarterly burn (ex-milestone payments) under ~$120M and ATM issuance slowing as commercial revenue appears</td>
+<td>Burn &gt;$150M/quarter with no offsetting revenue, implying &lt;2-year runway and/or &gt;20%/year share growth</td>
+<td>Shares out +24% (277.1M → 343.1M) Dec'24–Mar'26; cash+investments fell from $1,287.2M (12/31/25) to $890.1M (3/31/26), mostly the one-time $259.9M ENTRA1 payment</td>
+<td>Requires manually separating the one-time ENTRA1 payment from recurring burn — headline "cash used in operations" conflates the two</td>
+<td>A single large one-time payment can be mistaken for accelerating operational burn</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h3>Key figures used (for traceability)</h3>
+<ul>
+<li>FY2025 revenue $31.5M (FY2024: $37.0M, FY2023: $22.8M); FY2025 net loss $664.5M, driven largely by a $507.4M non-cash-adjacent "Milestone Contribution 1" G&amp;A charge tied to ENTRA1.</li>
+<li>Q1 2026 revenue $0.565M vs. $13.4M in Q1 2025; Q1 2026 net loss $46.7M.</li>
+<li>Cash + investments: $1,287.2M at 12/31/2025 ($836.4M cash + $450.8M investments) → $890.1M at 3/31/2026 ($341.1M cash + $549.0M investments); no debt.</li>
+<li>Shares outstanding: 277.1M (12/31/24) → 337.9M (12/31/25) → 343.1M (3/31/26) → 365.5M (per stockanalysis.com, live, Jul 23 2026) — continuing ATM-driven dilution.</li>
+<li>Market data (Jul 23, 2026): price $8.67, market cap $3.17B, beta 2.25, 52-week range $7.21–$57.42, analyst consensus Hold, average price target $14.57.</li>
+</ul>
+<p>Sources: [NuScale 2025 10-K &amp; Q1 2026 10-Q (local files)], <a href="https://stockanalysis.com/stocks/smr/">stockanalysis.com/stocks/smr</a>.</p>
+<hr />
+<h2>2. Basket classification</h2>
+<p><strong>Does not cleanly fit any of the seven baskets — and that itself is a finding.</strong> Section 2 is meant to be entered "once clarity is High"; NuScale scored Low in Layer 7, so this exercise is scenario-planning, not an active sizing decision.</p>
+<p>Run through the candidates:</p>
+<ul>
+<li><strong>Rocket Growth</strong> — requires revenue growth &gt;30%. NuScale's revenue <em>fell</em> 15% in FY2025 and collapsed 96% YoY in Q1 2026. Fails on the one criterion that defines the basket.</li>
+<li><strong>Expansion Compounder / Quality Momentum / Steady Compounder / Dividend Stability</strong> — all require either durable double-digit growth, ROIC above WACC, positive analyst revisions, or a dividend. None apply: ROIC is deeply negative, revenue is shrinking, recent analyst moves have been price-target <em>cuts</em> (Barclays $15→$11 in July 2026), and there's no dividend.</li>
+<li><strong>Deep Value / Special Situation</strong> — needs P/E &lt;10 or P/B &lt;1 with a re-rating catalyst. There's a real catalyst (ENTRA1/TVA conversion, RoPower FID), but P/E is undefined (no earnings) and P/B is roughly <strong>2.85x</strong> ($3.17B market cap ÷ ~$1.11B equity as of 3/31/26) — not remotely a "deep value" multiple.</li>
+<li><strong>Fallen Angel</strong> — closest structural fit: the stock is down <strong>~85%</strong> from its 52-week high ($57.42 → $8.67), which massively clears the ≥35% drawdown bar; the balance sheet can hold (no debt, ~$890M cash+investments); and a concrete catalyst exists (ENTRA1/TVA, RoPower). But the required three-part test also demands confirming the drop is <strong>temporary, not structural</strong> — and that's genuinely unclear here. Some (perhaps most) of the -85% move looks like a legitimate repricing of a stock that ran to $57 on unconfirmed hype and is now trading closer to what its actual order book (one FEED-stage foreign contract) supports, rather than a panic-driven dislocation in an otherwise sound, already-proven business. That's a different animal from a Fallen Angel's "good business, bad quarter."</li>
+</ul>
+<p><strong>Conclusion: Unclassified / pre-basket.</strong> The company is still too early-stage — no binding commercial order, no operating asset, revenue that swings on one contract's billing schedule — for any of these seven boxes to describe it honestly. Practically, this means no horizon, position-size, or exit rule should be set yet; the right posture is to wait for a Layer 7b signal to fire (a signed ENTRA1/TVA contract most likely reclassifies it toward Deep Value/Special Situation or Rocket Growth, depending on the terms) and re-run this section then.</p>
+<hr />
+<h2>3. Check for the four traps</h2>
+<ol>
+<li><strong>Value trap — does not apply in the classic sense, but a look-alike does.</strong> NuScale isn't statistically "cheap": P/E is undefined (no earnings), P/B is ~2.85x (not low), and there's no dividend yield to speak of. The real risk is a <em>different</em> trap wearing a value-trap costume: mistaking "down 85% from its high" for "cheap." Price has fallen a lot, but trailing revenue has fallen too (-15% FY2025, -96% YoY in Q1 2026) — fundamentals haven't caught up to make the lower price a bargain by any multiple; it's simply a smaller number relative to a peak that was itself unconfirmed by orders.</li>
+<li><strong>Dilution trap — yes, clearly present, in a form adapted for a pre-profit company.</strong> The classic pattern (profit rises, EPS lags) can't apply since there is no profit — but the mechanism is the same: shareholders are being diluted rapidly to fund the business. Shares outstanding grew from 277.1M (Dec 2024) to ~365.5M (Jul 2026), <strong>+32% in about 19 months</strong>, funded almost entirely by ATM equity sales ($1.33B raised in 2025 alone, another $1B authorized in 2026). Q1 2026 net loss grew 54% YoY (-$46.7M vs -$30.4M) while loss-per-share grew only 27% (-$0.14 vs -$0.11) — the softer per-share number isn't relief, it's dilution doing exactly what it does: spreading a bigger loss over a much bigger share count. Existing holders' claim on the company has shrunk substantially regardless of operating progress.</li>
+<li><strong>Liquidity trap — no.</strong> Daily dollar volume is roughly 15.1M shares × $8.67 ≈ <strong>$131M/day</strong>. Under the 50x rule of thumb, that comfortably supports position sizes well into the millions of dollars for any individual investor. Not a constraint here.</li>
+<li><strong>Cyclical trap — no classic version (no earnings to be "deceptively low"), but the technology-adoption-cycle analogue from Layer 5 is exactly what already happened once.</strong> There's no P/E to look artificially cheap on peak earnings, and analyst targets have recently been <em>cut</em>, not raised — the euphoria phase looks to be behind, not ahead. But the underlying trap — buying a "story" at a hype peak before any order is confirmed — already played out once (the run to $57.42), and the same dynamic could recur if ENTRA1/TVA news re-ignites sentiment before a contract is actually signed and priced.</li>
+</ol>
+<hr />
+<h2>4. Quality-of-earnings check (Profit Quality Index)</h2>
+<p><strong>Important framing:</strong> NuScale has never reported a GAAP profit (net losses of -$180.1M, -$348.4M, and -$664.5M in FY2023–2025). The PQI framework exists to answer "is the reported <em>profit</em> real cash?" — there is no profit here to interrogate, so a numeric 0–100 score would imply a precision this company's stage doesn't support. The more honest version of this section: score the eight metrics on the evidence available, and separately ask whether the <em>losses</em> look like they reflect real operating deterioration or disclosed one-time items.</p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Metric</th>
+<th>FY2025 value</th>
+<th>Red flag threshold</th>
+<th>Read</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>QoE (OCF ÷ Net income)</td>
+<td>-$459.6M ÷ -$664.5M = <strong>0.69</strong></td>
+<td>&lt;0.8 for several quarters</td>
+<td>Technically below 0.8, but both figures are negative — the formula's intent (does cash back up the profit?) doesn't transfer cleanly to a loss-making company. The gap is explained by a specific, disclosed item (see TATA below), not by hidden manipulation.</td>
+</tr>
+<tr>
+<td>2</td>
+<td>FCF vs. Earnings</td>
+<td>FCF = OCF - capex = <strong>-$460.1M</strong> vs. net loss -$664.5M</td>
+<td>FCF durably below earnings 3+ yrs</td>
+<td>Inverted from the usual concern: the cash loss is <em>smaller</em> than the accounting loss, because a large chunk of the 2025 loss (the $507.4M ENTRA1 Milestone Contribution 1) was accrued in G&amp;A but not yet paid in cash — it was paid in Q1 2026 instead ($259.9M cash outflow that quarter). This is a timing/disclosure issue, not an earnings-quality red flag.</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Sloan Accrual Ratio</td>
+<td>(NI - OCF) ÷ avg. total assets = <strong>-20.9%</strong></td>
+<td>Above +8%</td>
+<td>Exceeds the threshold in magnitude, but the <em>sign</em> runs the safe direction: large negative accruals here reflect a conservative upfront non-cash expense accrual (the ENTRA1 milestone), not earnings inflated by aggressive accruals.</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Beneish M-Score</td>
+<td>Computed from FY2025 vs. FY2024 10-K figures: <strong>≈ -4.74</strong></td>
+<td>Above -1.78 flags likely manipulation</td>
+<td>Well below the threshold — not flagged. Caveat: the sub-components (GMI 2.39, SGAI 9.46) are extreme because of the same one-time $507.4M charge; the model isn't really built for a year with a single disclosed non-recurring item this large, but directionally there's no manipulation signal.</td>
+</tr>
+<tr>
+<td>5</td>
+<td>DSO</td>
+<td>8,378/31,479 × 365 = <strong>97 days</strong> (FY2024: 208 days)</td>
+<td>Jumps 15+ days YoY</td>
+<td>DSO <em>fell</em> by ~111 days YoY — the opposite of a red flag. Take with a grain of salt: receivables and revenue are both small and lumpy (one customer relationship), so this ratio swings hard on timing, not on collections discipline.</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Inventory Days</td>
+<td>No traditional inventory (engineering/licensing business). Closest analogue: <strong>Long-lead material work in process</strong>, which grew from $43.4M to $63.8M (<strong>+47% YoY</strong>)</td>
+<td>Sharp rise YoY</td>
+<td>This <em>is</em> a mild flag worth watching: NuScale is pre-purchasing long-lead nuclear components ahead of confirmed, binding orders. Reasonable for a first-mover derisking supply chain, but it's cash tied up against unconfirmed demand.</td>
+</tr>
+<tr>
+<td>7</td>
+<td>SBC / CFO</td>
+<td>CFO is negative, so the raw ratio (19,160 ÷ -459,610) is meaningless. Normalized instead as SBC ÷ operating expenses <strong>excluding</strong> the one-time milestone charge: 19,160 ÷ 193,602 = <strong>9.9%</strong></td>
+<td>Above 20%</td>
+<td>Well under the threshold — equity compensation is not (yet) doing heavy lifting to flatter cash costs.</td>
+</tr>
+<tr>
+<td>8</td>
+<td>CapEx &amp; Intangibles vs. revenue growth</td>
+<td>Capex $0.5M (2025) vs $44K (2024) — up sharply in %, trivial in dollars; intangible assets are <em>declining</em> (amortizing down, no goodwill growth)</td>
+<td>Intangibles growing 2x+ faster than revenue</td>
+<td>No concern — both capex and intangibles are immaterial in dollar terms relative to company size. The item actually worth tracking is the long-lead-material buildup in row 6, not this one.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Composite read: PQI not meaningfully scorable — treat as N/A, not Gold/Silver/Bronze.</strong> None of the individual metrics show classic signs of earnings manipulation (Beneish clear, DSO improving, SBC contained, capex/intangibles immaterial); the large deviations that do appear (QoE, Sloan, GMI, SGAI) all trace back to one disclosed, audited, one-time item — the $507.4M ENTRA1 milestone accrual — not to hidden deterioration. The one genuine, ongoing item to monitor is the growing long-lead-material work-in-process balance (row 6), since it represents cash committed ahead of confirmed orders.</p>
+<p><strong>Leverage (separate from earnings quality):</strong>
+- <strong>Net Debt/EBITDA:</strong> Not meaningful — NuScale carries <strong>zero debt</strong> and holds roughly <strong>$890M in cash and investments</strong> (3/31/26), so it's in a net-cash position; EBITDA is also structurally negative (pre-commercial), so the ratio would produce a misleadingly "comfortable"-looking number from two negative inputs divided together. The right lens here is cash runway (see Layer 7b, Signal 3), not a leverage ratio.
+- <strong>Interest Coverage:</strong> Not applicable — no meaningful debt, so no meaningful interest expense. Survivability risk is 100% a function of cash burn and continued access to the ATM/capital markets, not debt service.</p>
+<hr />
+<p><em>Steps 2–4 prepared July 2026, building on the Step 0–1 archetype and seven-layer analysis above. Figures verified against the FY2025 10-K (balance sheet, income statement, cash flow statement, MD&amp;A) and the Q1 2026 10-Q; market data from stockanalysis.com (checked live, July 23, 2026).</em></p>
+<h2>5. Fair value via four anchors</h2>
+<p>Inputs for this section come from <code>Fair_Price_Analysis/05_Final_Valuation_Report</code>, a prior independent 5-agent DCF/peer/quality triangulation (current price basis <strong>$8.52</strong>, as of 2026-07-22). Its Section "7. Triangulation table" supplies <strong>anchor 4</strong> directly.</p>
+<ol>
+<li><strong>Sector norm.</strong> Peer EV/Sales (BWX Technologies 5.6x, Centrus Energy 5.3x, peer median 5.45x) applied to FY2025 revenue ($31.5M) gives a raw fair value of ~$3.07/share. Because NuScale's only peers with usable EV/Sales data are mature, diversified, <em>profitable</em> businesses — a weak comparability match for a pre-commercial licensor — the source report applies a 28% quality discount (RED profitability and RED legal-risk scores), landing at a quality-adjusted <strong>3.924x multiple → $2.93/share</strong>. <strong>Anchor 1 = $2.93.</strong></li>
+<li><strong>Company's own history.</strong> Not usable as a stable anchor. NuScale has under four years of post-SPAC-merger trading history, during which its own EV/Sales multiple has ranged from richly-valued hype (52-week high $57.42, ~8x its 52-week low) to today's $8.67 — a swing driven by sentiment around unconfirmed catalysts, not a repeatable "normal" multiple. Forcing a number here would manufacture false precision. <strong>Anchor 2 = excluded (data-quality limitation, not zero).</strong></li>
+<li><strong>Cycle-normalized valuation.</strong> NuScale has never had positive earnings, so "mid-cycle earnings" don't exist in the traditional sense. The closest analog is the Base-case DCF — the mid-adoption-curve scenario (RoPower plus some ENTRA1 projects begin billing) rather than the Bear (nothing converts) or Bull (multiple FIDs) extremes: <strong>DCF-only Base value = $2.69/share</strong> (pre-blend, pre-quality-adjustment). <strong>Anchor 3 = $2.69.</strong></li>
+<li><strong>Scenario-based (ROP)</strong> — output of Section 6 below. Probability-weighted (25% Bear/50% Base/25% Bull) blend of the source report's final triangulated fair values ($1.57 / $2.60 / $5.31): <strong>0.25×1.57 + 0.50×2.60 + 0.25×5.31 = $3.02/share</strong>. <strong>Anchor 4 = $3.02.</strong></li>
+</ol>
+<p><strong>Median of the three usable anchors ($2.93, $2.69, $3.02) = ~$2.93/share.</strong></p>
+<p>Against the current price (<strong>$8.52–$8.67</strong> depending on the day checked), the four-anchor median sits <strong>roughly 66% below</strong> the market price. No anchor — individually or blended — comes close to supporting today's valuation; three independently-constructed methods (peer, DCF-normalized, scenario-weighted) converge in a tight $2.69–$3.02 band, which strengthens confidence in the <em>direction</em> of the finding even given the honestly-excluded second anchor.</p>
+<hr />
+<h2>6. ROP scenario model (Realist / Optimist / Pessimist)</h2>
+<p><strong>Why the textbook mechanic needed adapting.</strong> The prompt's standard chain (<code>Revenue₅ → Profit₅ via net margin → EPS₅ → Price₅ via exit P/E → IRR</code>) breaks down mechanically here: net margin stays <strong>negative in 2030 under all three scenarios</strong> — the source report's own explicit finding is that NuScale does not reach operating profitability within five years in <em>any</em> scenario, bear, base, or bull. There is no positive EPS to multiply by a P/E. Forcing the formula through would violate the discipline rule ("do not pair slowing growth with expanding margin — that's internally contradictory") in the opposite direction: pairing sustained losses with a positive EPS-based price target. The source analysis substitutes a full DCF + EV/Sales-exit-multiple bridge — a standard, more rigorous adaptation for pre-profit companies — which this section adopts.</p>
+<p><strong>Four ROP-equivalent inputs (adapted):</strong></p>
+<table>
+<thead>
+<tr>
+<th>Input</th>
+<th>Bear</th>
+<th>Base</th>
+<th>Bull</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2030 revenue (vs. $31.5M in 2025)</td>
+<td>$38M (≈4% CAGR)</td>
+<td>$230M (≈49% CAGR)</td>
+<td>$520M (≈75% CAGR)</td>
+</tr>
+<tr>
+<td>2030 gross margin <em>(substitutes "net margin" — net margin stays negative throughout)</em></td>
+<td>18%</td>
+<td>25%</td>
+<td>30%</td>
+</tr>
+<tr>
+<td>Operating cost growth/year</td>
+<td>3%</td>
+<td>8%</td>
+<td>12%</td>
+</tr>
+<tr>
+<td>Terminal EV/Sales exit multiple <em>(substitutes "exit P/E" — there's no positive EPS)</em></td>
+<td>3.5x</td>
+<td>6.0x</td>
+<td>8.5x</td>
+</tr>
+<tr>
+<td>Buyback/dilution rate <em>(inverted — NuScale is a share </em><em>issuer</em><em>, not a repurchaser)</em></td>
+<td>Held constant at 343.1M diluted shares in the source model — see caveat below</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Caveat on the share-count input:</strong> holding shares flat across all three scenarios is the model's one soft spot. Step 3's dilution-trap finding (+32% share count in 19 months, funded by ATM sales) suggests every scenario here probably <em>overstates</em> per-share fair value to some degree, since further capital raises are close to certain if the bear or base case (near-zero-to-modest revenue) plays out and the company needs to keep funding losses.</p>
+<p><strong>Calculation chain (already run in the source DCF, Sections 1–4 and 7):</strong> UFCF is negative every year 2026–2030 in all three scenarios → terminal value via EV/Sales exit multiple on 2030 revenue, discounted back → cash/investments added, no debt to subtract → divided by 343.117M diluted shares → <strong>Final triangulated fair value/share: Bear $1.57, Base $2.60, Bull $5.31.</strong></p>
+<p><strong>IRR — reframed as "convergence IRR."</strong> Because these are <em>present-value</em> fair values (not Year-5 price targets), the standard IRR question becomes: if the market reprices from today's $8.52 to each scenario's fair value, what return does that imply?</p>
+<table>
+<thead>
+<tr>
+<th>Scenario</th>
+<th>Fair value/share</th>
+<th>Immediate repricing</th>
+<th>Annualized IRR if convergence takes 5 years</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Bear</td>
+<td>$1.57</td>
+<td>−81.6%</td>
+<td>−28.7%/yr</td>
+</tr>
+<tr>
+<td>Base</td>
+<td>$2.60</td>
+<td>−69.5%</td>
+<td>−21.1%/yr</td>
+</tr>
+<tr>
+<td>Bull</td>
+<td>$5.31</td>
+<td>−37.7%</td>
+<td>−9.0%/yr</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Blend to expected return</strong> (25% Bear / 50% Base / 25% Bull): weighted fair value = <strong>$3.02/share</strong>, implying <strong>−64.6%</strong> immediate repricing or <strong>−18.7%/yr</strong> if convergence plays out over five years.</p>
+<p><strong>Alpha filter:</strong> the blended expected IRR must beat a passive index (~8% for SPY) by at least +2 points, i.e., clear roughly a 10% hurdle. At <strong>−18.7%/yr</strong>, this doesn't just miss the bar — it fails by nearly 29 percentage points, in every single scenario including the Bull case (−9.0%/yr). Per the framework's own rule: <strong>the alpha filter says just buy the index.</strong> This is a stronger and more numerically explicit version of the same conclusion Step 1 (Layer 7, Low clarity) and Step 2 (unclassified basket) already pointed toward.</p>
+<hr />
+<h2>7. Position-level stress test (β × −20% market)</h2>
+<ol>
+<li><strong>Beta:</strong> 2.25.</li>
+<li><strong>Market shock:</strong> a −20% broad market move, at 2.25 beta, implies a stock-specific drawdown of <strong>2.25 × −20% = −45%</strong>.</li>
+<li><strong>Stressed price:</strong> $8.52 × (1 − 0.45) = <strong>$4.69</strong> — this is on top of the stock already sitting 85% below its own 52-week high, so a market-wide shock would push it to roughly 92% below that recent high.</li>
+<li><strong>Partial-recovery assumption (2 years, 50–70% of the drawdown recovered, midpoint 60%):</strong> drawdown amount = $8.52 − $4.69 = $3.83; 60% recovery = +$2.30 → recovered price ≈ <strong>$6.99</strong> by year 2 (range $6.60–$7.37 across the 50–70% band).</li>
+<li><strong>Recompute IRR through the stressed/recovered path to the Base-case 5-year target ($2.60):</strong> because there are no interim cash realizations, the annualized 5-year IRR from entry ($8.52) to the Base-case terminal fair value ($2.60) is unchanged by the interim shock path in principle — it remains <strong>−21.1%/yr</strong> — <em>provided the position is held through the trough without being forced to sell.</em> That "provided" is the real test: a further −45% shock landing on a stock already down 85% from its highs is exactly the scenario that forces capitulation selling (margin calls, redemption pressure, loss of conviction), which would crystallize a far worse, permanent outcome than the theoretical hold-through path.</li>
+</ol>
+<p><strong>Pass condition:</strong> the stressed IRR must still clear the alpha-filter hurdle (~10%), or come close with the shortfall acknowledged. Here, the <em>unstressed</em> Base-case IRR (−21.1%/yr) already fails badly, and even the <em>Bull</em>-case unstressed IRR (−9.0%/yr) fails — before layering any market shock on top. <strong>Result: fail, decisively, in every scenario.</strong> Per the framework's rule ("if stressed IRR goes negative, halve the position or cancel it"), the correct action is to <strong>cancel</strong> any prospective position outright, not size it down — there is no scenario in this test where the position survives the alpha-filter bar, so there is no position to partially size in the first place. This is a consistency check confirming (not just repeating) the Step 6 conclusion.</p>
+<hr />
+<h2>8. QPTA test and investability state</h2>
+<table>
+<thead>
+<tr>
+<th>Check</th>
+<th>Verdict</th>
+<th>Reasoning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Q — Quality</strong></td>
+<td><strong>No</strong></td>
+<td>The mechanism is explainable (Layers 1–7), but Layer 7 explicitly scored clarity <strong>Low</strong> — revenue is near-zero and swings 96% quarter to quarter, and the entire commercial future is delegated to a partner (ENTRA1) whose negotiations are unconfirmed. Two additional risks not fully weighted in Steps 0–4: (a) an <strong>active, unresolved Truesdson securities class action</strong> naming NuScale, where the Company itself discloses it "is unable to estimate the potential loss" but that a loss "would be material" if plaintiffs prevail; (b) <strong>76% of FY2025 revenue came from a single related party, Fluor</strong>, under one subcontract tied to one project — a customer/counterparty concentration risk layered on top of the ENTRA1 dependency already flagged.</td>
+</tr>
+<tr>
+<td><strong>P — Price</strong></td>
+<td><strong>No</strong></td>
+<td>Current price ($8.52–$8.67) sits above even the Bull-case fair value ($5.31); the four-anchor median ($2.93) and alpha-filtered ROP blend (−18.7%/yr) both fail decisively.</td>
+</tr>
+<tr>
+<td><strong>T — Timing</strong></td>
+<td><strong>No</strong></td>
+<td>Per Layer 5, the company (and the SMR sector generally) is in a "hype-to-proof" phase with zero NPMs operating anywhere and no binding contract yet signed. Entering now means paying for a catalyst that hasn't happened.</td>
+</tr>
+<tr>
+<td><strong>A — Allocation</strong></td>
+<td><strong>No</strong></td>
+<td>Step 2 concluded "unclassified/pre-basket" — there is no basket-defined position-size limit to allocate against, so by default this cannot be satisfied.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>One "no" anywhere makes the trade forbidden — here all four are "no."</strong></p>
+<p><strong>Investability state: State 4 — no defensible Layer 7 case exists for sizing a position today; this is closer to a lottery ticket on an unconfirmed binary catalyst than an investment.</strong> This is not a permanent label — a single event (a signed, priced ENTRA1/TVA contract, or RoPower reaching FID) would immediately convert this to something closer to <strong>State 1</strong> (edge identified, signals tracked and public), since the leading signals in Layer 7b are genuinely public and checkable, not hidden. The company doesn't fit State 3 ("partial edge, key variable only partly observable from outside") because the variable <em>is</em> externally observable in principle (public 8-Ks, TVA board minutes, Bucharest Exchange filings) — it just hasn't resolved yet.</p>
+<hr />
+<h2>9. Final one-page decision card</h2>
+<ol>
+<li><strong>Ticker:</strong> SMR (NuScale Power Corporation, NYSE)</li>
+<li><strong>Basket:</strong> Unclassified / pre-basket (Section 2)</li>
+<li><strong>Business clarity:</strong> Low (Layer 7)</li>
+<li><strong>PQI:</strong> Not meaningfully scorable / N/A (Section 4) — no GAAP profit exists to grade. <strong>Net Debt/EBITDA:</strong> Not meaningful — zero debt, ~$890M net cash, but EBITDA is structurally negative.</li>
+<li><strong>Investability state:</strong> State 4</li>
+<li><strong>Verdict: Forbidden</strong> (at current price of $8.52–$8.67)</li>
+<li><strong>One-sentence thesis</strong> (Layer 7): NuScale licenses the only NRC-approved small modular reactor plus decades of service revenue, but today's cash is one Romanian project and equity issuance, not delivered orders. The stock price moves on ENTRA1's unsigned TVA-scale backlog news, not earnings. The thesis breaks if that backlog fails to convert or RoPower stalls.</li>
+<li><strong>Buy zone (specific prices):</strong> No buy zone exists at the current price. If revisited: a phased, investment-grade entry should be considered only inside the <strong>$1.57–$2.60</strong> bear-to-base fair-value band <strong>and</strong> only after a binding, priced contract is announced (not before — buying the dip on hype alone repeats the mistake that produced the 52-week $57.42 peak). A tactical, speculator-only position (see action lines below) would need to survive a stress-tested floor near <strong>$4.69</strong> from an $8.52 entry (proportionally lower from any higher entry price).</li>
+<li><strong>Thesis-cancellation conditions (numeric triggers):</strong> ENTRA1/TVA negotiations publicly paused or terminated; RoPower Doicești FID delayed beyond the current FEED Phase 2 target or cancelled; normalized quarterly cash burn (ex. one-time items) exceeding ~$150M with continued &gt;20%/year share dilution; a material adverse judgment or settlement in the Truesdson securities class action.</li>
+<li><strong>Next mandatory review date:</strong> <strong>August 5, 2026</strong> (Q2 2026 earnings release) — or immediately upon any ENTRA1/TVA or RoPower announcement, whichever comes first.</li>
+</ol>
+<p><strong>Action lines by investor profile:</strong>
+- <strong>Saver:</strong> Don't buy. If already held, the combination of Forbidden/State 4 and an -85%-off-highs, still-unprofitable position with an unresolved lawsuit argues for treating any holding as a speculative carve-out, not a core position — trim to a size you could lose entirely.
+- <strong>Investor:</strong> Don't buy at current price. Add to the watchlist against the three Layer 7b signals; revisit sizing only if price falls into the $1.57–$2.60 zone <em>and</em> a binding contract is signed.
+- <strong>Speculator:</strong> A small, explicitly risk-defined tactical position sized to survive a further −45% single-shock drawdown (Step 7) could be considered around confirmed binary catalysts (the Aug 5, 2026 earnings date, or ENTRA1/TVA news flow) — but recognize this is trading news-flow and beta, not investing in a priced business, and size accordingly.</p>
+<p><strong>Compact monitoring table</strong> (full detail in Layer 7b above):</p>
+<table>
+<thead>
+<tr>
+<th>Signal</th>
+<th>Source</th>
+<th>Frequency</th>
+<th>Bull / Bear threshold</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ENTRA1/TVA contract conversion</td>
+<td>NuScale/ENTRA1 8-Ks; TVA board disclosures</td>
+<td>Quarterly</td>
+<td>Signed ≥1 twelve-module plant / negotiations paused or rival technology selected</td>
+</tr>
+<tr>
+<td>RoPower/Doicești FID</td>
+<td>Nuclearelectrica (Bucharest Exchange); Romanian energy ministry</td>
+<td>Quarterly</td>
+<td>FID with committed financing / delayed past FEED Phase 2 or cancelled</td>
+</tr>
+<tr>
+<td>Normalized cash burn &amp; dilution</td>
+<td>Company 10-Q</td>
+<td>Quarterly</td>
+<td>&lt;~$120M/quarter, slowing ATM issuance / &gt;$150M/quarter, &gt;20%/yr share growth</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>10. Quarterly earnings check — ten pillars</h2>
+<p><strong>Status: prepared as a ready-to-apply checklist, not a completed review.</strong> NuScale's next earnings release is <strong>August 5, 2026</strong> (per current market data); this section has not yet happened and is deliberately framed as a template, populated with the Q1 2026 print (May 7, 2026) as the baseline to test continuity against.</p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Pillar</th>
+<th>Q1 2026 baseline (what to compare against)</th>
+<th>What to check on Aug 5, 2026</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Management confidence in guidance</td>
+<td>Q1 2026 call: management described liquidity as "strong at $1.2 billion" and TVA/ENTRA1 and RoPower as "advancing"</td>
+<td>Is language still vague ("advancing," "in discussions") or has it turned into dated, numeric commitments? Vague language repeated for another quarter is itself a signal.</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Capital allocation discipline</td>
+<td>Q1 2026: $259.9M cash paid to ENTRA1 (milestone); $37.9M raised via ATM at $12.01/share</td>
+<td>Is new ATM issuance still funding milestone payments and burn, or is it shifting toward funding actual contracted construction work?</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Tone and body language</td>
+<td>Q1 2026 tone was measured/steady, not triumphant, despite a 96% YoY revenue collapse</td>
+<td>Watch for overconfidence if ENTRA1/TVA news breaks before earnings — triumphant tone around an unconfirmed deal would be a yellow flag per Layer 5's hype-cycle trap.</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Response to hard analyst questions</td>
+<td>Recent analyst actions have been mixed-to-negative (Barclays cut PT $15→$11; Truist initiated Hold at $10)</td>
+<td>Are analyst questions about the Truesdson lawsuit, Fluor concentration, and ENTRA1 timeline answered with specifics, or deflected to "strategic priorities" language?</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Operational execution</td>
+<td>Long-lead material WIP grew 47% YoY ($43.4M→$63.8M) — capital being deployed ahead of confirmed orders</td>
+<td>Is WIP converting into billed, revenue-generating work, or continuing to build with no matching order flow?</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Competitive positioning</td>
+<td>03_Quality_Risk_Report flags Kairos Power and X-energy/Dow as competitors that could secure construction permits before NuScale converts its design-approval head start into orders</td>
+<td>Any news of a competitor construction permit or an ENTRA1/TVA-equivalent deal signed by a rival? This is Layer 6's moat-destruction signal.</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Macro-risk awareness</td>
+<td>Management has cited AI/data-center demand and the "nuclear renaissance" (31 countries pledged to triple nuclear capacity by 2050) as tailwinds</td>
+<td>Does management acknowledge financing-cost sensitivity (WACC 14.64%, beta 2.25) and the risk of a broader cooling in nuclear/SMR sentiment, or only cite the tailwind?</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Pricing power</td>
+<td>Not yet testable — NuScale has no operating fleet and one FEED-stage contract; pricing power is a post-commercialization question</td>
+<td>N/A this cycle; flag for future quarters once RoPower or an ENTRA1 project reaches a priced construction contract.</td>
+</tr>
+<tr>
+<td>9</td>
+<td>Forward demand visibility</td>
+<td>ENTRA1's non-binding framework references 72 NPMs; RoPower remains pre-FID; TVA negotiations "advancing" per the Q1 2026 call</td>
+<td>Has backlog language firmed from "non-binding framework" to signed, priced contracts? This is the single most important pillar-9 question for NuScale specifically.</td>
+</tr>
+<tr>
+<td>10</td>
+<td>The unsaid</td>
+<td>Q1 2026 call emphasized liquidity strength and "advancing" partner talks</td>
+<td>If TVA/ENTRA1 language that was prominent in Q1 goes quiet in Q2 — or if the Truesdson lawsuit, previously disclosed prominently, gets a shorter mention — treat that as a signal, not a relief. Silence on a topic that was central last quarter is usually bad news, not good news.</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<p><em>Steps 5–10 prepared July 2026. Fair-value and ROP figures sourced from <code>Fair_Price_Analysis/05_Final_Valuation_Report</code> (independent 5-agent DCF/peer/quality triangulation, price basis $8.52 as of 2026-07-22); legal and concentration-risk detail sourced from <code>Fair_Price_Analysis/03_Quality_Risk_Report.json</code>; beta, market cap, and analyst-action detail from stockanalysis.com (checked live, July 23, 2026).</em></p>
+<hr />
+<p><em>This report was assembled from a full run through the <code>Company_Analysis_Prompt.md</code> framework (Steps 0–10) for NuScale Power Corporation (NYSE: SMR), combining direct 10-K/10-Q analysis with the independent <code>Fair_Price_Analysis</code> valuation flow already on file for this company. It is independent analysis, not investment advice.</em></p>
+</div></body>
+</html>

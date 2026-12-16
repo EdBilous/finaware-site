@@ -1,0 +1,1348 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<!--fw:head-->
+<meta name="description" content="Twist Bioscience (TWST): Fair Price Valuation. Independent Fair Value Analysis · Close $103.32 (20 Nov 2026) · Base $14.45 · Confidence 42/100">
+<meta property="og:title" content="TWST Independent Fair Value Analysis">
+<meta property="og:description" content="Twist Bioscience (TWST): Fair Price Valuation. Independent Fair Value Analysis · Close $103.32 (20 Nov 2026) · Base $14.45 · Confidence 42/100">
+<meta property="og:image" content="https://edbilous.github.io/finaware-site/assets/img/og-image.png">
+<meta property="og:type" content="website">
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<!--/fw:head--><meta name="viewport" content="width=device-width,initial-scale=1"><title>TWST Independent Fair Value Analysis</title><style>
+  :root {
+    --navy:#12213b; --navy2:#1c3358; --ink:#1a1f2b; --muted:#5b6472;
+    --red:#c0392b; --red-bg:#fdecea; --yellow:#a9740a; --yellow-bg:#fff6df;
+    --green:#1e7e46; --green-bg:#e9f8ef; --blue:#1a5fb4; --blue-bg:#eaf2fd;
+    --card-bd:#e2e5ea; --page-bg:#fbfbfc;
+  }
+  * { box-sizing: border-box; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; color: var(--ink); background: var(--page-bg); margin:0; line-height:1.55; }
+  .wrap { max-width: 980px; margin: 0 auto; padding: 32px 24px 80px; }
+  header.hero { background: linear-gradient(135deg, var(--navy), var(--navy2)); color:#fff; padding: 36px 32px; border-radius: 14px; margin-bottom: 28px; }
+  header.hero h1 { margin:0 0 6px; font-size: 26px; }
+  header.hero p { margin:4px 0 0; opacity:.85; font-size:14px; }
+  .badge { display:inline-block; padding:4px 12px; border-radius:999px; font-weight:700; font-size:13px; letter-spacing:.02em; }
+  .badge.expensive { background:#fff; color:var(--red); }
+  h2.section-title { font-size: 22px; border-bottom: 3px solid var(--navy); padding-bottom:8px; margin-top:44px; }
+  h3 { font-size:17px; margin-top:28px; }
+  table { border-collapse: collapse; width:100%; margin: 14px 0 22px; font-size: 14px; }
+  th, td { border: 1px solid var(--card-bd); padding: 8px 10px; text-align: left; }
+  th { background:#f1f3f7; font-weight:700; }
+  td.num, th.num { text-align:right; font-variant-numeric: tabular-nums; }
+  .callout { border-left: 5px solid var(--navy); background:#f4f6fa; padding: 14px 18px; border-radius:6px; margin: 16px 0; }
+  .takeaway { border-left: 5px solid var(--blue); background: var(--blue-bg); padding: 10px 16px; border-radius:6px; margin-top:8px; font-size:14px; }
+  .takeaway b { color: var(--blue); }
+  .glossary dt { font-weight:700; margin-top:10px; }
+  .glossary dd { margin:2px 0 0 0; color:var(--muted); }
+
+  /* Thermometer */
+  .thermo-track { position:relative; height:54px; background: linear-gradient(90deg,#dff1e2,#fff6df,#fdecea); border-radius:10px; margin: 18px 0 34px; border:1px solid var(--card-bd); }
+  .thermo-mark { position:absolute; top:-22px; transform: translateX(-50%); font-size:12px; font-weight:700; text-align:center; white-space:nowrap; }
+  .thermo-mark .dot { width:10px; height:10px; border-radius:50%; background:var(--navy); margin:0 auto 4px; }
+  .thermo-mark.price { top:-30px; color:var(--red); }
+  .thermo-mark.price .pin { font-size:22px; line-height:1; }
+
+  /* Scenario cards */
+  .cards { display:grid; grid-template-columns: repeat(3, 1fr); gap:14px; margin: 16px 0 8px; }
+  .card { border:1px solid var(--card-bd); border-radius:12px; padding:16px; background:#fff; }
+  .card h4 { margin:0 0 6px; font-size:15px; }
+  .card .fv { font-size:26px; font-weight:800; color:var(--navy); margin:4px 0 10px; }
+  .card ul { margin:6px 0; padding-left:18px; font-size:13px; color:var(--muted); }
+  .card p.meaning { font-size:13px; margin-top:8px; }
+  .card.bear { border-top:5px solid var(--red); }
+  .card.base { border-top:5px solid var(--yellow); }
+  .card.bull { border-top:5px solid var(--green); }
+
+  /* Gauge */
+  .gauge-track { display:flex; height:34px; border-radius:8px; overflow:hidden; margin:16px 0; border:1px solid var(--card-bd);}
+  .gauge-seg { flex:1; display:flex; align-items:center; justify-content:center; font-size:12px; font-weight:700; color:#fff; }
+  .gauge-seg.none { background:#8a8f98; }
+  .gauge-seg.weak { background:#d9a441; }
+  .gauge-seg.moderate { background:#4c9a5c; }
+  .gauge-seg.strong { background:#1e7e46; }
+  .gauge-current { font-size:13px; font-weight:700; color:var(--red); }
+
+  /* Traffic lights */
+  .light-row { display:flex; align-items:center; gap:10px; padding:8px 0; border-bottom:1px solid var(--card-bd); }
+  .light { width:16px; height:16px; border-radius:50%; flex:none; }
+  .light.red { background:var(--red); } .light.yellow { background:#d9a441; } .light.green { background:var(--green); }
+  .light-label { font-weight:700; width:170px; flex:none; font-size:14px; }
+  .light-reason { font-size:13px; color:var(--muted); }
+
+  /* Heatmap */
+  .heat-cell { text-align:center; font-variant-numeric: tabular-nums; }
+  .heat-lo { background:#e9f8ef; } .heat-mid { background:#fff6df; } .heat-hi { background:#fdecea; }
+
+  /* Risk map */
+  .risk-neg { color: var(--red); font-weight:700; }
+  .risk-pos { color: var(--green); font-weight:700; }
+
+  .footer-note { margin-top: 50px; padding-top:16px; border-top:1px solid var(--card-bd); font-size:12px; color:var(--muted); }
+  .toc { columns: 2; font-size:14px; }
+  .toc a { color: var(--navy2); text-decoration:none; }
+  @media print {
+    body { background:#fff; }
+    header.hero { background: var(--navy) !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .card, .callout, .takeaway { break-inside: avoid; }
+    h2.section-title { break-after: avoid; }
+  }
+
+  :root { --navy:#12213b; --navy2:#1c3358; --ink:#1a1f2b; --blue:#1a5fb4; }
+  h1, h2, h3 { color:var(--navy); }
+  header.hero h1 { color:#fff; }
+  h2.section-title { margin-top:44px; }
+  h3 { border-left:4px solid var(--blue); padding-left:12px; }
+  a { color:var(--blue); }
+  table { background:white; }
+  tbody tr:nth-child(even) { background:#f8faff; }
+  tbody tr:last-child { font-weight:600; }
+  p, li { max-width:95ch; }
+  code { background:#eef2f7; border-radius:4px; padding:2px 5px; white-space:normal; }
+  .toc { background:#f4f6fa; border:1px solid var(--card-bd); border-radius:10px; padding:14px 22px; margin-bottom:20px; }
+  .toc a { display:block; padding:2px 0; }
+  .thermo-track { margin:52px 4px 42px; height:56px; }
+  .thermo-mark { font-size:11px; }
+  .thermo-mark.price { top:-31px; }
+  .thermo-mark.price .dot { background:var(--red); }
+  .wrap > h2, .wrap > h3 { scroll-margin-top:24px; }
+  table th, table td { overflow-wrap:anywhere; }
+  .wrap > table { display:block; overflow-x:auto; }
+  @media print {
+    @page { size:A3 landscape; margin:11mm; }
+    .wrap { max-width:none; padding:0; }
+    header.hero { break-after:avoid; }
+    table { display:table !important; width:100%; font-size:9px; table-layout:auto; }
+    th, td { padding:5px 6px; }
+    h2, h3 { break-after:avoid; }
+    table, tr, .thermo-track, .gauge-track { break-inside:avoid; }
+    a { color:var(--navy2); text-decoration:none; }
+    .toc { display:none; }
+  }</style></head><body>
+<!--fw:chrome--><script src="../../assets/js/chrome.js" data-root="../../" data-ctx="{&quot;section&quot;: &quot;companies&quot;, &quot;crumbs&quot;: [[&quot;Home&quot;, &quot;index.html&quot;], [&quot;Company Analysis&quot;, &quot;companies/index.html&quot;], [&quot;TWST&quot;, &quot;companies/twst/index.html&quot;], [&quot;Fair Price Valuation&quot;, null]], &quot;top&quot;: [[&quot;All companies&quot;, &quot;companies/index.html&quot;]], &quot;bottom&quot;: [], &quot;subnav&quot;: [[&quot;Full Analysis&quot;, &quot;companies/twst/full-analysis.html&quot;, false], [&quot;Fair Price&quot;, &quot;companies/twst/fair-price.html&quot;, true]], &quot;rule&quot;: null}"></script><!--/fw:chrome--><div class="wrap"><header class="hero"><span class="badge expensive">EXPENSIVE — no margin of safety</span><h1>Twist Bioscience Corporation (NASDAQ: TWST)</h1><p>Independent Fair Value Analysis · Close $103.32 (20 Nov 2026) · Base $14.45 · Confidence 42/100</p></header><nav class="toc"><a href="#ordinary-investor-summary">Ordinary Investor Summary</a><a href="#key-terms-in-plain-english">Key Terms in Plain English</a><a href="#investor-infographics">Investor Infographics</a><a href="#technical-appendix">Technical Appendix</a><a href="#triangulation-table">Triangulation Table</a></nav><p><em>As of 22 November 2026. Market reference: $103.32 at the 20 November 2026 close. All dollars are US dollars; financial-statement and model amounts are in millions unless stated otherwise. No analyst targets or recommendations enter the calculations.</em></p>
+<hr>
+<h2 class="section-title" id="ordinary-investor-summary">Ordinary Investor Summary</h2>
+<h2 class="section-title" id="1-final-view">1. Final view</h2>
+<p>Twist appears <strong>EXPENSIVE</strong> at $103.32. The base estimate is <strong>$14.45 per share</strong>. The gap reflects continued losses, heavy investment, and the high price paid for each dollar of current sales.</p>
+<h2 class="section-title" id="2-fair-value-range">2. Fair value range</h2>
+<ul>
+<li>Bear: <strong>$7.72</strong> per share.</li>
+<li>Base: <strong>$14.45</strong> per share.</li>
+<li>Bull: <strong>$23.43</strong> per share.</li>
+<li>Market close, 20 November: <strong>$103.32</strong> per share.</li>
+</ul>
+<h2 class="section-title" id="3-simple-interpretation">3. Simple interpretation</h2>
+<p>The market price is above even the bull estimate. The base estimate is <strong>86.0% below</strong> the current price. This leaves <strong>no margin of safety</strong>, or cushion if the forecast proves too optimistic. The exact dollar values are uncertain because most of Twist&#39;s future profit is still unproven.</p>
+<h2 class="section-title" id="4-main-reason-to-buy">4. Main reason to buy</h2>
+<p>Revenue grew 22% in FY2026 to $459.4 million, and the company guides to $550–560 million in FY2027. Gross margin reached 52.4%. Its $581.9 million of cash and short-term investments gives it time to invest in growth. <a href="https://www.sec.gov/Archives/edgar/data/1581280/000158128026000061/twst-20260930.htm">K26</a> · <a href="https://investors.twistbioscience.com/static-files/802dc9c8-3a78-42d8-9030-80c6aa094e56">GUIDE</a></p>
+<h2 class="section-title" id="5-main-reason-to-avoid">5. Main reason to avoid</h2>
+<p>Twist lost $130.2 million in FY2026 and used $41.4 million in operating cash. Its $47.6 million of equipment spending made free cash flow <strong>negative $89.0 million</strong>. The stock price already assumes substantial future success. <a href="https://www.sec.gov/Archives/edgar/data/1581280/000158128026000061/twst-20260930.htm">K26</a></p>
+<h2 class="section-title" id="6-what-must-improve-for-the-bull-case">6. What must improve for the bull case</h2>
+<ul>
+<li>Guided FY2027 sales must materialize, followed by strong multi-year growth.</li>
+<li>Operating costs must grow much more slowly than sales.</li>
+<li>New capacity must earn returns greater than its cost.</li>
+<li>The company must avoid another large equity raise that dilutes owners.</li>
+</ul>
+<h2 class="section-title" id="7-what-would-break-the-thesis">7. What would break the thesis</h2>
+<ul>
+<li>Growth falls short of guidance or customers delay projects.</li>
+<li>Gross margin reverses as capacity expands.</li>
+<li>Stock compensation and new share issuance keep rising.</li>
+<li>Cash use stays high after the FY2027 investment plan.</li>
+</ul>
+<h2 class="section-title" id="8-price-zone-decision-map">8. Price-zone decision map</h2>
+<table>
+<thead>
+<tr>
+<th>Zone</th>
+<th>Price per share</th>
+<th>Plain meaning</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Below bear</td>
+<td>Below $7.72</td>
+<td>Potential value if operating risks stabilize</td>
+</tr>
+<tr>
+<td>Bear to base</td>
+<td>$7.72–$14.45</td>
+<td>More reasonable, still forecast-dependent</td>
+</tr>
+<tr>
+<td>Base to bull</td>
+<td>$14.45–$23.43</td>
+<td>Limited cushion</td>
+</tr>
+<tr>
+<td>Above bull</td>
+<td>Above $23.43</td>
+<td>Expensive; current close is here</td>
+</tr>
+</tbody></table>
+<h2 class="section-title" id="9-confidence">9. Confidence</h2>
+<p><strong>42/100.</strong> Sales guidance and audited financials are firm anchors. Later margins, the value of future cash, and peer comparisons are less certain. The four methods disagree widely, so this is a range of conditional estimates.</p>
+<hr>
+<h2 class="section-title" id="key-terms-in-plain-english">Key Terms in Plain English</h2>
+<ul>
+<li><strong>WACC (Weighted Average Cost of Capital)</strong> = the minimum yearly return the company needs to earn to satisfy both shareholders and lenders — its “hurdle rate,” used to convert future cash into today’s dollars. A higher WACC lowers fair value; a lower WACC raises fair value.</li>
+<li><strong>DCF (Discounted Cash Flow)</strong> = adding up expected future cash and converting it into today&#39;s money.</li>
+<li><strong>EBITDA</strong> = operating earnings before interest, tax, depreciation, and amortization. It can be positive while cash flow and normal accounting profit remain negative.</li>
+<li><strong>Enterprise value (EV)</strong> = the value of operating business before adding cash and other investments or subtracting debt-like claims.</li>
+<li><strong>Terminal value</strong> = the estimated worth of the business after the detailed forecast ends.</li>
+<li><strong>Peer multiple</strong> = a ratio of value to sales or earnings observed at comparable public companies.</li>
+<li><strong>Margin of safety</strong> = how far estimated base value is above the price paid. A negative number means no cushion.</li>
+<li><strong>ROE and DuPont</strong> = return on common owners&#39; capital, explained through profit margin, sales per dollar of assets, and assets funded per dollar of owners&#39; capital.</li>
+<li><strong>Triangulation</strong> = combining several priced methods while stating how much weight each receives.</li>
+<li><strong>Quality score</strong> = a 0–100 summary of business risk; it is not a share-price estimate.</li>
+<li><strong>Residual income</strong> = profit left after charging the business for the return owners require on its book capital.</li>
+<li><strong>Stock compensation</strong> = pay delivered in shares; it can reduce each current owner&#39;s share of the company.</li>
+</ul>
+<hr>
+<h2 class="section-title" id="investor-infographics">Investor Infographics</h2>
+<h3>A. Fair-value thermometer / price-zone bar</h3>
+<p><strong>How to read:</strong> The marks move from the cautious estimate to the current market close.</p>
+<div class="thermo-track"><div class="thermo-mark " style="left:9.6%"><div class="dot"></div>Bear $7.72</div><div class="thermo-mark " style="left:15.4%"><div class="dot"></div>Base $14.45</div><div class="thermo-mark " style="left:23.0%"><div class="dot"></div>Bull $23.43</div><div class="thermo-mark price" style="left:91.3%"><div class="dot"></div>Market $103.32</div></div>
+<p><strong>Investor takeaway:</strong> The market close exceeds the bull estimate by $79.89.</p>
+<h3>B. Scenario comparison cards</h3>
+<p><strong>How to read:</strong> Each column changes sales growth, operating profit, and later cash generation together.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Bear</th>
+<th>Base</th>
+<th>Bull</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Weighted value/share</td>
+<td>$7.72</td>
+<td>$14.45</td>
+<td>$23.43</td>
+</tr>
+<tr>
+<td>FY2034 revenue</td>
+<td>$827m</td>
+<td>$1,203m</td>
+<td>$1,577m</td>
+</tr>
+<tr>
+<td>FY2034 operating margin</td>
+<td>5%</td>
+<td>18%</td>
+<td>26%</td>
+</tr>
+<tr>
+<td>FY2034 unlevered free cash</td>
+<td>$29m</td>
+<td>$159m</td>
+<td>$301m</td>
+</tr>
+</tbody></table>
+<p><strong>Investor takeaway:</strong> The bull case requires a large profit turn, not just higher sales.</p>
+<h3>C. Margin-of-safety gauge</h3>
+<p><strong>How to read:</strong> (Base value − market price) ÷ market price. Positive means a cushion.</p>
+<div class="gauge-track"><div class="gauge-seg none">NONE</div><div class="gauge-seg weak">WEAK</div><div class="gauge-seg moderate">MODERATE</div><div class="gauge-seg strong">STRONG</div></div><p class="gauge-current">Current margin of safety: -86.0%</p>
+<p><strong>Investor takeaway:</strong> The current price offers no valuation cushion under this model.</p>
+<h3>D. Valuation-method contribution chart</h3>
+<p><strong>How to read:</strong> The bar length represents method weight, not forecast certainty.</p>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Base value/share</th>
+<th>Weight</th>
+<th>Base contribution</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>DCF</td>
+<td>$13.55</td>
+<td>█████████ 45%</td>
+<td>$6.10</td>
+</tr>
+<tr>
+<td>Peer</td>
+<td>$58.95</td>
+<td>██ 10%</td>
+<td>$5.90</td>
+</tr>
+<tr>
+<td>Fundamental Quality</td>
+<td>$5.59</td>
+<td>█████ 25%</td>
+<td>$1.40</td>
+</tr>
+<tr>
+<td>DuPont</td>
+<td>$5.30</td>
+<td>████ 20%</td>
+<td>$1.06</td>
+</tr>
+</tbody></table>
+<p><strong>Investor takeaway:</strong> The peer lens receives only 10% because the companies have different scale and profit profiles.</p>
+<h3>E. Sensitivity heatmap — base DCF, not blended price</h3>
+<p><strong>How to read:</strong> Required return runs down; long-run cash growth runs across. Every cell is dollars per share.</p>
+<table>
+<thead>
+<tr>
+<th>Required return / growth</th>
+<th>1.5%</th>
+<th>2.5%</th>
+<th>3.5%</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>12.71%</td>
+<td>$15.21</td>
+<td>$16.03</td>
+<td>$17.02</td>
+</tr>
+<tr>
+<td>14.71%</td>
+<td>$13.04</td>
+<td>$13.55</td>
+<td>$14.16</td>
+</tr>
+<tr>
+<td>16.71%</td>
+<td>$11.53</td>
+<td>$11.87</td>
+<td>$12.26</td>
+</tr>
+</tbody></table>
+<p><strong>Investor takeaway:</strong> A higher required return reduces the value of distant cash.</p>
+<h3>F. Key-risk impact map</h3>
+<p><strong>How to read:</strong> The right column shows where each event enters the model.</p>
+<table>
+<thead>
+<tr>
+<th>Risk</th>
+<th>Model impact</th>
+<th>Shareholder meaning</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Slower AI drug-discovery demand</td>
+<td>Revenue</td>
+<td>Sales and future profit fall</td>
+</tr>
+<tr>
+<td>Capacity ramp costs</td>
+<td>Margin / capex</td>
+<td>Cash break-even moves later</td>
+</tr>
+<tr>
+<td>Higher rates or volatility</td>
+<td>WACC</td>
+<td>Distant cash is worth less</td>
+</tr>
+<tr>
+<td>Further equity issuance</td>
+<td>Shares</td>
+<td>Each share owns less</td>
+</tr>
+<tr>
+<td>Future-revenue contract</td>
+<td>Liabilities</td>
+<td>$15m claim reduces equity value</td>
+</tr>
+</tbody></table>
+<p><strong>Investor takeaway:</strong> Revenue execution and later margins drive most of the spread.</p>
+<h3>G. Bear / base / bull assumption bridge</h3>
+<p><strong>How to read:</strong> These are model assumptions after FY2027 guidance, not company promises.</p>
+<table>
+<thead>
+<tr>
+<th>Driver</th>
+<th>Bear</th>
+<th>Base</th>
+<th>Bull</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>FY2027 sales</td>
+<td>$550m</td>
+<td>$555m</td>
+<td>$560m</td>
+</tr>
+<tr>
+<td>FY2034 sales</td>
+<td>$827m</td>
+<td>$1,203m</td>
+<td>$1,577m</td>
+</tr>
+<tr>
+<td>FY2034 EBIT margin</td>
+<td>5%</td>
+<td>18%</td>
+<td>26%</td>
+</tr>
+<tr>
+<td>WACC</td>
+<td>14.71%</td>
+<td>14.71%</td>
+<td>14.71%</td>
+</tr>
+<tr>
+<td>Long-run cash growth</td>
+<td>2.0%</td>
+<td>2.5%</td>
+<td>3.0%</td>
+</tr>
+<tr>
+<td>Equity bridge claim</td>
+<td>$15m</td>
+<td>$15m</td>
+<td>$15m</td>
+</tr>
+</tbody></table>
+<p><strong>Investor takeaway:</strong> The upside case depends mainly on sustained sales growth and much better cost control.</p>
+<h3>H. What is WACC, and how is it built?</h3>
+<p><strong>How to read:</strong> WACC is the minimum yearly return needed to satisfy owners and lenders. It converts future cash into today&#39;s dollars. Higher WACC means lower fair value.</p>
+<div class="callout"><strong>4.92% Treasury</strong> + <strong>2.22 beta × 4.41% equity premium</strong> = <strong>14.71% cost of equity and WACC</strong></div>
+<p><strong>Investor takeaway:</strong> TWST has no conventional funded debt in its FY2026 balance sheet, so the owner&#39;s required return drives WACC. <a href="https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?field_tdr_date_value_month=202611&type=daily_treasury_yield_curve">TREASURY</a> · <a href="https://pages.stern.nyu.edu/~adamodar/New_Home_Page/home.htm">ERP</a> · <a href="https://stockanalysis.com/stocks/twst/statistics/">TWST_STATS</a></p>
+<h3>I. Quality scorecard (traffic lights)</h3>
+<p><strong>How to read:</strong> Red flags signal weaker evidence; green flags show strengths. This is not a price formula.</p>
+<table>
+<thead>
+<tr>
+<th>Area</th>
+<th>Light</th>
+<th>Reason</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Profitability</td>
+<td>RED</td>
+<td>FY2026 net loss $130.2m</td>
+</tr>
+<tr>
+<td>Cash conversion</td>
+<td>RED</td>
+<td>FY2026 free cash flow −$89.0m</td>
+</tr>
+<tr>
+<td>Balance sheet</td>
+<td>GREEN</td>
+<td>$581.9m cash and short-term investments</td>
+</tr>
+<tr>
+<td>Capital allocation</td>
+<td>YELLOW</td>
+<td>$424.8m new public equity in FY2026</td>
+</tr>
+<tr>
+<td>Legal and regulatory</td>
+<td>YELLOW</td>
+<td>$7.2m net litigation settlement cost in FY2026</td>
+</tr>
+<tr>
+<td>Asset quality</td>
+<td>YELLOW</td>
+<td>$116.4m goodwill and intangible assets</td>
+</tr>
+<tr>
+<td>Overall</td>
+<td>YELLOW</td>
+<td>Quality score 44/100</td>
+</tr>
+</tbody></table>
+<p><strong>Investor takeaway:</strong> Cash gives the company time, but profit and owner dilution remain concerns. <a href="https://www.sec.gov/Archives/edgar/data/1581280/000158128026000061/twst-20260930.htm">K26</a></p>
+<h3>J. How does TWST compare with peers?</h3>
+<p><strong>How to read:</strong> EV/sales compares operating business value with yearly sales; a high ratio requires more future profit.</p>
+<table>
+<thead>
+<tr>
+<th>Company</th>
+<th>EV / trailing sales</th>
+<th>Basis</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>QGEN</td>
+<td>5.20×</td>
+<td>20 Nov 2026 market data</td>
+</tr>
+<tr>
+<td>ILMN</td>
+<td>6.64×</td>
+<td>20 Nov 2026 market data</td>
+</tr>
+<tr>
+<td>TXG</td>
+<td>10.21×</td>
+<td>20 Nov 2026 market data</td>
+</tr>
+<tr>
+<td>Peer median</td>
+<td>6.64×</td>
+<td>Named-peer median</td>
+</tr>
+<tr>
+<td>TWST</td>
+<td>14.31×</td>
+<td>Current market multiple</td>
+</tr>
+<tr>
+<td>TWST applied base</td>
+<td>6.64×</td>
+<td>FY2027 guided sales</td>
+</tr>
+</tbody></table>
+<p><strong>Investor takeaway:</strong> TWST trades at more than twice the peer median on trailing sales. Its higher growth explains some premium, but increases the cost of disappointment. <a href="https://stockanalysis.com/stocks/twst/statistics/">TWST_STATS</a> · <a href="https://stockanalysis.com/stocks/qgen/statistics/">QGEN</a> · <a href="https://stockanalysis.com/stocks/ilmn/statistics/">ILMN</a> · <a href="https://stockanalysis.com/stocks/txg/statistics/">TXG</a></p>
+<h3>K. What makes up the estimated liability deduction?</h3>
+<p><strong>How to read:</strong> Only claims outside modeled operating cash costs are subtracted in the equity bridge.</p>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Reported balance</th>
+<th>Incremental deduction</th>
+<th>Treatment</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Future-revenue-sale liability</td>
+<td>$15.0m</td>
+<td>$15.0m</td>
+<td>No matching future-revenue reduction modeled</td>
+</tr>
+<tr>
+<td>Operating leases</td>
+<td>$95.0m</td>
+<td>$0.0m</td>
+<td>Rent stays in projected operating cost</td>
+</tr>
+<tr>
+<td>Preferred / minority claims</td>
+<td>$0.0m</td>
+<td>$0.0m</td>
+<td>None disclosed</td>
+</tr>
+</tbody></table>
+<p><strong>Investor takeaway:</strong> The $15 million future-revenue claim is the only incremental deduction; subtracting leases again would count rent twice. <a href="https://www.sec.gov/Archives/edgar/data/1581280/000158128026000061/twst-20260930.htm">K26</a></p>
+<h3>L. What happened to cash and shares?</h3>
+<p><strong>How to read:</strong> Cash covers investment needs, while new shares can reduce ownership per share.</p>
+<p><code>FY2026 operating cash −$41.4m − equipment spending $47.6m = free cash flow −$89.0m; public-offering proceeds +$424.8m.</code></p>
+<p><strong>Investor takeaway:</strong> Most of the larger cash balance came from issuing shares, not operating profit. <a href="https://www.sec.gov/Archives/edgar/data/1581280/000158128026000061/twst-20260930.htm">K26</a></p>
+<hr>
+<h2 class="section-title" id="technical-appendix">Technical Appendix</h2>
+<h2 class="section-title" id="1-audited-financial-base">1. Audited financial base</h2>
+<table>
+<thead>
+<tr>
+<th>Fiscal year</th>
+<th>Revenue $m</th>
+<th>Operating income $m</th>
+<th>Operating cash $m</th>
+<th>Capex $m</th>
+<th>Free cash flow $m</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>2021</td>
+<td>$132.3</td>
+<td>$-152.7</td>
+<td>$-112.2</td>
+<td>$27.1</td>
+<td>$-139.3</td>
+</tr>
+<tr>
+<td>2022</td>
+<td>$203.6</td>
+<td>$-234.8</td>
+<td>$-124.4</td>
+<td>$101.9</td>
+<td>$-226.2</td>
+</tr>
+<tr>
+<td>2023</td>
+<td>$245.1</td>
+<td>$-217.2</td>
+<td>$-142.5</td>
+<td>$27.8</td>
+<td>$-170.3</td>
+</tr>
+<tr>
+<td>2024</td>
+<td>$313.0</td>
+<td>$-220.8</td>
+<td>$-64.1</td>
+<td>$5.1</td>
+<td>$-69.2</td>
+</tr>
+<tr>
+<td>2025</td>
+<td>$376.6</td>
+<td>$-136.3</td>
+<td>$-47.6</td>
+<td>$28.0</td>
+<td>$-75.6</td>
+</tr>
+<tr>
+<td>2026</td>
+<td>$459.4</td>
+<td>$-139.5</td>
+<td>$-41.4</td>
+<td>$47.6</td>
+<td>$-89.0</td>
+</tr>
+</tbody></table>
+<p>FY2026 gross margin: 52.4%; stock compensation: $69.856m; depreciation and amortization: $26.482m. FY2026 GAAP EBIT includes $7.205m of net litigation settlement costs. Reported common equity was $888.016m after $424.830m of net equity-offering proceeds. <a href="https://www.sec.gov/Archives/edgar/data/1581280/000158128026000061/twst-20260930.htm">K26</a> · <a href="https://www.sec.gov/Archives/edgar/data/1581280/000162828023039767/twst-20230930.htm">K23</a></p>
+<h2 class="section-title" id="2-dcf-model-and-unlevered-free-cash-flow">2. DCF model and unlevered free cash flow</h2>
+<p>UFCF = EBIT − cash tax + depreciation/amortization − capex − investment in net working capital. The model charges cash tax only on positive EBIT. Working-capital investment is 10% of each year&#39;s sales increase. Margins include stock compensation as a cash-equivalent cost, so no additional forecast dilution is assumed beyond currently outstanding awards. This is a material simplification; a 5% extra-share test is below. FY2027 capex of $75m and sales of $550–560m follow company guidance. FY2028–34 growth, margins, depreciation, working capital, and capex are labeled model assumptions. Terminal capex equals depreciation at $50m. <a href="https://investors.twistbioscience.com/static-files/802dc9c8-3a78-42d8-9030-80c6aa094e56">GUIDE</a></p>
+<table>
+<thead>
+<tr>
+<th>Case</th>
+<th>FY</th>
+<th>Sales $m</th>
+<th>EBIT %</th>
+<th>EBIT $m</th>
+<th>D&amp;A $m</th>
+<th>Capex $m</th>
+<th>ΔNWC $m</th>
+<th>UFCF $m</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Bear</td>
+<td>2027</td>
+<td>$550.0</td>
+<td>-21%</td>
+<td>$-115.5</td>
+<td>$30.0</td>
+<td>$75.0</td>
+<td>$9.1</td>
+<td>$-169.6</td>
+</tr>
+<tr>
+<td>Bear</td>
+<td>2028</td>
+<td>$594.0</td>
+<td>-16%</td>
+<td>$-95.0</td>
+<td>$33.0</td>
+<td>$65.0</td>
+<td>$4.4</td>
+<td>$-131.4</td>
+</tr>
+<tr>
+<td>Bear</td>
+<td>2029</td>
+<td>$642.0</td>
+<td>-11%</td>
+<td>$-70.6</td>
+<td>$36.0</td>
+<td>$60.0</td>
+<td>$4.8</td>
+<td>$-99.4</td>
+</tr>
+<tr>
+<td>Bear</td>
+<td>2030</td>
+<td>$687.0</td>
+<td>-6%</td>
+<td>$-41.2</td>
+<td>$39.0</td>
+<td>$55.0</td>
+<td>$4.5</td>
+<td>$-61.7</td>
+</tr>
+<tr>
+<td>Bear</td>
+<td>2031</td>
+<td>$728.0</td>
+<td>-2%</td>
+<td>$-14.6</td>
+<td>$42.0</td>
+<td>$50.0</td>
+<td>$4.1</td>
+<td>$-26.7</td>
+</tr>
+<tr>
+<td>Bear</td>
+<td>2032</td>
+<td>$764.0</td>
+<td>1%</td>
+<td>$7.6</td>
+<td>$45.0</td>
+<td>$50.0</td>
+<td>$3.6</td>
+<td>$-2.7</td>
+</tr>
+<tr>
+<td>Bear</td>
+<td>2033</td>
+<td>$795.0</td>
+<td>3%</td>
+<td>$23.9</td>
+<td>$48.0</td>
+<td>$50.0</td>
+<td>$3.1</td>
+<td>$13.3</td>
+</tr>
+<tr>
+<td>Bear</td>
+<td>2034</td>
+<td>$827.0</td>
+<td>5%</td>
+<td>$41.4</td>
+<td>$50.0</td>
+<td>$50.0</td>
+<td>$3.2</td>
+<td>$28.6</td>
+</tr>
+<tr>
+<td>Base</td>
+<td>2027</td>
+<td>$555.0</td>
+<td>-18%</td>
+<td>$-99.9</td>
+<td>$30.0</td>
+<td>$75.0</td>
+<td>$9.6</td>
+<td>$-154.5</td>
+</tr>
+<tr>
+<td>Base</td>
+<td>2028</td>
+<td>$644.0</td>
+<td>-10%</td>
+<td>$-64.4</td>
+<td>$33.0</td>
+<td>$65.0</td>
+<td>$8.9</td>
+<td>$-105.3</td>
+</tr>
+<tr>
+<td>Base</td>
+<td>2029</td>
+<td>$741.0</td>
+<td>-3%</td>
+<td>$-22.2</td>
+<td>$36.0</td>
+<td>$60.0</td>
+<td>$9.7</td>
+<td>$-55.9</td>
+</tr>
+<tr>
+<td>Base</td>
+<td>2030</td>
+<td>$845.0</td>
+<td>4%</td>
+<td>$33.8</td>
+<td>$39.0</td>
+<td>$55.0</td>
+<td>$10.4</td>
+<td>$-0.4</td>
+</tr>
+<tr>
+<td>Base</td>
+<td>2031</td>
+<td>$946.0</td>
+<td>9%</td>
+<td>$85.1</td>
+<td>$42.0</td>
+<td>$50.0</td>
+<td>$10.1</td>
+<td>$47.5</td>
+</tr>
+<tr>
+<td>Base</td>
+<td>2032</td>
+<td>$1,041.0</td>
+<td>13%</td>
+<td>$135.3</td>
+<td>$45.0</td>
+<td>$50.0</td>
+<td>$9.5</td>
+<td>$89.7</td>
+</tr>
+<tr>
+<td>Base</td>
+<td>2033</td>
+<td>$1,124.0</td>
+<td>16%</td>
+<td>$179.8</td>
+<td>$48.0</td>
+<td>$50.0</td>
+<td>$8.3</td>
+<td>$128.2</td>
+</tr>
+<tr>
+<td>Base</td>
+<td>2034</td>
+<td>$1,203.0</td>
+<td>18%</td>
+<td>$216.5</td>
+<td>$50.0</td>
+<td>$50.0</td>
+<td>$7.9</td>
+<td>$158.8</td>
+</tr>
+<tr>
+<td>Bull</td>
+<td>2027</td>
+<td>$560.0</td>
+<td>-16%</td>
+<td>$-89.6</td>
+<td>$30.0</td>
+<td>$75.0</td>
+<td>$10.1</td>
+<td>$-144.7</td>
+</tr>
+<tr>
+<td>Bull</td>
+<td>2028</td>
+<td>$683.0</td>
+<td>-6%</td>
+<td>$-41.0</td>
+<td>$33.0</td>
+<td>$65.0</td>
+<td>$12.3</td>
+<td>$-85.3</td>
+</tr>
+<tr>
+<td>Bull</td>
+<td>2029</td>
+<td>$820.0</td>
+<td>4%</td>
+<td>$32.8</td>
+<td>$36.0</td>
+<td>$60.0</td>
+<td>$13.7</td>
+<td>$-12.4</td>
+</tr>
+<tr>
+<td>Bull</td>
+<td>2030</td>
+<td>$968.0</td>
+<td>11%</td>
+<td>$106.5</td>
+<td>$39.0</td>
+<td>$55.0</td>
+<td>$14.8</td>
+<td>$51.2</td>
+</tr>
+<tr>
+<td>Bull</td>
+<td>2031</td>
+<td>$1,123.0</td>
+<td>17%</td>
+<td>$190.9</td>
+<td>$42.0</td>
+<td>$50.0</td>
+<td>$15.5</td>
+<td>$123.5</td>
+</tr>
+<tr>
+<td>Bull</td>
+<td>2032</td>
+<td>$1,280.0</td>
+<td>21%</td>
+<td>$268.8</td>
+<td>$45.0</td>
+<td>$50.0</td>
+<td>$15.7</td>
+<td>$186.3</td>
+</tr>
+<tr>
+<td>Bull</td>
+<td>2033</td>
+<td>$1,434.0</td>
+<td>24%</td>
+<td>$344.2</td>
+<td>$48.0</td>
+<td>$50.0</td>
+<td>$15.4</td>
+<td>$247.6</td>
+</tr>
+<tr>
+<td>Bull</td>
+<td>2034</td>
+<td>$1,577.0</td>
+<td>26%</td>
+<td>$410.0</td>
+<td>$50.0</td>
+<td>$50.0</td>
+<td>$14.3</td>
+<td>$301.4</td>
+</tr>
+</tbody></table>
+<table>
+<thead>
+<tr>
+<th>Case</th>
+<th>PV of 8-year UFCF $m</th>
+<th>Terminal UFCF $m</th>
+<th>Perpetual growth</th>
+<th>PV terminal $m</th>
+<th>Operating EV $m</th>
+<th>DCF equity $m</th>
+<th>DCF $/share</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Bear</td>
+<td>$-349.2</td>
+<td>$29.2</td>
+<td>2.0%</td>
+<td>$76.7</td>
+<td>$-272.5</td>
+<td>$362.5</td>
+<td>$4.95</td>
+</tr>
+<tr>
+<td>Base</td>
+<td>$-86.6</td>
+<td>$162.8</td>
+<td>2.5%</td>
+<td>$444.8</td>
+<td>$358.1</td>
+<td>$993.1</td>
+<td>$13.55</td>
+</tr>
+<tr>
+<td>Bull</td>
+<td>$169.6</td>
+<td>$310.5</td>
+<td>3.0%</td>
+<td>$884.3</td>
+<td>$1,054.0</td>
+<td>$1,689.0</td>
+<td>$23.05</td>
+</tr>
+</tbody></table>
+<p>Exit sales multiple crosscheck, using 3.5× / 5.5× / 7.5× FY2034 sales, gives bear/base/bull DCF values of $17.08, $37.60, and $64.82. These are higher than the cash-based DCF because the multiples assume stronger post-2034 cash economics; they are excluded from the headline DCF row.</p>
+<h2 class="section-title" id="3-wacc-calculation">3. WACC calculation</h2>
+<p>The 20 November 2026 10-year Treasury yield is 4.92%. A 2.22 five-year monthly beta and Damodaran&#39;s 1 November 2026 implied equity premium of 4.41% give cost of equity = 4.92% + 2.22 × 4.41% = <strong>14.71%</strong>. Conventional funded debt has a 0% capital weight; therefore WACC is <strong>14.71%</strong>. The $15m future-revenue liability is separately deducted. Beta may change sharply, so the sensitivity table tests ±2 percentage points. <a href="https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?field_tdr_date_value_month=202611&type=daily_treasury_yield_curve">TREASURY</a> · <a href="https://stockanalysis.com/stocks/twst/statistics/">TWST_STATS</a> · <a href="https://pages.stern.nyu.edu/~adamodar/New_Home_Page/home.htm">ERP</a></p>
+<h2 class="section-title" id="4-enterprise-to-equity-and-share-bridge">4. Enterprise-to-equity and share bridge</h2>
+<table>
+<thead>
+<tr>
+<th>Bridge item</th>
+<th>USD millions / shares</th>
+<th>Source or treatment</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>DCF operating enterprise value, base</td>
+<td>$358.118</td>
+<td>PV of FY2027–34 UFCF plus cash terminal</td>
+</tr>
+<tr>
+<td>Add cash and short-term investments</td>
+<td>$581.907</td>
+<td>FY2026 10-K balance sheet</td>
+</tr>
+<tr>
+<td>Add nonoperating equity investment</td>
+<td>$68.087</td>
+<td>FY2026 carrying value; sensitivity: remove</td>
+</tr>
+<tr>
+<td>Less future-revenue liability</td>
+<td>$-15.000</td>
+<td>FY2026 balance sheet</td>
+</tr>
+<tr>
+<td>Lease liability incremental deduction</td>
+<td>$0.000</td>
+<td>Rent already modeled</td>
+</tr>
+<tr>
+<td>Base DCF common equity</td>
+<td>$993.112</td>
+<td>Calculated</td>
+</tr>
+<tr>
+<td>Current common shares</td>
+<td>68.180m</td>
+<td>Market data, 20 Nov</td>
+</tr>
+<tr>
+<td>Unvested RSUs/PSUs</td>
+<td>4.729m</td>
+<td>FY2026 10-K</td>
+</tr>
+<tr>
+<td>In-the-money options, treasury method</td>
+<td>0.345m</td>
+<td>0.552m options, $38.80 strike</td>
+</tr>
+<tr>
+<td>ESPP</td>
+<td>0.026m</td>
+<td>FY2026 10-K</td>
+</tr>
+<tr>
+<td>Total common share equivalents</td>
+<td>73.280m</td>
+<td>Calculated</td>
+</tr>
+</tbody></table>
+<p>The FY2026 filing reports 67.813m basic shares; later market data reports 68.18m. Using the latter with FY2026 award counts makes the valuation denominator <strong>73.280m</strong>. Future awards are treated as a cash-equivalent operating cost, not a free source of funds. If share equivalents rise 5% with no added cash, base fair value falls from $14.45 to approximately $13.76. The equity investment is carried at book value; excluding it lowers each share estimate by $0.93. <a href="https://www.sec.gov/Archives/edgar/data/1581280/000158128026000061/twst-20260930.htm">K26</a> · <a href="https://stockanalysis.com/stocks/twst/statistics/">TWST_STATS</a></p>
+<h2 class="section-title" id="5-peer-multiple-valuation">5. Peer multiple valuation</h2>
+<p>FY2026 TWST EBIT and net income are negative, so EV/EBITDA, EV/EBIT and P/E cannot provide a reliable positive trailing comparison. Use named-peer trailing EV/sales: QGEN 5.20×, ILMN 6.64×, TXG 10.21× (median 6.64×). Apply the low, median and high to FY2027 low, midpoint and high guided sales, then add cash and the nonoperating investment and subtract the $15m claim. This is a forward-sales application of trailing peer multiples. Growth, scale, profitability and product mix differ; reliability is LOW and weight is 10%. <a href="https://stockanalysis.com/stocks/qgen/statistics/">QGEN</a> · <a href="https://stockanalysis.com/stocks/ilmn/statistics/">ILMN</a> · <a href="https://stockanalysis.com/stocks/txg/statistics/">TXG</a> · <a href="https://investors.twistbioscience.com/static-files/802dc9c8-3a78-42d8-9030-80c6aa094e56">GUIDE</a></p>
+<table>
+<thead>
+<tr>
+<th>Case</th>
+<th>FY2027 sales $m</th>
+<th>Applied EV/sales</th>
+<th>Implied operating EV $m</th>
+<th>Equity $m</th>
+<th>Price/share</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Bear</td>
+<td>$550</td>
+<td>5.20×</td>
+<td>$2,860.0</td>
+<td>$3,495.0</td>
+<td>$47.69</td>
+</tr>
+<tr>
+<td>Base</td>
+<td>$555</td>
+<td>6.64×</td>
+<td>$3,685.2</td>
+<td>$4,320.2</td>
+<td>$58.95</td>
+</tr>
+<tr>
+<td>Bull</td>
+<td>$560</td>
+<td>10.21×</td>
+<td>$5,717.6</td>
+<td>$6,352.6</td>
+<td>$86.69</td>
+</tr>
+</tbody></table>
+<h2 class="section-title" id="6-fundamental-quality-and-dupont-priced-lenses">6. Fundamental Quality and DuPont priced lenses</h2>
+<p><strong>Fundamental Quality residual income.</strong> Opening adjusted common book is reported FY2026 parent common equity of $888.016m. No asset impairment was inserted without evidence. Each year&#39;s residual income equals normalized common earnings less 14.71% of opening common equity. Book rolls forward as opening book plus earnings, with no dividends or new net common contributions. Future share awards are costed in GAAP-style margins as a cash equivalent; the current diluted denominator includes existing awards. After FY2034, the last residual-income amount fades linearly to zero over five years. This is an assumption, not a book-value floor. Continuing residual income can be negative. The model assumes capital is ultimately redeployed until it earns its required return; if that never happens, this lens is too high.</p>
+<table>
+<thead>
+<tr>
+<th>Case</th>
+<th>Opening book $m</th>
+<th>PV FY2027–34 residual $m</th>
+<th>PV fade $m</th>
+<th>Equity value $m</th>
+<th>Price/share</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Bear</td>
+<td>$888.0</td>
+<td>$-685.5</td>
+<td>$-32.4</td>
+<td>$170.1</td>
+<td>$2.32</td>
+</tr>
+<tr>
+<td>Base</td>
+<td>$888.0</td>
+<td>$-486.9</td>
+<td>$8.8</td>
+<td>$409.9</td>
+<td>$5.59</td>
+</tr>
+<tr>
+<td>Bull</td>
+<td>$888.0</td>
+<td>$-287.8</td>
+<td>$59.8</td>
+<td>$660.1</td>
+<td>$9.01</td>
+</tr>
+</tbody></table>
+<p><strong>DuPont sustainable earnings.</strong> The FY2034 normalized common profit margin × sales-to-assets × assets-to-average-common-equity equals normalized ROE. Assets use FY2026&#39;s 1.263× assets/equity relationship only for the DuPont identity; leverage does not receive a premium. The justified forward P/E equals payout ÷ (14.71% − sustainable growth). Retention equals growth ÷ sustainable ROE, and all case retention rates are between zero and one. Apply that forward P/E to FY2035 normalized EPS, then discount the FY2034 value eight years at the current cost of equity. No peer P/E is reused. This is a long-horizon normalized earnings crosscheck, so it is correlated with DCF and residual income.</p>
+<table>
+<thead>
+<tr>
+<th>Case</th>
+<th>Net margin</th>
+<th>Asset turnover</th>
+<th>Equity multiplier</th>
+<th>ROE</th>
+<th>FY2035 forward EPS</th>
+<th>Payout</th>
+<th>Growth</th>
+<th>Justified P/E</th>
+<th>Value today/share</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Bear</td>
+<td>3.9%</td>
+<td>1.11×</td>
+<td>1.26×</td>
+<td>5.4%</td>
+<td>$0.44</td>
+<td>62.9%</td>
+<td>2.0%</td>
+<td>4.95×</td>
+<td>$0.73</td>
+</tr>
+<tr>
+<td>Base</td>
+<td>13.9%</td>
+<td>0.85×</td>
+<td>1.26×</td>
+<td>14.9%</td>
+<td>$2.33</td>
+<td>83.2%</td>
+<td>2.5%</td>
+<td>6.82×</td>
+<td>$5.30</td>
+</tr>
+<tr>
+<td>Bull</td>
+<td>20.0%</td>
+<td>0.76×</td>
+<td>1.26×</td>
+<td>19.2%</td>
+<td>$4.44</td>
+<td>84.4%</td>
+<td>3.0%</td>
+<td>7.21×</td>
+<td>$10.67</td>
+</tr>
+</tbody></table>
+<p><strong>Crosschecks.</strong> Adjusted book is <strong>$12.12 per current share equivalent</strong>, an accounting anchor rather than a price floor. A sustainable-dividend valuation is not applicable today because TWST pays no dividend and has negative GAAP earnings. The DuPont row uses a modeled future payout once profits arrive; it is not a current dividend forecast. The peer method prices sales before they become profit and therefore produces materially higher values than the cash and earnings lenses.</p>
+<h2 id="triangulation-table">Triangulation Table</h2>
+<table>
+<thead>
+<tr>
+<th>Component</th>
+<th>Valuation basis</th>
+<th>Bear $/share</th>
+<th>Base $/share</th>
+<th>Bull $/share</th>
+<th>Weight</th>
+<th>Bear contribution</th>
+<th>Base contribution</th>
+<th>Bull contribution</th>
+<th>Reliability</th>
+<th>Calculation/source reference</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>DCF</td>
+<td>FY2027-34 UFCF + perpetual cash-flow value</td>
+<td>$4.95</td>
+<td>$13.55</td>
+<td>$23.05</td>
+<td>45%</td>
+<td>$2.23</td>
+<td>$6.10</td>
+<td>$10.37</td>
+<td>MEDIUM-LOW</td>
+<td>FY2026 10-K; FY2027 company guidance; model assumptions</td>
+</tr>
+<tr>
+<td>Peer</td>
+<td>FY2027 guided sales × named-peer EV/sales</td>
+<td>$47.69</td>
+<td>$58.95</td>
+<td>$86.69</td>
+<td>10%</td>
+<td>$4.77</td>
+<td>$5.90</td>
+<td>$8.67</td>
+<td>LOW</td>
+<td>FY2026 10-K; FY2027 company guidance; model assumptions; current peer market data</td>
+</tr>
+<tr>
+<td>Fundamental Quality</td>
+<td>FY2026 common book + 8-year residual income + 5-year fade</td>
+<td>$2.32</td>
+<td>$5.59</td>
+<td>$9.01</td>
+<td>25%</td>
+<td>$0.58</td>
+<td>$1.40</td>
+<td>$2.25</td>
+<td>LOW</td>
+<td>FY2026 10-K; FY2027 company guidance; model assumptions</td>
+</tr>
+<tr>
+<td>DuPont</td>
+<td>FY2035 forward earnings × justified P/E, discounted</td>
+<td>$0.73</td>
+<td>$5.30</td>
+<td>$10.67</td>
+<td>20%</td>
+<td>$0.15</td>
+<td>$1.06</td>
+<td>$2.13</td>
+<td>LOW</td>
+<td>FY2026 10-K; FY2027 company guidance; model assumptions</td>
+</tr>
+<tr>
+<td>TOTAL</td>
+<td>Weighted fair price</td>
+<td>$7.72</td>
+<td>$14.45</td>
+<td>$23.43</td>
+<td>100%</td>
+<td>$7.72</td>
+<td>$14.45</td>
+<td>$23.43</td>
+<td>LOW-MEDIUM</td>
+<td>Sum of unrounded component contributions</td>
+</tr>
+</tbody></table>
+<p>Weights were set from method applicability: 45% DCF, 10% peers, 25% residual income and 20% normalized earnings. DCF uses projected cash; the two accounting methods share margin and required-return assumptions, so they are correlated checks rather than independent votes. The peer method is a market comparison and receives the low-reliability cap. Risks are expressed through the operating scenarios and are not deducted again as an extra blanket haircut. All prices and contributions above are calculated before rounding; the table displays cents. The base result is $14.45; the bear/base/bull order is preserved. Under a more cash-heavy 60/5/25/10 weighting, base value is $13.01; under a 30/20/30/20 market-heavy weighting it is $18.60.</p>
+<h2 class="section-title" id="8-sensitivity-analysis">8. Sensitivity analysis</h2>
+<table>
+<thead>
+<tr>
+<th>WACC / perpetual growth</th>
+<th>1.5%</th>
+<th>2.5%</th>
+<th>3.5%</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>12.71%</td>
+<td>$15.21</td>
+<td>$16.03</td>
+<td>$17.02</td>
+</tr>
+<tr>
+<td>14.71%</td>
+<td>$13.04</td>
+<td>$13.55</td>
+<td>$14.16</td>
+</tr>
+<tr>
+<td>16.71%</td>
+<td>$11.53</td>
+<td>$11.87</td>
+<td>$12.26</td>
+</tr>
+</tbody></table>
+<p>This table changes base DCF only. At the base 2.5% long-run cash growth and 14.71% WACC, the DCF row is $13.55. Increasing share equivalents by 5% lowers the blended base estimate to $13.76. Removing the $68.087m equity investment lowers it to $13.52. These are separate sensitivities, not additive stress estimates.</p>
+<h2 class="section-title" id="9-data-quality-publication-checks-and-sources">9. Data quality, publication checks and sources</h2>
+<p>The 2026 10-K and FY2027 guidance support the starting point. FY2028–34 revenue, margins and working capital are analyst scenarios. FY2034 profit is particularly uncertain. Beta is volatile, peer comparability is low, and forecast stock compensation is treated as a cash-equivalent cost. The five-year residual-income fade assumes eventual improvement in capital returns. If TWST needs another large equity raise, share value may be lower. A liquidation or restructuring value is outside this going-concern range; book equity is not recovery proceeds.</p>
+<p><strong>Publication gate:</strong> Four strictly positive, formula-priced component rows; four positive weights totaling 100%; twelve positive scenario contributions; bear ≤ base ≤ bull; no zero clipping or book floor. This heading and table must be present in JSON, Markdown, HTML and PDF. Rounded display values may differ by a cent from sums made on displayed cells; exact contributions are in JSON.</p>
+<ul>
+<li><strong>K26</strong> — <a href="https://www.sec.gov/Archives/edgar/data/1581280/000158128026000061/twst-20260930.htm">TWST FY2026 Form 10-K</a>, FY2026, filed 2026-11-16.</li>
+<li><strong>K23</strong> — <a href="https://www.sec.gov/Archives/edgar/data/1581280/000162828023039767/twst-20230930.htm">TWST FY2023 Form 10-K</a>, FY2021-23.</li>
+<li><strong>GUIDE</strong> — <a href="https://investors.twistbioscience.com/static-files/802dc9c8-3a78-42d8-9030-80c6aa094e56">TWST FY2026 results and FY2027 guidance</a>, 2026-11-12.</li>
+<li><strong>PRICE</strong> — <a href="https://stockanalysis.com/stocks/twst/history/">TWST exchange close</a>, 2026-11-20.</li>
+<li><strong>TWST_STATS</strong> — <a href="https://stockanalysis.com/stocks/twst/statistics/">TWST market share count and beta</a>, 2026-11-20.</li>
+<li><strong>TREASURY</strong> — <a href="https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?field_tdr_date_value_month=202611&type=daily_treasury_yield_curve">US Treasury daily par yield curve</a>, 2026-11-20.</li>
+<li><strong>ERP</strong> — <a href="https://pages.stern.nyu.edu/~adamodar/New_Home_Page/home.htm">Damodaran implied US ERP</a>, 2026-11-01.</li>
+<li><strong>QGEN</strong> — <a href="https://stockanalysis.com/stocks/qgen/statistics/">QGEN EV/sales market data</a>, 2026-11-20.</li>
+<li><strong>ILMN</strong> — <a href="https://stockanalysis.com/stocks/ilmn/statistics/">ILMN EV/sales market data</a>, 2026-11-20.</li>
+<li><strong>TXG</strong> — <a href="https://stockanalysis.com/stocks/txg/statistics/">TXG EV/sales market data</a>, 2026-11-20.</li>
+</ul>
+<h3>Source-level audit</h3>
+<p>The table separates reported facts from market observations and analyst calculations. It also shows the period used for each important starting number.</p>
+<table>
+<thead>
+<tr>
+<th>Input</th>
+<th>Value</th>
+<th>Period / status</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Revenue</td>
+<td>$459.433m</td>
+<td>FY2026 · raw income statement</td>
+<td>K26</td>
+</tr>
+<tr>
+<td>Operating cash flow</td>
+<td>−$41.431m</td>
+<td>FY2026 · raw cash-flow statement</td>
+<td>K26</td>
+</tr>
+<tr>
+<td>Equipment spending</td>
+<td>$47.583m</td>
+<td>FY2026 · raw cash-flow statement</td>
+<td>K26</td>
+</tr>
+<tr>
+<td>Cash + short-term investments</td>
+<td>$581.907m</td>
+<td>30 Sep 2026 · calculated sum</td>
+<td>K26</td>
+</tr>
+<tr>
+<td>Common book equity</td>
+<td>$888.016m</td>
+<td>30 Sep 2026 · raw balance sheet</td>
+<td>K26</td>
+</tr>
+<tr>
+<td>Future-revenue / lease liabilities</td>
+<td>$15.000m / $94.985m</td>
+<td>30 Sep 2026 · raw balance sheet and note</td>
+<td>K26</td>
+</tr>
+<tr>
+<td>Unvested RSUs/PSUs and options</td>
+<td>4.729m / 0.552m</td>
+<td>30 Sep 2026 · raw award note</td>
+<td>K26</td>
+</tr>
+<tr>
+<td>Common shares / beta</td>
+<td>68.18m / 2.22</td>
+<td>20 Nov 2026 · market data</td>
+<td>TWST_STATS</td>
+</tr>
+<tr>
+<td>Market closing price</td>
+<td>$103.32</td>
+<td>20 Nov 2026 · exchange close</td>
+<td>PRICE</td>
+</tr>
+<tr>
+<td>10-year Treasury yield</td>
+<td>4.92%</td>
+<td>20 Nov 2026 · official rate</td>
+<td>TREASURY</td>
+</tr>
+<tr>
+<td>US equity premium</td>
+<td>4.41%</td>
+<td>1 Nov 2026 · source estimate</td>
+<td>ERP</td>
+</tr>
+<tr>
+<td>FY2027 guided sales / capex</td>
+<td>$550–560m / ~$75m</td>
+<td>Guidance issued 12 Nov 2026</td>
+<td>GUIDE</td>
+</tr>
+<tr>
+<td>Peer EV/sales</td>
+<td>5.20× / 6.64× / 10.21×</td>
+<td>20 Nov 2026 · market multiples</td>
+<td>QGEN / ILMN / TXG</td>
+</tr>
+<tr>
+<td>FY2028–34 sales and EBIT</td>
+<td>Three scenarios</td>
+<td>Analyst estimates; see forecast table</td>
+<td>K26 + GUIDE</td>
+</tr>
+<tr>
+<td>Terminal growth and residual fade</td>
+<td>2–3% / five years</td>
+<td>Analyst estimates; see sensitivities</td>
+<td>Model</td>
+</tr>
+</tbody></table>
+<p><em>Independent scenario analysis, not a trading recommendation.</em></p>
+</div></body></html>

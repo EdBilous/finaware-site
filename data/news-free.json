@@ -1,0 +1,2606 @@
+[
+ {
+  "id": "2026-12-13",
+  "title": "Sunday Weekly Brief",
+  "date": "2026-12-13",
+  "type": "sunday",
+  "label": "Sunday Weekly",
+  "headline": "The Fed hiked as expected — but AI-funding fears sent stocks to a second straight weekly loss.",
+  "url": "news/free/2026-12-13.html",
+  "summary": [
+   "The Fed hiked to 4.00–4.25% and signals two more hikes in 2027.",
+   "AI-funding worries drove a 3.2% weekly drop in the S&P 500.",
+   "Oil fell 7.5%, helping pull the 10-year yield back below 5%."
+  ]
+ },
+ {
+  "id": "2026-12-12",
+  "title": "AI Funding Fears Overshadow the Fed",
+  "date": "2026-12-12",
+  "type": "saturday",
+  "label": "Saturday",
+  "headline": "The S&P 500 lost 3.2% — Thursday alone was −2.91% — as AI-financing worries returned.",
+  "url": "news/free/2026-12-12.html",
+  "summary": [
+   "The S&P 500 lost 3.2% — Thursday alone was −2.91% — as AI-financing worries returned.",
+   "The Fed hiked to 4.00–4.25%, yet yields fell to 4.88% as oil dropped ≈ 7.5%.",
+   "Hypotheses: 5 of 7 held; Nvidia and the S&P 500 missed their bars."
+  ]
+ },
+ {
+  "id": "2026-12-11",
+  "title": "Daily Market Brief",
+  "date": "2026-12-11",
+  "type": "daily",
+  "label": "Daily",
+  "headline": "Stocks steady, but the week ends red.",
+  "url": "news/free/2026-12-11.html",
+  "summary": [
+   "Stocks steadied Friday, but the Dow and S&P 500 lost about 3%.",
+   "Oil sank to its lowest since August, lifting airlines.",
+   "Asian chipmakers sold off; Nvidia rebounded from a 52-week low."
+  ]
+ },
+ {
+  "id": "2026-12-10",
+  "title": "Daily Market Brief",
+  "date": "2026-12-10",
+  "type": "daily",
+  "label": "Daily",
+  "headline": "Stocks slide as AI fears and inflation bite.",
+  "url": "news/free/2026-12-10.html",
+  "summary": [
+   "Inflation held at 3.7%, keeping Fed hikes on the table.",
+   "An AI data-center pause hit Caterpillar, Nvidia and neoclouds.",
+   "The Dow fell about 3.1%, its worst day since early November."
+  ]
+ },
+ {
+  "id": "2026-12-09",
+  "title": "Daily Market Brief",
+  "date": "2026-12-09",
+  "type": "daily",
+  "label": "Daily",
+  "headline": "Fed hikes; stocks recover to finish flat.",
+  "url": "news/free/2026-12-09.html",
+  "summary": [
+   "The Fed hiked a quarter point and sees two more in 2027.",
+   "Stocks erased a 1.2% drop to finish about flat.",
+   "Nvidia filed its report; inflation data arrives Thursday."
+  ]
+ },
+ {
+  "id": "2026-12-08",
+  "title": "Daily Market Brief",
+  "date": "2026-12-08",
+  "type": "daily",
+  "label": "Daily",
+  "headline": "Tech bounces back ahead of the Fed.",
+  "url": "news/free/2026-12-08.html",
+  "summary": [
+   "Tech rebounded; the Nasdaq rose about 0.8%.",
+   "Microsoft led gains while Tesla and Nvidia stayed pressured.",
+   "A Fed hike is expected Wednesday; inflation data follows Thursday."
+  ]
+ },
+ {
+  "id": "2026-12-07",
+  "title": "Daily Market Brief",
+  "date": "2026-12-07",
+  "type": "daily",
+  "label": "Daily",
+  "headline": "Tech slides again as Nvidia and Tesla sink.",
+  "url": "news/free/2026-12-07.html",
+  "summary": [
+   "The Nasdaq fell 1.49%, about 3.8% in two days.",
+   "Nvidia fell 5.7% and Tesla 10.4% on company-specific news.",
+   "A Fed hike is expected Wednesday; inflation data follows Thursday."
+  ]
+ },
+ {
+  "id": "2026-12-06",
+  "title": "Sunday Weekly Brief",
+  "date": "2026-12-06",
+  "type": "sunday",
+  "label": "Sunday Weekly",
+  "headline": "Jobs fall, chips slide, Bitcoin breaks: a flat week hides a fragile market before the Fed.",
+  "url": "news/free/2026-12-06.html",
+  "summary": [
+   "Payrolls fell 6,000, but a Fed hike on Wednesday is still ~95% priced.",
+   "Friday's AI selloff erased the week's gains; Nvidia fell 7.8%.",
+   "Bitcoin hit a two-year low while gold rose."
+  ]
+ },
+ {
+  "id": "2026-12-05",
+  "title": "Jobs Fall, the Fed Still Hikes",
+  "date": "2026-12-05",
+  "type": "saturday",
+  "label": "Saturday",
+  "headline": "Payrolls fell 6,000, yet a December Fed hike is still priced at ≈ 92–97%.",
+  "url": "news/free/2026-12-05.html",
+  "summary": [
+   "Payrolls fell 6,000, yet a December Fed hike is still priced at ≈ 92–97%.",
+   "A flat S&P 500 week hid Friday's drop: Nvidia −7.8%, chips −6.4%.",
+   "Hypotheses: 3 of 7 held; the S&P 500 missed its bar by 0.42 point."
+  ]
+ },
+ {
+  "id": "2026-12-04",
+  "title": "Daily Market Brief",
+  "date": "2026-12-04",
+  "type": "daily",
+  "label": "Daily",
+  "headline": "Jobs fall, Nvidia plunges, Nasdaq drops over 2%.",
+  "url": "news/free/2026-12-04.html",
+  "summary": [
+   "Payrolls fell 6,000 in November; unemployment slipped to 4.0%.",
+   "Nvidia fell 7.8% and the Nasdaq about 2.4% on AI worries.",
+   "A Fed hike is still expected next week, with fewer next year."
+  ]
+ },
+ {
+  "id": "2026-12-03",
+  "title": "Daily Market Brief",
+  "date": "2026-12-03",
+  "type": "daily",
+  "label": "Daily",
+  "headline": "Crypto crashes on encryption fears; stocks end mixed.",
+  "url": "news/free/2026-12-03.html",
+  "summary": [
+   "Bitcoin fell below $51,000, a two-year low, on encryption fears.",
+   "Stocks ended mixed: Dow −0.2%, S&P 500 flat, Nasdaq +0.3%.",
+   "Cybersecurity stocks jumped and gold rose about 2.6%."
+  ]
+ },
+ {
+  "id": "2026-12-02",
+  "title": "Daily Market Brief",
+  "date": "2026-12-02",
+  "type": "daily",
+  "label": "Daily",
+  "headline": "Defensive stocks rise as chipmakers slide.",
+  "url": "news/free/2026-12-02.html",
+  "summary": [
+   "The Dow rose while the Nasdaq fell as money left tech.",
+   "Chip stocks slid and sit about a third below their June peak.",
+   "Berkshire shares barely moved after Buffett's death."
+  ]
+ },
+ {
+  "id": "2026-12-01",
+  "title": "Daily Market Brief",
+  "date": "2026-12-01",
+  "type": "daily",
+  "label": "Daily",
+  "headline": "Chips lead stocks higher; Warren Buffett dies at 96.",
+  "url": "news/free/2026-12-01.html",
+  "summary": [
+   "Chip stocks led a rebound; the Nasdaq rose about 1.3%.",
+   "The 10-year yield is back above 5%, raising borrowing costs.",
+   "Warren Buffett died at 96; Berkshire's reaction comes Wednesday."
+  ]
+ },
+ {
+  "id": "2026-11-30",
+  "title": "Daily Market Brief",
+  "date": "2026-11-30",
+  "type": "daily",
+  "label": "Daily",
+  "headline": "Tech rally rolls on; November's loss shrinks.",
+  "url": "news/free/2026-11-30.html",
+  "summary": [
+   "Stocks rose again, led by chip and storage names.",
+   "The S&P 500 gained 5.6% last week, its best since April 2025.",
+   "Yields near 5% and a likely Fed hike remain the risk."
+  ]
+ },
+ {
+  "id": "2026-11-29",
+  "title": "Sunday Weekly Brief",
+  "date": "2026-11-29",
+  "type": "sunday",
+  "label": "Sunday Weekly",
+  "headline": "The snapback: Nvidia's CEO returns, the stock jumps 31% and the S&P 500 posts its best week since April 2025.",
+  "url": "news/free/2026-11-29.html",
+  "summary": [
+   "Nvidia's CEO reversal sparked the S&P 500's best week since April 2025.",
+   "Inflation is hot (PCE 3.8%); a December Fed hike is nearly certain.",
+   "Even after +5.6%, the S&P 500 is still down ~3.7% for November."
+  ]
+ },
+ {
+  "id": "2026-11-28",
+  "title": "The Snapback: One Headline, One Rally",
+  "date": "2026-11-28",
+  "type": "saturday",
+  "label": "Saturday",
+  "headline": "Nvidia's ≈ 31% jump powered the S&P 500's best week since April 2025.",
+  "url": "news/free/2026-11-28.html",
+  "summary": [
+   "Nvidia's ≈ 31% jump powered the S&P 500's best week since April 2025.",
+   "Swings stayed wild: the Nasdaq fell 4.6% intraday Wednesday before recovering.",
+   "Hypotheses: all 7 of 7 held; November is still red for the S&P 500."
+  ]
+ },
+ {
+  "id": "2026-11-27",
+  "title": "Daily Market Brief",
+  "date": "2026-11-27",
+  "type": "daily",
+  "label": "Daily",
+  "headline": "Tech rebounds in a half-day session; stocks eye a big weekly gain.",
+  "url": "news/free/2026-11-27.html",
+  "summary": [
+   "Stocks rallied in a half-day session, led by chip and AI shares.",
+   "The S&P 500 is heading for its best Thanksgiving week since 2008.",
+   "Gold jumped; oil and Bitcoin readings conflict, so treat them with care."
+  ]
+ },
+ {
+  "id": "2026-11-26",
+  "title": "Daily Market Brief",
+  "date": "2026-11-26",
+  "type": "daily",
+  "label": "Daily",
+  "headline": "US markets are closed; Asian stocks rebound on AI names.",
+  "url": "news/free/2026-11-26.html",
+  "summary": [
+   "US markets are closed today; Wednesday's S&P 500 fell only 0.25% after a 3% drop.",
+   "Asian stocks rebounded, led by chip and AI names.",
+   "S&P Global warned it may cut Nvidia's credit rating."
+  ]
+ },
+ {
+  "id": "2026-11-25",
+  "title": "Daily Market Brief",
+  "date": "2026-11-25",
+  "type": "daily",
+  "label": "Daily",
+  "headline": "Nasdaq plunges 4% at the open, then claws back; hot inflation and tariffs loom before Thanksgiving.",
+  "url": "news/free/2026-11-25.html",
+  "summary": [
+   "The Nasdaq fell more than 4% early, then recovered to about −0.6%.",
+   "October PCE inflation hit 3.8%, and a December Fed hike is priced at about 98%.",
+   "New tariffs and Huang's congressional testimony are the next risks."
+  ]
+ },
+ {
+  "id": "2026-11-24",
+  "title": "Daily Market Brief",
+  "date": "2026-11-24",
+  "type": "daily",
+  "label": "Daily",
+  "headline": "Tech selloff resumes and Nvidia gives back its pop; the Dow rises as money rotates.",
+  "url": "news/free/2026-11-24.html",
+  "summary": [
+   "Nvidia fell 5.9%, giving back part of Monday's rally; the Nasdaq lost 1.45%.",
+   "Money rotated into the Dow, retailers, health care and staples.",
+   "Tariff plans and the PCE report on Wednesday are the next tests."
+  ]
+ },
+ {
+  "id": "2026-11-23",
+  "title": "Daily Market Brief",
+  "date": "2026-11-23",
+  "type": "daily",
+  "label": "Daily",
+  "headline": "Nvidia brings back its CEO and soars; stocks snap back from last week's rout.",
+  "url": "news/free/2026-11-23.html",
+  "summary": [
+   "Nvidia reinstated Jensen Huang and its stock jumped about 31%.",
+   "Stocks rebounded hard, with the S&P 500 up about 5% at midday.",
+   "Analysts warn the bounce is partly mechanical; Fed hike odds remain high."
+  ]
+ },
+ {
+  "id": "2026-11-22",
+  "title": "Sunday Weekly Brief",
+  "date": "2026-11-22",
+  "type": "sunday",
+  "label": "Sunday Weekly",
+  "headline": "The week the AI trade cracked: the Nasdaq falls 10%, chips are crushed — and there's nowhere to hide.",
+  "url": "news/free/2026-11-22.html",
+  "summary": [
+   "The AI trade cracked: the Nasdaq fell 10%, its worst week since 2020.",
+   "Record Nvidia results didn't help; the stock fell about 23%.",
+   "Nowhere to hide: gold and Bitcoin fell too; only Treasuries rallied."
+  ]
+ },
+ {
+  "id": "2026-11-21",
+  "title": "The Week the AI Trade Cracked",
+  "date": "2026-11-21",
+  "type": "saturday",
+  "label": "Saturday",
+  "headline": "The Nasdaq fell about 10%; the S&P 500 lost seven days in a row.",
+  "url": "news/free/2026-11-21.html",
+  "summary": [
+   "The Nasdaq fell about 10%; the S&P 500 lost seven days in a row.",
+   "Nvidia beat forecasts but fell ≈ 23%; stocks, gold and Bitcoin fell together.",
+   "Hypotheses: 3 of 7 held (1 partial); the VIX and Nasdaq surprised."
+  ]
+ },
+ {
+  "id": "2026-11-20",
+  "title": "Daily Market Brief",
+  "date": "2026-11-20",
+  "type": "daily",
+  "label": "Daily",
+  "headline": "The AI rout accelerates: S&P 500 down 3.7%, chips down 10.7%.",
+  "url": "news/free/2026-11-20.html",
+  "summary": [
+   "The S&P 500 fell 3.7% into a correction; the Nasdaq dropped 5.3%.",
+   "Chip stocks led, with the semiconductor index down 10.7%.",
+   "The selloff was global, hitting Japan, Korea and Europe too."
+  ]
+ },
+ {
+  "id": "2026-11-19",
+  "title": "Daily Market Brief",
+  "date": "2026-11-19",
+  "type": "daily",
+  "label": "Daily",
+  "headline": "Dow sinks 1,100 points as the AI selloff deepens; Anthropic's record IPO pops 17%.",
+  "url": "news/free/2026-11-19.html",
+  "summary": [
+   "The Dow lost 1,101 points and the S&P 500 fell for a sixth straight day.",
+   "Anthropic raised a record $81.3B and closed up 17% from its IPO price.",
+   "Fed minutes point to a December hike, adding pressure to stocks."
+  ]
+ },
+ {
+  "id": "2026-11-18",
+  "title": "Daily Market Brief",
+  "date": "2026-11-18",
+  "type": "daily",
+  "label": "Daily",
+  "headline": "Nvidia gives up its pop, insurers slide; Anthropic's IPO prices tonight.",
+  "url": "news/free/2026-11-18.html",
+  "summary": [
+   "Nvidia reversed early gains and fell about 3%, a fourth straight loss.",
+   "Health insurers dragged the Dow down about 1.2%.",
+   "Anthropic's IPO, valued near $1.4 trillion, was set to price after the bell."
+  ]
+ },
+ {
+  "id": "2026-11-17",
+  "title": "Daily Market Brief",
+  "date": "2026-11-17",
+  "type": "daily",
+  "label": "Daily",
+  "headline": "Stocks slide into Nvidia's report; record revenue lands after the bell.",
+  "url": "news/free/2026-11-17.html",
+  "summary": [
+   "Nvidia reported $115.8B in revenue and guided to $130B.",
+   "Stocks fell again, with the Dow down about 1.6%.",
+   "Fed hike odds are 95.4% for December; Anthropic's IPO prices Wednesday."
+  ]
+ },
+ {
+  "id": "2026-11-16",
+  "title": "Daily Market Brief",
+  "date": "2026-11-16",
+  "type": "daily",
+  "label": "Daily",
+  "headline": "Nasdaq falls into a correction ahead of Nvidia earnings.",
+  "url": "news/free/2026-11-16.html",
+  "summary": [
+   "The Nasdaq fell 2.47%, entering a correction.",
+   "Nvidia is down about 13% in five days ahead of Tuesday's earnings.",
+   "Traders see about a 96% chance of a December Fed hike."
+  ]
+ },
+ {
+  "id": "2026-11-15",
+  "title": "Sunday Weekly Brief",
+  "date": "2026-11-15",
+  "type": "sunday",
+  "label": "Sunday Weekly",
+  "headline": "Stocks post their best week since August — but the 10-year jumps to ~5.15% and Nvidia loses its CEO.",
+  "url": "news/free/2026-11-15.html",
+  "summary": [
+   "Bonds turned: the 10-year rose to ~5.15%; a December hike is priced.",
+   "Nvidia lost its CEO and ~13% in a week, just before earnings.",
+   "Stocks still had their best week since August, led by energy."
+  ]
+ },
+ {
+  "id": "2026-11-14",
+  "title": "Bonds Turn on the AI Trade",
+  "date": "2026-11-14",
+  "type": "saturday",
+  "label": "Saturday",
+  "headline": "The 10-year yield rose 28 bps to ~5.15% even as stocks gained 2.5%.",
+  "url": "news/free/2026-11-14.html",
+  "summary": [
+   "The 10-year yield rose 28 bps to ~5.15% even as stocks gained 2.5%.",
+   "Bonds stopped cushioning chip drops; Nvidia lost its CEO and fell ~13%.",
+   "Hypotheses: 6 of 7 held (one likely); only the 10-year yield missed."
+  ]
+ },
+ {
+  "id": "2026-11-13",
+  "title": "Daily Market Brief",
+  "date": "2026-11-13",
+  "type": "daily",
+  "label": "Daily",
+  "headline": "Chips unwind, AMD sinks 10%; stocks still win the week.",
+  "url": "news/free/2026-11-13.html",
+  "summary": [
+   "AMD fell 10% and chip stocks reversed.",
+   "Producer prices are up 6.5% a year and the 10-year yield hit 5.17%.",
+   "Even so, the S&P 500 gained about 2.5% on the week."
+  ]
+ },
+ {
+  "id": "2026-11-12",
+  "title": "Daily Market Brief",
+  "date": "2026-11-12",
+  "type": "daily",
+  "label": "Daily",
+  "headline": "Nvidia's CEO resigns; yields jump.",
+  "url": "news/free/2026-11-12.html",
+  "summary": [
+   "Nvidia's CEO resigned, and the stock fell 4.34% after sliding as much as 14%.",
+   "The 10-year Treasury yield jumped to 5.12% as a Fed official said more tightening is needed.",
+   "Small caps fell 1.66% and bitcoin dropped 4.3%."
+  ]
+ },
+ {
+  "id": "2026-11-11",
+  "title": "Daily Market Brief",
+  "date": "2026-11-11",
+  "type": "daily",
+  "label": "Daily",
+  "headline": "CoreWeave revives the AI trade.",
+  "url": "news/free/2026-11-11.html",
+  "summary": [
+   "CoreWeave jumped about 25% on a raised outlook, reviving the AI trade.",
+   "Nvidia rebounded 3-4% but is still down about 14% for November.",
+   "The rally was narrow: the Nasdaq-100 rose 2.8% while the Dow barely moved."
+  ]
+ },
+ {
+  "id": "2026-11-10",
+  "title": "Daily Market Brief",
+  "date": "2026-11-10",
+  "type": "daily",
+  "label": "Daily",
+  "headline": "Hot CPI cements a December Fed hike.",
+  "url": "news/free/2026-11-10.html",
+  "summary": [
+   "Hot October CPI cemented a December Fed hike and pushed the 2-year yield up 17 bps.",
+   "Nvidia fell 5.5% for a second day and is down nearly 30% since early October.",
+   "The selloff was narrow, with the equal-weight S&P 500 nearly flat."
+  ]
+ },
+ {
+  "id": "2026-11-09",
+  "title": "Daily Market Brief",
+  "date": "2026-11-09",
+  "type": "daily",
+  "label": "Daily",
+  "headline": "Dow jumps 1,100 points as oil slides.",
+  "url": "news/free/2026-11-09.html",
+  "summary": [
+   "The S&P 500 jumped 2.35% and the Dow gained 1,104 points as oil slid on Iran-diplomacy hopes.",
+   "Nvidia fell about 4% on a board investigation while AMD jumped 13%.",
+   "Inflation data and Nvidia earnings are the next tests."
+  ]
+ },
+ {
+  "id": "2026-11-08",
+  "title": "Sunday Weekly Brief",
+  "date": "2026-11-08",
+  "type": "sunday",
+  "label": "Sunday Weekly",
+  "headline": "Election whiplash: the Dow hits a record, then chips suffer their second-worst day ever — and oil falls 13%.",
+  "url": "news/free/2026-11-08.html",
+  "summary": [
+   "Policy shocks can reprice a crowded trade overnight: chips fell 12% in a day.",
+   "Oil fell 13% — its biggest weekly drop since 2022 — on Iran talks.",
+   "Jobs boomed; a December Fed hike now looks likely (~80%)."
+  ]
+ },
+ {
+  "id": "2026-11-07",
+  "title": "The Election That Shook the AI Trade",
+  "date": "2026-11-07",
+  "type": "saturday",
+  "label": "Saturday",
+  "headline": "The election added policy risk to AI stocks; chips fell 12% in a day.",
+  "url": "news/free/2026-11-07.html",
+  "summary": [
+   "The election added policy risk to AI stocks; chips fell 12% in a day.",
+   "Bonds and gold cushioned the drop; oil fell 13% on Iran-deal hopes.",
+   "Hypotheses: 3 of 7 held; jobs, VIX, oil and chips surprised."
+  ]
+ },
+ {
+  "id": "2026-11-06",
+  "title": "Daily Market Brief",
+  "date": "2026-11-06",
+  "type": "daily",
+  "label": "Daily",
+  "headline": "Chips bounce; jobs surge lifts Fed-hike odds.",
+  "url": "news/free/2026-11-06.html",
+  "summary": [
+   "The Nasdaq rebounded 1.09% after Thursday's rout, though the Dow slipped.",
+   "October jobs surged by 165,000, lifting December Fed-hike odds above 80%.",
+   "The S&P 500 was still on pace for its worst week since June."
+  ]
+ },
+ {
+  "id": "2026-11-05",
+  "title": "Daily Market Brief",
+  "date": "2026-11-05",
+  "type": "daily",
+  "label": "Daily",
+  "headline": "AI meltdown: Nasdaq plunges 5.5%.",
+  "url": "news/free/2026-11-05.html",
+  "summary": [
+   "The Nasdaq fell 5.52%, its worst day since April 2025, and the Dow lost 1,833 points.",
+   "Chip stocks crashed on fears a Democratic sweep could slow data-center construction.",
+   "Qualcomm's weak outlook and rising memory costs added to the pressure."
+  ]
+ },
+ {
+  "id": "2026-11-04",
+  "title": "Daily Market Brief",
+  "date": "2026-11-04",
+  "type": "daily",
+  "label": "Daily",
+  "headline": "Dow surges 1,500 points after the midterms.",
+  "url": "news/free/2026-11-04.html",
+  "summary": [
+   "The Dow jumped about 1,500 points after Democrats won Congress, its best day since April 2025.",
+   "Oil fell about 7%, pulling Treasury yields lower.",
+   "Solar and health care rose while Tesla and defense stocks fell."
+  ]
+ },
+ {
+  "id": "2026-11-03",
+  "title": "Daily Market Brief",
+  "date": "2026-11-03",
+  "type": "daily",
+  "label": "Daily",
+  "headline": "Chips rally; Apple drags the Dow.",
+  "url": "news/free/2026-11-03.html",
+  "summary": [
+   "A 3% chip rally lifted the Nasdaq while Apple's margin warning pulled the Dow lower.",
+   "Palantir beat and raised but fell on slowing bookings and valuation worries.",
+   "The Nasdaq-100 is in a correction as voters head to the polls."
+  ]
+ },
+ {
+  "id": "2026-11-02",
+  "title": "Daily Market Brief",
+  "date": "2026-11-02",
+  "type": "daily",
+  "label": "Daily",
+  "headline": "Oil sinks on Iran talks; tech slips.",
+  "url": "news/free/2026-11-02.html",
+  "summary": [
+   "Oil fell about 7%, its steepest drop since July, on hopes of U.S.-Iran diplomacy, lifting the Dow.",
+   "A morning tech rebound faded, leaving the Nasdaq about 1% lower after October's 5% monthly drop.",
+   "Apple and Palantir earnings, the midterm elections and the jobs report now dominate the week."
+  ]
+ },
+ {
+  "id": "2026-11-01",
+  "title": "Sunday Weekly Brief",
+  "date": "2026-11-01",
+  "type": "sunday",
+  "label": "Sunday Weekly",
+  "headline": "The AI payoff test: Microsoft passes, Alphabet and Intel fail — the Nasdaq ends its worst month since March 2025.",
+  "url": "news/free/2026-11-01.html",
+  "summary": [
+   "Markets now reward AI spending only with proof of cash returns.",
+   "Chips lost ~$1 trillion Friday; the Nasdaq had its worst month since March 2025.",
+   "Defensives led: health care +3.1%. Bonds helped this time; gold didn't."
+  ]
+ },
+ {
+  "id": "2026-10-31",
+  "title": "The AI Payoff Test",
+  "date": "2026-10-31",
+  "type": "saturday",
+  "label": "Saturday",
+  "headline": "Investors now reward AI spending only when cash returns show up.",
+  "url": "news/free/2026-10-31.html",
+  "summary": [
+   "Investors now reward AI spending only when cash returns show up.",
+   "Alphabet and Intel plunged; Microsoft held; health care led the week.",
+   "Hypotheses: 5 of 7 held; oil stayed above $110, energy beat stocks."
+  ]
+ },
+ {
+  "id": "2026-10-30",
+  "title": "Daily Market Brief",
+  "date": "2026-10-30",
+  "type": "daily",
+  "label": "Daily",
+  "headline": "Intel's worst day since 1974 rocks tech.",
+  "url": "news/free/2026-10-30.html",
+  "summary": [
+   "Intel plunged 28.58%, its worst day since 1974, on a weak Q4 forecast, dragging chip stocks down about $1 trillion.",
+   "The Nasdaq had its worst day since June and its worst month since March 2025, ending October down 5.2%.",
+   "Amazon missed estimates and kept $220 billion in capex, completing a week where AI spending drew harsh scrutiny."
+  ]
+ },
+ {
+  "id": "2026-10-29",
+  "title": "Daily Market Brief",
+  "date": "2026-10-29",
+  "type": "daily",
+  "label": "Daily",
+  "headline": "Alphabet loses $500 billion in a day.",
+  "url": "news/free/2026-10-29.html",
+  "summary": [
+   "Alphabet lost about $500 billion in a day — its worst ever — after a profit miss and negative free cash flow reignited AI-spending doubts.",
+   "Microsoft rose on Azure's 48% growth, showing investors will reward AI spending that demonstrably pays off.",
+   "Third-quarter GDP surged 3.4% while core inflation held at 3.1%, complicating the Fed's path a day after its rate decision."
+  ]
+ },
+ {
+  "id": "2026-10-28",
+  "title": "Daily Market Brief",
+  "date": "2026-10-28",
+  "type": "daily",
+  "label": "Daily",
+  "headline": "Fed holds rates; Oracle soars 11%.",
+  "url": "news/free/2026-10-28.html",
+  "summary": [
+   "The Fed held rates steady at 3.75-4.00% in a 10-2 split vote, with two officials dissenting in favor of a hike.",
+   "Oracle surged 11-12% after laying out a fiscal 2030 revenue target of $225 billion and a credible path to positive free cash flow.",
+   "Stocks closed higher for a third straight day, marking the first positive S&P 500 close on a Fed decision day since December 2025."
+  ]
+ },
+ {
+  "id": "2026-10-27",
+  "title": "Daily Market Brief",
+  "date": "2026-10-27",
+  "type": "daily",
+  "label": "Daily",
+  "headline": "Chips rally again as Boeing sinks 10%.",
+  "url": "news/free/2026-10-27.html",
+  "summary": [
+   "Chip stocks extended their rebound for a second day, with 57 of 60 names in a semiconductor basket trading higher.",
+   "Boeing fell roughly 10% after cutting its full-year delivery target, while General Motors jumped on a move to list on the Nasdaq.",
+   "Markets now brace for a dense stretch of catalysts: the Fed's decision Wednesday, Alphabet and Microsoft earnings, and more mega-cap results ahead."
+  ]
+ },
+ {
+  "id": "2026-10-26",
+  "title": "Daily Market Brief",
+  "date": "2026-10-26",
+  "type": "daily",
+  "label": "Daily",
+  "headline": "Anthropic files for a record-breaking IPO.",
+  "url": "news/free/2026-10-26.html",
+  "summary": [
+   "Anthropic filed for an IPO targeting a valuation up to $1.75 trillion, among the largest public market debuts ever attempted.",
+   "Stocks rebounded from Friday's selloff as tech led gains, though market breadth stayed narrow beneath the headline numbers.",
+   "Markets now face a loaded week of mega-cap earnings, the Fed's policy meeting, and the approaching midterm elections."
+  ]
+ },
+ {
+  "id": "2026-10-25",
+  "title": "Sunday Weekly Brief",
+  "date": "2026-10-25",
+  "type": "sunday",
+  "label": "Sunday Weekly",
+  "headline": "Oil's squeeze meets an AI-spending scare: Brent jumps 6.2% to $116.72 while the Nasdaq slips for a second straight week.",
+  "url": "news/free/2026-10-25.html",
+  "summary": [
+   "Oil drove the week: Brent rose 6.2% to $116.72, a six-month high.",
+   "AI spending is under scrutiny; next week's Big Tech earnings are the test.",
+   "Stocks, bonds and gold fell together — diversification failed this week."
+  ]
+ },
+ {
+  "id": "2026-10-24",
+  "title": "Oil's Squeeze",
+  "date": "2026-10-24",
+  "type": "saturday",
+  "label": "Saturday",
+  "headline": "Saudi attacks and Iran risk pushed Brent up 6.2% to $116.72.",
+  "url": "news/free/2026-10-24.html",
+  "summary": [
+   "Saudi attacks and Iran risk pushed Brent up 6.2% to $116.72.",
+   "Oil lifted yields; gold and bonds failed as hedges this week.",
+   "Hypotheses: 2 of 7 held; October hike odds collapsed to ~8–10%."
+  ]
+ },
+ {
+  "id": "2026-10-23",
+  "title": "Daily Market Brief",
+  "date": "2026-10-23",
+  "type": "daily",
+  "label": "Daily",
+  "headline": "Dow drops 652 points as oil tops $114.",
+  "url": "news/free/2026-10-23.html",
+  "summary": [
+   "The Dow fell 652 points as oil surged above $114 a barrel on renewed U.S.-Iran tensions, broadening Friday's selloff beyond tech.",
+   "Market strength outside AI-linked mega-caps has quietly diverged from the headline index this October, with healthcare standing out as a bright spot.",
+   "Meta stabilized a day after its AI-spending-driven selloff, as markets look ahead to the Fed's meeting and a mega-cap earnings-heavy week."
+  ]
+ },
+ {
+  "id": "2026-10-22",
+  "title": "Daily Market Brief",
+  "date": "2026-10-22",
+  "type": "daily",
+  "label": "Daily",
+  "headline": "AI-spending fears slam tech; oil surges past $111.",
+  "url": "news/free/2026-10-22.html",
+  "summary": [
+   "Meta posted record revenue but fell 6-8% as investors focused on negative free cash flow and $825 billion in future AI-spending commitments.",
+   "Tesla cut its 2026 capex guidance to $20 billion just as talk of a SpaceX merger gained structure, raising questions about its AI and robotics…",
+   "Oil surged toward $112 a barrel and markets sold off worldwide as Middle East tensions flared alongside the U.S. tech selloff."
+  ]
+ },
+ {
+  "id": "2026-10-21",
+  "title": "Daily Market Brief",
+  "date": "2026-10-21",
+  "type": "daily",
+  "label": "Daily",
+  "headline": "SpaceX reignites the AI trade as Netflix slides and Brent touches $110.",
+  "url": "news/free/2026-10-21.html",
+  "summary": [
+   "The Nasdaq rose 1.05% as SpaceX's results revived the AI trade.",
+   "Netflix fell about 5% after a light fourth-quarter revenue forecast.",
+   "Brent reached about $110 after an attack on a Saudi oil field."
+  ]
+ },
+ {
+  "id": "2026-10-20",
+  "title": "Daily Market Brief",
+  "date": "2026-10-20",
+  "type": "daily",
+  "label": "Daily",
+  "headline": "Dow jumps 1% as health care hits a record while GM sinks despite a beat.",
+  "url": "news/free/2026-10-20.html",
+  "summary": [
+   "The Dow rose 1.02% to 52,495.88 as health care hit a record.",
+   "GM fell about 8% on cautious guidance despite a beat and a $20B buyback.",
+   "AI-trade credit worries persist even as chips bounced off support."
+  ]
+ },
+ {
+  "id": "2026-10-19",
+  "title": "Daily Market Brief",
+  "date": "2026-10-19",
+  "type": "daily",
+  "label": "Daily",
+  "headline": "Tech rebounds after last week's rout as oil rises on Houthi strikes.",
+  "url": "news/free/2026-10-19.html",
+  "summary": [
+   "The Nasdaq rose 1.11% as tech rebounded from last week's sell-off.",
+   "Amazon jumped about 5% on a Morgan Stanley price-target hike.",
+   "Oil rose about 2.4% after Houthi attacks on Saudi targets."
+  ]
+ },
+ {
+  "id": "2026-10-18",
+  "title": "Sunday Weekly Brief",
+  "date": "2026-10-18",
+  "type": "sunday",
+  "label": "Sunday Weekly",
+  "headline": "Hot inflation meets an AI-financing scare: the Nasdaq sheds ~4.5%, the Dow edges up, and Brent tests $110 on Iran…",
+  "url": "news/free/2026-10-18.html",
+  "summary": [
+   "AI financing fears turned last week's scare into a rout: over $1 trillion left chip stocks and the Nasdaq fell ~4.5%.",
+   "September CPI of 3.7% and PPI of 6.3% pushed October 28 hike odds to roughly a coin flip.",
+   "Brent tested $110 on Iran strike talk, while the Dow rose as investors rotated away from AI."
+  ]
+ },
+ {
+  "id": "2026-10-17",
+  "title": "The AI Trade Cracked",
+  "date": "2026-10-17",
+  "type": "saturday",
+  "label": "Saturday",
+  "headline": "AI stocks lost over $1 trillion as funding fears met hot inflation.",
+  "url": "news/free/2026-10-17.html",
+  "summary": [
+   "AI stocks lost over $1 trillion as funding fears met hot inflation.",
+   "Debt-funded AI trades like a rate-sensitive stock; the Dow rose on rotation.",
+   "IMF held growth near 3.1%; telecoms and Nvidia hypotheses did not hold."
+  ]
+ },
+ {
+  "id": "2026-10-16",
+  "title": "Daily Market Brief",
+  "date": "2026-10-16",
+  "type": "daily",
+  "label": "Daily",
+  "headline": "AI bubble worries mount as tech sinks and oil climbs.",
+  "url": "news/free/2026-10-16.html",
+  "summary": [
+   "The Nasdaq fell 2.14% as tech dropped over 3% on AI-debt fears.",
+   "Oil neared $110 on Iran strike talk; energy was the top sector.",
+   "Big Tech earnings must prove AI spending pays off."
+  ]
+ },
+ {
+  "id": "2026-10-15",
+  "title": "Daily Market Brief",
+  "date": "2026-10-15",
+  "type": "daily",
+  "label": "Daily",
+  "headline": "Dow jumps as investors rotate away from AI; yields tumble.",
+  "url": "news/free/2026-10-15.html",
+  "summary": [
+   "The Dow rose 1.08% as investors rotated out of AI stocks.",
+   "Wholesale prices jumped 6.3% year over year, the most since 2022.",
+   "Asian chip stocks crashed, but US yields fell sharply, helping stocks recover."
+  ]
+ },
+ {
+  "id": "2026-10-14",
+  "title": "Daily Market Brief",
+  "date": "2026-10-14",
+  "type": "daily",
+  "label": "Daily",
+  "headline": "Hot inflation hits stocks; Nasdaq and small caps fall ~2%.",
+  "url": "news/free/2026-10-14.html",
+  "summary": [
+   "September CPI hit 3.7%, with core inflation above forecasts.",
+   "Nasdaq fell 1.88% and the Russell 2000 fell 1.93%; the Dow barely moved.",
+   "Bank of America fell on a $1.2B penalty while BlackRock rose."
+  ]
+ },
+ {
+  "id": "2026-10-13",
+  "title": "Daily Market Brief",
+  "date": "2026-10-13",
+  "type": "daily",
+  "label": "Daily",
+  "headline": "Mixed bank earnings and a chip sell-off leave stocks flat.",
+  "url": "news/free/2026-10-13.html",
+  "summary": [
+   "Goldman beat and JPMorgan missed as big banks kicked off earnings.",
+   "Memory chips slid on China competition and Broadcom's \"casino\" warning.",
+   "All four major indexes slipped; CPI arrives Wednesday."
+  ]
+ },
+ {
+  "id": "2026-10-12",
+  "title": "Daily Market Brief",
+  "date": "2026-10-12",
+  "type": "daily",
+  "label": "Daily",
+  "headline": "Dow gains, Nasdaq slips as chips sell off.",
+  "url": "news/free/2026-10-12.html",
+  "summary": [
+   "The Dow rose 0.38% while the Nasdaq fell 0.44% on a chip sell-off.",
+   "Oil climbed about 2% as Houthi attacks on Saudi Arabia continued.",
+   "Big-bank earnings and CPI headline a busy week ahead."
+  ]
+ },
+ {
+  "id": "2026-10-11",
+  "title": "Sunday Weekly Brief",
+  "date": "2026-10-11",
+  "type": "sunday",
+  "label": "Sunday Weekly",
+  "headline": "Records, then an OpenAI revenue scare hits chips — as long yields touch their highest since 2002 and oil swings on…",
+  "url": "news/free/2026-10-11.html",
+  "summary": [
+   "A report that OpenAI's revenue is ~$50B, not ~$68B, knocked chips down 3.4% in a day — then a $70B year-end target helped them bounce.",
+   "Long Treasury yields touched their highest since 2002 after hawkish Fed minutes, yet stocks still ended the week higher.",
+   "Oil swung from ~$98 to above $107 on Gulf attacks and a hurricane before easing on Trump's pledge not to strike Iran before the midterms."
+  ]
+ },
+ {
+  "id": "2026-10-10",
+  "title": "One Number Rattled the AI Trade",
+  "date": "2026-10-10",
+  "type": "saturday",
+  "label": "Saturday",
+  "headline": "One revenue definition rattled AI stocks; a reassurance reversed part of it.",
+  "url": "news/free/2026-10-10.html",
+  "summary": [
+   "One revenue definition rattled AI stocks; a reassurance reversed part of it.",
+   "Index funds concentrate AI exposure, so single stories move whole portfolios.",
+   "Tesla's NHTSA answer is due October 30; refiners' week stays unconfirmed."
+  ]
+ },
+ {
+  "id": "2026-10-09",
+  "title": "Daily Market Brief",
+  "date": "2026-10-09",
+  "type": "daily",
+  "label": "Daily",
+  "headline": "Tech rebounds and oil retreats as stocks end the week higher.",
+  "url": "news/free/2026-10-09.html",
+  "summary": [
+   "All four major indexes rose; the S&P 500 closed at 7,811.51.",
+   "SpaceX's spectrum deal sank T-Mobile (−9.5%) and AT&T (−6.4%).",
+   "Oil eased as Trump ruled out an Iran attack before the midterms."
+  ]
+ },
+ {
+  "id": "2026-10-08",
+  "title": "Daily Market Brief",
+  "date": "2026-10-08",
+  "type": "daily",
+  "label": "Daily",
+  "headline": "OpenAI doubts hit AI stocks as oil jumps.",
+  "url": "news/free/2026-10-08.html",
+  "summary": [
+   "OpenAI revenue doubts sent the Nasdaq down 1.25% and chip stocks down 3.4%.",
+   "Brent rose above $107 on tanker attacks and Iran strike talk.",
+   "Chipotle jumped on a report Starbucks is exploring a takeover."
+  ]
+ },
+ {
+  "id": "2026-10-07",
+  "title": "Daily Market Brief",
+  "date": "2026-10-07",
+  "type": "daily",
+  "label": "Daily",
+  "headline": "Stocks retreat from records as yields hit 24-year highs.",
+  "url": "news/free/2026-10-07.html",
+  "summary": [
+   "The 10-year yield hit 5.35%, highest since 2002, pulling stocks off records.",
+   "Fed minutes signal another rate hike before year-end.",
+   "Oil rose on Houthi attacks and a Gulf storm threat."
+  ]
+ },
+ {
+  "id": "2026-10-06",
+  "title": "Daily Market Brief",
+  "date": "2026-10-06",
+  "type": "daily",
+  "label": "Daily",
+  "headline": "S&P 500 sets a record as oil and yields ease.",
+  "url": "news/free/2026-10-06.html",
+  "summary": [
+   "The S&P 500 set a record as oil and yields eased.",
+   "Constellation jumped 12–15% on a 20-year Google nuclear deal.",
+   "Option Care soared ~33% on McKesson/CD&R buyout talk."
+  ]
+ },
+ {
+  "id": "2026-10-05",
+  "title": "Daily Market Brief",
+  "date": "2026-10-05",
+  "type": "daily",
+  "label": "Daily",
+  "headline": "Deals and tech lift stocks as long yields hit new highs.",
+  "url": "news/free/2026-10-05.html",
+  "summary": [
+   "Long-dated Treasury yields hit 52-week highs; the 10-year reached 5.315%.",
+   "Schneider's $22.6B PTC deal sent PTC up ≈35%.",
+   "Brazil's real jumped 4%+ after Bolsonaro's first-round upset."
+  ]
+ },
+ {
+  "id": "2026-10-04",
+  "title": "Sunday Weekly Brief",
+  "date": "2026-10-04",
+  "type": "sunday",
+  "label": "Sunday Weekly",
+  "headline": "Yields hit a 24-year high as Iran diplomacy collapses — then a badly-missed jobs report flips the rate-hike story in a…",
+  "url": "news/free/2026-10-04.html",
+  "summary": [
+   "A rejected Iran deal sent Treasury yields to a 24-year high by Thursday, then a badly-missed jobs report crashed October hike odds to 13% in a…",
+   "Micron, Accenture and Nvidia all delivered blowout results, with Nvidia crossing a $5.7 trillion market cap even amid the week's rate turmoil.",
+   "Consumer confidence hit a 12-year low the same week Anthropic's IPO filing devoted a third of its pages to warning AI poses an \"existential risk.\""
+  ]
+ },
+ {
+  "id": "2026-10-03",
+  "title": "24-Year Highs, Then a Flipped Script",
+  "date": "2026-10-03",
+  "type": "saturday",
+  "label": "Saturday",
+  "headline": "A badly-missed jobs report crashed rate-hike odds and reversed a month of rising Treasury yields in one session.",
+  "url": "news/free/2026-10-03.html",
+  "summary": [
+   "A badly-missed jobs report crashed rate-hike odds and reversed a month of rising Treasury yields in one session.",
+   "Three storylines from last week — Tesla's NHTSA deadline, refiners, and Meta's AI rally — all advanced further rather than resolving.",
+   "Growth stocks and savers benefited this week; small-caps, consumer names, and borrowers faced the most pressure."
+  ]
+ },
+ {
+  "id": "2026-10-02",
+  "title": "Daily Market Brief",
+  "date": "2026-10-02",
+  "type": "daily",
+  "label": "Daily",
+  "headline": "Weak jobs report sends stocks higher.",
+  "url": "news/free/2026-10-02.html",
+  "summary": [
+   "September payrolls badly missed estimates, sending October rate-hike odds down to 13%.",
+   "Nvidia topped a $5.7 trillion market cap on a fresh all-time high.",
+   "Tesla shares jumped 5.2% after beating Q3 delivery estimates."
+  ]
+ },
+ {
+  "id": "2026-10-01",
+  "title": "Daily Market Brief",
+  "date": "2026-10-01",
+  "type": "daily",
+  "label": "Daily",
+  "headline": "Yields hit 24-year highs, Accenture soars.",
+  "url": "news/free/2026-10-01.html",
+  "summary": [
+   "The 10-year Treasury yield hit a 24-year high before easing; the 30-year hit a 2002-level high.",
+   "Accenture soared 18-19% on a blowout earnings beat and record bookings.",
+   "Nike fell after missing sales targets and announcing a new restructuring plan."
+  ]
+ },
+ {
+  "id": "2026-09-30",
+  "title": "Daily Market Brief",
+  "date": "2026-09-30",
+  "type": "daily",
+  "label": "Daily",
+  "headline": "Cooler inflation can't save the Dow.",
+  "url": "news/free/2026-09-30.html",
+  "summary": [
+   "PCE inflation cooled to 3.4% year-over-year, below expectations, cutting rate-hike odds sharply.",
+   "Private payrolls beat estimates even as the Dow fell more than 400 points.",
+   "Micron smashed Q4 estimates, but shares were flat in initial after-hours trading."
+  ]
+ },
+ {
+  "id": "2026-09-29",
+  "title": "Daily Market Brief",
+  "date": "2026-09-29",
+  "type": "daily",
+  "label": "Daily",
+  "headline": "Consumer confidence craters as AI warnings mount.",
+  "url": "news/free/2026-09-29.html",
+  "summary": [
+   "Consumer confidence fell to its lowest level since 2014, badly missing forecasts.",
+   "Anthropic's IPO filing warned its own AI models pose an \"existential risk to humanity.\"",
+   "AMD agreed to buy Fei-Fei Li's World Labs for $8.2 billion."
+  ]
+ },
+ {
+  "id": "2026-09-28",
+  "title": "Daily Market Brief",
+  "date": "2026-09-28",
+  "type": "daily",
+  "label": "Daily",
+  "headline": "Trump rejects Iran deal, oil and yields surge.",
+  "url": "news/free/2026-09-28.html",
+  "summary": [
+   "Trump rejected Iran's Hormuz proposal, sending oil and Treasury yields to multi-decade highs.",
+   "Nvidia authorized a record $150 billion buyback even as shares trade near a decade-low valuation.",
+   "MongoDB shares plunged after its CEO's sudden departure to Meta."
+  ]
+ },
+ {
+  "id": "2026-09-27",
+  "title": "Sunday Weekly Brief",
+  "date": "2026-09-27",
+  "type": "sunday",
+  "label": "Sunday Weekly",
+  "headline": "A blowout PMI report sends Treasury yields above 5% for the first time since 2007 — then Iran-Hormuz diplomacy helps…",
+  "url": "news/free/2026-09-27.html",
+  "summary": [
+   "A blowout September PMI report sent Treasury yields to multi-decade highs across the curve, reviving rate-hike fears just a week after the Fed's…",
+   "Oil whipsawed nearly 10% purely on Iran-Hormuz diplomacy headlines — a reminder how much of the war premium is headline-sensitive rather than…",
+   "Meta's VR-and-AI-monetization rally offered a concrete counter-narrative to the prior week's AI-slowdown warnings, even as refiners' rally cooled…"
+  ]
+ },
+ {
+  "id": "2026-09-26",
+  "title": "When Strong Data Became Bad News",
+  "date": "2026-09-26",
+  "type": "saturday",
+  "label": "Saturday",
+  "headline": "A blowout PMI report pushed Treasury yields to multi-decade highs across the curve, reviving Fed rate-hike fears.",
+  "url": "news/free/2026-09-26.html",
+  "summary": [
+   "A blowout PMI report pushed Treasury yields to multi-decade highs across the curve, reviving Fed rate-hike fears.",
+   "Small-caps and rate-sensitive assets bore the brunt; savers and banks were relative beneficiaries.",
+   "Two big index-flow and energy-margin stories — SpaceX's rebalance and refiners' pullback — showed how quickly a crowded trade can absorb or reverse…"
+  ]
+ },
+ {
+  "id": "2026-09-25",
+  "title": "Daily Market Brief",
+  "date": "2026-09-25",
+  "type": "daily",
+  "label": "Daily",
+  "headline": "Stocks rally as Iran offers a Hormuz deal.",
+  "url": "news/free/2026-09-25.html",
+  "summary": [
+   "Stocks rallied to close out a jittery week as Iran offered a seven-day plan to reopen the Strait of Hormuz and resume nuclear talks.",
+   "Meta extended a multi-day rally after unveiling new VR glasses and monetization plans for its Muse AI assistant.",
+   "Trump and Xi Jinping concluded a state visit with an extended trade truce, though key issues like tariffs remain unresolved."
+  ]
+ },
+ {
+  "id": "2026-09-24",
+  "title": "Daily Market Brief",
+  "date": "2026-09-24",
+  "type": "daily",
+  "label": "Daily",
+  "headline": "Yields hit multi-decade highs; Hormuz deal hopes lift stocks off lows.",
+  "url": "news/free/2026-09-24.html",
+  "summary": [
+   "Treasury yields hit fresh multi-decade highs in a global bond selloff, with the 10-year reaching its highest level since July 2007.",
+   "Hopes for a phased U.S.-Iran deal to reopen the Strait of Hormuz helped stocks claw back some losses, lifting Meta and Eli Lilly.",
+   "Nvidia and Apple now make up a record 15%+ of the S&P 500, raising fresh concerns about index concentration risk."
+  ]
+ },
+ {
+  "id": "2026-09-23",
+  "title": "Daily Market Brief",
+  "date": "2026-09-23",
+  "type": "daily",
+  "label": "Daily",
+  "headline": "Rates bite back as PMI data tops 5-year highs.",
+  "url": "news/free/2026-09-23.html",
+  "summary": [
+   "The 5-year Treasury yield topped 5% for the first time since 2007 after blowout PMI data.",
+   "U.S. and Iran called UN talks \"very productive,\" but Tehran denies softening its Strait of Hormuz stance.",
+   "Markets brace for Thursday's high-stakes Trump-Xi summit in Washington."
+  ]
+ },
+ {
+  "id": "2026-09-22",
+  "title": "Daily Market Brief",
+  "date": "2026-09-22",
+  "type": "daily",
+  "label": "Daily",
+  "headline": "Meta's new AI agent keeps the rally going.",
+  "url": "news/free/2026-09-22.html",
+  "summary": [
+   "Meta's new AI agent, Muse, kept fueling the AI trade and pushed the Nasdaq to a fresh high.",
+   "Viking Therapeutics soared 31.6% on strong drug data; Expedia sank 22.6%.",
+   "Oil fell for a fifth straight session on hopes of a US-Iran diplomatic breakthrough."
+  ]
+ },
+ {
+  "id": "2026-09-21",
+  "title": "Daily Market Brief",
+  "date": "2026-09-21",
+  "type": "daily",
+  "label": "Daily",
+  "headline": "Nasdaq hits a record as chips rally, oil slides.",
+  "url": "news/free/2026-09-21.html",
+  "summary": [
+   "The Nasdaq hit a record close as chip stocks rallied and oil prices fell.",
+   "AMD's market cap topped $1 trillion for the first time, alongside a 12% Intel jump.",
+   "Bitcoin surged 5.1% to $84,403 on a short squeeze."
+  ]
+ },
+ {
+  "id": "2026-09-20",
+  "title": "Sunday Weekly Brief",
+  "date": "2026-09-20",
+  "type": "sunday",
+  "label": "Sunday Weekly",
+  "headline": "The Fed hikes rates for the first time since 2023 — markets sell the news, then buy the dip — as Buffett steps down…",
+  "url": "news/free/2026-09-20.html",
+  "summary": [
+   "The Fed hiked for the first time since 2023, and markets sold the hawkish tone before fully buying back the dip within 48 hours.",
+   "An AI-safety essay and a surge toward $108 oil both rattled markets early in the week, then eased by Friday as Trump hinted the Iran war may be…",
+   "Lululemon's tentative turnaround collapsed on a third guidance cut, even as Buffett's Berkshire exit and a crypto surge dominated Friday's headlines."
+  ]
+ },
+ {
+  "id": "2026-09-18",
+  "title": "Daily Market Brief",
+  "date": "2026-09-18",
+  "type": "daily",
+  "label": "Daily",
+  "headline": "Buffett steps down as crypto and Japan make news.",
+  "url": "news/free/2026-09-18.html",
+  "summary": [
+   "Warren Buffett stepped down as Berkshire Hathaway's chairman after 60 years at the helm.",
+   "Crypto stocks and Bitcoin surged on a new SEC rule for tokenized stock trading.",
+   "The Bank of Japan hiked rates to 1.25%, its highest level in 31 years."
+  ]
+ },
+ {
+  "id": "2026-09-17",
+  "title": "Daily Market Brief",
+  "date": "2026-09-17",
+  "type": "daily",
+  "label": "Daily",
+  "headline": "Markets rebound as the Fed hikes rates.",
+  "url": "news/free/2026-09-17.html",
+  "summary": [
+   "The Fed hiked rates to 3.75%-4.00%, its first increase since 2023, and signaled more ahead.",
+   "Generac jumped 21% on an Amazon data-center generator deal worth up to $8 billion.",
+   "Moderna rose 9.4% on positive Phase 3 results for an mRNA cancer vaccine."
+  ]
+ },
+ {
+  "id": "2026-09-16",
+  "title": "Daily Market Brief",
+  "date": "2026-09-16",
+  "type": "daily",
+  "label": "Daily",
+  "headline": "The Fed hikes rates for the first time since 2023.",
+  "url": "news/free/2026-09-16.html",
+  "summary": [
+   "The Fed raised interest rates for the first time since 2023, lifting the federal funds rate to 3.75-4.00% in a unanimous vote.",
+   "Stocks reversed sharply during Fed Chair Kevin Warsh's press conference, with the Dow falling more than 600 points on a hawkish tone.",
+   "The Fed's dot plot signals at least one more rate hike is likely before year-end, even as diesel prices hit a record on the Iran war."
+  ]
+ },
+ {
+  "id": "2026-09-15",
+  "title": "Daily Market Brief",
+  "date": "2026-09-15",
+  "type": "daily",
+  "label": "Daily",
+  "headline": "Yields hit a 2007 high as the Fed meeting opens.",
+  "url": "news/free/2026-09-15.html",
+  "summary": [
+   "The 10-year Treasury yield touched its highest level since 2007 as the Fed's two-day policy meeting opened.",
+   "Oil kept climbing, with national gas prices hitting $4.31 a gallon and becoming a political flashpoint ahead of the midterms.",
+   "AI-linked chip stocks partially rebounded from Monday's selloff as Wall Street pushed back on the AI-slowdown narrative."
+  ]
+ },
+ {
+  "id": "2026-09-14",
+  "title": "Daily Market Brief",
+  "date": "2026-09-14",
+  "type": "daily",
+  "label": "Daily",
+  "headline": "Chip stocks sink on AI-safety warnings.",
+  "url": "news/free/2026-09-14.html",
+  "summary": [
+   "A rout in semiconductor stocks followed a weekend call from AI leaders — including Anthropic's Dario Amodei — to slow the pace of AI development.",
+   "Brent crude topped $108 a barrel after fresh Middle East escalation, pushing the 10-year Treasury yield toward 5%.",
+   "Markets now price an 88.5% chance of a Fed rate hike at this week's pivotal policy meeting."
+  ]
+ },
+ {
+  "id": "2026-09-13",
+  "title": "Sunday Weekly Brief",
+  "date": "2026-09-13",
+  "type": "sunday",
+  "label": "Sunday Weekly",
+  "headline": "Oil rockets past $100 and hot inflation locks in a Fed hike — while Lululemon steadies and Tesla's robotaxi launch…",
+  "url": "news/free/2026-09-13.html",
+  "summary": [
+   "The Iran war escalated sharply, sending Brent crude to $107.63 — its highest close since May.",
+   "Hot PPI and CPI data pushed September Fed hike odds from ~57% to ~85%, while consumer sentiment hit its second-lowest reading on record.",
+   "Lululemon showed its first tentative stabilization under new CEO Heidi O'Neill, even as Tesla's Cybercab launch drew a federal safety probe within a…"
+  ]
+ },
+ {
+  "id": "2026-09-12",
+  "title": "Weekend Deep Dive",
+  "date": "2026-09-12",
+  "type": "saturday",
+  "label": "Saturday",
+  "headline": "Oil tops $100 as war escalates, hot inflation seals a Fed hike.",
+  "url": "news/free/2026-09-12.html",
+  "summary": [
+   "Oil topped $100 a barrel as the U.S.-Iran conflict escalated sharply, with Goldman warning of $120 if attacks intensify.",
+   "Hot CPI and PPI reports pushed Fed rate-hike odds to nearly 70% ahead of next week's decision.",
+   "Lululemon showed a tentative stabilizing bounce under its new CEO, while Tesla's Cybercab launch drew an immediate NHTSA probe."
+  ]
+ },
+ {
+  "id": "2026-09-11",
+  "title": "Daily Market Brief",
+  "date": "2026-09-11",
+  "type": "daily",
+  "label": "Daily",
+  "headline": "Stocks rally as oil retreats despite hot CPI.",
+  "url": "news/free/2026-09-11.html",
+  "summary": [
+   "Stocks snapped a four-day losing streak as falling oil prices outweighed hotter-than-expected August inflation data.",
+   "Consumer sentiment sank to 47.8, its second-lowest reading on record, as gas prices and trade tensions weighed on households.",
+   "Oracle beat earnings estimates for a second straight quarter, while SpaceX detailed a new $13 billion AI-hosting deal."
+  ]
+ },
+ {
+  "id": "2026-09-10",
+  "title": "Daily Market Brief",
+  "date": "2026-09-10",
+  "type": "daily",
+  "label": "Daily",
+  "headline": "Oil tops $107; stocks fall a fourth day.",
+  "url": "news/free/2026-09-10.html",
+  "summary": [
+   "Oil surged to its highest close since May, with Brent settling at $107.63 as the U.S.-Iran war continued to escalate.",
+   "August wholesale inflation ran hotter than expected, setting up Friday's CPI report as the week's pivotal data point.",
+   "Oracle beat earnings estimates with a record $664 billion backlog, offering a sentiment reset after a rough year for the stock."
+  ]
+ },
+ {
+  "id": "2026-09-09",
+  "title": "Daily Market Brief",
+  "date": "2026-09-09",
+  "type": "daily",
+  "label": "Daily",
+  "headline": "Oil tops $100; Meta soars on new AI assistant.",
+  "url": "news/free/2026-09-09.html",
+  "summary": [
+   "Brent crude closed above $100 a barrel for the first time since July as the U.S.-Iran conflict escalated further.",
+   "Treasury yields hit a three-year high after the Treasury's tripled bond buyback disappointed traders hoping for more.",
+   "Meta surged on its new Muse AI assistant while Apple's foldable iPhone debut drew a more muted market reaction."
+  ]
+ },
+ {
+  "id": "2026-09-08",
+  "title": "Daily Market Brief",
+  "date": "2026-09-08",
+  "type": "daily",
+  "label": "Daily",
+  "headline": "Oil nears $100; Dow tumbles over 600 points.",
+  "url": "news/free/2026-09-08.html",
+  "summary": [
+   "Brent crude touched a six-week high near $99.46 a barrel as Houthi attacks hit Saudi energy facilities.",
+   "Canada's $20 billion in retaliatory tariffs took effect as Trump called for a boycott of planemaker Bombardier.",
+   "Apple, Alphabet and Microsoft led a broad tech-driven selloff ahead of this week's pivotal inflation data."
+  ]
+ },
+ {
+  "id": "2026-09-07",
+  "title": "Daily Market Brief",
+  "date": "2026-09-07",
+  "type": "daily",
+  "label": "Daily",
+  "headline": "Markets closed. Here's the week in review — and what's next.",
+  "url": "news/free/2026-09-07.html",
+  "summary": [
+   "U.S. markets are closed today for Labor Day; trading resumes Tuesday at 9:30am ET.",
+   "Last week ended on a hawkish note as a blowout jobs report reversed a dovish rally, sending short-term yields to a 19-month high.",
+   "This week's PPI and CPI reports will be the key inputs shaping the Fed's September 16-17 rate decision."
+  ]
+ },
+ {
+  "id": "2026-09-06",
+  "title": "Sunday Weekly Brief",
+  "date": "2026-09-06",
+  "type": "sunday",
+  "label": "Sunday Weekly",
+  "headline": "Iran strikes send oil above $95, a dovish Fed signal sparks a rally — then a blowout jobs report flips it back.",
+  "url": "news/free/2026-09-06.html",
+  "summary": [
+   "The US and Iran exchanged strikes for the first time in a month, sending Brent crude above $95.",
+   "A blowout August jobs report (+162K vs. 53K expected) flipped the week's dovish mood back hawkish, pushing short-term yields to a 19-month high.",
+   "Nvidia's $14B Hugging Face acquisition kept the AI trade moving, even as Lululemon crashed to an 8-year low."
+  ]
+ },
+ {
+  "id": "2026-09-05",
+  "title": "Good Jobs News, Bad Market News",
+  "date": "2026-09-05",
+  "type": "saturday",
+  "label": "Saturday",
+  "headline": "August hiring nearly tripled forecasts — the strongest gain since March.",
+  "url": "news/free/2026-09-05.html",
+  "summary": [
+   "August hiring nearly tripled forecasts — the strongest gain since March.",
+   "Stocks fell because strong data raised the odds of a Fed rate hike.",
+   "Next week's inflation report is the key event to watch."
+  ]
+ },
+ {
+  "id": "2026-09-04",
+  "title": "Daily Market Brief",
+  "date": "2026-09-04",
+  "type": "daily",
+  "label": "Daily",
+  "headline": "Blowout jobs report revives rate-hike fears.",
+  "url": "news/free/2026-09-04.html",
+  "summary": [
+   "A blowout August jobs report (162,000 vs. 53,000 expected) revived fears the Fed could raise rates this month, sending yields sharply higher.",
+   "Lululemon crashed to an eight-year low after cutting guidance for the third time in 2026.",
+   "Tesla's Cybercab launch underwhelmed investors and drew a federal safety probe, sending shares down as much as 6%."
+  ]
+ },
+ {
+  "id": "2026-09-03",
+  "title": "Daily Market Brief",
+  "date": "2026-09-03",
+  "type": "daily",
+  "label": "Daily",
+  "headline": "Dow's best day in a month as yields fall.",
+  "url": "news/free/2026-09-03.html",
+  "summary": [
+   "Fed Governor Christopher Waller's dovish rate signal sent yields and the dollar lower, sparking the Dow's best day in about a month.",
+   "Nvidia agreed to acquire Hugging Face for roughly $14 billion, its second-largest deal ever, extending its reach into AI software.",
+   "Snowflake surged over 20% on a blowout quarter, while Broadcom fell despite beating estimates on a softer revenue guide."
+  ]
+ },
+ {
+  "id": "2026-09-02",
+  "title": "Daily Market Brief",
+  "date": "2026-09-02",
+  "type": "daily",
+  "label": "Daily",
+  "headline": "Yields ease, stocks snap losing streak.",
+  "url": "news/free/2026-09-02.html",
+  "summary": [
+   "Stocks snapped a three-day losing streak as Treasury yields eased from Tuesday's multiyear highs.",
+   "Palo Alto Networks fell as much as 10% despite beating estimates, as a stretched valuation left no room for a narrow miss on one key metric.",
+   "ADP showed the slowest pace of private hiring since January, setting up Friday's official jobs report as the week's key test."
+  ]
+ },
+ {
+  "id": "2026-09-01",
+  "title": "Daily Market Brief",
+  "date": "2026-09-01",
+  "type": "daily",
+  "label": "Daily",
+  "headline": "Oil tops $95 as Iran conflict reignites.",
+  "url": "news/free/2026-09-01.html",
+  "summary": [
+   "Oil topped $95 a barrel after fresh U.S. strikes on Iran and tanker attacks in the Strait of Hormuz reignited the six-month conflict.",
+   "A weaker-than-expected ISM Manufacturing PMI and rising bond yields, fueled partly by AI debt issuance, squeezed rate-sensitive tech stocks.",
+   "Palo Alto Networks and Dell headlined a busy earnings evening testing whether last week's AI-earnings strength was broad-based."
+  ]
+ },
+ {
+  "id": "2026-08-31",
+  "title": "Daily Market Brief",
+  "date": "2026-08-31",
+  "type": "daily",
+  "label": "Daily",
+  "headline": "US strikes Iran; oil jumps, stocks slip.",
+  "url": "news/free/2026-08-31.html",
+  "summary": [
+   "U.S. forces struck Iranian rocket launchers near the Strait of Hormuz, ending a month-long lull and reviving oil-driven inflation fears.",
+   "Oil jumped roughly 3% and the 10-year Treasury yield hit its highest level since January 2025.",
+   "Despite Monday's pullback, all three major indexes closed out August with strong monthly gains led by last week's AI-earnings rally."
+  ]
+ },
+ {
+  "id": "2026-08-30",
+  "title": "Sunday Weekly Brief",
+  "date": "2026-08-30",
+  "type": "sunday",
+  "label": "Sunday Weekly",
+  "headline": "Nvidia, Salesforce and CrowdStrike reignited the AI trade — then Fed Chair Warsh's hawkish debut jolted markets Friday.",
+  "url": "news/free/2026-08-30.html",
+  "summary": [
+   "Nvidia, Salesforce and CrowdStrike all blew past estimates, reigniting the AI trade and powering the Nasdaq's best day since Aug 4.",
+   "Fed Chair Warsh's hawkish Jackson Hole debut sent September rate-hike odds from ~35% to ~57% in a single day.",
+   "The consumer story stayed split: Dick's Sporting Goods crashed a record 25%, while Abercrombie soared 40% a day later."
+  ]
+ },
+ {
+  "id": "2026-08-29",
+  "title": "Weekend Deep Dive",
+  "date": "2026-08-29",
+  "type": "saturday",
+  "label": "Saturday",
+  "headline": "Nvidia dazzles, Warsh turns unexpectedly hawkish.",
+  "url": "news/free/2026-08-29.html",
+  "summary": [
+   "Nvidia beat estimates and guided to 70% growth, sparking the Nasdaq's best day since August 4.",
+   "Fed Chair Warsh's first Jackson Hole speech turned unexpectedly hawkish, lifting rate-hike odds sharply.",
+   "Salesforce surged 22% on an 80% earnings beat, proof its AI bet is now translating into real revenue."
+  ]
+ },
+ {
+  "id": "2026-08-28",
+  "title": "Daily Market Brief",
+  "date": "2026-08-28",
+  "type": "daily",
+  "label": "Daily",
+  "headline": "Warsh's hawkish tone rattles markets.",
+  "url": "news/free/2026-08-28.html",
+  "summary": [
+   "Fed Chair Kevin Warsh's hawkish inflation warning at Jackson Hole sent September rate-hike odds surging to roughly 57%.",
+   "PayPal fell as much as 17% after its roughly $53 billion takeover bid collapsed over a pricing dispute.",
+   "Marvell Technology fell despite record revenue and raised guidance, as high expectations left little room for disappointment."
+  ]
+ },
+ {
+  "id": "2026-08-27",
+  "title": "Daily Market Brief",
+  "date": "2026-08-27",
+  "type": "daily",
+  "label": "Daily",
+  "headline": "Nvidia, Salesforce, CrowdStrike ignite a rally.",
+  "url": "news/free/2026-08-27.html",
+  "summary": [
+   "Nvidia crushed estimates and forecast 70% revenue growth for fiscal 2028, far above the 44% Wall Street expected.",
+   "Salesforce and CrowdStrike both surged over 20% on blowout earnings, proving AI is boosting software revenue rather than replacing it.",
+   "Markets now turn to Fed Chair Kevin Warsh's first Jackson Hole keynote Friday for clues on the September rate path."
+  ]
+ },
+ {
+  "id": "2026-08-26",
+  "title": "Daily Market Brief",
+  "date": "2026-08-26",
+  "type": "daily",
+  "label": "Daily",
+  "headline": "Meta settles for $17B; markets await Nvidia.",
+  "url": "news/free/2026-08-26.html",
+  "summary": [
+   "July PCE inflation came in slightly hot, complicating the picture ahead of Nvidia's earnings and Jackson Hole.",
+   "Meta agreed to pay up to $17.1 billion to settle teen-safety claims — the largest such settlement in U.S. history outside Big Tobacco.",
+   "Abercrombie & Fitch surged roughly 40% on an earnings beat, a bright spot in an otherwise cautious trading day."
+  ]
+ },
+ {
+  "id": "2026-08-25",
+  "title": "Daily Market Brief",
+  "date": "2026-08-25",
+  "type": "daily",
+  "label": "Daily",
+  "headline": "Chips rebound, but Dick's crashes and confidence sags.",
+  "url": "news/free/2026-08-25.html",
+  "summary": [
+   "Chip stocks rebounded ahead of Nvidia's earnings, but market breadth stayed narrow and concentrated in tech.",
+   "Consumer confidence fell to a seven-month low and new home sales tumbled, pointing to a softer U.S. consumer.",
+   "Dick's Sporting Goods crashed as much as 25% — its worst day ever — on a Foot Locker-driven earnings miss."
+  ]
+ },
+ {
+  "id": "2026-08-24",
+  "title": "Daily Market Brief",
+  "date": "2026-08-24",
+  "type": "daily",
+  "label": "Daily",
+  "headline": "Chip stocks slide ahead of Nvidia's big week.",
+  "url": "news/free/2026-08-24.html",
+  "summary": [
+   "A Samsung-triggered memory-chip selloff dragged the Nasdaq lower ahead of Nvidia's Wednesday earnings.",
+   "The U.S. launched \"Operation Economic Outcast,\" a sweeping new sanctions campaign aimed at isolating Iran's economy.",
+   "U.S.-Canada trade talks collapsed over the weekend, triggering 50% tariffs on $20 billion of Canadian goods."
+  ]
+ },
+ {
+  "id": "2026-08-23",
+  "title": "Sunday Weekly Brief",
+  "date": "2026-08-23",
+  "type": "sunday",
+  "label": "Sunday Weekly",
+  "headline": "A global bond selloff rattled tech stocks — then Bitcoin logged its best week in roughly three years.",
+  "url": "news/free/2026-08-23.html",
+  "summary": [
+   "A global bond selloff sent the 30-year Treasury yield to a 19-year high, dragging chip stocks down for three sessions before a Treasury buyback…",
+   "Bitcoin surged 20%+ for its best week in roughly three years, fueled by the bond-market relief and a massive short squeeze.",
+   "Walmart's beat-and-raise still fell 9% on soft comps, while Moderna's melanoma-vaccine win doubled the stock in a day — the fine print mattered more…"
+  ]
+ },
+ {
+  "id": "2026-08-22",
+  "title": "Weekend Deep Dive",
+  "date": "2026-08-22",
+  "type": "saturday",
+  "label": "Saturday",
+  "headline": "Bond market turmoil rattles stocks, bitcoin roars back.",
+  "url": "news/free/2026-08-22.html",
+  "summary": [
+   "A global bond selloff sent the 30-year Treasury yield to a 19-year high, hitting tech stocks before easing on Treasury action.",
+   "Bitcoin surged 20%+ for its best week in roughly three years as bond-market relief lifted risk appetite broadly.",
+   "Walmart fell 9% despite a beat-and-raise — a reminder that sales momentum matters more than headline numbers."
+  ]
+ },
+ {
+  "id": "2026-08-21",
+  "title": "Daily Market Brief",
+  "date": "2026-08-21",
+  "type": "daily",
+  "label": "Daily",
+  "headline": "Business booms, Bitcoin soars, stocks rebound.",
+  "url": "news/free/2026-08-21.html",
+  "summary": [
+   "U.S. business activity hit its fastest pace since April 2022, easing concerns about a broader economic slowdown.",
+   "Bitcoin surged as much as 23% this week, its best performance in over two years, lifting crypto-linked stocks broadly.",
+   "Despite Friday's rebound, all three major indexes closed the week lower after a volatile bond-market-driven stretch."
+  ]
+ },
+ {
+  "id": "2026-08-20",
+  "title": "Daily Market Brief",
+  "date": "2026-08-20",
+  "type": "daily",
+  "label": "Daily",
+  "headline": "Walmart slumps as bond relief fades.",
+  "url": "news/free/2026-08-20.html",
+  "summary": [
+   "Walmart's slowest sales growth in years dragged consumer stocks lower and weighed on the broader market.",
+   "Wednesday's Treasury-driven bond-yield relief reversed as the 30-year yield climbed back to 5.24%.",
+   "Trump's \"Economic D-Day\" threat against Iran pushed oil prices higher, adding to market uncertainty."
+  ]
+ },
+ {
+  "id": "2026-08-19",
+  "title": "Daily Market Brief",
+  "date": "2026-08-19",
+  "type": "daily",
+  "label": "Daily",
+  "headline": "Moderna doubles as Treasury calms bond yields.",
+  "url": "news/free/2026-08-19.html",
+  "summary": [
+   "The Treasury's surprise plan to double bond buybacks sent long-term yields sharply lower after a historic spike.",
+   "Moderna's stock more than doubled after its melanoma vaccine trial with Merck met its primary endpoint.",
+   "Retail earnings were mixed: Target and TJX topped estimates, but Lowe's fell on weak full-year guidance."
+  ]
+ },
+ {
+  "id": "2026-08-18",
+  "title": "Daily Market Brief",
+  "date": "2026-08-18",
+  "type": "daily",
+  "label": "Daily",
+  "headline": "Chip stocks slide as bond yields surge.",
+  "url": "news/free/2026-08-18.html",
+  "summary": [
+   "A sharp semiconductor selloff, driven by surging bond yields, dragged the Nasdaq lower for a third straight session.",
+   "Home Depot beat estimates and reaffirmed guidance, but housing conditions remain \"frozen\" per management.",
+   "Klarna shares slumped after cutting 2026 revenue guidance, even with a surprise profit and 27% revenue growth."
+  ]
+ },
+ {
+  "id": "2026-08-17",
+  "title": "Daily Market Brief",
+  "date": "2026-08-17",
+  "type": "daily",
+  "label": "Daily",
+  "headline": "Oil tops $90 as Iran truce expires.",
+  "url": "news/free/2026-08-17.html",
+  "summary": [
+   "Oil jumped past $90 a barrel as the 60-day U.S.-Iran truce expired with no deal in sight.",
+   "The 30-year Treasury yield hit 5.311%, its highest level since 2007, on government-debt concerns.",
+   "Nike fell to a 12-year low ahead of a heavy week of retail earnings from Home Depot, Target and Walmart."
+  ]
+ },
+ {
+  "id": "2026-08-16",
+  "title": "Sunday Weekly Brief",
+  "date": "2026-08-16",
+  "type": "sunday",
+  "label": "Sunday Weekly",
+  "headline": "Calm week, hot undercurrents: records, a Hormuz oil spike, and a retail-sales miss.",
+  "url": "news/free/2026-08-16.html",
+  "summary": [
+   "Retail sales fell 0.6% in July, the sharpest drop in over a year, unsettling a calm three-week rally.",
+   "Oil swung between $83 and $90 as the U.S. reimposed a blockade on the Strait of Hormuz.",
+   "Reddit surged up to 15% ahead of joining the S&P 500 on August 18."
+  ]
+ },
+ {
+  "id": "2026-08-15",
+  "title": "Weekend Deep Dive",
+  "date": "2026-08-15",
+  "type": "saturday",
+  "label": "Saturday",
+  "headline": "Cooling inflation meets a retail sales shock.",
+  "url": "news/free/2026-08-15.html",
+  "summary": [
+   "Cooling CPI and PPI pushed the VIX to multi-month lows, but a 0.6% retail sales drop reintroduced doubt on Friday.",
+   "Oil surged toward $90 as the U.S. reimposed a Strait of Hormuz blockade, making Energy the week's best sector.",
+   "Reddit jumped on S&P 500 inclusion while Cisco fell despite a beat — single catalysts still moved big names."
+  ]
+ },
+ {
+  "id": "2026-08-14",
+  "title": "Daily Market Brief",
+  "date": "2026-08-14",
+  "type": "daily",
+  "label": "Daily",
+  "headline": "Retail sales, sentiment miss; Reddit surges.",
+  "url": "news/free/2026-08-14.html",
+  "summary": [
+   "July retail sales and August consumer sentiment both missed badly, raising fresh questions about household spending power.",
+   "Reddit surged after S&P Dow Jones Indices announced it will join the S&P 500 on August 18.",
+   "Oil headed for a roughly 5% weekly gain as Washington escalated economic pressure on Iran over the Strait of Hormuz."
+  ]
+ },
+ {
+  "id": "2026-08-13",
+  "title": "Daily Market Brief",
+  "date": "2026-08-13",
+  "type": "daily",
+  "label": "Daily",
+  "headline": "S&P 500 tops 7,800 as PPI cools, oil drops.",
+  "url": "news/free/2026-08-13.html",
+  "summary": [
+   "A cooler PPI report and falling oil prices sent the S&P 500 above 7,800 for the first time.",
+   "Cisco's record earnings weren't enough to offset margin concerns, and shares fell 8-10%.",
+   "Applied Materials beat estimates for a fifth straight quarter, but shares still slipped on sky-high expectations."
+  ]
+ },
+ {
+  "id": "2026-08-12",
+  "title": "Daily Market Brief",
+  "date": "2026-08-12",
+  "type": "daily",
+  "label": "Daily",
+  "headline": "Tame CPI and blowout AI earnings lift stocks.",
+  "url": "news/free/2026-08-12.html",
+  "summary": [
+   "July CPI matched forecasts exactly, nudging odds toward the Fed holding rates steady in September.",
+   "CoreWeave and Super Micro delivered blowout AI infrastructure earnings, powering a tech-led rally.",
+   "Oil spiked toward $90 on a Red Sea shipping attack before paring most of its gains by the close."
+  ]
+ },
+ {
+  "id": "2026-08-11",
+  "title": "Daily Market Brief",
+  "date": "2026-08-11",
+  "type": "daily",
+  "label": "Daily",
+  "headline": "Alphabet slides, On Holding craters, oil climbs.",
+  "url": "news/free/2026-08-11.html",
+  "summary": [
+   "Alphabet fell on a DeepMind leadership shakeup and mounting AI capital-spending worries.",
+   "On Holding shares crashed 20% — its worst day ever — on a revenue miss and guidance cut.",
+   "Oil climbed as Iran hardened its stance on the Strait of Hormuz, complicating the rate outlook ahead of Wednesday's CPI report."
+  ]
+ },
+ {
+  "id": "2026-08-10",
+  "title": "Daily Market Brief",
+  "date": "2026-08-10",
+  "type": "daily",
+  "label": "Daily",
+  "headline": "Oil jumps on Hormuz doubts; Intel slides on stock sale.",
+  "url": "news/free/2026-08-10.html",
+  "summary": [
+   "Oil jumped as doubts grew over whether Iran and Oman will finalize a Strait of Hormuz deal.",
+   "Intel slid on a $15 billion stock offering that revived AI-financing dilution worries.",
+   "September rate-hike odds fell to about 44% from 67% a week ago, with CPI data due Wednesday."
+  ]
+ },
+ {
+  "id": "2026-08-09",
+  "title": "Sunday Weekly Brief",
+  "date": "2026-08-09",
+  "type": "sunday",
+  "label": "Sunday Weekly",
+  "headline": "Jobs shock sends stocks to back-to-back records, while earnings whiplash rocks chips and cloud stocks all week.",
+  "url": "news/free/2026-08-09.html",
+  "summary": [
+   "Stocks posted a second record week after July payrolls unexpectedly fell 23,000.",
+   "Earnings whiplash: Palantir and Shopify soared while AppLovin and Honeywell Aerospace sank on guidance misses.",
+   "Oil crashed roughly 8% on Iran de-escalation even as gold surged toward record highs."
+  ]
+ },
+ {
+  "id": "2026-08-08",
+  "title": "Weekend Deep Dive",
+  "date": "2026-08-08",
+  "type": "saturday",
+  "label": "Saturday",
+  "headline": "Stocks post their best week in months.",
+  "url": "news/free/2026-08-08.html",
+  "summary": [
+   "A surprise 23,000-job loss in July cooled rate-hike fears and sent the S&P 500 and Nasdaq to record closes.",
+   "Oil crashed on Iran de-escalation, then whipsawed all week on unresolved Hormuz shipping talks.",
+   "Earnings split winners from losers: Shopify soared 25%, while chip names swung from a rout to a rebound."
+  ]
+ },
+ {
+  "id": "2026-08-07",
+  "title": "Daily Market Brief",
+  "date": "2026-08-07",
+  "type": "daily",
+  "label": "Daily",
+  "headline": "Surprise job losses send stocks to a record.",
+  "url": "news/free/2026-08-07.html",
+  "summary": [
+   "A surprise 23,000-job loss in July cooled September rate-hike fears and sent stocks to a record.",
+   "Atlassian's historic earnings-driven surge led a broad rally in growth and chip stocks.",
+   "Oil eased even as the Strait of Hormuz standoff remains unresolved."
+  ]
+ },
+ {
+  "id": "2026-08-06",
+  "title": "Daily Market Brief",
+  "date": "2026-08-06",
+  "type": "daily",
+  "label": "Daily",
+  "headline": "Chip earnings stumble, oil rises on Hormuz doubts.",
+  "url": "news/free/2026-08-06.html",
+  "summary": [
+   "Chip and ad-tech earnings misses snapped the Dow's record streak, even with several beats.",
+   "Oil rose as Iran's restrictive Hormuz draft plan raised doubts about a real shipping deal.",
+   "Jobless claims held below 200,000 for a third week — the longest streak since 1969."
+  ]
+ },
+ {
+  "id": "2026-08-05",
+  "title": "Daily Market Brief",
+  "date": "2026-08-05",
+  "type": "daily",
+  "label": "Daily",
+  "headline": "Gold jumps, Shopify soars as record rally pauses.",
+  "url": "news/free/2026-08-05.html",
+  "summary": [
+   "Shopify soared 25% on a blowout quarter, while SpaceX and AMD fell despite beating estimates.",
+   "Gold jumped 4%, its best day in weeks, as the dollar softened and rate-hike bets eased.",
+   "July private hiring slowed sharply to just 44,000 jobs, well below expectations."
+  ]
+ },
+ {
+  "id": "2026-08-04",
+  "title": "Daily Market Brief",
+  "date": "2026-08-04",
+  "type": "daily",
+  "label": "Daily",
+  "headline": "Palantir soars, records fall as oil keeps sliding.",
+  "url": "news/free/2026-08-04.html",
+  "summary": [
+   "The Dow and S&P 500 both closed at record highs as oil kept sliding on Iran de-escalation hopes.",
+   "Palantir soared about 30% and Caterpillar jumped 6% on blowout earnings, powering the rally.",
+   "June job openings cooled to 7.36 million, below forecast — a sign hiring demand is easing gently."
+  ]
+ },
+ {
+  "id": "2026-08-03",
+  "title": "Daily Market Brief",
+  "date": "2026-08-03",
+  "type": "daily",
+  "label": "Daily",
+  "headline": "Oil crashes, stocks soar as Iran tensions ease.",
+  "url": "news/free/2026-08-03.html",
+  "summary": [
+   "Oil crashed on Iran de-escalation news, sending the Dow to a record close.",
+   "Amazon topped $3 trillion in market value — only the fifth company ever.",
+   "July's ISM Manufacturing PMI hit 55.6%, its best reading since May 2022."
+  ]
+ },
+ {
+  "id": "2026-08-02",
+  "title": "Sunday Weekly Brief",
+  "date": "2026-08-02",
+  "type": "sunday",
+  "label": "Sunday Weekly",
+  "headline": "A hawkish Fed hold, the Dow's worst day since April — then Microsoft's record surge erased it in a day.",
+  "url": "news/free/2026-08-02.html",
+  "summary": [
+   "A hawkish Fed hold triggered the Dow's worst day since April 2025 — erased a day later by Microsoft's record 15.5% surge.",
+   "Long-term borrowing costs hit a 19-year high (30Y ~5.28%), pushing mortgage rates near 6.7% — a story bigger than the Fed alone.",
+   "Big Tech split: Microsoft and Amazon were rewarded for AI spending that showed results; Meta and Apple were punished despite beating on revenue."
+  ]
+ },
+ {
+  "id": "2026-08-01",
+  "title": "The 19-Year High in Long Rates",
+  "date": "2026-08-01",
+  "type": "saturday",
+  "label": "Saturday",
+  "headline": "The 30-year Treasury yield hit its highest level since 2007.",
+  "url": "news/free/2026-08-01.html",
+  "summary": [
+   "The 30-year Treasury yield hit its highest level since 2007.",
+   "The Fed held rates, but the deficit and AI debt pushed long yields up anyway.",
+   "Mortgages near 6.7% are the clearest way this reaches your wallet."
+  ]
+ },
+ {
+  "id": "2026-07-31",
+  "title": "Daily Market Brief",
+  "date": "2026-07-31",
+  "type": "daily",
+  "label": "Daily",
+  "headline": "Amazon soars, Apple slides on Big Tech earnings.",
+  "url": "news/free/2026-07-31.html",
+  "summary": [
+   "Amazon jumped 12% on a cloud beat; Apple fell 8% on cautious guidance.",
+   "The 10-year Treasury yield hit 4.71%, its highest since January 2025.",
+   "Korea's Kospi posted its biggest-ever single-day gain, up 17.9%."
+  ]
+ },
+ {
+  "id": "2026-07-30",
+  "title": "Daily Market Brief",
+  "date": "2026-07-30",
+  "type": "daily",
+  "label": "Daily",
+  "headline": "Microsoft's cloud boom powers a rebound.",
+  "url": "news/free/2026-07-30.html",
+  "summary": [
+   "Microsoft surged 15.5% on a cloud boom, powering a rebound.",
+   "Chips roared back as AI spending showed it pays off.",
+   "Meta fell 8% — the market rewards results, not just spending."
+  ]
+ },
+ {
+  "id": "2026-07-29",
+  "title": "Daily Market Brief",
+  "date": "2026-07-29",
+  "type": "daily",
+  "label": "Daily",
+  "headline": "A hawkish Fed hold sends the Dow tumbling.",
+  "url": "news/free/2026-07-29.html",
+  "summary": [
+   "The Dow sank 1,153 points as a hawkish Fed hold rattled markets.",
+   "Microsoft beat big; Meta's costs and Corning's guidance both disappointed investors.",
+   "Oil spiked 8% after Iran attacked US forces, adding to inflation fears."
+  ]
+ },
+ {
+  "id": "2026-07-28",
+  "title": "Daily Market Brief",
+  "date": "2026-07-28",
+  "type": "daily",
+  "label": "Daily",
+  "headline": "The Dow soars as chips crater.",
+  "url": "news/free/2026-07-28.html",
+  "summary": [
+   "The Dow surged 537 points as value stocks led.",
+   "Chips fell for a fourth day; Micron and AMD dropped 8%.",
+   "The Fed decides tomorrow, with a rate hike on the table."
+  ]
+ },
+ {
+  "id": "2026-07-27",
+  "title": "Daily Market Brief",
+  "date": "2026-07-27",
+  "type": "daily",
+  "label": "Daily",
+  "headline": "A quiet start before a huge week.",
+  "url": "news/free/2026-07-27.html",
+  "summary": [
+   "A quiet Monday before a jam-packed week.",
+   "Four tech titans and the Fed all report this week.",
+   "Tech slipped as Nvidia fell; value sectors led."
+  ]
+ },
+ {
+  "id": "2026-07-26",
+  "title": "Sunday Weekly Brief",
+  "date": "2026-07-26",
+  "type": "sunday",
+  "label": "Sunday Weekly",
+  "headline": "Brent crosses $100 for the first time — then Alphabet and Tesla get punished for spending more.",
+  "url": "news/free/2026-07-26.html",
+  "summary": [
+   "Brent crude crossed $100 for the first time, then reversed 4% in a day on peace-talk hopes.",
+   "Alphabet and Tesla were punished for raising AI spending, not cutting it — a new phase of the AI-ROI reckoning.",
+   "The Nasdaq fell a second straight week (−2.1%) while the Dow held up best (−0.4%) — tech exposure decided your week."
+  ]
+ },
+ {
+  "id": "2026-07-25",
+  "title": "The War Premium Is Back",
+  "date": "2026-07-25",
+  "type": "saturday",
+  "label": "Saturday",
+  "headline": "A Hormuz standoff put the war premium back into oil — Brent +12% on the week.",
+  "url": "news/free/2026-07-25.html",
+  "summary": [
+   "A Hormuz standoff put the war premium back into oil — Brent +12% on the week.",
+   "About a fifth of the world's oil rides through that one strait.",
+   "Higher fuel means stickier inflation — good for energy, hard for growth."
+  ]
+ },
+ {
+  "id": "2026-07-24",
+  "title": "Daily Market Brief",
+  "date": "2026-07-24",
+  "type": "daily",
+  "label": "Daily",
+  "headline": "The Dow rises as chips drag the Nasdaq.",
+  "url": "news/free/2026-07-24.html",
+  "summary": [
+   "A split day: the Dow rose while the Nasdaq fell.",
+   "Oil dropped 4% on hopes for revived Iran peace talks.",
+   "Intel and chips slid again on AI-spending fears."
+  ]
+ },
+ {
+  "id": "2026-07-23",
+  "title": "Daily Market Brief",
+  "date": "2026-07-23",
+  "type": "daily",
+  "label": "Daily",
+  "headline": "A double blow — AI spending and $100 oil.",
+  "url": "news/free/2026-07-23.html",
+  "summary": [
+   "Stocks tumbled on AI-spending fears and an oil shock.",
+   "Alphabet fell 7% and Tesla 14% after their earnings.",
+   "Brent oil crossed $100 as the Iran war escalated."
+  ]
+ },
+ {
+  "id": "2026-07-22",
+  "title": "Daily Market Brief",
+  "date": "2026-07-22",
+  "type": "daily",
+  "label": "Daily",
+  "headline": "Wall Street braces for Alphabet and Tesla.",
+  "url": "news/free/2026-07-22.html",
+  "summary": [
+   "Stocks edged up as investors braced for Alphabet and Tesla.",
+   "AI spending, not revenue, is the market's central worry.",
+   "Alphabet plans up to $190B on AI this year; Tesla $25B."
+  ]
+ },
+ {
+  "id": "2026-07-21",
+  "title": "Daily Market Brief",
+  "date": "2026-07-21",
+  "type": "daily",
+  "label": "Daily",
+  "headline": "Chips lead a rebound as earnings shine.",
+  "url": "news/free/2026-07-21.html",
+  "summary": [
+   "Chips led a rebound; Nvidia's stake lifted Nebius 6%.",
+   "A strong earnings season (87% beating) buoyed the mood.",
+   "Misses were punished hard — Danaher fell 14%."
+  ]
+ },
+ {
+  "id": "2026-07-20",
+  "title": "Daily Market Brief",
+  "date": "2026-07-20",
+  "type": "daily",
+  "label": "Daily",
+  "headline": "Iran worries sink nearly everything.",
+  "url": "news/free/2026-07-20.html",
+  "summary": [
+   "Iran tensions sent 10 of 11 sectors lower.",
+   "Energy was the only winner as oil and gold climbed.",
+   "Big Tech earnings this week are the market's next big test."
+  ]
+ },
+ {
+  "id": "2026-07-19",
+  "title": "Sunday Weekly Brief",
+  "date": "2026-07-19",
+  "type": "sunday",
+  "label": "Sunday Weekly",
+  "headline": "Great earnings, red screens — a Chinese AI model cracked the chip trade.",
+  "url": "news/free/2026-07-19.html",
+  "summary": [
+   "A Chinese AI model (Kimi K3) cracked the chip trade — SMH is down 17% this month.",
+   "Great earnings, red screens: JPMorgan, TSMC and Netflix beat, yet fell.",
+   "Inflation cooled to 3.5% — but oil spiked 13% on renewed Iran fighting."
+  ]
+ },
+ {
+  "id": "2026-07-18",
+  "title": "The Second DeepSeek Moment",
+  "date": "2026-07-18",
+  "type": "saturday",
+  "label": "Saturday",
+  "headline": "A Chinese AI model sparked a second \"DeepSeek moment\" for chips.",
+  "url": "news/free/2026-07-18.html",
+  "summary": [
+   "A Chinese AI model sparked a second \"DeepSeek moment\" for chips.",
+   "Semis fell 17%+ this month as the crowded AI trade wobbled.",
+   "Cooler inflation helped, but oil's spike is a fresh risk."
+  ]
+ },
+ {
+  "id": "2026-07-17",
+  "title": "Daily Market Brief",
+  "date": "2026-07-17",
+  "type": "daily",
+  "label": "Daily",
+  "headline": "Tech sells off as Netflix sinks.",
+  "url": "news/free/2026-07-17.html",
+  "summary": [
+   "Tech sold off hard; Netflix sank 11% on slowing growth.",
+   "The AI-valuation reckoning capped a jittery week.",
+   "Consumer mood hit a 5-month high on cheaper gas."
+  ]
+ },
+ {
+  "id": "2026-07-16",
+  "title": "Daily Market Brief",
+  "date": "2026-07-16",
+  "type": "daily",
+  "label": "Daily",
+  "headline": "TSMC blows out, but chips still fall.",
+  "url": "news/free/2026-07-16.html",
+  "summary": [
+   "TSMC posted a blowout, yet chip stocks still fell.",
+   "UnitedHealth jumped 7% as money rotated toward value.",
+   "Retail sales softened — the consumer is cooling gently."
+  ]
+ },
+ {
+  "id": "2026-07-15",
+  "title": "Daily Market Brief",
+  "date": "2026-07-15",
+  "type": "daily",
+  "label": "Daily",
+  "headline": "Apple hits a record as chips slump.",
+  "url": "news/free/2026-07-15.html",
+  "summary": [
+   "A second cool inflation report lifted Big Tech; Apple hit a record.",
+   "Chipmakers slumped again — Micron fell 8%.",
+   "SpaceX slipped below its IPO price for the first time."
+  ]
+ },
+ {
+  "id": "2026-07-14",
+  "title": "Daily Market Brief",
+  "date": "2026-07-14",
+  "type": "daily",
+  "label": "Daily",
+  "headline": "Inflation cools and earnings season begins.",
+  "url": "news/free/2026-07-14.html",
+  "summary": [
+   "Inflation cooled to 3.5%, its biggest drop in six years.",
+   "Banks posted record profits, but most stocks fell.",
+   "Goldman jumped 8% on a dealmaking boom."
+  ]
+ },
+ {
+  "id": "2026-07-13",
+  "title": "Daily Market Brief",
+  "date": "2026-07-13",
+  "type": "daily",
+  "label": "Daily",
+  "headline": "Chips tumble and oil surges as Iran flares.",
+  "url": "news/free/2026-07-13.html",
+  "summary": [
+   "SK Hynix crashed 15%, dragging chips and the Nasdaq down.",
+   "Oil surged near $75 as Iran struck US allies.",
+   "Earnings season starts this week with the big banks."
+  ]
+ },
+ {
+  "id": "2026-07-12",
+  "title": "Sunday Weekly Brief",
+  "date": "2026-07-12",
+  "type": "sunday",
+  "label": "Sunday Weekly",
+  "headline": "Ceasefire collapse and chip whiplash — yet a record IPO capped a tech-led week.",
+  "url": "news/free/2026-07-12.html",
+  "summary": [
+   "A record $26.5B IPO (SK Hynix) crowned the AI-memory boom.",
+   "The Iran ceasefire collapsed — oil spiked and the Dow fell 577.",
+   "Tech led the rebound: the S&P and Nasdaq rose, the Dow slipped."
+  ]
+ },
+ {
+  "id": "2026-07-11",
+  "title": "The Biggest Foreign IPO Ever",
+  "date": "2026-07-11",
+  "type": "saturday",
+  "label": "Saturday",
+  "headline": "SK Hynix set the US record for a foreign IPO at $26.5 billion.",
+  "url": "news/free/2026-07-11.html",
+  "summary": [
+   "SK Hynix set the US record for a foreign IPO at $26.5 billion.",
+   "It sells the memory that feeds AI — a \"picks-and-shovels\" bet.",
+   "A 7x-oversubscribed debut shows strong, maybe frothy, risk appetite."
+  ]
+ },
+ {
+  "id": "2026-07-10",
+  "title": "Daily Market Brief",
+  "date": "2026-07-10",
+  "type": "daily",
+  "label": "Daily",
+  "headline": "A record chip debut caps a winning week.",
+  "url": "news/free/2026-07-10.html",
+  "summary": [
+   "SK Hynix's record $26.5B debut lifted chips and stocks.",
+   "Nvidia and Meta powered the AI trade's comeback.",
+   "A volatile week still ended with weekly gains."
+  ]
+ },
+ {
+  "id": "2026-07-09",
+  "title": "Daily Market Brief",
+  "date": "2026-07-09",
+  "type": "daily",
+  "label": "Daily",
+  "headline": "Chips roar back as oil eases.",
+  "url": "news/free/2026-07-09.html",
+  "summary": [
+   "Chips led a strong market rebound, with SanDisk up 12%.",
+   "Oil fell despite the Iran flare-up, easing inflation fears.",
+   "Jobless claims hit a 6-week low — the job market stays firm."
+  ]
+ },
+ {
+  "id": "2026-07-08",
+  "title": "Daily Market Brief",
+  "date": "2026-07-08",
+  "type": "daily",
+  "label": "Daily",
+  "headline": "Ceasefire collapses — oil surges, stocks slide.",
+  "url": "news/free/2026-07-08.html",
+  "summary": [
+   "The Iran ceasefire collapsed; oil surged over 5%.",
+   "The Dow fell 577 points as war fears returned.",
+   "Fed minutes showed officials split on rate cuts vs hikes."
+  ]
+ },
+ {
+  "id": "2026-07-07",
+  "title": "Daily Market Brief",
+  "date": "2026-07-07",
+  "type": "daily",
+  "label": "Daily",
+  "headline": "Record profits, falling chips — AI's paradox.",
+  "url": "news/free/2026-07-07.html",
+  "summary": [
+   "Samsung set a profit record but its stock fell 7%.",
+   "Chips dragged the Nasdaq down as AI doubts crept in.",
+   "Bitcoin rallied to its best week since March."
+  ]
+ },
+ {
+  "id": "2026-07-06",
+  "title": "Daily Market Brief",
+  "date": "2026-07-06",
+  "type": "daily",
+  "label": "Daily",
+  "headline": "Big Tech powers a post-holiday surge.",
+  "url": "news/free/2026-07-06.html",
+  "summary": [
+   "Big Tech powered a post-holiday surge, led by Meta.",
+   "Meta's new cloud business sent its stock up about 9%.",
+   "Gold rebounded as bets on a Fed rate hike faded."
+  ]
+ },
+ {
+  "id": "2026-07-05",
+  "title": "Sunday Weekly Brief",
+  "date": "2026-07-05",
+  "type": "sunday",
+  "label": "Sunday Weekly",
+  "headline": "Weak jobs flipped the Fed to \"cut\" — and the Dow hit a record.",
+  "url": "news/free/2026-07-05.html",
+  "summary": [
+   "Weak jobs (57K) took a Fed hike off the table — \"bad news is good news.\"",
+   "Records everywhere: Dow past 52,000, best first half in years, led by small caps.",
+   "A split tape — the Dow led, chips lagged, and crypto sat it out."
+  ]
+ },
+ {
+  "id": "2026-07-04",
+  "title": "The Jobs Engine Sputters",
+  "date": "2026-07-04",
+  "type": "saturday",
+  "label": "Saturday",
+  "headline": "Hiring nearly halved — the labor market is clearly cooling.",
+  "url": "news/free/2026-07-04.html",
+  "summary": [
+   "Hiring nearly halved — the labor market is clearly cooling.",
+   "Unemployment fell for the wrong reason: people left the workforce.",
+   "Weak jobs eased Fed-hike fears, lifting bonds and the Dow."
+  ]
+ },
+ {
+  "id": "2026-07-03",
+  "title": "Weekly Market Brief",
+  "date": "2026-07-03",
+  "type": "daily",
+  "label": "Daily",
+  "headline": "US markets closed — a week of records and cooling jobs.",
+  "url": "news/free/2026-07-03.html",
+  "summary": [
+   "The Dow topped 52,000 in a record-setting week.",
+   "Stocks closed their best first half in years, led by small caps.",
+   "Cooling jobs revived hopes for Fed rate cuts."
+  ]
+ },
+ {
+  "id": "2026-07-02",
+  "title": "Daily Market Brief",
+  "date": "2026-07-02",
+  "type": "daily",
+  "label": "Daily",
+  "headline": "A weak jobs report sends the Dow to a record.",
+  "url": "news/free/2026-07-02.html",
+  "summary": [
+   "Weak June hiring (+57K) sent the Dow to a record.",
+   "Chips dragged the Nasdaq lower in a split market.",
+   "Falling unemployment was a mirage — people left the workforce."
+  ]
+ },
+ {
+  "id": "2026-07-01",
+  "title": "Daily Market Brief",
+  "date": "2026-07-01",
+  "type": "daily",
+  "label": "Daily",
+  "headline": "Q3 opens at records after a historic first half.",
+  "url": "news/free/2026-07-01.html",
+  "summary": [
+   "Q3 opened at record highs, led by financials and comms.",
+   "Hiring cooled in June, nudging the Fed toward easing.",
+   "The first half was historic — small caps rose about 22%."
+  ]
+ },
+ {
+  "id": "2026-06-30",
+  "title": "Daily Market Brief",
+  "date": "2026-06-30",
+  "type": "daily",
+  "label": "Daily",
+  "headline": "A chaotic quarter ends as one of the best in years.",
+  "url": "news/free/2026-06-30.html",
+  "summary": [
+   "Stocks closed their best quarter in about six years.",
+   "Tech and chips fully recovered from last week's scare.",
+   "A firm job market keeps the Fed cautious before Thursday's report."
+  ]
+ },
+ {
+  "id": "2026-06-29",
+  "title": "Daily Market Brief",
+  "date": "2026-06-29",
+  "type": "daily",
+  "label": "Daily",
+  "headline": "Dow tops 52,000 as tech rallies and Alphabet joins.",
+  "url": "news/free/2026-06-29.html",
+  "summary": [
+   "The Dow topped 52,000 for the first time as tech rebounded.",
+   "Alphabet joined the Dow, tilting it toward AI and cloud.",
+   "A court ruling protected Fed independence, calming markets."
+  ]
+ },
+ {
+  "id": "2026-06-28",
+  "title": "Sunday Weekly Brief",
+  "date": "2026-06-28",
+  "type": "sunday",
+  "label": "Sunday Weekly",
+  "headline": "Chips whipsawed and tech sold off as the \"AI memory tax\" hit home.",
+  "url": "news/free/2026-06-28.html",
+  "summary": [
+   "The \"AI memory tax\" hit: record chip profits, but pricier gadgets and a tech selloff.",
+   "Chips whipsawed — a rout, a Micron rescue, then an AI-cost fizzle.",
+   "The war premium is gone: oil below $70, gold below $4,000."
+  ]
+ },
+ {
+  "id": "2026-06-27",
+  "title": "The AI Memory Tax",
+  "date": "2026-06-27",
+  "type": "saturday",
+  "label": "Saturday",
+  "headline": "A memory-price surge is both an AI windfall and a new cost.",
+  "url": "news/free/2026-06-27.html",
+  "summary": [
+   "A memory-price surge is both an AI windfall and a new cost.",
+   "The week's tech sell-off was about AI's price tag, not its demand.",
+   "Watch DRAM prices and chip stability — they drive the trade."
+  ]
+ },
+ {
+  "id": "2026-06-26",
+  "title": "Daily Market Brief",
+  "date": "2026-06-26",
+  "type": "daily",
+  "label": "Daily",
+  "headline": "The chip rally fizzles on AI cost worries.",
+  "url": "news/free/2026-06-26.html",
+  "summary": [
+   "The chip rally faded as investors counted AI's costs.",
+   "OpenAI reportedly delayed its IPO, adding to AI jitters.",
+   "Cheaper gas lifted consumer mood off its record low."
+  ]
+ },
+ {
+  "id": "2026-06-25",
+  "title": "Daily Market Brief",
+  "date": "2026-06-25",
+  "type": "daily",
+  "label": "Daily",
+  "headline": "Chips soar worldwide as gold and oil sink.",
+  "url": "news/free/2026-06-25.html",
+  "summary": [
+   "Micron's blowout sparked a global chip rally, led by Asia.",
+   "Apple and Microsoft slipped on price hikes, capping the Nasdaq.",
+   "Gold fell below $4,000 and oil below $70 as the dollar firmed."
+  ]
+ },
+ {
+  "id": "2026-06-24",
+  "title": "Daily Market Brief",
+  "date": "2026-06-24",
+  "type": "daily",
+  "label": "Daily",
+  "headline": "Micron's blowout earnings calm AI fears.",
+  "url": "news/free/2026-06-24.html",
+  "summary": [
+   "Micron's blowout earnings eased this week's AI-demand fears.",
+   "It guided next quarter to ~$50B, far above expectations.",
+   "Rate worries persist as short-term yields hit a multi-year high."
+  ]
+ },
+ {
+  "id": "2026-06-23",
+  "title": "Daily Market Brief",
+  "date": "2026-06-23",
+  "type": "daily",
+  "label": "Daily",
+  "headline": "A global chip rout rattles tech.",
+  "url": "news/free/2026-06-23.html",
+  "summary": [
+   "A global chip rout sank tech; South Korea's market fell 10%.",
+   "The Dow held flat as money rotated into steadier stocks.",
+   "Micron's earnings tomorrow are the next big test for AI."
+  ]
+ },
+ {
+  "id": "2026-06-22",
+  "title": "Daily Market Brief",
+  "date": "2026-06-22",
+  "type": "daily",
+  "label": "Daily",
+  "headline": "Dow edges up; Big Tech and SpaceX slide.",
+  "url": "news/free/2026-06-22.html",
+  "summary": [
+   "The Nasdaq-100 added five AI names in its quarterly reshuffle.",
+   "Big Tech and SpaceX slid, but the Dow edged to a gain.",
+   "Oil held near 3-month lows as Iran peace talks advanced."
+  ]
+ },
+ {
+  "id": "2026-06-21",
+  "title": "Sunday Weekly Brief",
+  "date": "2026-06-21",
+  "type": "sunday",
+  "label": "Sunday Weekly",
+  "headline": "Oil crashed on the Iran peace deal — then a hawkish Fed cooled stocks.",
+  "url": "news/free/2026-06-21.html",
+  "summary": [
+   "A peace deal crashed oil about 14% — relief for gas and, in time, inflation.",
+   "The Fed flipped hawkish: a 2026 hike, not a cut, is now on the table.",
+   "AI roared back — SpaceX's $60B deal and Intel's pop led the week."
+  ]
+ },
+ {
+  "id": "2026-06-20",
+  "title": "The Oil Crash",
+  "date": "2026-06-20",
+  "type": "saturday",
+  "label": "Saturday",
+  "headline": "A reopened Hormuz — 20% of world oil — sent crude to 3-month lows.",
+  "url": "news/free/2026-06-20.html",
+  "summary": [
+   "A reopened Hormuz — 20% of world oil — sent crude to 3-month lows.",
+   "Gas has slipped from $4.48 toward $4.30, with more relief likely.",
+   "Cheaper oil cools inflation slowly; the Fed stays cautious."
+  ]
+ },
+ {
+  "id": "2026-06-19",
+  "title": "Weekly Market Brief",
+  "date": "2026-06-19",
+  "type": "daily",
+  "label": "Daily",
+  "headline": "US markets closed — a week ruled by oil and the Fed.",
+  "url": "news/free/2026-06-19.html",
+  "summary": [
+   "The Iran deal sank oil ~14% — the week's dominant story.",
+   "The Fed hinted its next move could be a hike, not a cut.",
+   "SpaceX and Intel showed AI and chips still rule the market."
+  ]
+ },
+ {
+  "id": "2026-06-18",
+  "title": "Daily Market Brief",
+  "date": "2026-06-18",
+  "type": "daily",
+  "label": "Daily",
+  "headline": "Stocks bounce back, led by chips.",
+  "url": "news/free/2026-06-18.html",
+  "summary": [
+   "Stocks rebounded from the Fed selloff, led by chipmakers.",
+   "Intel soared 11% on a US chip plan with Apple.",
+   "Jobless claims rose; cooler jobs may ease rate-hike fears."
+  ]
+ },
+ {
+  "id": "2026-06-17",
+  "title": "Daily Market Brief",
+  "date": "2026-06-17",
+  "type": "daily",
+  "label": "Daily",
+  "headline": "Fed hints at a rate hike — stocks slip.",
+  "url": "news/free/2026-06-17.html",
+  "summary": [
+   "The Fed held rates but hinted the next move could be UP.",
+   "Strong retail sales gave the Fed more reason to stay tough.",
+   "Yields rose; gold and bitcoin slipped as every hedge cooled."
+  ]
+ },
+ {
+  "id": "2026-06-16",
+  "title": "Daily Market Brief",
+  "date": "2026-06-16",
+  "type": "daily",
+  "label": "Daily",
+  "headline": "Dow hits a record as chips drag tech down.",
+  "url": "news/free/2026-06-16.html",
+  "summary": [
+   "The Dow hit a record even as chip stocks dragged the Nasdaq down.",
+   "SpaceX's $60B AI deal made it America's 4th most valuable firm.",
+   "Oil fell below $80 — cheaper fuel, softer inflation ahead."
+  ]
+ },
+ {
+  "id": "2026-06-15",
+  "title": "Daily Market Brief",
+  "date": "2026-06-15",
+  "type": "daily",
+  "label": "Daily",
+  "headline": "Peace deal lifts stocks and sinks oil.",
+  "url": "news/free/2026-06-15.html",
+  "summary": [
+   "A US–Iran deal sent stocks up and oil down to a 3-month low.",
+   "Cheaper oil eases inflation — a quiet win for your budget.",
+   "SpaceX kept soaring as billionaires piled into its record IPO."
+  ]
+ },
+ {
+  "id": "2026-06-14",
+  "title": "Sunday Weekly Brief",
+  "date": "2026-06-14",
+  "type": "sunday",
+  "label": "Sunday Weekly",
+  "headline": "A war-and-inflation scare midweek, then a SpaceX-fueled finish higher.",
+  "url": "news/free/2026-06-14.html",
+  "summary": [
+   "A round-trip week: war and hot inflation, then a SpaceX-led finish, up about 0.7%.",
+   "CPI 4.2% and PPI 6.5% killed 2026 rate-cut hopes — hike chatter is back.",
+   "All eyes on Wednesday's Fed — Warsh's first meeting; the dot-plot call matters most."
+  ]
+ },
+ {
+  "id": "2026-06-13",
+  "title": "Weekly Market Brief",
+  "date": "2026-06-13",
+  "type": "saturday",
+  "label": "Saturday",
+  "headline": "A chip crash and a hot jobs report sink stocks for the week.",
+  "url": "news/free/2026-06-13.html",
+  "summary": [
+   "Chips led the market down — AI optimism hit its first real test.",
+   "A hot jobs report pushed rate cuts further away; the Fed meets Wednesday.",
+   "Even a record SpaceX IPO couldn't keep stocks green for the week."
+  ]
+ },
+ {
+  "id": "2026-06-12",
+  "title": "Daily Market Brief",
+  "date": "2026-06-12",
+  "type": "daily",
+  "label": "Daily",
+  "headline": "Oil tumbles on peace hopes as SpaceX makes history.",
+  "url": "news/free/2026-06-12.html",
+  "summary": [
+   "Peace hopes, not earnings, drove the day — headlines still rule.",
+   "Cheaper oil eases inflation, but the Fed meets next week.",
+   "SpaceX's debut is the biggest market event of the year."
+  ]
+ },
+ {
+  "id": "2026-06-11",
+  "title": "Daily Market Brief",
+  "date": "2026-06-11",
+  "type": "daily",
+  "label": "Daily",
+  "headline": "Stocks rebound as strikes on Iran are called off.",
+  "url": "news/free/2026-06-11.html",
+  "summary": [
+   "Headlines, not fundamentals, drove today — diversification beats panic trades.",
+   "Inflation is re-accelerating; rate cuts look further away.",
+   "SpaceX's debut tomorrow is the week's main event."
+  ]
+ },
+ {
+  "id": "2026-06-10",
+  "title": "Daily Market Brief",
+  "date": "2026-06-10",
+  "type": "daily",
+  "label": "Daily",
+  "headline": "Hot inflation meets Middle East tensions — stocks wobble.",
+  "url": "news/free/2026-06-10.html",
+  "summary": [
+   "Inflation is back at 3-year highs — rate cuts are off the table for now.",
+   "Middle East conflict keeps oil, and prices overall, elevated.",
+   "Friday's giant SpaceX IPO will test the market's appetite for risk."
+  ]
+ }
+]

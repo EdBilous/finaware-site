@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Daily brief, 12 June 2026 | Finaware</title>
+<meta charset="utf-8">
+<!--fw:head-->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Oil tumbles on peace hopes as SpaceX makes history. Peace hopes, not earnings, drove the day — headlines still rule. Cheaper oil eases inflation, but the…">
+<meta property="og:title" content="Daily brief, 12 June 2026 | Finaware">
+<meta property="og:description" content="Oil tumbles on peace hopes as SpaceX makes history. Peace hopes, not earnings, drove the day — headlines still rule. Cheaper oil eases inflation, but the…">
+<meta property="og:image" content="https://edbilous.github.io/finaware-site/assets/img/og-image.png">
+<meta property="og:type" content="website">
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<!--/fw:head--><style>
+@page { size: 1280px 720px; margin: 0; }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: "DejaVu Sans", sans-serif; color: #FFFFFF; }
+.slide {
+  width: 1280px; height: 720px;
+  background: #0E1A2B;
+  page-break-after: always;
+  position: relative;
+  padding: 60px 80px;
+  overflow: hidden;
+}
+.slide:last-child { page-break-after: avoid; }
+.footer-l { position: absolute; bottom: 28px; left: 80px; font-size: 14px; color: #5A6B7E; }
+.footer-r { position: absolute; bottom: 28px; right: 80px; font-size: 14px; color: #5A6B7E; }
+.kicker { font-size: 16px; letter-spacing: 4px; color: #F5A623; font-weight: bold; margin-bottom: 16px; }
+.headline { font-size: 40px; font-weight: bold; line-height: 1.15; margin-bottom: 14px; }
+.rule { width: 90px; height: 4px; background: #F5A623; margin-bottom: 26px; }
+.body { font-size: 22px; line-height: 1.55; color: #D7DEE6; max-width: 1040px; }
+.why { margin-top: 32px; border-left: 5px solid #F5A623; background: rgba(245,166,35,0.08); padding: 18px 26px; max-width: 1040px; }
+.why .wlabel { font-size: 14px; letter-spacing: 3px; color: #F5A623; font-weight: bold; margin-bottom: 7px; }
+.why .wtext { font-size: 21px; line-height: 1.4; color: #FFFFFF; }
+.pos { color: #2ECC71; } .neg { color: #E74C3C; }
+.gray { color: #9AA8B8; }
+
+/* Cover */
+.cover { padding-top: 165px; }
+.cover .brand { font-size: 20px; letter-spacing: 6px; color: #F5A623; font-weight: bold; margin-bottom: 26px; }
+.cover h1 { font-size: 78px; font-weight: bold; line-height: 1.05; margin-bottom: 24px; }
+.cover .date { font-size: 26px; color: #9AA8B8; margin-bottom: 44px; }
+.cover .mood { font-size: 30px; color: #FFFFFF; border-left: 6px solid #F5A623; padding-left: 22px; line-height: 1.3; }
+
+/* Dashboard */
+.grid { display: flex; flex-wrap: wrap; gap: 18px; margin-top: 8px; }
+.card { width: 258px; background: #16273C; border-radius: 12px; padding: 20px 22px; }
+.card .aname { font-size: 16px; color: #9AA8B8; margin-bottom: 10px; }
+.card .aval { font-size: 29px; font-weight: bold; margin-bottom: 8px; }
+.card .achg { font-size: 19px; font-weight: bold; }
+.dash-summary { margin-top: 28px; font-size: 23px; color: #FFFFFF; }
+.dash-note { margin-top: 10px; font-size: 15px; color: #5A6B7E; }
+
+/* Number of the day */
+.num-wrap { display: flex; flex-direction: column; align-items: center; justify-content: center; height: 540px; text-align: center; }
+.num-wrap .bignum { font-size: 150px; font-weight: bold; color: #F5A623; line-height: 1; }
+.num-wrap .numctx { font-size: 28px; color: #D7DEE6; margin-top: 36px; max-width: 880px; line-height: 1.4; }
+
+/* Spotlight */
+.spot-wrap { display: flex; margin-top: 26px; }
+.spot-left { width: 430px; padding-top: 16px; }
+.spot-left .ticker { font-size: 92px; font-weight: bold; line-height: 1; }
+.spot-left .move { font-size: 56px; font-weight: bold; margin-top: 14px; }
+.spot-left .price { font-size: 26px; color: #9AA8B8; margin-top: 12px; }
+.spot-right { flex: 1; padding-left: 56px; padding-top: 10px; }
+
+/* Winners & Losers */
+.wl-wrap { display: flex; gap: 40px; margin-top: 14px; }
+.wl-col { flex: 1; }
+.wl-head { font-size: 18px; letter-spacing: 3px; font-weight: bold; margin-bottom: 16px; }
+.wl-item { background: #16273C; border-radius: 10px; padding: 16px 20px; margin-bottom: 14px; }
+.wl-row { display: flex; justify-content: space-between; align-items: baseline; }
+.wl-tkr { font-size: 26px; font-weight: bold; }
+.wl-pct { font-size: 24px; font-weight: bold; }
+.wl-rsn { font-size: 17px; color: #9AA8B8; margin-top: 5px; }
+
+/* Macro inset */
+.inset { margin-top: 28px; background: #16273C; border-radius: 12px; padding: 22px 28px; max-width: 1040px; }
+.inset .ilabel { font-size: 14px; letter-spacing: 3px; color: #F5A623; font-weight: bold; margin-bottom: 8px; }
+.inset .itext { font-size: 21px; line-height: 1.5; color: #D7DEE6; }
+.macro-callout { margin-top: 24px; font-size: 30px; font-weight: bold; color: #E74C3C; }
+
+/* Sector bars */
+.sec-wrap { margin-top: 10px; }
+.sec-row { display: flex; align-items: center; height: 52px; }
+.sec-name { width: 320px; text-align: right; padding-right: 20px; font-size: 20px; color: #D7DEE6; }
+.sec-axis { width: 4px; height: 52px; background: #3D5A80; }
+.sec-bar { height: 30px; border-radius: 5px; }
+.sec-val { font-size: 19px; font-weight: bold; margin-left: 12px; }
+.sec-take { margin-top: 26px; font-size: 22px; color: #FFFFFF; }
+.sec-note { margin-top: 8px; font-size: 14px; color: #5A6B7E; }
+
+/* Watch list */
+.watch-row { display: flex; align-items: center; margin-top: 24px; }
+.chip { width: 180px; text-align: center; background: rgba(245,166,35,0.15); color: #F5A623; font-weight: bold; font-size: 16px; border-radius: 20px; padding: 9px 0; margin-right: 30px; }
+.watch-text { font-size: 23px; color: #FFFFFF; }
+
+/* Takeaways */
+.take { display: flex; margin-top: 30px; align-items: flex-start; }
+.tnum { font-size: 44px; font-weight: bold; color: #F5A623; width: 80px; }
+.ttext { font-size: 25px; line-height: 1.4; padding-top: 8px; max-width: 950px; }
+.disclaimer { position: absolute; bottom: 62px; left: 80px; font-size: 16px; color: #5A6B7E; }
+</style>
+</head>
+<body>
+<!--fw:chrome--><script src="../../assets/js/chrome.js" data-root="../../" data-ctx="{&quot;section&quot;: &quot;news&quot;, &quot;crumbs&quot;: [[&quot;Home&quot;, &quot;index.html&quot;], [&quot;Financial News&quot;, &quot;news/index.html&quot;], [&quot;Free briefs&quot;, &quot;news/index.html#free&quot;], [&quot;12 June 2026&quot;, null]], &quot;top&quot;: [], &quot;bottom&quot;: [[&quot;Newer&quot;, &quot;news/free/2026-06-13.html&quot;], [&quot;Older&quot;, &quot;news/free/2026-06-11.html&quot;]], &quot;subnav&quot;: [], &quot;rule&quot;: null}"></script><!--/fw:chrome-->
+<!-- SLIDE 1: COVER -->
+<div class="slide cover">
+  <div class="brand">OPTIVUS · DAILY</div>
+  <h1>Daily Market Brief</h1>
+  <div class="date">Friday, June 12, 2026</div>
+  <div class="mood">Oil tumbles on peace hopes<br>as SpaceX makes history.</div>
+  <div class="footer-l">Daily Market Brief · June 12, 2026</div>
+  <div class="footer-r">1/15</div>
+</div>
+
+<!-- SLIDE 2: DASHBOARD -->
+<div class="slide">
+  <div class="kicker">MARKET DASHBOARD</div>
+  <div class="headline">Where markets stand</div>
+  <div class="rule"></div>
+  <div class="grid">
+    <div class="card"><div class="aname">S&amp;P 500</div><div class="aval">~7,415</div><div class="achg pos">▲ ≈+0.3%</div></div>
+    <div class="card"><div class="aname">Nasdaq</div><div class="aval">~25,820</div><div class="achg gray">≈ flat</div></div>
+    <div class="card"><div class="aname">Dow Jones</div><div class="aval">~51,110</div><div class="achg pos">▲ ≈+0.5%</div></div>
+    <div class="card"><div class="aname">Brent oil</div><div class="aval">$88.0</div><div class="achg neg">▼ −3.4%</div></div>
+    <div class="card"><div class="aname">Gold</div><div class="aval">$4,195</div><div class="achg pos">▲ +2.7%</div></div>
+    <div class="card"><div class="aname">Bitcoin</div><div class="aval">$63,700</div><div class="achg pos">▲ +3.4%</div></div>
+    <div class="card"><div class="aname">10Y Treasury yield</div><div class="aval">4.47%</div><div class="achg pos">▼ −8 bps</div></div>
+  </div>
+  <div class="dash-summary">Stocks held steady, oil slid to a 2-month low, and gold and crypto bounced.</div>
+  <div class="dash-note">Figures intraday (~midday ET), not final closes. Index % vary across sources.</div>
+  <div class="footer-l">Daily Market Brief · June 12, 2026</div>
+  <div class="footer-r">2/15</div>
+</div>
+
+<!-- SLIDE 3: STORY OF THE DAY -->
+<div class="slide">
+  <div class="kicker">STORY OF THE DAY</div>
+  <div class="headline">Oil tumbles as an Iran deal nears</div>
+  <div class="rule"></div>
+  <div class="body">President Trump said a peace deal with Iran could come "as early as this weekend." The plan would reopen the Strait of Hormuz — the channel carrying a fifth of the world's oil — and ease sanctions. Brent crude fell 3.4% to about $88, its lowest in two months, after topping $96 earlier this week. Bond yields slipped too.</div>
+  <div class="why"><div class="wlabel">WHY IT MATTERS</div><div class="wtext">Cheaper oil cools inflation — and could change how soon the Fed moves on rates.</div></div>
+  <div class="footer-l">Daily Market Brief · June 12, 2026</div>
+  <div class="footer-r">3/15</div>
+</div>
+
+<!-- SLIDE 4: NUMBER OF THE DAY -->
+<div class="slide">
+  <div class="kicker">NUMBER OF THE DAY</div>
+  <div class="num-wrap">
+    <div class="bignum">$1.05T</div>
+    <div class="numctx">Elon Musk became the world's first trillionaire as SpaceX debuted at a roughly $2 trillion value.</div>
+  </div>
+  <div class="footer-l">Daily Market Brief · June 12, 2026</div>
+  <div class="footer-r">4/15</div>
+</div>
+
+<!-- SLIDE 5: STORY 2 -->
+<div class="slide">
+  <div class="kicker">STORY #2</div>
+  <div class="headline">SpaceX pulls off the biggest IPO ever</div>
+  <div class="rule"></div>
+  <div class="body">SpaceX began trading on the Nasdaq as SPCX. Priced at $135, it opened at $150 and jumped to $172 — up 27% on day one. Its $75 billion raise is the largest IPO (first sale of shares to the public) in history. The company is now worth about $2 trillion, roughly the 8th-biggest in the US, leaping past Tesla and Meta.</div>
+  <div class="why"><div class="wlabel">WHY IT MATTERS</div><div class="wtext">A debut this big can pull money — and attention — away from other tech stocks you own.</div></div>
+  <div class="footer-l">Daily Market Brief · June 12, 2026</div>
+  <div class="footer-r">5/15</div>
+</div>
+
+<!-- SLIDE 6: STORY 3 -->
+<div class="slide">
+  <div class="kicker">STORY #3</div>
+  <div class="headline">Shoppers feel a little better</div>
+  <div class="rule"></div>
+  <div class="body">Consumer mood rose for the first time in three months. The University of Michigan's June reading climbed about 9%, to 48.9 from a record-low 44.8, helped by cheaper gas early in the month. People still expect prices to rise 4.6% over the next year — better than last month's 4.8%, but well above normal.</div>
+  <div class="why"><div class="wlabel">WHY IT MATTERS</div><div class="wtext">When people feel richer, they spend more — and spending drives most of the economy.</div></div>
+  <div class="footer-l">Daily Market Brief · June 12, 2026</div>
+  <div class="footer-r">6/15</div>
+</div>
+
+<!-- SLIDE 7: SPOTLIGHT -->
+<div class="slide">
+  <div class="kicker">STOCK SPOTLIGHT</div>
+  <div class="headline">SpaceX</div>
+  <div class="rule"></div>
+  <div class="spot-wrap">
+    <div class="spot-left">
+      <div class="ticker">SPCX</div>
+      <div class="move pos">+27%</div>
+      <div class="price">opened $150 vs $135 IPO price</div>
+    </div>
+    <div class="spot-right">
+      <div class="body">Demand was so heavy the offering was oversubscribed many times over, with about 30% set aside for everyday investors. By midday SPCX had traded more than $11 billion in shares. Robinhood reported record traffic — and a few slowdowns — as retail buyers piled in.</div>
+    </div>
+  </div>
+  <div class="footer-l">Daily Market Brief · June 12, 2026</div>
+  <div class="footer-r">7/15</div>
+</div>
+
+<!-- SLIDE 8: WINNERS & LOSERS -->
+<div class="slide">
+  <div class="kicker">WINNERS &amp; LOSERS</div>
+  <div class="headline">Who moved today</div>
+  <div class="rule"></div>
+  <div class="wl-wrap">
+    <div class="wl-col">
+      <div class="wl-head pos">▲ GAINERS</div>
+      <div class="wl-item"><div class="wl-row"><div class="wl-tkr">SPCX</div><div class="wl-pct pos">+27%</div></div><div class="wl-rsn">Record-breaking market debut</div></div>
+      <div class="wl-item"><div class="wl-row"><div class="wl-tkr">ASML</div><div class="wl-pct pos">+9.5%</div></div><div class="wl-rsn">Musk reveals chip-making plans</div></div>
+      <div class="wl-item"><div class="wl-row"><div class="wl-tkr">Airlines</div><div class="wl-pct pos">Higher</div></div><div class="wl-rsn">Cheaper jet fuel as oil drops</div></div>
+    </div>
+    <div class="wl-col">
+      <div class="wl-head neg">▼ LOSERS</div>
+      <div class="wl-item"><div class="wl-row"><div class="wl-tkr">Energy</div><div class="wl-pct neg">Lower</div></div><div class="wl-rsn">Oil down 3.4% on peace hopes</div></div>
+      <div class="wl-item"><div class="wl-row"><div class="wl-tkr">TSLA</div><div class="wl-pct neg">≈−2%</div></div><div class="wl-rsn">Fear SpaceX pulls away capital</div></div>
+      <div class="wl-item"><div class="wl-row"><div class="wl-tkr">Drillers</div><div class="wl-pct neg">Lower</div></div><div class="wl-rsn">Same weak-crude story</div></div>
+    </div>
+  </div>
+  <div class="footer-l">Daily Market Brief · June 12, 2026</div>
+  <div class="footer-r">8/15</div>
+</div>
+
+<!-- SLIDE 9: MACRO CORNER -->
+<div class="slide">
+  <div class="kicker">MACRO CORNER</div>
+  <div class="headline">When oil falls, prices cool</div>
+  <div class="rule"></div>
+  <div class="body">Gasoline is one of the few prices Americans see every day, so it shapes how they feel about inflation. As an Iran deal lifted the threat to oil supplies, crude dropped — and so did the inflation worry.</div>
+  <div class="inset"><div class="ilabel">THINK OF IT THIS WAY</div><div class="itext">Picture oil as the thermostat for the whole price system: turn it down, and the heat slowly comes out of everything from shipping to airfares.</div></div>
+  <div class="macro-callout">Oil −3.4% today</div>
+  <div class="footer-l">Daily Market Brief · June 12, 2026</div>
+  <div class="footer-r">9/15</div>
+</div>
+
+<!-- SLIDE 10: CHART OF THE DAY -->
+<div class="slide">
+  <div class="kicker">CHART OF THE DAY</div>
+  <div class="headline">Brent crude: the war premium unwinds</div>
+  <div class="rule"></div>
+  <svg width="1060" height="360" viewBox="0 0 1060 360">
+    <!-- y-axis gridlines: $80 base at y=320, $100 at y=40; scale: 14px per $1 over $80 -->
+    <line x1="120" y1="320" x2="1040" y2="320" stroke="#3D5A80" stroke-width="1.5"/>
+    <line x1="120" y1="180" x2="1040" y2="180" stroke="#1E2F45" stroke-width="1"/>
+    <line x1="120" y1="40" x2="1040" y2="40" stroke="#1E2F45" stroke-width="1"/>
+    <text x="108" y="326" fill="#9AA8B8" font-size="16" text-anchor="end">$80</text>
+    <text x="108" y="186" fill="#9AA8B8" font-size="16" text-anchor="end">$90</text>
+    <text x="108" y="46" fill="#9AA8B8" font-size="16" text-anchor="end">$100</text>
+    <!-- points: x positions across 6 dates; y = 320 - (val-80)*14 -->
+    <!-- Jun5 82 -> y=292 ; Jun8 88 -> 208 ; Jun9 91 -> 166 ; Jun10 96 -> 96 ; Jun11 93.5 -> 131 ; Jun12 88 -> 208 -->
+    <polyline points="180,292 332,208 484,166 636,96 788,131 940,208" fill="none" stroke="#F5A623" stroke-width="4"/>
+    <circle cx="180" cy="292" r="6" fill="#F5A623"/>
+    <circle cx="332" cy="208" r="6" fill="#F5A623"/>
+    <circle cx="484" cy="166" r="6" fill="#F5A623"/>
+    <circle cx="636" cy="96" r="7" fill="#E74C3C"/>
+    <circle cx="788" cy="131" r="6" fill="#F5A623"/>
+    <circle cx="940" cy="208" r="7" fill="#2ECC71"/>
+    <text x="636" y="80" fill="#E74C3C" font-size="17" font-weight="bold" text-anchor="middle">$96</text>
+    <text x="940" y="232" fill="#2ECC71" font-size="17" font-weight="bold" text-anchor="middle">$88</text>
+    <!-- x labels -->
+    <text x="180" y="346" fill="#9AA8B8" font-size="15" text-anchor="middle">Jun 5</text>
+    <text x="332" y="346" fill="#9AA8B8" font-size="15" text-anchor="middle">Jun 8</text>
+    <text x="484" y="346" fill="#9AA8B8" font-size="15" text-anchor="middle">Jun 9</text>
+    <text x="636" y="346" fill="#9AA8B8" font-size="15" text-anchor="middle">Jun 10</text>
+    <text x="788" y="346" fill="#9AA8B8" font-size="15" text-anchor="middle">Jun 11</text>
+    <text x="940" y="346" fill="#9AA8B8" font-size="15" text-anchor="middle">Jun 12</text>
+  </svg>
+  <div class="body" style="margin-top:8px; font-size:21px;">Oil spiked near $96 this week on war fears, then fell to $88 as a peace deal came into view. <span class="gray">(Brent crude, $/bbl, approximate)</span></div>
+  <div class="footer-l">Daily Market Brief · June 12, 2026</div>
+  <div class="footer-r">10/15</div>
+</div>
+
+<!-- SLIDE 11: SECTOR PULSE -->
+<div class="slide">
+  <div class="kicker">SECTOR PULSE</div>
+  <div class="headline">Best and worst sectors</div>
+  <div class="rule"></div>
+  <div class="sec-wrap">
+    <svg width="1060" height="330" viewBox="0 0 1060 330">
+      <!-- center axis at x=530; scale 56px per 1% -->
+      <line x1="530" y1="14" x2="530" y2="316" stroke="#3D5A80" stroke-width="2"/>
+      <!-- Industrials +1.0% -->
+      <text x="512" y="44" fill="#D7DEE6" font-size="20" text-anchor="end">Industrials</text>
+      <rect x="530" y="22" width="56" height="34" rx="6" fill="#2ECC71"/>
+      <text x="598" y="44" fill="#2ECC71" font-size="20" font-weight="bold">+1.0%</text>
+      <!-- Consumer Discretionary +0.8% -->
+      <text x="512" y="94" fill="#D7DEE6" font-size="20" text-anchor="end">Consumer Discretionary</text>
+      <rect x="530" y="72" width="45" height="34" rx="6" fill="#2ECC71"/>
+      <text x="587" y="94" fill="#2ECC71" font-size="20" font-weight="bold">+0.8%</text>
+      <!-- Financials +0.6% -->
+      <text x="512" y="144" fill="#D7DEE6" font-size="20" text-anchor="end">Financials</text>
+      <rect x="530" y="122" width="34" height="34" rx="6" fill="#2ECC71"/>
+      <text x="576" y="144" fill="#2ECC71" font-size="20" font-weight="bold">+0.6%</text>
+      <!-- Energy -2.5% -->
+      <text x="548" y="194" fill="#D7DEE6" font-size="20">Energy</text>
+      <rect x="390" y="172" width="140" height="34" rx="6" fill="#E74C3C"/>
+      <text x="378" y="194" fill="#E74C3C" font-size="20" font-weight="bold" text-anchor="end">−2.5%</text>
+      <!-- Communication Services -0.4% -->
+      <text x="548" y="244" fill="#D7DEE6" font-size="20">Communication Svcs</text>
+      <rect x="508" y="222" width="22" height="34" rx="6" fill="#E74C3C"/>
+      <text x="496" y="244" fill="#E74C3C" font-size="20" font-weight="bold" text-anchor="end">−0.4%</text>
+      <!-- Technology -0.3% -->
+      <text x="548" y="294" fill="#D7DEE6" font-size="20">Technology</text>
+      <rect x="513" y="272" width="17" height="34" rx="6" fill="#E74C3C"/>
+      <text x="501" y="294" fill="#E74C3C" font-size="20" font-weight="bold" text-anchor="end">−0.3%</text>
+    </svg>
+  </div>
+  <div class="sec-take">Falling oil hit energy hardest while helping companies that burn fuel.</div>
+  <div class="sec-note">Directional estimates, intraday — not confirmed closing figures.</div>
+  <div class="footer-l">Daily Market Brief · June 12, 2026</div>
+  <div class="footer-r">11/15</div>
+</div>
+
+<!-- SLIDE 12: GLOBAL SNAPSHOT -->
+<div class="slide">
+  <div class="kicker">GLOBAL SNAPSHOT</div>
+  <div class="headline">Europe's chip giant jumps 9.5%</div>
+  <div class="rule"></div>
+  <div class="body">Shares of ASML, the Dutch company that makes the machines used to build the world's most advanced chips, jumped 9.5%. The spark: Elon Musk said he plans to enter chip manufacturing, appearing by video at ASML's conference. It links the SpaceX and AI story straight to the global chip supply chain.</div>
+  <div class="why"><div class="wlabel">WHY IT MATTERS</div><div class="wtext">The AI boom still runs on chips — and almost all of them trace back to a few European tools.</div></div>
+  <div class="footer-l">Daily Market Brief · June 12, 2026</div>
+  <div class="footer-r">12/15</div>
+</div>
+
+<!-- SLIDE 13: CRYPTO & COMMODITIES -->
+<div class="slide">
+  <div class="kicker">CRYPTO &amp; COMMODITIES</div>
+  <div class="headline">Crypto and metals bounce</div>
+  <div class="rule"></div>
+  <div class="grid">
+    <div class="card"><div class="aname">Bitcoin</div><div class="aval">$63,700</div><div class="achg pos">▲ +3.4%</div></div>
+    <div class="card"><div class="aname">Ethereum</div><div class="aval">$1,672</div><div class="achg pos">▲ +3.2%</div></div>
+    <div class="card"><div class="aname">Brent oil</div><div class="aval">$88.0</div><div class="achg neg">▼ −3.4%</div></div>
+    <div class="card"><div class="aname">Gold</div><div class="aval">$4,195</div><div class="achg pos">▲ +2.7%</div></div>
+  </div>
+  <div class="dash-summary">Bitcoin and Ethereum bounced about 3% — off this week's lows — as signs the Iran war could end lifted risk appetite.</div>
+  <div class="footer-l">Daily Market Brief · June 12, 2026</div>
+  <div class="footer-r">13/15</div>
+</div>
+
+<!-- SLIDE 14: WHAT TO WATCH -->
+<div class="slide">
+  <div class="kicker">WHAT TO WATCH</div>
+  <div class="headline">The week ahead</div>
+  <div class="rule"></div>
+  <div class="watch-row"><div class="chip">This weekend</div><div class="watch-text">Possible US–Iran deal signing</div></div>
+  <div class="watch-row"><div class="chip">Next Wed</div><div class="watch-text">Fed rate decision, after hot inflation</div></div>
+  <div class="watch-row"><div class="chip">Monday</div><div class="watch-text">SpaceX day-2 trading; new ETFs launch</div></div>
+  <div class="watch-row"><div class="chip">Next week</div><div class="watch-text">May retail sales — a read on the shopper</div></div>
+  <div class="footer-l">Daily Market Brief · June 12, 2026</div>
+  <div class="footer-r">14/15</div>
+</div>
+
+<!-- SLIDE 15: TAKEAWAYS -->
+<div class="slide" style="page-break-after: auto;">
+  <div class="kicker">KEY TAKEAWAYS</div>
+  <div class="headline">Three things to remember</div>
+  <div class="rule"></div>
+  <div class="take"><div class="tnum">01</div><div class="ttext">Peace hopes, not earnings, drove the day — headlines still rule.</div></div>
+  <div class="take"><div class="tnum">02</div><div class="ttext">Cheaper oil eases inflation, but the Fed meets next week.</div></div>
+  <div class="take"><div class="tnum">03</div><div class="ttext">SpaceX's debut is the biggest market event of the year.</div></div>
+  <div class="disclaimer">Not financial advice. For information only.</div>
+  <div class="footer-l">Daily Market Brief · June 12, 2026</div>
+  <div class="footer-r">15/15</div>
+</div></body>
+</html>

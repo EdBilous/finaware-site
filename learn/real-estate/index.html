@@ -1,0 +1,965 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<!--fw:head-->
+<meta name="description" content="Learn seven asset classes with lessons and hands-on simulators.">
+<meta property="og:title" content="Real Estate Investing: A Beginner&#x27;s Learning Path">
+<meta property="og:description" content="Learn seven asset classes with lessons and hands-on simulators.">
+<meta property="og:image" content="https://edbilous.github.io/finaware-site/assets/img/og-image.png">
+<meta property="og:type" content="website">
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<!--/fw:head--><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Real Estate Investing: A Beginner's Learning Path</title><style>
+:root { --accent: #b5651d; }
+* { box-sizing: border-box; }
+body { font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  line-height: 1.7; color: #1f2933; max-width: 820px; margin: 0 auto;
+  padding: 48px 28px 80px; background: #ffffff; }
+.cover { border-bottom: 4px solid var(--accent); padding-bottom: 22px; margin-bottom: 32px; }
+.cover h1 { font-size: 2.2rem; margin: 0 0 6px; color: #102a43; }
+.cover .sub { font-size: 1.05rem; color: #52606d; margin: 0; }
+.cover .badge { display:inline-block; margin-top:14px; background:var(--accent); color:#fff;
+  font-size:.78rem; font-weight:600; letter-spacing:.04em; padding:5px 12px; border-radius:20px; text-transform:uppercase; }
+h2 { color: #102a43; font-size: 1.5rem; margin-top: 2.4em; padding-top: .6em;
+  border-top: 1px solid #e4e7eb; }
+h2:first-of-type { border-top: none; }
+h3 { color: var(--accent); font-size: 1.1rem; margin-top: 1.6em; }
+strong { color: #102a43; }
+blockquote { background: #f5f7fa; border-left: 4px solid var(--accent);
+  margin: 1.2em 0; padding: 12px 18px; border-radius: 0 6px 6px 0; color: #3e4c59; }
+code { background:#f0f4f8; padding:1px 5px; border-radius:4px; font-size:.92em; }
+ul, ol { padding-left: 1.4em; }
+li { margin: .3em 0; }
+hr { border: none; border-top: 1px solid #e4e7eb; margin: 2.4em 0; }
+em { color: #52606d; }
+a { color: var(--accent); }
+@media print { body { padding: 0; } h2 { page-break-after: avoid; } }
+table { border-collapse: collapse; width: 100%; margin: 1em 0; font-size: .95em; }
+th, td { border: 1px solid #e4e7eb; padding: 8px 10px; text-align: left; }
+th { background: #f5f7fa; color: #102a43; }
+blockquote p { margin: 0; }
+
+/* ---- Lesson carousel ---- */
+html { scroll-behavior: smooth; }
+body.carousel { padding-top: 0; padding-bottom: 120px; }
+.lc-bar { position: sticky; top: 0; z-index: 20; background: rgba(255,255,255,.96);
+  backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+  margin: 0 -28px 28px; padding: 14px 28px 0; border-bottom: 1px solid #e4e7eb; }
+.lc-bar-row { display: flex; align-items: center; gap: 12px; justify-content: space-between; }
+.lc-course { font-size: .82rem; font-weight: 600; color: #52606d; letter-spacing: .02em;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+.lc-count { font-size: .82rem; font-weight: 700; color: var(--accent); white-space: nowrap; }
+.lc-jump { font: inherit; font-size: .85rem; color: #102a43; border: 1px solid #cbd2d9; border-radius: 8px;
+  padding: 6px 8px; background: #fff; max-width: 46%; cursor: pointer; }
+.lc-sim { font-size: .82rem; font-weight: 600; color: var(--accent); text-decoration: none; white-space: nowrap;
+  border: 1px solid var(--accent); border-radius: 8px; padding: 5px 10px; }
+.lc-sim:hover { background: var(--accent); color: #fff; }
+.lc-sim-cta { display: inline-block; margin: .4em 0 1.2em; background: var(--accent); color: #fff !important;
+  text-decoration: none; font-weight: 600; padding: 12px 20px; border-radius: 10px; }
+.lc-sim-cta:hover { filter: brightness(1.08); }
+@media (max-width: 640px) { .lc-course { display: none; } }
+.lc-progress { height: 4px; background: #e4e7eb; border-radius: 4px; margin-top: 12px; overflow: hidden; }
+.lc-progress > span { display: block; height: 100%; width: 0; background: var(--accent);
+  border-radius: 4px; transition: width .35s ease; }
+.lc-dots { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; padding: 10px 0 12px; }
+.lc-dot { width: 10px; height: 10px; border-radius: 50%; border: 0; padding: 0; cursor: pointer;
+  background: #d9e2ec; transition: transform .2s, background .2s; }
+.lc-dot.done { background: color-mix(in srgb, var(--accent) 45%, #ffffff); }
+.lc-dot.active { background: var(--accent); transform: scale(1.35); }
+.lc-dot:focus-visible, .lc-btn:focus-visible, .lc-jump:focus-visible { outline: 3px solid color-mix(in srgb, var(--accent) 40%, transparent); outline-offset: 2px; }
+.lc-viewport { overflow: hidden; }
+.lc-track { display: flex; align-items: flex-start; transition: transform .45s cubic-bezier(.22,.61,.36,1); will-change: transform; }
+.slide { flex: 0 0 100%; min-width: 100%; padding: 0 2px; visibility: hidden; }
+.slide.active { visibility: visible; }
+.slide:not(.active) { height: 0; overflow: hidden; }
+.slide > h2:first-child { margin-top: .2em; padding-top: 0; border-top: none; }
+.slide .lc-kicker { font-size: .78rem; font-weight: 700; text-transform: uppercase; letter-spacing: .08em;
+  color: var(--accent); margin: 0 0 -.4em; }
+.slide table { display: block; overflow-x: auto; }
+.lc-nav { position: fixed; left: 0; right: 0; bottom: 0; z-index: 20; background: rgba(255,255,255,.97);
+  border-top: 1px solid #e4e7eb; backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+.lc-nav-inner { max-width: 820px; margin: 0 auto; padding: 12px 28px calc(12px + env(safe-area-inset-bottom));
+  display: flex; gap: 12px; align-items: center; justify-content: space-between; }
+.lc-btn { font: inherit; font-weight: 600; font-size: .95rem; border-radius: 10px; padding: 10px 18px;
+  cursor: pointer; border: 1px solid #cbd2d9; background: #fff; color: #102a43; max-width: 48%;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.lc-btn.next { background: var(--accent); border-color: var(--accent); color: #fff; }
+.lc-btn:disabled { opacity: .35; cursor: default; }
+.lc-hint { font-size: .78rem; color: #9aa5b1; text-align: center; flex: 1; }
+@media (max-width: 640px) {
+  body.carousel { padding-left: 18px; padding-right: 18px; }
+  .lc-bar { margin: 0 -18px 22px; padding: 12px 18px 0; }
+  .lc-nav-inner { padding-left: 18px; padding-right: 18px; }
+  .lc-hint { display: none; }
+  .lc-btn { flex: 1; max-width: none; }
+  .lc-dot { width: 8px; height: 8px; }
+}
+@media (prefers-reduced-motion: reduce) { .lc-track, .lc-progress > span { transition: none; } html { scroll-behavior: auto; } }
+@media print {
+  .lc-bar, .lc-nav { display: none !important; }
+  .lc-viewport { overflow: visible; }
+  .lc-track { display: block; transform: none !important; }
+  .slide, .slide:not(.active) { visibility: visible; height: auto; overflow: visible; }
+  .slide + .slide { page-break-before: always; }
+}
+</style></head>
+<body class="carousel">
+<!--fw:chrome--><script src="../../assets/js/chrome.js" data-root="../../" data-ctx="{&quot;section&quot;: &quot;learn&quot;, &quot;crumbs&quot;: [[&quot;Home&quot;, &quot;index.html&quot;], [&quot;Learning Hub&quot;, &quot;learn/index.html&quot;], [&quot;Real Estate&quot;, null]], &quot;top&quot;: [[&quot;Try the simulator&quot;, &quot;learn/real-estate/simulator.html&quot;]], &quot;bottom&quot;: [], &quot;subnav&quot;: [], &quot;rule&quot;: null}"></script><!--/fw:chrome--><header class="lc-bar" aria-label="Lesson navigation">
+  <div class="lc-bar-row">
+    <span class="lc-course">Real Estate Investing: A Beginner&#x27;s Learning Path</span>
+    <select class="lc-jump" aria-label="Jump to lesson"></select>
+    <a class="lc-sim" href="simulator.html" title="Rental Property Cash Flow Simulator">▶ Simulator</a>
+    <span class="lc-count" aria-live="polite"></span>
+  </div>
+  <div class="lc-progress" role="presentation"><span></span></div>
+  <div class="lc-dots" role="tablist" aria-label="Lessons"></div>
+</header>
+<main class="lc-viewport" aria-roledescription="carousel">
+<div class="lc-track">
+<section class="slide" id="slide-intro" data-title="Welcome" aria-roledescription="slide" aria-label="Welcome">
+<div class="cover">
+  <h1>Real Estate Investing: A Beginner's Learning Path</h1>
+  <p class="sub">15 practical lessons plus Lesson 6A — from your first concept to a property acquisition plan, for already-built and under-construction property</p>
+  <span class="badge">Learning Hub</span>
+</div>
+<p><em>This is educational content, not financial advice.</em></p>
+<p>Welcome. This curriculum teaches real estate investing from zero, in plain language. There are <strong>15 lessons</strong>, plus <strong>Lesson 6A</strong>, which compares buying an already-built property with buying one still under construction and adds up the full cost of financing. Lessons 1–13 and Lesson 6A are free. Lessons 14–15 are premium lessons on analyzing a deal and building an acquisition plan.</p>
+<p>Each lesson follows a “learn → practice → decide” shape: a learning goal, why it matters in real life, a plain-English explanation, key terms defined the moment they appear, a real example, a decision scenario where you choose an action and see the trade-offs, a small calculation, common mistakes, a red flag, one costly mistake to remember, an action to take before the next lesson, a simulator idea, key takeaways, and a preview of what’s next.</p>
+<p><strong>A running example: the Maple Street Duplex.</strong> Throughout this path you’ll follow one fictional property — a two-unit rental at 214 Maple Street — and build a real deal worksheet for it lesson by lesson: rent, vacancy, mortgage, expenses, cap rate, valuation, location score, and risk. By Lesson 14 you’ll have a complete deal analysis, and by the Final Challenge you’ll test a <em>different</em> property under stress entirely on your own.</p>
+</section>
+<section class="slide" id="slide-lesson-1-what-is-real-estate-investing-and-where-this-path-will-take-you" data-title="Lesson 1 — What Is Real Estate Investing, and Where This Path Will Take You" aria-roledescription="slide" aria-label="Lesson 1 — What Is Real Estate Investing, and Where This Path Will Take You">
+<h2 id="lesson-1-what-is-real-estate-investing-and-where-this-path-will-take-you">Lesson 1 — What Is Real Estate Investing, and Where This Path Will Take You</h2>
+<p><strong>Learning goal:</strong> Understand what real estate investing is and see the full map of what you’ll learn.</p>
+<p><strong>Why this matters.</strong>
+You need to understand leverage from lesson one because it’s the single feature that makes real estate behave differently from every other asset in this Learning Hub — it can amplify a modest cash investment into a large asset, for better and for worse.</p>
+<p><strong>Plain-English explanation.</strong>
+<strong>Real estate investing</strong> means putting money into property — land and buildings — to earn a return. Unlike a stock you can’t touch, real estate is a physical asset you can see and use. People invest in it for two main rewards: <strong>rental income</strong> (regular money tenants pay to use the property) and <strong>appreciation</strong> (the property rising in value over time).</p>
+<p>There are two broad ways in. <strong>Direct ownership</strong> means buying actual property yourself — a rental house, an apartment, a commercial building. <strong>Indirect ownership</strong> means investing in real estate through the stock market via a <strong>REIT (real estate investment trust)</strong> — a company that owns property and trades like a share — so you get exposure without being a landlord.</p>
+<p>Real estate has some special features: you can use <strong>leverage</strong> (borrowing through a mortgage to control a large asset with a smaller amount of your own cash), it can produce steady income, and it tends to move differently from stocks. But it’s also less <strong>liquid</strong> (harder to sell quickly) and takes more work than buying a fund.</p>
+<p><strong>Meet the running example: the Maple Street Duplex.</strong> Picture a two-unit rental property at 214 Maple Street, listed at $250,000. You’ll follow this exact property through the whole path — first to understand leverage, later to calculate its rent, expenses, cap rate, and location score, and finally to run a full deal analysis on it.</p>
+<p><strong>Your learning path.</strong> Lessons 2–3 cover the two ways in: direct ownership and REITs. Lessons 4–6 cover the money mechanics: rental income, mortgages, and cash flow. Lesson 6A compares already-built and under-construction property and adds every cost of financing beyond the mortgage payment. Lessons 7–9 cover analysis: cap rate, valuation, and location. Lessons 10–11 cover the bigger picture: market cycles and risks. Lessons 12–13 cover fit: real estate’s role in a portfolio and how it compares to other assets. Lessons 14–15 are premium: full deal analysis and an acquisition plan.</p>
+<p><strong>Important terms explained simply.</strong></p>
+<ul>
+<li><strong>Real estate investing:</strong> putting money into property to earn income and/or appreciation.</li>
+<li><strong>Rental income:</strong> regular payments tenants make to use a property.</li>
+<li><strong>Appreciation:</strong> an increase in a property’s value over time.</li>
+<li><strong>REIT:</strong> a company owning real estate that trades like a stock.</li>
+<li><strong>Leverage:</strong> using borrowed money (a mortgage) to control a larger asset.</li>
+</ul>
+<p><strong>Practical example — the leverage gain/loss visual.</strong>
+You buy the Maple Street Duplex for $250,000 using $62,500 of your own cash (25% down) and a $187,500 mortgage. With just $62,500, you control a $250,000 asset. Now picture two outcomes a year later: if the property rises 5% to $262,500, your $12,500 gain is a <strong>20% return on your $62,500 cash</strong> — leverage amplified it. If the property instead falls 5% to $237,500, your $12,500 loss is also a <strong>20% loss on your $62,500 cash</strong> — the same amplification, working against you.</p>
+<p><strong>Decision scenario.</strong>
+You’re deciding how much to put down on the Maple Street Duplex: 25% ($62,500) or 10% ($25,000), with the rest borrowed either way. Which gives you more leverage, and is more leverage automatically better?
+A. The 10% down payment, and yes, more leverage is always better since it amplifies your returns.
+B. The 10% down payment gives more leverage, but “more amplification” cuts both ways — a smaller down payment means a larger loan, a larger monthly payment, and a bigger percentage swing (up or down) on your cash for the same price movement.
+<em>B. Leverage is a dial, not a one-way lever — this lesson introduces it, and Lesson 5 will show exactly how the loan size changes your monthly payment and risk.</em></p>
+<p><strong>Mini exercise.</strong>
+You buy a $300,000 property with a 20% down payment. How much of your own cash is that? <em>Answer:</em> 20% × $300,000 = <strong>$60,000</strong> (the rest is borrowed).</p>
+<p><strong>Common mistakes.</strong></p>
+<ul>
+<li>Assuming real estate only goes up; prices can fall and properties can sit empty.</li>
+<li>Underestimating the work and costs of being a landlord.</li>
+<li>Forgetting that leverage magnifies losses as well as gains.</li>
+</ul>
+<p><strong>Red flag.</strong>
+Anyone describing leverage as a way to “amplify your gains” without mentioning that it amplifies losses by exactly the same proportion.</p>
+<p><strong>One mistake that costs money.</strong> Choosing the smallest possible down payment purely to “keep more cash free,” without weighing the larger monthly payment and larger percentage swing that comes with it.</p>
+<p><strong>Before you continue.</strong> Start a “Maple Street Duplex Deal Worksheet” in your notes. Write: “Purchase price: $250,000. Down payment (25%): $62,500. Loan: $187,500.” You’ll add a new line to this worksheet in most lessons ahead.</p>
+<p><strong>Key takeaways.</strong>
+Real estate investing earns money through rental income and appreciation, via direct ownership or REITs. Leverage lets you control large assets with less cash, but adds risk. Property is less liquid and more hands-on than funds.</p>
+<p><strong>Suggested simulator idea.</strong>
+A leverage gain/loss visual: enter purchase price and down payment, and see how a small cash amount controls a large asset, with a slider showing how a price move amplifies into a percentage gain or loss on your actual cash.</p>
+<p><strong>Next lesson preview.</strong>
+Next we examine the hands-on path: directly owning property.</p>
+</section>
+<section class="slide" id="slide-lesson-2-direct-property-ownership" data-title="Lesson 2 — Direct Property Ownership" aria-roledescription="slide" aria-label="Lesson 2 — Direct Property Ownership">
+<h2 id="lesson-2-direct-property-ownership">Lesson 2 — Direct Property Ownership</h2>
+<p><strong>Learning goal:</strong> Understand what’s involved in owning investment property directly.</p>
+<p><strong>Why this matters.</strong>
+You need to weigh self-management against hiring help because the “extra” income from managing a property yourself isn’t free — it’s paid for in hours, phone calls, and stress that a fee-based manager would otherwise absorb.</p>
+<p><strong>Plain-English explanation.</strong>
+<strong>Direct ownership</strong> means you personally buy and hold a property to rent out or eventually sell for a profit. You’re the landlord (or you hire someone to manage it for you). This gives you the most control and the full rewards, but also the most responsibility.</p>
+<p>Common types include <strong>residential</strong> (single-family rental houses, small multi-unit buildings, condos) and <strong>commercial</strong> (offices, retail, warehouses). Beginners usually start with residential, often a single-family home or a small multi-family property like the Maple Street Duplex, because it’s simpler to understand and finance.</p>
+<p>You can also buy at two different stages. An <strong>already-built</strong> property exists today: you can inspect it, and it can earn rent (or house you) from the day you get the keys. A property <strong>under construction</strong> (often called <strong>off-plan</strong>) is bought from a developer before it’s finished: often cheaper on paper, but you wait, and you pay costs while you wait. Lesson 6A compares the two in full.</p>
+<p>Direct ownership comes with real duties: finding and screening tenants, collecting rent, maintaining the property, paying taxes and insurance, and handling vacancies and repairs. These take time and money. Many investors hire a <strong>property manager</strong> (a company that runs the property for a fee, typically a percentage of rent) to handle the day-to-day in exchange for lower net income.</p>
+<p><strong>Important terms explained simply.</strong></p>
+<ul>
+<li><strong>Direct ownership:</strong> personally buying and holding property.</li>
+<li><strong>Residential vs. commercial:</strong> homes/apartments vs. business properties.</li>
+<li><strong>Landlord:</strong> the property owner responsible for renting it out.</li>
+<li><strong>Property manager:</strong> a company that runs the property for a fee.</li>
+<li><strong>Already built vs. under construction (off-plan):</strong> a finished property vs. one bought from a developer before completion.</li>
+</ul>
+<p><strong>Practical example — self-manage vs. property manager comparison.</strong>
+At the Maple Street Duplex, combined rent is $2,400/month. Self-managing, you handle tenant calls and a leaky faucet yourself, keeping the full rent (minus your own time). Hiring a property manager at 8% of rent costs $192/month — but frees up your evenings and weekends. Same property, same rent, a real trade-off between $192/month and your own time and stress.</p>
+<p><strong>Decision scenario.</strong>
+You live two hours away from the Maple Street Duplex and work full-time. A tenant calls at 11pm about a broken water heater. Do you:
+A. Handle every maintenance call yourself to maximize net income, regardless of distance or your schedule.
+B. Weigh the 8% management fee against the real cost of your time, stress, and the risk of slow responses from two hours away — and hire a property manager if the numbers and your life circumstances support it.
+<em>B. There’s no universal right answer, but this lesson’s point is that “self-manage” isn’t automatically the better choice just because it keeps more cash — distance and your own capacity are real costs too.</em></p>
+<p><strong>Mini exercise.</strong>
+A property manager charges 8% of the $1,500 monthly rent. What’s the monthly fee? <em>Answer:</em> 8% × $1,500 = <strong>$120</strong>.</p>
+<p><strong>Common mistakes.</strong></p>
+<ul>
+<li>Underestimating the time, hassle, and costs of being a landlord.</li>
+<li>Skipping tenant screening, leading to missed rent or damage.</li>
+<li>Buying a property far away that’s hard to manage.</li>
+</ul>
+<p><strong>Red flag.</strong>
+Buying a rental property far from where you live without a clear plan for who handles maintenance calls and emergencies.</p>
+<p><strong>One mistake that costs money.</strong> Self-managing a distant property to save the management fee, then facing a slow-to-fix emergency that costs far more in damage or vacancy than the fee would have.</p>
+<p><strong>Before you continue.</strong> Add to your Deal Worksheet: "Management decision: self-manage or 8% property manager ($192/month at $2,400 rent). Reason: ___."</p>
+<p><strong>Key takeaways.</strong>
+Direct ownership gives full control and reward but full responsibility: tenants, maintenance, taxes, and vacancies. Beginners often start with residential property, and many hire a property manager to reduce the workload.</p>
+<p><strong>Suggested simulator idea.</strong>
+A “self-manage vs. property manager” tool: compare net income with and without a management fee, using the Maple Street Duplex’s $2,400 rent as the default.</p>
+<p><strong>Next lesson preview.</strong>
+Next, the hands-off path: REITs.</p>
+</section>
+<section class="slide" id="slide-lesson-3-reits" data-title="Lesson 3 — REITs" aria-roledescription="slide" aria-label="Lesson 3 — REITs">
+<h2 id="lesson-3-reits">Lesson 3 — REITs</h2>
+<p><strong>Learning goal:</strong> Understand REITs and how they offer real estate exposure without being a landlord.</p>
+<p><strong>Why this matters.</strong>
+You need a hands-off comparison point before committing to direct ownership, because the Maple Street Duplex’s leverage and control come at a real cost in liquidity and effort that a REIT simply doesn’t ask of you.</p>
+<p><strong>Plain-English explanation.</strong>
+A <strong>REIT (real estate investment trust)</strong> is a company that owns (and often operates) income-producing real estate — apartments, malls, offices, warehouses, data centers — and trades on the stock market like a regular share. When you buy a REIT, you own a piece of a large, professionally managed property portfolio without buying or managing any building yourself.</p>
+<p>REITs have a special rule: they must pay out most of their taxable income to shareholders as <strong>dividends</strong>, so they typically offer relatively high, steady dividend income. They’re also <strong>liquid</strong> — you can buy or sell them instantly like any stock — and they let you start with a small amount and diversify across many properties and regions.</p>
+<p>The trade-offs: REIT prices move with the stock market day to day (more volatile than the slow-moving value of a physical building), you don’t get the hands-on control or the same use of personal leverage, and dividends are usually taxed as ordinary income. REITs are an easy, diversified way to add real estate to a portfolio.</p>
+<p><strong>Important terms explained simply.</strong></p>
+<ul>
+<li><strong>REIT:</strong> a company owning income property that trades like a stock.</li>
+<li><strong>Dividend:</strong> the income REITs pay out to shareholders (required to be high).</li>
+<li><strong>Liquidity:</strong> how easily you can buy or sell; REITs are very liquid.</li>
+<li><strong>REIT ETF:</strong> a fund holding many REITs for instant diversification.</li>
+</ul>
+<p><strong>Practical example — REIT vs. physical property comparison.</strong>
+Instead of buying the $250,000 Maple Street Duplex with $62,500 down and years of landlord duties, an investor buys $10,000 of a REIT ETF holding hundreds of properties across apartments, warehouses, and retail. They collect quarterly dividends and can sell any time — no tenants, repairs, or mortgages to manage. The cost is less control, no personal leverage, and more day-to-day price movement than the slow-changing value of a physical duplex.</p>
+<p><strong>Decision scenario.</strong>
+You have $10,000 to invest and want real estate exposure, but you travel frequently for work and have little time for landlord duties. Which fits better?
+A. Save toward a down payment on a property like the Maple Street Duplex, since direct ownership offers more control.
+B. Buy a diversified REIT ETF now, since it matches your actual time constraints and starting capital far better than direct ownership would.
+<em>B is the more sensible fit here — not because REITs are universally “better,” but because this lesson is about matching the vehicle to your own capital, time, and control needs, not chasing whichever sounds more serious.</em></p>
+<p><strong>Mini exercise.</strong>
+A REIT pays a 4% dividend yield. How much annual income on a $5,000 investment? <em>Answer:</em> 4% × $5,000 = <strong>$200</strong>.</p>
+<p><strong>Common mistakes.</strong></p>
+<ul>
+<li>Expecting REITs to be as stable as physical property; their prices swing with the market.</li>
+<li>Chasing the highest REIT yield without checking the quality of the underlying properties.</li>
+<li>Forgetting REIT dividends are often taxed as ordinary income.</li>
+</ul>
+<p><strong>Red flag.</strong>
+A REIT with a dividend yield far above its peers, especially if its share price has recently dropped sharply — the same “too good to be true” yield warning that applies to dividend stocks.</p>
+<p><strong>One mistake that costs money.</strong> Buying a REIT purely for its high headline yield without checking the quality and occupancy of the properties it actually owns.</p>
+<p><strong>Before you continue.</strong> In your Deal Worksheet, add a comparison note: “REIT alternative to Maple Street Duplex: $10,000 in a REIT ETF at ~4% yield = $400/year, fully liquid, no landlord duties.”</p>
+<p><strong>Key takeaways.</strong>
+REITs let you invest in professionally managed real estate through the stock market — liquid, diversified, income-paying, and easy to start small. The trade-offs are stock-like volatility, less control, and ordinary-income taxation of dividends.</p>
+<p><strong>Suggested simulator idea.</strong>
+A REIT vs. physical property comparison tool: enter an investment amount and compare a REIT’s liquidity and yield against a direct property’s leverage and cash flow.</p>
+<p><strong>Next lesson preview.</strong>
+Now we dig into the money: rental income.</p>
+</section>
+<section class="slide" id="slide-lesson-4-rental-income" data-title="Lesson 4 — Rental Income" aria-roledescription="slide" aria-label="Lesson 4 — Rental Income">
+<h2 id="lesson-4-rental-income">Lesson 4 — Rental Income</h2>
+<p><strong>Learning goal:</strong> Understand how rental income works and why the headline rent isn’t what you keep.</p>
+<p><strong>Why this matters.</strong>
+You need to separate gross rent from real income because “the rent looks high” is one of this path’s clearest red flags — a big rent number that ignores vacancy and repairs is not the same thing as profit.</p>
+<p><strong>Plain-English explanation.</strong>
+<strong>Rental income</strong> is the money tenants pay you to use your property — usually monthly. It’s the steady cash-flow side of real estate (appreciation is the slower, uncertain side). But a beginner’s biggest mistake is assuming the advertised rent is profit. It isn’t.</p>
+<p>From the <strong>gross rent</strong> (the full amount charged), you must subtract real costs to find what you actually keep. Two often-overlooked deductions are <strong>vacancy</strong> (months the property sits empty between tenants, earning nothing) and <strong>maintenance/repairs</strong> (things break and wear out). After accounting for vacancy, you get <strong>effective rental income</strong> — a more honest figure than gross rent.</p>
+<p>Setting the right rent matters: too high and the property sits vacant; too low and you leave money on the table. Rent is driven by location, property condition, size, and local demand. Smart investors research comparable rentals nearby (“rent comps”) and budget realistically for vacancy and upkeep before counting on any income.</p>
+<p><strong>Important terms explained simply.</strong></p>
+<ul>
+<li><strong>Gross rent:</strong> the full rent charged before any costs.</li>
+<li><strong>Vacancy:</strong> time the property is empty, earning nothing.</li>
+<li><strong>Effective rental income:</strong> rent after accounting for vacancy.</li>
+<li><strong>Rent comps:</strong> rents charged by similar nearby properties.</li>
+</ul>
+<p><strong>Practical example — the vacancy-adjusted rent calculator.</strong>
+The Maple Street Duplex’s two units rent for $1,200 each — $2,400/month, or $28,800/year in gross rent. Assuming a 5% vacancy rate (about 18 days empty per year, combined across both units), effective rental income is $28,800 × 0.95 = <strong>$27,360/year</strong>. From there you’ll still subtract the mortgage, taxes, insurance, and maintenance (Lesson 6). The $2,400 sticker is just the starting point, not your profit.</p>
+<p><strong>Decision scenario.</strong>
+A seller markets the Maple Street Duplex using “$2,400/month in rent = $28,800/year in income” directly in the listing description. Do you:
+A. Accept the $28,800 figure as the property’s actual annual income.
+B. Recognize gross rent as only the starting point, and rework it into effective rental income using a realistic vacancy assumption before drawing any conclusion.
+<em>B. “The rent looks high, but vacancy, repairs, and mortgage are ignored” is this path’s central red flag — a listing quoting only gross rent is following exactly that pattern.</em></p>
+<p><strong>Mini exercise.</strong>
+Gross rent is $24,000/year with a 5% vacancy rate. What’s the effective rental income? <em>Answer:</em> $24,000 × (1 − 0.05) = <strong>$22,800</strong>.</p>
+<p><strong>Common mistakes.</strong></p>
+<ul>
+<li>Treating gross rent as profit and ignoring vacancy and maintenance.</li>
+<li>Setting rent without checking comparable local rentals.</li>
+<li>Assuming the property will always be occupied.</li>
+</ul>
+<p><strong>Red flag.</strong>
+A listing or seller quoting only gross rent (“$28,800/year in income!”) with no mention of vacancy, expenses, or the mortgage at all.</p>
+<p><strong>One mistake that costs money.</strong> Treating a seller’s advertised gross rent figure as if it were the actual annual profit, without ever calculating effective rental income or expenses.</p>
+<p><strong>Before you continue.</strong> Add to your Deal Worksheet: “Gross rent: $28,800/year. Vacancy assumption: 5%. Effective rental income: $27,360/year.”</p>
+<p><strong>Key takeaways.</strong>
+Rental income is the steady side of real estate, but gross rent isn’t profit. Subtract vacancy and maintenance to get a realistic picture, and set rent based on local comparables.</p>
+<p><strong>Suggested simulator idea.</strong>
+A vacancy-adjusted rent calculator: enter gross rent and a vacancy rate, and reveal effective income before other expenses, defaulting to the Maple Street Duplex numbers.</p>
+<p><strong>Next lesson preview.</strong>
+Next, the loan that powers most property deals: the mortgage.</p>
+</section>
+<section class="slide" id="slide-lesson-5-mortgages" data-title="Lesson 5 — Mortgages" aria-roledescription="slide" aria-label="Lesson 5 — Mortgages">
+<h2 id="lesson-5-mortgages">Lesson 5 — Mortgages</h2>
+<p><strong>Learning goal:</strong> Understand how mortgages work and how they shape a real estate investment.</p>
+<p><strong>Why this matters.</strong>
+You need a real monthly payment number, not just a down-payment percentage, because Lesson 1’s leverage math only becomes useful once you can see exactly how big a bite the loan takes out of your rental income every month.</p>
+<p><strong>Plain-English explanation.</strong>
+A <strong>mortgage</strong> is a loan used to buy property, where the property itself serves as collateral (if you don’t pay, the lender can take it). Most real estate investing uses mortgages, because they let you control a large asset with a smaller amount of your own cash — that’s <strong>leverage</strong>.</p>
+<p>Key parts: the <strong>down payment</strong> (the cash you put in upfront, often 20–25% for investment property), the <strong>loan amount</strong> (the rest, which you borrow), the <strong>interest rate</strong> (the cost of borrowing), and the <strong>loan term</strong> (how long you have to repay, often 15 or 30 years). Each monthly payment includes both <strong>principal</strong> (paying down what you owe) and <strong>interest</strong> (the lender’s fee). Early on, most of the payment is interest; over time, more goes to principal — a process called <strong>amortization</strong>.</p>
+<p>Leverage cuts both ways. If the property’s value and rent rise, your smaller cash investment earns an outsized return. But if values fall or the property sits empty, you still owe the mortgage — leverage magnifies losses too. Locking in a manageable payment relative to expected rent is essential.</p>
+<p><strong>Important terms explained simply.</strong></p>
+<ul>
+<li><strong>Mortgage:</strong> a property loan secured by the property itself.</li>
+<li><strong>Down payment:</strong> the upfront cash you contribute.</li>
+<li><strong>Principal and interest:</strong> repaying the loan vs. the cost of borrowing.</li>
+<li><strong>Amortization:</strong> the gradual payoff of the loan over the term.</li>
+</ul>
+<p><strong>Practical example — the monthly payment estimator.</strong>
+The Maple Street Duplex costs $250,000. With 25% down ($62,500) and a $187,500 mortgage at 7% over 30 years, the monthly principal-and-interest payment is about <strong>$1,247</strong>. Against $27,360/year (about $2,280/month) in effective rental income, the mortgage alone takes up a little over half — leaving room for taxes, insurance, and maintenance, which Lesson 6 will add in.</p>
+<p><strong>Decision scenario.</strong>
+You’re deciding between 25% down ($62,500, monthly payment ≈$1,247) and 10% down ($25,000, a larger $225,000 loan, monthly payment ≈$1,497) on the Maple Street Duplex. Which one leaves more monthly cushion against the $2,280/month in effective rent?
+A. The 10% down option, since it frees up $37,500 in cash to use elsewhere.
+B. The 25% down option, since its lower monthly payment leaves a bigger cushion against effective rent — directly reducing the risk of negative cash flow that Lesson 6 will calculate.
+<em>B, from a pure cash-flow-safety lens — though B does tie up more cash and use less leverage, echoing Lesson 1’s trade-off. Neither is “correct” in isolation; it depends on your cash position and risk tolerance.</em></p>
+<p><strong>Mini exercise.</strong>
+You buy a $200,000 property with 20% down. What’s the loan amount? <em>Answer:</em> $200,000 − (20% × $200,000) = <strong>$160,000</strong>.</p>
+<p><strong>Common mistakes.</strong></p>
+<ul>
+<li>Over-leveraging with a tiny down payment and a payment the rent can’t cover.</li>
+<li>Ignoring how higher interest rates raise the monthly payment and shrink cash flow.</li>
+<li>Forgetting that you owe the mortgage even when the property is vacant.</li>
+</ul>
+<p><strong>Red flag.</strong>
+A mortgage payment that consumes nearly all of the property’s effective rental income, leaving no room for taxes, insurance, maintenance, or surprises.</p>
+<p><strong>One mistake that costs money.</strong> Choosing the largest loan (smallest down payment) available without checking whether the resulting monthly payment leaves enough cushion against realistic rental income.</p>
+<p><strong>Before you continue.</strong> Add to your Deal Worksheet: “Mortgage: $187,500 at 7%/30yr = $1,247/month principal and interest.”</p>
+<p><strong>Key takeaways.</strong>
+A mortgage lets you control a large property with less cash (leverage), repaid over time through principal and interest. Leverage magnifies both gains and losses, so keep the payment manageable relative to expected rent.</p>
+<p><strong>Suggested simulator idea.</strong>
+A mortgage calculator: enter price, down payment, rate, and term, and show the monthly payment and total interest, defaulting to the Maple Street Duplex numbers.</p>
+<p><strong>Next lesson preview.</strong>
+Now we combine income and costs into the heart of the deal: cash flow.</p>
+</section>
+<section class="slide" id="slide-lesson-6-cash-flow" data-title="Lesson 6 — Cash Flow" aria-roledescription="slide" aria-label="Lesson 6 — Cash Flow">
+<h2 id="lesson-6-cash-flow">Lesson 6 — Cash Flow</h2>
+<p><strong>Learning goal:</strong> Understand cash flow — the money left over each month — and why it’s the lifeblood of a rental.</p>
+<p><strong>Why this matters.</strong>
+You need the full cash-flow calculation, mortgage included, because this is the number that actually tells you whether the Maple Street Duplex pays for itself or quietly drains your bank account every month.</p>
+<p><strong>Plain-English explanation.</strong>
+<strong>Cash flow</strong> is what’s left from the rent after you pay all the property’s expenses, including the mortgage. <strong>Positive cash flow</strong> means money in your pocket each month; <strong>negative cash flow</strong> means you’re paying out of your own funds to keep the property — a dangerous position if it continues.</p>
+<p>To find cash flow, start with effective rental income (Lesson 4) and subtract every operating expense: mortgage payment, property taxes, insurance, maintenance, property management, and any utilities or fees you cover. The leftover is your cash flow. Many investors aim for healthy positive cash flow so the property pays for itself and provides income, rather than betting only on uncertain appreciation.</p>
+<p>A key beginner trap is forgetting expenses, which makes a deal look better than it is. Experienced investors budget for <em>all</em> costs, including occasional big ones like a new roof or furnace, often by setting aside a monthly reserve. A property with thin or negative cash flow leaves no cushion for surprises.</p>
+<p><strong>Important terms explained simply.</strong></p>
+<ul>
+<li><strong>Cash flow:</strong> rent minus all expenses, including the mortgage.</li>
+<li><strong>Positive vs. negative cash flow:</strong> money left over vs. money you must add.</li>
+<li><strong>Operating expenses:</strong> taxes, insurance, maintenance, management, etc.</li>
+<li><strong>Reserves:</strong> money set aside for big or unexpected repairs.</li>
+</ul>
+<p><strong>Practical example — the full cash-flow calculator.</strong>
+The Maple Street Duplex: effective rent $2,280/month (Lesson 4). Expenses: mortgage $1,247 (Lesson 5), taxes $250, insurance $100, maintenance/reserves $150, management $182 (8% of gross rent, Lesson 2) — total $1,929. Cash flow = $2,280 − $1,929 = <strong>+$351/month</strong> (positive). This is the number that matters — not the $2,400 gross rent quoted in the listing.</p>
+<p><strong>Decision scenario.</strong>
+Your Deal Worksheet shows the Maple Street Duplex at +$351/month cash flow. A more optimistic worksheet — skipping the management fee and rounding maintenance down to $50/month — would show roughly +$533/month instead. Which number should you actually use to decide?
+A. The more optimistic $533/month, since it’s still “positive” either way.
+B. The realistic $351/month, since underestimating expenses to make a deal look better is exactly the trap this lesson warns against — and the gap between the two numbers is itself a red flag about how easily this math can be inflated.
+<em>B. The whole discipline of this lesson is refusing to let optimistic assumptions substitute for a full expense list.</em></p>
+<p><strong>Mini exercise.</strong>
+Effective rent is $1,800/month and total expenses are $1,500/month. What’s the monthly cash flow? <em>Answer:</em> $1,800 − $1,500 = <strong>+$300</strong>.</p>
+<p><strong>Common mistakes.</strong></p>
+<ul>
+<li>Forgetting expenses (especially maintenance and vacancy), overstating cash flow.</li>
+<li>Accepting negative cash flow hoping appreciation will bail you out.</li>
+<li>Skipping reserves, leaving no cushion for big repairs.</li>
+</ul>
+<p><strong>Red flag.</strong>
+A cash-flow projection that looks suspiciously round or optimistic, especially one missing a line item for maintenance, management, or vacancy entirely.</p>
+<p><strong>One mistake that costs money.</strong> Rounding down or omitting a maintenance/reserve line to make a marginal deal look like it cash-flows positively.</p>
+<p><strong>Before you continue.</strong> Finalize your Deal Worksheet’s cash-flow line: “Effective rent $2,280 − expenses $1,929 = +$351/month cash flow.”</p>
+<p><strong>Key takeaways.</strong>
+Cash flow is rent minus all expenses, including the mortgage — the lifeblood of a rental. Aim for positive cash flow with reserves for surprises. Counting every expense keeps you from overpaying.</p>
+<p><strong>Suggested simulator idea.</strong>
+A full cash-flow calculator: enter rent, vacancy, mortgage, taxes, insurance, maintenance, and management, and show monthly and annual cash flow with a positive/negative flag, defaulting to the Maple Street Duplex.</p>
+<p><strong>Next lesson preview.</strong>
+Before moving to returns, Lesson 6A covers something every buyer should check first: the full cost of financing, and how it changes when the property is still under construction.</p>
+</section>
+<section class="slide" id="slide-lesson-6a-already-built-vs-under-construction" data-title="Lesson 6A — Already Built vs. Under Construction: The Full Cost of Financing" aria-roledescription="slide" aria-label="Lesson 6A — Already Built vs. Under Construction: The Full Cost of Financing">
+<h2 id="lesson-6a-already-built-vs-under-construction">Lesson 6A — Already Built vs. Under Construction: The Full Cost of Financing</h2>
+<p><strong>Learning goal:</strong> Add up everything a property really costs, beyond the price and the mortgage payment, and compare an already-built property with one still under construction.</p>
+<p><strong>Why this matters.</strong>
+You need the full cost list because the bank’s monthly payment is only the most visible bill. Life insurance, bank and notary fees, rent you keep paying while you wait for handover, finishing works, and furniture can add tens of thousands to the cash you need, and they decide whether you can afford the deal at all.</p>
+<p><strong>Plain-English explanation.</strong>
+Property comes at two stages. An <strong>already-built</strong> property exists today: you can inspect it, move in or rent it out right after closing, and the mortgage starts working for you immediately. A property <strong>under construction</strong> (bought <strong>off-plan</strong> from a developer) is not finished yet. You sign now, and you get the keys at <strong>handover</strong>, often 12–36 months later. Developers usually price it lower, but the waiting period has costs of its own.</p>
+<p>Whichever stage you buy at, the bank’s loan brings extra costs beyond principal and interest. Many banks require <strong>mortgage life insurance</strong>, a policy that repays the loan if the borrower dies. It is priced as a yearly percentage of the loan, and depending on the bank it is required for the <strong>1st year only</strong> or for the <strong>whole loan term</strong>, a difference that can be worth thousands. There are also <strong>administrative costs</strong>: one-time fees at signing (loan analysis, valuation, notary, land registry) and recurring ones (a monthly loan admin fee, compulsory property insurance).</p>
+<p>A property under construction adds its own list. Until handover you may keep <strong>paying rent</strong> for the home you live in now (or, if you are buying to rent it out, you collect no rent yet). Some banks pay out the loan before completion, so you <strong>pay interest during construction</strong> without being able to use the property. You may have to pay the developer for <strong>construction or finishing works</strong> the mortgage doesn’t cover, such as floors, bathroom, kitchen and doors if the apartment is delivered unfinished. And for either type you still need <strong>furniture, appliances, and everything required for normal living</strong> before anyone can live there. Delays raise every waiting cost, and if the developer runs into financial trouble, your money can be stuck. Off-plan buying carries <strong>construction risk</strong> that an existing building doesn’t.</p>
+<p>The rule that follows: <strong>an off-plan price is only a real discount if it is bigger than the costs of waiting and finishing</strong>, after allowing for delay. Rules, insurance requirements, and fees vary by country and bank, so ask your lender for its full cost schedule. In the EU, lenders must give you a standardised sheet (the ESIS) showing the total cost of the loan.</p>
+<p><strong>Important terms explained simply.</strong></p>
+<ul>
+<li><strong>Under construction / off-plan:</strong> buying a property from a developer before it is finished.</li>
+<li><strong>Handover:</strong> the day the developer gives you the keys to the finished property.</li>
+<li><strong>Finishing level:</strong> how complete the property is at handover, from “turnkey” (ready to live in) to an unfinished shell.</li>
+<li><strong>Mortgage life insurance:</strong> a policy, often required by the bank, that repays the loan if the borrower dies.</li>
+<li><strong>Administrative costs:</strong> bank, valuation, notary, and registration fees, one-time and monthly.</li>
+<li><strong>Cash needed before move-in:</strong> every payment you make before the property can house you or a tenant.</li>
+</ul>
+<p><strong>Practical example — the full financing cost calculator.</strong>
+Alongside Maple Street, you look at a second property: a one-bedroom apartment in <strong>Birch Lane Residences</strong>, a building still under construction, priced at $200,000, with handover in 18 months and delivered unfinished. With 15% down ($30,000), a $170,000 mortgage at 7% over 30 years costs <strong>$1,131/month</strong>. The bank requires life insurance at 0.3% of the outstanding balance per year: about <strong>$508</strong> in year 1, or about <strong>$10,164</strong> over the whole 30-year term. Add $2,500 in one-time fees, a $10 monthly admin fee and $150/year property insurance, and the real monthly cost in year 1 is about <strong>$1,196</strong>, not $1,131. Before you can live there, you also pay 18 months of rent on your current home ($900 × 18 = $16,200), $15,000 of finishing works, and $12,000 for furniture and appliances. <strong>Cash needed before move-in: $75,700</strong>, more than 2.5 times the $30,000 down payment. Over the full loan term, the total comes to about <strong>$501,000</strong> for a $200,000 apartment; most of the difference is interest.</p>
+<table>
+<tr><th>Cost item</th><th>Birch Lane (under construction, $200,000)</th><th>Finished apartment nearby ($220,000)</th></tr>
+<tr><td>Down payment (15%)</td><td>$30,000</td><td>$33,000</td></tr>
+<tr><td>One-time bank, notary &amp; registration fees</td><td>$2,500</td><td>$2,500</td></tr>
+<tr><td>Rent paid while waiting for handover</td><td>$16,200 (18 months)</td><td>$0</td></tr>
+<tr><td>Construction / finishing works</td><td>$15,000</td><td>$0</td></tr>
+<tr><td>Furniture, appliances &amp; essentials</td><td>$12,000</td><td>$12,000</td></tr>
+<tr><td><strong>Cash needed before move-in</strong></td><td><strong>$75,700</strong></td><td><strong>$47,500</strong></td></tr>
+<tr><td>Monthly cost, year 1 (mortgage + life insurance + fees)</td><td>$1,196</td><td>$1,313</td></tr>
+<tr><td>Total over a 30-year loan term</td><td>≈$501,100</td><td>≈$514,700</td></tr>
+</table>
+<p><strong>Decision scenario.</strong>
+The developer advertises Birch Lane as “$20,000 cheaper than the finished apartments next door.” Is it?
+A. Yes. $200,000 is less than $220,000, so the off-plan apartment is the better deal.
+B. Look at both timelines. Up front, the off-plan apartment needs <strong>$28,200 more cash</strong> ($75,700 vs. $47,500), because the $31,200 of rent and finishing costs is bigger than the $20,000 discount. Over 30 years, the smaller loan saves enough interest that the lifetime total ends up about $13,500 lower. But that advantage assumes on-time handover, and each month of delay costs another $900 in rent, so a 15-month delay wipes it out. Buy off-plan only if you can afford the extra cash now and can live with the delay and developer risk.
+<em>B. Neither answer is automatic. The lesson is to compare the cash needed before move-in and the lifetime total, and then to put a price on the delay risk. Comparing price tags alone tells you neither.</em></p>
+<p><strong>Mini exercise.</strong>
+Your bank requires life insurance at 0.3% per year on a $170,000 loan. Roughly how much will you pay in year 1? <em>Answer:</em> 0.3% × $170,000 ≈ <strong>$510</strong>. It is slightly less ($508) if the premium follows the outstanding balance, which falls as you repay.</p>
+<p><strong>Common mistakes.</strong></p>
+<ul>
+<li>Budgeting only for the down payment and the monthly mortgage, and forgetting insurance, fees, finishing, and furniture.</li>
+<li>Not asking whether life insurance is required for the 1st year only or for the whole loan term.</li>
+<li>Assuming an off-plan project will be delivered on time, and not budgeting rent for a delay.</li>
+<li>Comparing an unfinished off-plan price with a finished, ready-to-use property as if they were the same product.</li>
+</ul>
+<p><strong>Red flag.</strong>
+A developer asking for large payments before matching construction milestones, without a bank guarantee, escrow account, or other protection for your money, or advertising a price without saying what finishing level you will get.</p>
+<p><strong>One mistake that costs money.</strong> Signing for an off-plan property with exactly enough cash for the down payment, then running out of money between signing and handover, when rent, finishing works, and furniture all come due at once.</p>
+<p><strong>Before you continue.</strong> Add to your Deal Worksheet: “Maple Street status: already built — rent starts at closing, no construction wait. Lender’s life insurance (1st year or whole term?) and monthly fees: ask the lender. If required, they reduce the +$351/month cash flow.” Then run Birch Lane through the Full Financing Cost Calculator with your own bank’s numbers.</p>
+<p><strong>Key takeaways.</strong>
+The mortgage payment is only part of the cost: add life insurance (1st year or whole term), one-time and monthly administrative costs, and furniture. Under-construction property adds rent while you wait, possible interest during construction, finishing works, and delay and developer risk. An off-plan discount is only real if it exceeds those costs.</p>
+<p><strong>Suggested simulator idea.</strong>
+A full financing cost calculator: choose “already built” or “under construction,” enter the loan, life insurance, fees, construction period, finishing works, and furniture, and see the cash needed before move-in, the real monthly cost, and the total over the loan term. It defaults to the Birch Lane apartment and is now in the companion simulator.</p>
+<p><strong>Next lesson preview.</strong>
+Next, a quick way to judge a property’s return: the cap rate.</p>
+</section>
+<section class="slide" id="slide-lesson-7-cap-rate" data-title="Lesson 7 — Cap Rate" aria-roledescription="slide" aria-label="Lesson 7 — Cap Rate">
+<h2 id="lesson-7-cap-rate">Lesson 7 — Cap Rate</h2>
+<p><strong>Learning goal:</strong> Understand the capitalization rate and how investors use it to compare properties.</p>
+<p><strong>Why this matters.</strong>
+You need a mortgage-free comparison number because cap rate lets you compare the Maple Street Duplex to a property with entirely different financing terms — cash flow alone can’t do that.</p>
+<p><strong>Plain-English explanation.</strong>
+The <strong>cap rate (capitalization rate)</strong> is a quick measure of a property’s return, ignoring any mortgage. It’s the property’s yearly <strong>net operating income (NOI)</strong> divided by its price, shown as a percentage. NOI is the income left after operating expenses but <em>before</em> the mortgage payment. So cap rate answers: “If I bought this property in cash, what annual return would the operations produce?”</p>
+<p>The formula: <strong>cap rate = annual NOI ÷ purchase price</strong>. A $200,000 property with $14,000 of NOI has a 7% cap rate. Higher cap rates generally mean higher returns but often higher risk or less desirable locations; lower cap rates often reflect safer, prime properties where investors accept less yield for stability.</p>
+<p>Cap rate is useful for quickly comparing properties and gauging whether a price is reasonable for an area, but it has limits: it ignores financing, appreciation, and your personal taxes. Use it as a fast screen, not the whole analysis.</p>
+<p><strong>Important terms explained simply.</strong></p>
+<ul>
+<li><strong>Cap rate:</strong> annual net operating income ÷ purchase price.</li>
+<li><strong>Net operating income (NOI):</strong> income after operating expenses, before the mortgage.</li>
+<li><strong>Higher vs. lower cap rate:</strong> more yield/risk vs. safer/prime but lower yield.</li>
+<li><strong>Screening tool:</strong> a quick comparison, not a complete analysis.</li>
+</ul>
+<p><strong>Practical example — the NOI and cap-rate tool.</strong>
+The Maple Street Duplex: effective rent $27,360/year, operating expenses excluding the mortgage (taxes $3,000, insurance $1,200, maintenance/reserves $1,800, management $2,189) ≈ $8,189, so NOI = $27,360 − $8,189 = <strong>$19,171</strong>. Cap rate = $19,171 ÷ $250,000 = <strong>7.7%</strong>. If similar duplexes in the area sell at 6.5-7% cap rates, the Maple Street Duplex may be reasonably priced or even a slight bargain — worth the closer look Lesson 8 provides.</p>
+<p><strong>Decision scenario.</strong>
+A competing property offers a 9.5% cap rate — noticeably higher than the Maple Street Duplex’s 7.7%. Does the higher cap rate automatically make it the better deal?
+A. Yes — higher cap rate always means a better investment.
+B. Not automatically — a meaningfully higher cap rate often reflects higher perceived risk or a less desirable location, and deserves the same scrutiny Lesson 8 (valuation) and Lesson 9 (location) will teach, not an automatic “yes.”
+<em>B. This lesson explicitly warns that higher cap rates often signal more risk, not a free lunch — the number alone doesn’t tell you why it’s higher.</em></p>
+<p><strong>Mini exercise.</strong>
+A property has $18,000 NOI and costs $300,000. What’s the cap rate? <em>Answer:</em> $18,000 ÷ $300,000 = <strong>6%</strong>.</p>
+<p><strong>Common mistakes.</strong></p>
+<ul>
+<li>Confusing NOI with cash flow; cap rate excludes the mortgage.</li>
+<li>Chasing high cap rates without realizing they often signal higher risk.</li>
+<li>Relying on cap rate alone, ignoring financing and appreciation.</li>
+</ul>
+<p><strong>Red flag.</strong>
+A cap rate dramatically higher than comparable properties in the same area, with no obvious explanation (condition, location, tenant quality).</p>
+<p><strong>One mistake that costs money.</strong> Choosing a property purely because it has the highest cap rate among your options, without investigating why.</p>
+<p><strong>Before you continue.</strong> Add to your Deal Worksheet: “NOI: $19,171. Cap rate: 7.7%. Area comparable cap rates: ~6.5-7%.”</p>
+<p><strong>Key takeaways.</strong>
+Cap rate (NOI ÷ price) is a fast way to compare property returns, ignoring the mortgage. Higher cap rates mean more yield but often more risk. It’s a screening tool, not the full picture.</p>
+<p><strong>Suggested simulator idea.</strong>
+A cap-rate calculator: enter income, operating expenses, and price, and show NOI and cap rate with a comparison note, defaulting to the Maple Street Duplex.</p>
+<p><strong>Next lesson preview.</strong>
+Next, how to estimate what a property is actually worth: valuation.</p>
+</section>
+<section class="slide" id="slide-lesson-8-property-valuation" data-title="Lesson 8 — Property Valuation" aria-roledescription="slide" aria-label="Lesson 8 — Property Valuation">
+<h2 id="lesson-8-property-valuation">Lesson 8 — Property Valuation</h2>
+<p><strong>Learning goal:</strong> Learn the main ways investors estimate what a property is worth.</p>
+<p><strong>Why this matters.</strong>
+You need more than one valuation method because relying on the asking price alone means trusting the seller’s number instead of forming your own independent view.</p>
+<p><strong>Plain-English explanation.</strong>
+<strong>Valuation</strong> is estimating a property’s fair market value — what it should reasonably sell for. Getting this right protects you from overpaying. There are three common approaches, and good investors cross-check them.</p>
+<p>The <strong>sales comparison approach</strong> looks at recent sale prices of similar nearby properties (“comps”) and adjusts for differences in size, condition, and features. This is the most common method for homes. The <strong>income approach</strong> values a property based on the income it produces, often using the cap rate (Lesson 7) — most relevant for rentals and commercial property. The <strong>cost approach</strong> estimates what it would cost to rebuild the property from scratch plus the land value — useful for unique or new buildings.</p>
+<p>No method is perfect, so investors use them together to triangulate a sensible range. They also order a professional <strong>appraisal</strong> (an expert’s independent valuation, usually required by lenders) and an <strong>inspection</strong> (a check of the property’s physical condition) before buying, to avoid surprises.</p>
+<p><strong>Important terms explained simply.</strong></p>
+<ul>
+<li><strong>Valuation:</strong> estimating a property’s fair market value.</li>
+<li><strong>Comps (sales comparison):</strong> recent sales of similar nearby properties.</li>
+<li><strong>Income approach:</strong> valuing a property by the income it generates.</li>
+<li><strong>Appraisal / inspection:</strong> an expert’s valuation / a check of physical condition.</li>
+</ul>
+<p><strong>Practical example — comps vs. income approach comparison.</strong>
+The Maple Street Duplex is listed at $250,000. Comps: three similar nearby duplexes sold for $238,000-$248,000 recently (sales comparison suggests ~$243,000). The income approach, using the area’s ~7% typical cap rate and the duplex’s $19,171 NOI, suggests $19,171 ÷ 0.07 ≈ <strong>$274,000</strong>. The two methods disagree — comps suggest the price is slightly high, while the income approach suggests it’s a bargain. That gap itself is useful information: it’s worth checking whether the comps were weaker properties, or whether the 7% cap-rate assumption is too generous for this specific location.</p>
+<p><strong>Decision scenario.</strong>
+Given the disagreement above — comps at ~$243,000, income approach at ~$274,000 — how do you proceed?
+A. Pick whichever number supports the price you want to pay and move forward.
+B. Investigate why the two approaches disagree (check the comps’ condition and true comparability, and stress-test the cap-rate assumption) before settling on a value range, and order a professional appraisal and inspection either way.
+<em>B. Cross-checking methods is only useful if you actually resolve the disagreement rather than cherry-picking the convenient number — and no valuation method replaces a real appraisal and inspection.</em></p>
+<p><strong>Mini exercise.</strong>
+Three comparable homes sold for $300,000, $310,000, and $305,000. What’s a reasonable starting value estimate? <em>Answer:</em> about <strong>$305,000</strong> (the rough average), before adjusting for differences.</p>
+<p><strong>Common mistakes.</strong></p>
+<ul>
+<li>Relying on the asking price as if it were the true value.</li>
+<li>Using only one valuation method instead of cross-checking.</li>
+<li>Skipping the inspection and discovering costly problems later.</li>
+</ul>
+<p><strong>Red flag.</strong>
+A buyer relying solely on the seller’s or agent’s stated value, with no independent comps, income-approach check, or appraisal at all.</p>
+<p><strong>One mistake that costs money.</strong> Skipping a professional inspection to make an offer more competitive, then discovering a major structural or system problem after closing.</p>
+<p><strong>Before you continue.</strong> Add to your Deal Worksheet: “Sales comparison estimate: ~$243,000. Income approach estimate: ~$274,000. Listed price: $250,000 — within a defensible range, pending appraisal and inspection.”</p>
+<p><strong>Key takeaways.</strong>
+Valuation estimates fair value using sales comparison, income, and cost approaches, cross-checked together. Always get an appraisal and inspection before buying. Knowing value protects you from overpaying.</p>
+<p><strong>Suggested simulator idea.</strong>
+A valuation tool: enter comps and rental income, and show estimates from the comparison and income approaches side by side, defaulting to the Maple Street Duplex.</p>
+<p><strong>Next lesson preview.</strong>
+The oldest rule in real estate is next: location.</p>
+</section>
+<section class="slide" id="slide-lesson-9-location-analysis" data-title="Lesson 9 — Location Analysis" aria-roledescription="slide" aria-label="Lesson 9 — Location Analysis">
+<h2 id="lesson-9-location-analysis">Lesson 9 — Location Analysis</h2>
+<p><strong>Learning goal:</strong> Understand why location drives real estate value and how to evaluate it.</p>
+<p><strong>Why this matters.</strong>
+You need a structured location scorecard because you can renovate a building but you can never move it — which means a location mistake is the one error in this whole path you cannot fix after closing.</p>
+<p><strong>Plain-English explanation.</strong>
+“Location, location, location” is a cliché because it’s true. A property’s location largely determines its value, its rent, how easily it stays occupied, and how it appreciates over time. You can renovate a building, but you can’t move it — so analyzing location is one of the most important things an investor does.</p>
+<p>Good locations share traits: strong <strong>job markets</strong> (people need work to pay rent), population and income growth, good schools, low crime, and amenities like transport, shops, and parks. Investors also study <strong>supply and demand</strong> — is there a shortage of housing (supporting prices and rents) or a glut of new construction (pressuring them)? <strong>Path of growth</strong> matters too: areas where development and investment are heading often appreciate well.</p>
+<p>Location analysis happens at multiple levels: the region (is the city growing?), the neighborhood (is it improving or declining?), and the specific street (is it quiet, safe, well-kept?). A great property in a weak location is usually a worse investment than an average property in a strong one.</p>
+<p><strong>Important terms explained simply.</strong></p>
+<ul>
+<li><strong>Location analysis:</strong> evaluating where a property is and how that affects value.</li>
+<li><strong>Job market:</strong> local employment, which drives rental demand.</li>
+<li><strong>Supply and demand:</strong> the balance of available housing vs. people wanting it.</li>
+<li><strong>Path of growth:</strong> the direction in which development is expanding.</li>
+</ul>
+<p><strong>Practical example — the location scorecard.</strong>
+Score Maple Street’s neighborhood (0-2 points each, 10 max): job market growth (+2, a hospital and tech campus are expanding nearby), population/income growth (+2, steady growth over 5 years), schools (+1, average-rated), crime (+2, low and falling), supply/demand (+1, moderate new construction nearby, worth monitoring). Total: <strong>8/10</strong> — a solidly strong location, with new construction as the one factor worth tracking (tying into Lesson 10’s market cycles).</p>
+<p><strong>Decision scenario.</strong>
+Two duplexes are priced identically. One is the Maple Street Duplex (location score 8/10). The other is in a town that just lost its largest employer and has rising vacancy citywide (location score, honestly assessed, might be 3/10). Which deserves the higher price, all else equal?
+A. They deserve the same price since the buildings themselves are similar.
+B. The Maple Street Duplex deserves the premium — a stronger location score means stronger rental demand, easier tenancy, and better appreciation odds, and a great property in a weak location usually underperforms an average property in a strong one.
+<em>B. This is the lesson’s central claim, applied directly: location outweighs the building.</em></p>
+<p><strong>Mini exercise.</strong>
+Which factor most directly supports rental demand: nearby job growth or fresh paint on the walls? <em>Answer:</em> <strong>nearby job growth</strong> — people need income to rent, and you can’t change location with paint.</p>
+<p><strong>Common mistakes.</strong></p>
+<ul>
+<li>Focusing on the building while ignoring the neighborhood and city trends.</li>
+<li>Buying in declining areas just because the price is low.</li>
+<li>Overlooking supply: too much new construction can depress rents.</li>
+</ul>
+<p><strong>Red flag.</strong>
+A property priced attractively low specifically because it sits in an area with a shrinking job base or rising vacancy — the low price is often the market correctly pricing in the location risk, not a bargain.</p>
+<p><strong>One mistake that costs money.</strong> Buying the nicest-looking building on the block while ignoring that the surrounding job market and population trend are both declining.</p>
+<p><strong>Before you continue.</strong> Finalize the Maple Street Duplex’s location scorecard in your Deal Worksheet: “Location score: 8/10 (jobs +2, growth +2, schools +1, crime +2, supply/demand +1).”</p>
+<p><strong>Key takeaways.</strong>
+Location drives value, rent, occupancy, and appreciation — and can’t be changed. Evaluate the region, neighborhood, and street for jobs, growth, supply and demand, and amenities. A strong location usually beats a nicer building in a weak one.</p>
+<p><strong>Suggested simulator idea.</strong>
+A location scorecard: rate factors (jobs, growth, schools, crime, supply/demand) and get a location quality score out of 10, defaulting to the Maple Street Duplex’s inputs.</p>
+<p><strong>Next lesson preview.</strong>
+Next, how the whole market rises and falls: real estate cycles.</p>
+</section>
+<section class="slide" id="slide-lesson-10-market-cycles" data-title="Lesson 10 — Market Cycles" aria-roledescription="slide" aria-label="Lesson 10 — Market Cycles">
+<h2 id="lesson-10-market-cycles">Lesson 10 — Market Cycles</h2>
+<p><strong>Learning goal:</strong> Understand that real estate moves in cycles and what each phase means for investors.</p>
+<p><strong>Why this matters.</strong>
+You need to recognize the cycle’s phase because Lesson 9 flagged “moderate new construction nearby” as worth monitoring at Maple Street — and this lesson is what tells you whether that’s an early warning or background noise.</p>
+<p><strong>Plain-English explanation.</strong>
+Real estate doesn’t rise in a straight line — it moves in <strong>market cycles</strong> of expansion and contraction that can last years. Understanding where the market is in its cycle helps you set realistic expectations and avoid buying at the worst time.</p>
+<p>A common way to describe the cycle has four phases. In <strong>recovery</strong>, the market is healing after a downturn, with low building and improving demand. In <strong>expansion</strong>, demand is strong, prices and rents rise, and new construction picks up. In <strong>hyper-supply</strong>, builders overshoot, supply outpaces demand, and growth slows. In <strong>recession</strong>, prices and rents fall, vacancies rise, and deals can be found by those with cash and patience.</p>
+<p>Cycles are driven by the economy, interest rates, employment, and construction activity. You can’t time them perfectly, but you can avoid obvious mistakes — like assuming rapid recent gains will continue forever, or overpaying at the peak of an expansion. Investors who focus on solid cash flow (Lesson 6) are less at the mercy of the cycle than those betting purely on appreciation.</p>
+<p><strong>Important terms explained simply.</strong></p>
+<ul>
+<li><strong>Market cycle:</strong> the recurring rise and fall of real estate over years.</li>
+<li><strong>Expansion / recession:</strong> rising prices and rents / falling prices and higher vacancy.</li>
+<li><strong>Hyper-supply:</strong> too much new construction relative to demand.</li>
+<li><strong>Counter-cyclical buying:</strong> purchasing in downturns when prices are lower.</li>
+</ul>
+<p><strong>Practical example — the cycle-position map.</strong>
+Maple Street’s area shows strong job growth and rising rents (expansion signs) but also “moderate new construction nearby” from Lesson 9’s scorecard — a possible early signal of the transition toward hyper-supply. Picture the four-phase map: recovery → <strong>expansion (you are here, with an early hyper-supply warning)</strong> → hyper-supply → recession. A cautious investor notes this and leans harder on the Maple Street Duplex’s solid, positive cash flow (Lesson 6) rather than counting on continued rapid appreciation.</p>
+<p><strong>Decision scenario.</strong>
+Given the area’s expansion phase with early hyper-supply signs, do you:
+A. Assume rents will keep rising at the same pace indefinitely and underwrite the deal on optimistic future rent growth.
+B. Underwrite the deal on today’s actual rent and cash flow (Lesson 6’s +$351/month), treating any future rent growth as a bonus rather than a requirement for the deal to work.
+<em>B. This is the lesson’s core defense against cycle risk: a deal that only works if the boom continues forever is a much riskier bet than one that already works on today’s numbers.</em></p>
+<p><strong>Mini exercise.</strong>
+In which phase are prices generally lowest and bargains most available? <em>Answer:</em> the <strong>recession</strong> phase (for buyers with cash and patience).</p>
+<p><strong>Common mistakes.</strong></p>
+<ul>
+<li>Assuming recent rapid gains will continue indefinitely.</li>
+<li>Overpaying near the top of an expansion.</li>
+<li>Panicking and selling at the bottom instead of holding cash-flowing property.</li>
+</ul>
+<p><strong>Red flag.</strong>
+A deal that only produces positive cash flow if you assume rents keep rising at recent, rapid rates indefinitely.</p>
+<p><strong>One mistake that costs money.</strong> Underwriting a purchase price based on optimistic future appreciation instead of today’s actual, provable cash flow.</p>
+<p><strong>Before you continue.</strong> Add to your Deal Worksheet: “Cycle position: expansion, with early hyper-supply signal (moderate new construction). Underwriting basis: today’s actual cash flow, not future rent growth.”</p>
+<p><strong>Key takeaways.</strong>
+Real estate moves in multi-year cycles: recovery, expansion, hyper-supply, recession. You can’t time them perfectly, but avoiding peak overpayment and focusing on cash flow reduces your exposure to the cycle.</p>
+<p><strong>Suggested simulator idea.</strong>
+A cycle-position map: place a property purchase on the cycle and show the likely near-term outlook and risks of each phase.</p>
+<p><strong>Next lesson preview.</strong>
+Next, the things that can go wrong: property risks.</p>
+<hr />
+<h3 id="checkpoint-before-you-continue-after-lesson-10">✅ Checkpoint — Before You Continue (After Lesson 10)</h3>
+<ul>
+<li>Can you explain, in one sentence, why the Maple Street Duplex’s $2,400 gross rent isn’t its actual income?</li>
+<li>Can you calculate NOI and cap rate from rent, expenses, and price?</li>
+<li>Can you name the three valuation approaches and why cross-checking them matters?</li>
+<li>Can you score a location on jobs, growth, schools, crime, and supply/demand?</li>
+<li>Can you name the four real estate market cycle phases and identify rough signs of each?</li>
+<li>Can you list the costs beyond the mortgage payment (life insurance, fees, finishing, furniture) and explain when an off-plan discount is a real discount?</li>
+</ul>
+<p>If any of these feel shaky, skim back before continuing — Lessons 11 through 15 build directly on this foundation.</p>
+</section>
+<section class="slide" id="slide-lesson-11-property-risks" data-title="Lesson 11 — Property Risks" aria-roledescription="slide" aria-label="Lesson 11 — Property Risks">
+<h2 id="lesson-11-property-risks">Lesson 11 — Property Risks</h2>
+<p><strong>Learning goal:</strong> Recognize the main risks of real estate investing and how to manage them.</p>
+<p><strong>Why this matters.</strong>
+You need a full risk list, not just the ones that already worried you, because the risks you haven’t thought of yet are exactly the ones a stress test (coming in Lesson 14) is designed to catch.</p>
+<p><strong>Plain-English explanation.</strong>
+Real estate can be rewarding, but it carries real risks that beginners often underestimate. Knowing them lets you plan and protect yourself.</p>
+<p><strong>Vacancy risk</strong> is the property sitting empty with no rent while expenses continue. <strong>Maintenance and capital risk</strong> is the cost of repairs, from small fixes to big-ticket items like roofs and HVAC systems. <strong>Tenant risk</strong> includes non-payment, damage, or difficult evictions. <strong>Market risk</strong> is prices or rents falling in a downturn. <strong>Interest-rate risk</strong> affects financing costs and property values. <strong>Construction risk</strong> applies to property bought under construction: delayed handover, a developer in financial trouble, or a finished product that differs from the plans (Lesson 6A). <strong>Liquidity risk</strong> is real estate’s slowness to sell — you can’t cash out quickly in an emergency. And <strong>leverage risk</strong> means a mortgage magnifies losses if things go wrong.</p>
+<p>You manage these with cushions and care: maintain cash <strong>reserves</strong> for repairs and vacancies, screen tenants carefully, buy with positive cash flow so you’re not dependent on appreciation, avoid over-leveraging, carry proper <strong>insurance</strong>, and diversify (don’t put everything into one property). Risk can’t be eliminated, but it can be planned for.</p>
+<p><strong>Important terms explained simply.</strong></p>
+<ul>
+<li><strong>Vacancy risk:</strong> lost rent while a property is empty.</li>
+<li><strong>Capital expenditure (capex):</strong> large, occasional repairs (roof, furnace).</li>
+<li><strong>Liquidity risk:</strong> the difficulty of selling property quickly.</li>
+<li><strong>Reserves:</strong> savings set aside to cover surprises.</li>
+</ul>
+<p><strong>Practical example — the vacancy + repair stress test.</strong>
+At the Maple Street Duplex, baseline cash flow is +$351/month. Now stress-test it: one unit sits vacant for 2 months this year (losing ~$200/month in averaged income) AND the furnace fails, costing $3,500. Without reserves, that single year’s cash flow would swing sharply negative. With 6 months of expenses ($1,929 × 6 ≈ $11,574) held in reserve, the investor covers both the vacancy gap and the repair without financial strain, and the deal survives its worst realistic year.</p>
+<p><strong>Decision scenario.</strong>
+You’re deciding how much cash reserve to keep for the Maple Street Duplex before closing. Do you:
+A. Keep only the down payment and closing costs ready, planning to “figure out” repairs if they come up.
+B. Set aside an additional reserve fund (e.g., 6 months of total expenses) specifically for vacancy and capital repairs, before counting the deal as fully financed.
+<em>B. This lesson’s stress test only protects you if the reserve actually exists before you need it — planning to “figure it out later” is how a single bad month turns into a forced sale.</em></p>
+<p><strong>Mini exercise.</strong>
+Why is keeping cash reserves important for a landlord? <em>Answer:</em> to cover <strong>vacancies and repairs</strong> without being forced to sell or default when surprises hit.</p>
+<p><strong>Common mistakes.</strong></p>
+<ul>
+<li>Having no reserves for vacancies and big repairs.</li>
+<li>Over-leveraging so any setback threatens the whole investment.</li>
+<li>Underestimating tenant, maintenance, and liquidity risks.</li>
+</ul>
+<p><strong>Red flag.</strong>
+A buyer with a down payment and closing costs covered, but zero additional reserve set aside for vacancy or repairs.</p>
+<p><strong>One mistake that costs money.</strong> Closing on a property with just enough cash for the down payment, leaving no reserve for the first unexpected repair or vacancy.</p>
+<p><strong>Before you continue.</strong> Add to your Deal Worksheet: "Reserve target: 6 months of expenses ≈ $11,574. Reserve currently available: ___."</p>
+<p><strong>Key takeaways.</strong>
+Real estate risks include vacancy, maintenance, tenants, market downturns, rates, illiquidity, and leverage. Manage them with reserves, careful tenant screening, positive cash flow, sensible leverage, insurance, and diversification.</p>
+<p><strong>Suggested simulator idea.</strong>
+A vacancy + repair stress-test tool: apply a vacancy spell plus a big repair to a property and see whether reserves cover it, defaulting to the Maple Street Duplex.</p>
+<p><strong>Next lesson preview.</strong>
+Next, where real estate fits among your other investments.</p>
+</section>
+<section class="slide" id="slide-lesson-12-real-estates-role-in-a-portfolio" data-title="Lesson 12 — Real Estate’s Role in a Portfolio" aria-roledescription="slide" aria-label="Lesson 12 — Real Estate’s Role in a Portfolio">
+<h2 id="lesson-12-real-estates-role-in-a-portfolio">Lesson 12 — Real Estate’s Role in a Portfolio</h2>
+<p><strong>Learning goal:</strong> Understand why and how real estate fits into a broader investment portfolio.</p>
+<p><strong>Why this matters.</strong>
+You need to see real estate’s place in a larger plan because a single property, however carefully analyzed, is still one concentrated bet unless it’s deliberately sized against your total wealth.</p>
+<p><strong>Plain-English explanation.</strong>
+Real estate plays a distinct role alongside stocks and bonds. It can provide <strong>steady income</strong> (rent or REIT dividends), <strong>appreciation</strong> over time, a degree of <strong>inflation protection</strong> (rents and property values often rise with inflation), and <strong>diversification</strong> — because real estate doesn’t always move in step with the stock market.</p>
+<p>This <strong>low correlation</strong> is valuable: when stocks struggle, real estate may hold up differently, smoothing your overall returns. Real estate also gives many investors a tangible asset they understand and can borrow against. For these reasons, many diversified portfolios include some real estate exposure, whether through direct property or REITs.</p>
+<p>How much to hold depends on your goals, your tolerance for the extra work (for direct ownership), and your need for liquidity. REITs make it easy to add a modest real estate slice without large sums or landlord duties; direct ownership suits those wanting control, leverage, and hands-on involvement. The point is balance — real estate as one component, not the whole portfolio.</p>
+<p><strong>Important terms explained simply.</strong></p>
+<ul>
+<li><strong>Diversification:</strong> spreading across asset types that don’t all move together.</li>
+<li><strong>Correlation:</strong> how closely two assets move; low correlation aids diversification.</li>
+<li><strong>Inflation protection:</strong> the tendency of rents and property values to rise with prices.</li>
+<li><strong>Tangible asset:</strong> a physical asset you can see and use.</li>
+</ul>
+<p><strong>Practical example.</strong>
+An investor holds mostly stocks and bonds and adds a 15% allocation to real estate via a REIT ETF for diversification and income, without becoming a landlord. A different investor with time and interest instead buys the Maple Street Duplex directly, using leverage for higher potential returns. Both add real estate’s distinct benefits to their portfolio in the way that suits them.</p>
+<p><strong>Decision scenario.</strong>
+If you buy the Maple Street Duplex with $62,500 cash, and your total investable net worth is $150,000, what percentage of your total wealth is now concentrated in this single property’s down payment alone?
+A. It doesn’t matter as long as the property cash-flows.
+B. $62,500 ÷ $150,000 ≈ 42% of total wealth in one property’s down payment — worth explicitly acknowledging as a concentration decision, on top of everything Lesson 11’s risk list already covers for that one asset.
+<em>B. A property can pass every test in Lessons 1-11 and still represent an oversized concentration at the portfolio level — this lesson is the check that catches that.</em></p>
+<p><strong>Mini exercise.</strong>
+You want a 15% real estate allocation in a $80,000 portfolio. How much is that? <em>Answer:</em> 15% × $80,000 = <strong>$12,000</strong>.</p>
+<p><strong>Common mistakes.</strong></p>
+<ul>
+<li>Concentrating too much wealth in a single property.</li>
+<li>Ignoring real estate entirely and missing its diversification benefit.</li>
+<li>Overlooking liquidity needs — property can’t be sold quickly.</li>
+</ul>
+<p><strong>Red flag.</strong>
+A single property’s down payment representing a very large share (well over a quarter or so) of an investor’s total net worth, without that concentration being a deliberate, acknowledged choice.</p>
+<p><strong>One mistake that costs money.</strong> Buying a property that passes every deal-level test while never stepping back to check what percentage of total net worth it actually represents.</p>
+<p><strong>Before you continue.</strong> Calculate what percentage of your own (real or hypothetical) total net worth the Maple Street Duplex’s $62,500 down payment would represent.</p>
+<p><strong>Key takeaways.</strong>
+Real estate adds income, appreciation, inflation protection, and diversification thanks to low correlation with stocks. Add it via REITs (easy, liquid) or direct ownership (control, leverage), as one balanced component of a portfolio.</p>
+<p><strong>Suggested simulator idea.</strong>
+A portfolio blend tool: set a real estate allocation alongside stocks/bonds and see the effect on income and diversification.</p>
+<p><strong>Next lesson preview.</strong>
+Next, a direct comparison: real estate versus other assets.</p>
+</section>
+<section class="slide" id="slide-lesson-13-real-estate-vs.-other-assets" data-title="Lesson 13 — Real Estate vs. Other Assets" aria-roledescription="slide" aria-label="Lesson 13 — Real Estate vs. Other Assets">
+<h2 id="lesson-13-real-estate-vs.-other-assets">Lesson 13 — Real Estate vs. Other Assets</h2>
+<p><strong>Learning goal:</strong> Compare real estate to stocks, bonds, and other investments to choose what fits you.</p>
+<p><strong>Why this matters.</strong>
+You need a side-by-side comparison because the Maple Street Duplex isn’t competing in a vacuum — every dollar in its down payment is a dollar not invested in stocks, bonds, or a REIT instead.</p>
+<p><strong>Plain-English explanation.</strong>
+No asset is “best” — each has strengths and weaknesses, and real estate is no exception. Comparing it to alternatives helps you decide how much, if any, belongs in your plan.</p>
+<p>Versus <strong>stocks</strong>: real estate offers more stable, tangible value and the powerful use of leverage, plus rental income, but it’s far less liquid, more work, and harder to diversify with small sums. Stocks are liquid, low-effort, and easy to diversify, but more volatile day to day. Versus <strong>bonds</strong>: real estate generally offers higher potential return and income with more risk and effort; bonds are steadier and passive. Versus <strong>REITs</strong>: direct property gives control and leverage; REITs give liquidity, diversification, and no landlord duties — essentially real estate made easy.</p>
+<p>Key dimensions to weigh: <strong>liquidity</strong> (stocks/REITs win, direct property loses), <strong>effort</strong> (funds win, direct property loses), <strong>leverage</strong> (direct property wins), <strong>income</strong> (real estate and bonds are strong), <strong>diversification ease</strong> (funds/REITs win), and <strong>volatility</strong> (bonds and direct property feel steadier than stocks). The right mix depends on your time, capital, risk tolerance, and goals.</p>
+<p><strong>Important terms explained simply.</strong></p>
+<ul>
+<li><strong>Liquidity:</strong> how quickly you can convert an asset to cash.</li>
+<li><strong>Effort:</strong> the time and management an investment requires.</li>
+<li><strong>Leverage:</strong> real estate’s ability to borrow against the asset.</li>
+<li><strong>Trade-off:</strong> every asset gives up something to gain something else.</li>
+</ul>
+<p><strong>Practical example.</strong>
+A busy investor with limited time chooses stocks and a REIT ETF for liquidity and low effort, accepting more day-to-day volatility. A hands-on investor with capital and time buys the Maple Street Duplex for the leverage, income, and control, accepting the work and illiquidity. Same goal — building wealth — but different assets suited to their circumstances.</p>
+<p><strong>Decision scenario.</strong>
+You have $62,500 available and are torn between the Maple Street Duplex (direct ownership) and putting the same amount into a diversified REIT ETF plus a stock/bond portfolio. Using this lesson’s six dimensions (liquidity, effort, leverage, income, diversification ease, volatility), which one-sentence answer best captures the real trade-off?
+A. “One of them is simply the better investment overall.”
+B. “The duplex offers more leverage, income, and control at the cost of liquidity, effort, and concentration; the REIT/portfolio route offers liquidity, low effort, and easy diversification at the cost of personal leverage and hands-on control.”
+<em>B. This lesson’s whole point is that there’s no universal winner — only a fit between the asset’s trade-offs and your own time, capital, and goals.</em></p>
+<p><strong>Mini exercise.</strong>
+Which is generally easier to sell quickly: shares of a REIT or a rental house? <em>Answer:</em> <strong>shares of a REIT</strong> (far more liquid).</p>
+<p><strong>Common mistakes.</strong></p>
+<ul>
+<li>Assuming one asset class is universally superior.</li>
+<li>Ignoring liquidity needs when choosing direct property.</li>
+<li>Overlooking the effort difference between funds and being a landlord.</li>
+</ul>
+<p><strong>Red flag.</strong>
+Committing a large share of net worth to direct property while having no liquid savings at all for emergencies unrelated to the property.</p>
+<p><strong>One mistake that costs money.</strong> Choosing direct ownership purely because it “feels like real investing,” without honestly weighing the liquidity and effort trade-offs against your actual life circumstances.</p>
+<p><strong>Before you continue.</strong> Write one sentence stating whether the Maple Street Duplex fits your (real or hypothetical) time, capital, and liquidity needs better than a REIT/portfolio alternative — and why.</p>
+<p><strong>Key takeaways.</strong>
+Real estate trades liquidity and effort for leverage, income, and tangible stability. Compare assets across liquidity, effort, leverage, income, diversification, and volatility, then choose a mix that fits your time, capital, and goals.</p>
+<p><strong>Suggested simulator idea.</strong>
+A comparison matrix: rate stocks, bonds, REITs, and direct property across key dimensions to match an investor’s priorities.</p>
+<p><strong>Next lesson preview.</strong>
+You’ve finished the free path. Lessons 14–15 are premium: full deal analysis, then an acquisition plan.</p>
+</section>
+<section class="slide" id="slide-lesson-14-premium-analyzing-a-property-deal-step-by-step" data-title="Lesson 14 — Premium: Analyzing a Property Deal, Step by Step" aria-roledescription="slide" aria-label="Lesson 14 — Premium: Analyzing a Property Deal, Step by Step">
+<h2 id="lesson-14-premium-analyzing-a-property-deal-step-by-step">Lesson 14 — Premium: Analyzing a Property Deal, Step by Step</h2>
+<blockquote>
+<p><strong>Premium lesson.</strong> A complete, repeatable process for analyzing whether a rental property is a good deal — bringing together every Maple Street Duplex number from this whole path.</p>
+</blockquote>
+<p><strong>Learning goal:</strong> Run a full numerical analysis on a potential rental property and judge whether to buy.</p>
+<p><strong>Why this matters.</strong>
+You need one repeatable process, run the same way every time, because pulling together every scattered number from Lessons 1-13 into a single structured analysis is what turns a promising-sounding listing into an actual, defensible decision.</p>
+<p><strong>Plain-English explanation.</strong>
+Analyzing a deal means turning a property into clear numbers and decision-ready returns. Work through these steps in order.</p>
+<p><strong>Step 1 — Estimate income.</strong> Determine market rent from comps (Lesson 4), then apply a realistic vacancy rate to get effective rental income.</p>
+<p><strong>Step 2 — Estimate all expenses.</strong> List operating expenses: property taxes, insurance, maintenance/reserves, property management, and any utilities or fees. Subtract these from effective income to get <strong>net operating income (NOI)</strong> — income before the mortgage.</p>
+<p><strong>Step 3 — Add financing.</strong> Calculate the mortgage payment from the price, down payment, rate, and term (Lesson 5). NOI minus the mortgage payment is your <strong>cash flow</strong> (Lesson 6).</p>
+<p><strong>Step 4 — Compute return metrics.</strong> Calculate the <strong>cap rate</strong> (NOI ÷ price), the <strong>cash-on-cash return</strong> (annual cash flow ÷ the cash you invested), and the <strong>break-even rent</strong> (the rent needed to cover all costs). These let you compare the deal to others and to your targets.</p>
+<p><strong>Step 5 — Stress-test and decide.</strong> Test what happens with higher vacancy, a big repair, or a rate increase. If the deal still works (or at least survives) and meets your return targets with a margin of safety, it’s a candidate. If it only works under perfect conditions, pass.</p>
+<p><strong>Important terms explained simply.</strong></p>
+<ul>
+<li><strong>Net operating income (NOI):</strong> income after operating expenses, before the mortgage.</li>
+<li><strong>Cash-on-cash return:</strong> annual cash flow ÷ the actual cash you invested.</li>
+<li><strong>Break-even rent:</strong> the rent at which the property exactly covers its costs.</li>
+<li><strong>Margin of safety:</strong> buying with enough cushion to survive bad surprises.</li>
+</ul>
+<p><strong>Practical example (worked, full Maple Street Duplex analysis).</strong>
+<strong>Step 1:</strong> Market rent $2,400/month; 5% vacancy → effective income $27,360/year (Lesson 4). <strong>Step 2:</strong> Operating expenses (taxes $3,000, insurance $1,200, maintenance/reserves $1,800, management $2,189) ≈ $8,189 → NOI = <strong>$19,171</strong> (Lesson 7). <strong>Step 3:</strong> Financing: 25% down ($62,500), $187,500 at 7% over 30 years ≈ $1,247/month ≈ $14,964/year (Lesson 5) → cash flow = $19,171 − $14,964 = <strong>$4,207/year</strong> (≈$351/month, matching Lesson 6). <strong>Step 4:</strong> Cap rate = $19,171 ÷ $250,000 = <strong>7.7%</strong> (Lesson 7). Cash-on-cash = $4,207 ÷ (down payment $62,500 + ~$7,500 closing costs = $70,000) ≈ <strong>6.0%</strong>. Break-even rent ≈ total expenses ($1,929/month, Lesson 6) ÷ (1 − 5% vacancy) ≈ $2,031/month, comfortably below the actual $2,400. <strong>Step 5:</strong> Stress test at 10% vacancy and a $3,500 furnace repair in year one: cash flow dips but the 6-month reserve fund from Lesson 11 (~$11,574) fully absorbs it. <strong>Verdict:</strong> a solid deal — positive cash flow, a reasonable 7.7% cap rate versus ~6.5-7% comparables, a healthy 6.0% cash-on-cash return, a comfortable break-even cushion, and a stress test the reserves can absorb. This is a candidate worth pursuing, subject to the appraisal and inspection from Lesson 8.</p>
+<p><strong>Mini exercise.</strong>
+A property produces $4,000 annual cash flow, and you invested $50,000 of cash. What’s the cash-on-cash return? <em>Answer:</em> $4,000 ÷ $50,000 = <strong>8%</strong>.</p>
+<p><strong>Common mistakes.</strong></p>
+<ul>
+<li>Underestimating expenses and vacancy, inflating the projected return.</li>
+<li>Ignoring cash-on-cash return and judging only by price.</li>
+<li>Buying deals that only work under perfect, optimistic assumptions.</li>
+</ul>
+<p><strong>Red flag.</strong>
+A deal where any one of the five steps clearly fails — no amount of strength in the other four should override a genuine failure in one (the same principle used across this Learning Hub’s other asset classes).</p>
+<p><strong>One mistake that costs money.</strong> Stopping the analysis after Step 3’s cash flow looks positive, without running Step 4’s return metrics or Step 5’s stress test.</p>
+<p><strong>Before you continue.</strong> Finalize your full Maple Street Duplex Deal Worksheet with all five steps’ results in one place — this is your reusable template for future properties.</p>
+<p><strong>Key takeaways.</strong>
+Analyze a deal in steps: income, expenses (NOI), financing (cash flow), return metrics (cap rate, cash-on-cash, break-even), then stress-test. Demand positive cash flow and a margin of safety; pass on deals that need perfect conditions.</p>
+<p><strong>Suggested simulator idea.</strong>
+A full deal analyzer: enter price, rent, expenses, and loan terms, and output NOI, cash flow, cap rate, cash-on-cash, break-even rent, and a stress-test result, defaulting to the Maple Street Duplex.</p>
+<p><strong>Next lesson preview.</strong>
+Finally, we turn analysis into a plan to actually acquire property.</p>
+</section>
+<section class="slide" id="slide-lesson-15-premium-building-a-property-acquisition-plan" data-title="Lesson 15 — Premium: Building a Property Acquisition Plan" aria-roledescription="slide" aria-label="Lesson 15 — Premium: Building a Property Acquisition Plan">
+<h2 id="lesson-15-premium-building-a-property-acquisition-plan">Lesson 15 — Premium: Building a Property Acquisition Plan</h2>
+<blockquote>
+<p><strong>Premium lesson.</strong> Turning your knowledge into a concrete plan to find, finance, and buy investment property.</p>
+</blockquote>
+<p><strong>Learning goal:</strong> Create a clear, personal plan for acquiring your first (or next) investment property.</p>
+<p><strong>Why this matters.</strong>
+You need a written buy box because the Maple Street Duplex passing every test in Lesson 14 doesn’t help you evaluate the next ten listings you’ll see — a repeatable process does.</p>
+<p><strong>Plain-English explanation.</strong>
+An acquisition plan is your roadmap from “I want to invest in real estate” to “I own a cash-flowing property.” It removes guesswork and keeps you disciplined when emotions and sales pressure appear.</p>
+<p><strong>Define your strategy and criteria.</strong> Decide your goal (steady cash flow, long-term appreciation, or both), your target property type and price range, whether you’ll consider property still under construction (and how long a delay you can afford), and your <strong>buy box</strong> — the specific criteria a property must meet (location, minimum cap rate, minimum cash-on-cash return, positive cash flow, condition). Writing these down lets you say no quickly to bad deals.</p>
+<p><strong>Arrange financing in advance.</strong> Know how much cash you have for the down payment, closing costs, reserves, and (if buying off-plan) the rent, finishing works, and furniture you’ll pay before move-in (Lesson 6A), and get <strong>pre-approved</strong> by a lender so you know your budget and can act fast. Never plan to spend every dollar — keep reserves.</p>
+<p><strong>Build your process and team.</strong> Decide how you’ll find deals (agents, listings, networking), and line up the people you’ll need: a real estate agent, a lender, an inspector, possibly a property manager and a lawyer or accountant. Then create a repeatable routine: screen listings against your buy box, run the deal analysis (Lesson 14) on the promising ones, make offers with conditions (inspection, financing), and only close when the numbers and inspection check out.</p>
+<p><strong>Maintain and grow.</strong> After buying, manage well (or oversee your manager), keep reserves funded, track performance, and decide whether and when to acquire the next property. A clear plan, applied patiently and repeatedly, is how real estate portfolios are built.</p>
+<p><strong>Important terms explained simply.</strong></p>
+<ul>
+<li><strong>Buy box:</strong> your written criteria a property must meet to qualify.</li>
+<li><strong>Pre-approval:</strong> a lender’s advance estimate of how much you can borrow.</li>
+<li><strong>Closing costs:</strong> one-time fees to complete a purchase.</li>
+<li><strong>Due diligence:</strong> the checks (inspection, analysis, documents) before closing.</li>
+</ul>
+<p><strong>Practical example (worked).</strong>
+Having just closed the Lesson 14 analysis on the Maple Street Duplex, a first-time investor writes their plan: <em>Goal — cash flow with some appreciation. Buy box — single-family or duplex, in a growing neighborhood with good schools (location score 7+/10 from Lesson 9), price $200,000-$280,000, minimum 7% cap rate, positive cash flow of $300+/month, cash-on-cash above 5.5%.</em> Notice the Maple Street Duplex (7.7% cap rate, $351/month cash flow, 6.0% cash-on-cash) fits this buy box exactly — which is itself validation that the buy box reflects the standard actually used. They’ve saved $75,000 (covering the 25% down, closing costs, and 6 months of reserves) and get pre-approved. They screen listings weekly, fully analyze any that fit the buy box, make offers contingent on inspection and financing, and walk away from deals that don’t meet the criteria.</p>
+<p><strong>Decision scenario.</strong>
+A new listing looks appealing but has a location score of only 4/10 (declining job market) and a projected cash-on-cash return of 4%, both below your buy box’s minimums. Do you:
+A. Make an offer anyway, since the numbers are “close enough” and you like the photos.
+B. Reject it and move to the next listing, since the entire purpose of a written buy box is to let you say no quickly without relitigating your criteria every time a new listing appears.
+<em>B. A buy box only protects you if you actually follow it when a tempting-but-underqualified listing shows up — which is precisely when the discipline matters most.</em></p>
+<p><strong>Mini exercise.</strong>
+Why is having a written “buy box” useful? <em>Answer:</em> it lets you <strong>quickly reject</strong> deals that don’t fit your criteria, avoiding emotional or rushed purchases.</p>
+<p><strong>Common mistakes.</strong></p>
+<ul>
+<li>Buying without clear criteria, driven by emotion or sales pressure.</li>
+<li>Spending all available cash and leaving no reserves.</li>
+<li>Skipping due diligence (analysis and inspection) to win a deal.</li>
+</ul>
+<p><strong>Red flag.</strong>
+Making exceptions to your own written buy box for a listing you’re emotionally drawn to, without a specific, defensible reason.</p>
+<p><strong>One mistake that costs money.</strong> Spending every available dollar on the down payment and closing costs, leaving nothing for the reserve fund a property will eventually need.</p>
+<p><strong>Before you continue.</strong> Write your own one-page buy box: goal, property type, already built or under construction, price range, minimum cap rate, minimum cash flow, minimum cash-on-cash return, and location-score minimum.</p>
+<p><strong>Key takeaways.</strong>
+An acquisition plan defines your strategy and buy box, arranges financing and reserves in advance, builds a deal-finding process and team, and applies disciplined due diligence before closing. Patience and clear criteria turn knowledge into ownership.</p>
+<p><strong>Suggested simulator idea.</strong>
+A buy-box planner: set criteria and budget, then test sample listings (including the Maple Street Duplex) to see which qualify and how much you can afford.</p>
+</section>
+<section class="slide" id="slide-final-challenge-analyze-a-rental-property-deal-under-stress" data-title="Final Challenge — Analyze a Rental Property Deal Under Stress" aria-roledescription="slide" aria-label="Final Challenge — Analyze a Rental Property Deal Under Stress">
+<h2 id="final-challenge-analyze-a-rental-property-deal-under-stress">Final Challenge — Analyze a Rental Property Deal Under Stress</h2>
+<p>Time to run the full Lesson 14 process on a fresh property, entirely on your own — the Maple Street Duplex won’t be there to guide you this time.</p>
+<p><strong>The scenario — meet the Elm Court Fourplex.</strong> Listed at $420,000. Four units renting for $1,100 each ($4,400/month gross, $52,800/year). Seller’s listing states “$52,800/year in rental income!” with no other detail provided.</p>
+<p><strong>What you find with further digging:</strong></p>
+<ul>
+<li>Realistic vacancy rate for the area: 8% (this is an older building in a softer rental market than Maple Street).</li>
+<li>Operating expenses (taxes, insurance, maintenance/reserves, management at 8%): approximately $16,400/year.</li>
+<li>Financing: 25% down ($105,000), a $315,000 mortgage at 7.25% over 30 years ≈ $2,149/month (≈$25,788/year).</li>
+<li>Location scorecard: jobs flat (+1), population growth flat (+1), schools below average (0), crime moderate (+1), supply/demand — significant new apartment construction underway nearby (0). Total: <strong>3/10</strong>.</li>
+<li>A pre-purchase inspection flags an aging roof (5-7 years of remaining life) and older HVAC units in two of the four units.</li>
+</ul>
+<p><strong>Your task.</strong> Run the full Lesson 14 five-step process (income, expenses/NOI, financing/cash flow, return metrics, stress test) on the Elm Court Fourplex, and render a verdict: buy, negotiate, or pass. Do the math yourself before reading the guided answer.</p>
+<p><strong>A guided answer (compare after you’ve written your own):</strong>
+<strong>Step 1:</strong> Gross rent $52,800/year; at 8% vacancy, effective income = $52,800 × 0.92 ≈ <strong>$48,576/year</strong> — already well below the seller’s headline $52,800 figure, exactly the Lesson 4 red flag of quoting gross rent as if it were income. <strong>Step 2:</strong> NOI = $48,576 − $16,400 ≈ <strong>$32,176</strong>. <strong>Step 3:</strong> Cash flow = $32,176 − $25,788 ≈ <strong>$6,388/year</strong> (≈$532/month) — positive, but let’s check the other steps before celebrating. <strong>Step 4:</strong> Cap rate = $32,176 ÷ $420,000 ≈ <strong>7.7%</strong> (similar to Maple Street’s, on the surface). Cash-on-cash = $6,388 ÷ ($105,000 + ~$12,000 closing) ≈ <strong>5.5%</strong> — below the buy box’s 5.5%+ minimum, right at the edge. <strong>Step 5 (stress test):</strong> The location scorecard (3/10, versus Maple Street’s 8/10) combined with a flagged aging roof and older HVAC units means this property is carrying meaningfully more risk than its cap rate alone suggests — a roof replacement alone could run $15,000-$25,000, far exceeding a typical reserve built for routine repairs, and the weak location score raises real questions about future rent growth and vacancy trends. <strong>Verdict: negotiate or pass</strong> — the headline numbers look surprisingly similar to a strong deal like Maple Street, but the location score and physical condition tell a very different risk story that the cap rate and cash flow alone don’t capture. A reasonable next move is negotiating the price down to build in a real margin of safety for the roof and HVAC risk, or passing if the seller won’t move.</p>
+</section>
+<section class="slide" id="slide-youve-completed-the-real-estate-path" data-title="You’ve Completed the Real Estate Path" aria-roledescription="slide" aria-label="You’ve Completed the Real Estate Path">
+<h2 id="youve-completed-the-real-estate-path">You’ve Completed the Real Estate Path</h2>
+<p>You now understand what real estate investing is, the difference between direct ownership and REITs, how rental income, mortgages, and cash flow work, the full cost of financing an already-built versus an under-construction property, how to value and analyze properties and locations, the cycles and risks involved, and how to build a full acquisition plan. You followed the Maple Street Duplex from a simple leverage example through a complete five-step deal analysis, and tested those same skills independently on the Elm Court Fourplex in the Final Challenge.</p>
+<p><strong>Badges you’ve earned on this path:</strong> Property Cash-Flow Analyst · Vacancy Stress-Tester · Location Scorer · Cap-Rate Calculator · Leverage Realist · Off-Plan Cost Planner · Acquisition Planner (premium).</p>
+<p>Practice with the companion <a href="simulator.html"><strong>Rental Property Cash Flow Simulator</strong></a> to test deals and see how income, expenses, and financing shape your returns, including the Full Financing Cost Calculator for already-built and under-construction property.</p>
+<p><a class="lc-sim-cta" href="simulator.html">Open the Rental Property Cash Flow Simulator →</a></p>
+<p><em>Reminder: This is educational content, not financial advice. Real estate investing involves risk, including the possible loss of money you invest. Consider your own situation and, if needed, consult a qualified professional.</em></p>
+</section>
+</div>
+</main>
+<nav class="lc-nav" aria-label="Previous and next lesson"><div class="lc-nav-inner">
+  <button type="button" class="lc-btn prev">← Previous</button>
+  <span class="lc-hint">Use ← → keys or swipe</span>
+  <button type="button" class="lc-btn next">Next →</button>
+</div></nav>
+<script>
+(function () {
+  var track = document.querySelector('.lc-track');
+  var slides = Array.prototype.slice.call(track.querySelectorAll('.slide'));
+  var n = slides.length;
+  var dotsWrap = document.querySelector('.lc-dots');
+  var jump = document.querySelector('.lc-jump');
+  var bar = document.querySelector('.lc-progress > span');
+  var count = document.querySelector('.lc-count');
+  var prev = document.querySelector('.lc-btn.prev');
+  var next = document.querySelector('.lc-btn.next');
+  var key = 'lc:' + location.pathname;
+  var cur = 0, seen = 0;
+  try { seen = parseInt(localStorage.getItem(key + ':max') || '0', 10) || 0; } catch (e) {}
+
+  slides.forEach(function (s, i) {
+    var t = s.getAttribute('data-title');
+    var d = document.createElement('button');
+    d.className = 'lc-dot'; d.type = 'button';
+    d.setAttribute('aria-label', 'Go to ' + t); d.title = t;
+    d.addEventListener('click', function () { go(i); });
+    dotsWrap.appendChild(d);
+    var o = document.createElement('option'); o.value = i; o.textContent = t; jump.appendChild(o);
+  });
+  var dots = dotsWrap.children;
+
+  function short(t) { return t.length > 34 ? t.slice(0, 32) + '…' : t; }
+
+  function go(i, opts) {
+    i = Math.max(0, Math.min(n - 1, i));
+    cur = i; if (i > seen) seen = i;
+    track.style.transform = 'translateX(' + (-100 * i) + '%)';
+    slides.forEach(function (s, k) {
+      s.classList.toggle('active', k === i);
+      s.setAttribute('aria-hidden', k === i ? 'false' : 'true');
+      if (k === i) s.removeAttribute('inert'); else s.setAttribute('inert', '');
+    });
+    for (var k = 0; k < dots.length; k++) {
+      dots[k].classList.toggle('active', k === i);
+      dots[k].classList.toggle('done', k <= seen && k !== i);
+      dots[k].setAttribute('aria-current', k === i ? 'step' : 'false');
+    }
+    jump.value = i;
+    bar.style.width = (n > 1 ? (i / (n - 1)) * 100 : 100) + '%';
+    count.textContent = (i + 1) + ' / ' + n;
+    prev.disabled = i === 0; next.disabled = i === n - 1;
+    prev.textContent = i > 0 ? '← ' + short(slides[i - 1].getAttribute('data-title')) : '← Previous';
+    next.textContent = i < n - 1 ? short(slides[i + 1].getAttribute('data-title')) + ' →' : 'Finished ✓';
+    try { localStorage.setItem(key, i); localStorage.setItem(key + ':max', seen); } catch (e) {}
+    if (history.replaceState) history.replaceState(null, '', '#' + (i + 1));
+    if (!(opts && opts.noScroll)) window.scrollTo({ top: 0, behavior: 'auto' });
+  }
+
+  prev.addEventListener('click', function () { go(cur - 1); });
+  next.addEventListener('click', function () { go(cur + 1); });
+  jump.addEventListener('change', function () { go(parseInt(jump.value, 10)); });
+
+  document.addEventListener('keydown', function (e) {
+    var t = e.target.tagName;
+    if (t === 'INPUT' || t === 'TEXTAREA' || t === 'SELECT' || e.altKey || e.ctrlKey || e.metaKey) return;
+    if (e.key === 'ArrowRight') { e.preventDefault(); go(cur + 1); }
+    else if (e.key === 'ArrowLeft') { e.preventDefault(); go(cur - 1); }
+    else if (e.key === 'Home' && e.shiftKey) { go(0); }
+    else if (e.key === 'End' && e.shiftKey) { go(n - 1); }
+  });
+
+  // Swipe (ignored inside horizontally scrollable tables and when mostly vertical)
+  var sx = 0, sy = 0, tracking = false;
+  track.addEventListener('touchstart', function (e) {
+    if (e.touches.length !== 1) { tracking = false; return; }
+    var el = e.target.closest ? e.target.closest('table') : null;
+    tracking = !(el && el.scrollWidth > el.clientWidth);
+    sx = e.touches[0].clientX; sy = e.touches[0].clientY;
+  }, { passive: true });
+  track.addEventListener('touchend', function (e) {
+    if (!tracking) return; tracking = false;
+    var dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy;
+    if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.5) go(cur + (dx < 0 ? 1 : -1));
+  }, { passive: true });
+
+  // In-page links (e.g. "see Lesson 6") jump to the right slide
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href^="#"]');
+    if (!a) return;
+    var target = document.getElementById(decodeURIComponent(a.getAttribute('href').slice(1)));
+    var s = target && target.closest('.slide');
+    if (s) { e.preventDefault(); go(slides.indexOf(s)); if (target !== s) target.scrollIntoView(); }
+  });
+
+  // Start: URL hash > saved position > first slide
+  var start = 0;
+  var h = decodeURIComponent(location.hash.slice(1));
+  var hs = h && document.getElementById(h);
+  if (/^\d+$/.test(h)) start = parseInt(h, 10) - 1;
+  else if (hs && hs.closest('.slide')) start = slides.indexOf(hs.closest('.slide'));
+  else { try { start = parseInt(localStorage.getItem(key) || '0', 10) || 0; } catch (e) {} }
+  go(start, { noScroll: true });
+})();
+</script></body></html>

@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html data-theme="light" lang="en">
+<head>
+<meta charset="utf-8">
+<!--fw:head-->
+<meta name="description" content="AEVEX (AVEX): Full Company Analysis. Defense-autonomy momentum is real. AVEX has strong H1 execution, but base-value pricing, backlog refill, dilution,…">
+<meta property="og:title" content="AVEX Full Company Analysis - UX">
+<meta property="og:description" content="AEVEX (AVEX): Full Company Analysis. Defense-autonomy momentum is real. AVEX has strong H1 execution, but base-value pricing, backlog refill, dilution,…">
+<meta property="og:image" content="https://edbilous.github.io/finaware-site/assets/img/og-image.png">
+<meta property="og:type" content="website">
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<!--/fw:head--><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>AVEX Full Company Analysis - UX</title>
+<style>
+:root{color-scheme:light;--paper:#F6F7F3;--paper-alt:#ECEFF1;--card:#FFFFFF;--card-soft:#F1F4F2;--ink:#111827;--muted:#667085;--faint:#98A2B3;--line:#D8DEE4;--line-strong:#B8C2CC;--blue:#0B3B5D;--blue-2:#155E75;--blue-soft:rgba(11,59,93,.08);--orange:#C58B2B;--orange-soft:rgba(197,139,43,.11);--violet:#536976;--violet-soft:rgba(83,105,118,.10);--green:#217A54;--green-soft:rgba(33,122,84,.10);--red:#A43F3B;--red-soft:rgba(164,63,59,.10);--amber:#B7791F;--amber-soft:rgba(183,121,31,.12);--shadow-xs:0 1px 2px rgba(16,24,40,.04);--shadow-sm:0 8px 24px rgba(16,24,40,.07);--shadow-md:0 18px 55px rgba(16,24,40,.12);--max:1180px;--radius:18px;--font-display:Inter,Aptos,"Segoe UI",Helvetica,Arial,sans-serif;--font-body:Inter,Aptos,"Segoe UI",system-ui,-apple-system,BlinkMacSystemFont,sans-serif;--font-mono:"JetBrains Mono","SFMono-Regular",Consolas,"Liberation Mono",monospace}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:88px}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.65 var(--font-body);text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased}body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;background:radial-gradient(circle at 8% 2%,var(--blue-soft),transparent 28rem),radial-gradient(circle at 92% 7%,var(--orange-soft),transparent 25rem)}::selection{background:var(--blue);color:#fff}a{color:var(--blue);text-decoration-thickness:.08em;text-underline-offset:.18em}strong{font-weight:750}.progress{position:fixed;left:0;top:0;height:3px;background:linear-gradient(90deg,var(--blue),var(--violet),var(--orange));width:0;z-index:1200;transition:width .08s linear}.topbar{position:sticky;top:0;z-index:1000;background:color-mix(in srgb,var(--paper) 90%,transparent);backdrop-filter:blur(18px) saturate(140%);-webkit-backdrop-filter:blur(18px) saturate(140%);border-bottom:1px solid var(--line)}.topbar-inner{max-width:var(--max);margin:auto;display:flex;align-items:center;gap:18px;min-height:70px;padding:10px 24px}.brand{display:flex;align-items:center;gap:11px;min-width:max-content;color:var(--ink);text-decoration:none}.brand-lockup{display:grid;line-height:1}.brand-lockup strong{font-family:var(--font-display);font-size:21px;line-height:.9;letter-spacing:-.03em;font-weight:900}.brand-lockup small{font-family:var(--font-mono);font-size:8.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-top:6px}.nav{display:flex;align-items:center;gap:2px;overflow-x:auto;scrollbar-width:none;flex:1;padding:2px}.nav::-webkit-scrollbar{display:none}.nav a{white-space:nowrap;color:var(--muted);font-family:var(--font-mono);font-size:10.5px;font-weight:700;letter-spacing:.045em;text-transform:uppercase;text-decoration:none;padding:9px 9px;border-radius:9px}.nav a:hover,.nav a.active{color:var(--blue);background:var(--blue-soft)}.container{max-width:var(--max);margin:auto;padding:0 24px}.hero{position:relative;padding:68px 0 42px;overflow:hidden;border-bottom:1px solid var(--line)}.hero::after{content:"AVEX";position:absolute;right:-.06em;top:-.13em;font-family:var(--font-display);font-size:clamp(160px,28vw,430px);font-weight:900;line-height:1;color:color-mix(in srgb,var(--blue) 4%,transparent);letter-spacing:-.09em;pointer-events:none;z-index:-1}.hero-layout{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(330px,.75fr);gap:44px;align-items:start}.hero-kicker{display:flex;flex-wrap:wrap;align-items:center;gap:9px 14px;font-family:var(--font-mono);font-size:11px;font-weight:700;letter-spacing:.115em;text-transform:uppercase;color:var(--muted)}.hero-kicker .accent{color:var(--blue)}.hero-kicker .asof{display:inline-flex;align-items:center;gap:7px;padding:4px 8px;border:1px solid var(--line);border-radius:999px;background:var(--card)}.hero-kicker .asof::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--green)}.hero h1{font-family:var(--font-display);font-weight:900;font-size:clamp(54px,8.5vw,104px);line-height:.94;letter-spacing:-.032em;margin:22px 0 28px;max-width:860px;text-wrap:balance}.title-blue{color:var(--blue);display:block}.title-orange{color:var(--orange);display:block}.hero-sub{font-size:clamp(18px,2.1vw,25px);line-height:1.36;max-width:780px;color:var(--muted);letter-spacing:-.012em}.hero-sub strong{color:var(--ink)}.disclaimer{margin-top:24px;padding:14px 16px;border:1px solid color-mix(in srgb,var(--amber) 34%,var(--line));background:var(--amber-soft);border-radius:14px;color:var(--muted);font-size:13px;line-height:1.55}.hero-thesis{position:sticky;top:96px;background:var(--card);border:1px solid var(--line);border-radius:26px;padding:25px;box-shadow:var(--shadow-md);overflow:hidden}.hero-thesis::before{content:"";position:absolute;inset:0 auto 0 0;width:6px;background:linear-gradient(180deg,var(--blue),var(--violet),var(--orange))}.thesis-label{display:flex;justify-content:space-between;align-items:center;gap:12px;font-family:var(--font-mono);font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}.thesis-label span:last-child{color:var(--orange)}.thesis-number{font-family:var(--font-display);font-weight:900;font-size:clamp(44px,5vw,68px);line-height:1;letter-spacing:-.022em;color:var(--blue);margin:20px 0 2px}.thesis-caption{color:var(--muted);font-size:13px}.thesis-equation{margin-top:20px;padding:14px 15px;border-radius:14px;background:var(--blue);color:#fff;font-family:var(--font-display);font-size:18px;font-weight:800;line-height:1.2}.thesis-foot{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}.thesis-foot div{padding:11px;border:1px solid var(--line);border-radius:12px;background:var(--card-soft)}.thesis-foot b{display:block;font-size:16px}.thesis-foot span{display:block;color:var(--muted);font-size:10.5px;margin-top:2px}.metric-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin-top:38px}.metric{position:relative;padding:17px 16px 16px;background:var(--card);border:1px solid var(--line);border-radius:16px;min-height:116px;box-shadow:var(--shadow-xs);overflow:hidden}.metric::before{content:"";position:absolute;left:0;top:0;right:0;height:3px;background:var(--blue)}.metric:nth-child(2)::before{background:var(--violet)}.metric:nth-child(3)::before{background:var(--green)}.metric:nth-child(4)::before{background:var(--amber)}.metric:nth-child(5)::before{background:var(--red)}.metric:nth-child(6)::before{background:var(--orange)}.metric .tag{font-family:var(--font-mono);font-size:9.5px;letter-spacing:.085em;text-transform:uppercase;color:var(--green);font-weight:800}.metric .v{font-family:var(--font-display);font-size:27px;font-weight:900;line-height:1;letter-spacing:-.012em;margin-top:8px}.metric .k{font-size:11.5px;color:var(--muted);margin-top:8px;line-height:1.35}main>section:not(.hero){padding:72px 0;border-bottom:1px solid var(--line)}.section-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(280px,510px);gap:40px;align-items:end;margin-bottom:27px}.section-head h2{font-family:var(--font-display);font-weight:850;font-size:clamp(34px,4.5vw,56px);letter-spacing:-.022em;line-height:1.06;margin:7px 0 0;text-wrap:balance}.section-head p{color:var(--muted);margin:0;line-height:1.62}.eyebrow{font-family:var(--font-mono);font-size:10.5px;text-transform:uppercase;letter-spacing:.14em;color:var(--blue);font-weight:800}.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow-xs)}.report-card{padding:34px 38px;overflow:hidden}.report-content{max-width:980px;margin:auto}.report-content h1{font-family:var(--font-display);font-size:clamp(34px,4.4vw,58px);line-height:1.02;letter-spacing:-.026em;color:var(--blue);margin:48px 0 20px;padding-bottom:14px;border-bottom:3px solid var(--orange)}.report-content h1:first-child{margin-top:0}.report-content h2{font-family:var(--font-display);font-size:clamp(27px,3vw,40px);line-height:1.1;letter-spacing:-.018em;color:var(--ink);margin:38px 0 14px;padding-top:18px;border-top:1px solid var(--line)}.report-content h3{font-family:var(--font-display);font-size:22px;line-height:1.18;letter-spacing:-.012em;margin:28px 0 10px;color:var(--ink)}.report-content p{margin:10px 0}.report-content em{color:var(--muted)}.report-content code{background:var(--card-soft);padding:2px 6px;border:1px solid var(--line);border-radius:7px;font:13px/1.3 var(--font-mono)}.report-content ul,.report-content ol{padding-left:23px}.report-content li{margin:6px 0}.report-content hr{border:none;border-top:1px solid var(--line);margin:32px 0}.report-content table{width:100%;border-collapse:separate;border-spacing:0;margin:18px 0;font-size:13px;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--card);box-shadow:var(--shadow-xs)}.report-content th,.report-content td{padding:10px 12px;text-align:left;vertical-align:top;border-right:1px solid var(--line);border-bottom:1px solid var(--line)}.report-content th:last-child,.report-content td:last-child{border-right:none}.report-content tr:last-child td{border-bottom:none}.report-content th{background:var(--blue);color:#fff;font-weight:800}.report-content tr:nth-child(even) td{background:var(--card-soft)}.footer{padding:28px 0;color:var(--muted)}.footer-inner{display:flex;justify-content:space-between;gap:20px;align-items:center}.back-top{position:fixed;right:18px;bottom:18px;width:44px;height:44px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--blue);box-shadow:var(--shadow-sm);font-weight:900;cursor:pointer;opacity:0;pointer-events:none;transform:translateY(8px);transition:.18s ease}.back-top.visible{opacity:1;pointer-events:auto;transform:translateY(0)}@media (max-width:980px){.hero-layout{grid-template-columns:1fr}.hero-thesis{position:relative;top:auto}.metric-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.section-head{grid-template-columns:1fr}.report-card{padding:24px 18px}}@media (max-width:620px){.topbar-inner{padding:10px 14px}.nav{display:none}.container{padding:0 16px}.hero{padding:44px 0 30px}.hero h1{font-size:48px}.metric-grid{grid-template-columns:1fr}.thesis-foot{grid-template-columns:1fr}.report-content table{display:block;overflow-x:auto}.footer-inner{display:block}.report-card{border-left:none;border-right:none;border-radius:0}}@media print{.topbar,.progress,.back-top,.footer{display:none}.hero{padding:0 0 22px}.hero-thesis{position:relative;top:auto}.metric-grid{grid-template-columns:repeat(3,1fr)}main>section:not(.hero){padding:24px 0}.report-card{box-shadow:none;border:0;padding:0}.report-content h1{font-size:26px}.report-content h2{font-size:21px}.report-content h3{font-size:16px}.report-content table{font-size:10px}body{background:#fff}.container{max-width:none}}
+</style>
+</head>
+<body id="top">
+<!--fw:chrome--><script src="../../assets/js/chrome.js" data-root="../../" data-ctx="{&quot;section&quot;: &quot;companies&quot;, &quot;crumbs&quot;: [[&quot;Home&quot;, &quot;index.html&quot;], [&quot;Company Analysis&quot;, &quot;companies/index.html&quot;], [&quot;AVEX&quot;, &quot;companies/avex/index.html&quot;], [&quot;Full Company Analysis&quot;, null]], &quot;top&quot;: [[&quot;All companies&quot;, &quot;companies/index.html&quot;]], &quot;bottom&quot;: [], &quot;subnav&quot;: [[&quot;Full Analysis&quot;, &quot;companies/avex/full-analysis.html&quot;, true], [&quot;Fair Price&quot;, &quot;companies/avex/fair-price.html&quot;, false]], &quot;rule&quot;: null}"></script><!--/fw:chrome--><div class="progress" id="progress"></div>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="#top" aria-label="AVEX Research - top">
+      <span class="brand-lockup"><strong>AVEX</strong><small>Company Analysis</small></span>
+    </a>
+    <nav class="nav" id="nav" aria-label="Report navigation">
+      <a href="#summary">Summary</a><a href="#full-report">Full report</a><a href="#decision">Decision</a><a href="#monitoring">Monitoring</a>
+    </nav>
+  </div>
+</header>
+<main>
+<section class="hero" id="summary">
+  <div class="container">
+    <div class="hero-layout">
+      <div class="hero-copy">
+        <div class="hero-kicker"><span class="accent">NYSE: AVEX</span><span class="asof">As of 2026-10-02</span><span>Steps 0-10</span></div>
+        <h1><span class="title-blue">AVEX Company</span><span class="title-orange">Analysis</span></h1>
+        <p class="hero-sub"><strong>Defense-autonomy momentum is real.</strong> AVEX has strong H1 execution, but base-value pricing, backlog refill, dilution, and BlackSea integration keep the setup disciplined.</p>
+        <div class="disclaimer"><strong>Verdict:</strong> Watch / Not Cleared for standard-size buying at $14.79. This is analytical work, not investment advice.</div>
+      </div>
+      <aside class="hero-thesis" id="decision">
+        <div class="thesis-label"><span>Base fair value</span><span>Watchlist zone</span></div>
+        <div class="thesis-number">$14.20</div>
+        <div class="thesis-caption">Current reference: $14.79 intraday / $14.13 prior close. Bull fair value: $20.60.</div>
+        <div class="thesis-equation">Funded demand &rarr; backlog refill &rarr; EBITDA margin &rarr; FCF per share</div>
+        <div class="thesis-foot"><div><b>State 3</b><span>Partial edge</span></div><div><b>PQI 52</b><span>Bronze quality</span></div></div>
+      </aside>
+    </div>
+    <div class="metric-grid" id="monitoring">
+      <div class="metric"><div class="tag">Price</div><div class="v">$14.79</div><div class="k">Current reference used in the report</div></div>
+      <div class="metric"><div class="tag">Base FV</div><div class="v">$14.20</div><div class="k">Step 5 valuation anchor</div></div>
+      <div class="metric"><div class="tag">Bull FV</div><div class="v">$20.60</div><div class="k">Upside case if execution holds</div></div>
+      <div class="metric"><div class="tag">Backlog</div><div class="v">$259.8M</div><div class="k">Q2 2026 funded backlog</div></div>
+      <div class="metric"><div class="tag">H1 FCF</div><div class="v">$5.3M</div><div class="k">Positive, but still thin</div></div>
+      <div class="metric"><div class="tag">Cash</div><div class="v">$215.2M</div><div class="k">Q2 2026 cash balance</div></div>
+    </div>
+  </div>
+</section>
+<section id="full-report">
+  <div class="container">
+    <div class="section-head"><div><div class="eyebrow">Full source copy</div><h2>AVEX final report in KTOS-style visual design</h2></div><p>The content below is the full AVEX company-analysis report, restyled using the same research interface pattern as <code>KTOS_Full_Company_Analysis_UX.html</code>.</p></div>
+    <article class="card report-card"><div class="report-content"><h1>AVEX - Company Analysis (Full Report, Steps 0-10)</h1>
+<p><strong>AEVEX Corp. - NYSE: AVEX</strong>  </p>
+<p>Applying the "Anatomy of a Good Analysis" seven-layer framework, <code>Company_Analysis_Prompt.md</code>, Steps 0 through 10.</p>
+<p><strong>As-of date:</strong> 2026-10-02 | <strong>Price reference:</strong> $14.79 intraday / $14.13 prior close | <strong>Fully exchanged shares used:</strong> 114.04M | <strong>Q2 2026 cash:</strong> $215.2M | <strong>Debt:</strong> $100.0M | <strong>Base fair value:</strong> $14.20</p>
+<hr>
+<h2>Executive summary</h2>
+<p>AVEX is a newly public <strong>defense-autonomy and mission-systems company</strong> positioned in attractive demand lanes: tactical unmanned systems, launched effects, loitering munitions, ISR, counter-UAS, mission software, electronic warfare, and, if BlackSea closes, unmanned surface/subsea platforms. The business is not just a concept stock: Q2 revenue nearly doubled, H1 adjusted EBITDA margin reached <strong>15.4%</strong>, and free cash flow turned positive. The stock, however, already trades near this report's base fair value and the acquisition / share-count / backlog-refill questions are real.</p>
+<p><strong>Key findings across the ten-step pipeline:</strong></p>
+<table>
+<tr><th>Step</th><th>Finding</th></tr>
+<tr><td>0. Archetype</td><td>Externally dependent defense-budget/program cycle, with partially observable production conversion and M&amp;A overlays</td></tr>
+<tr><td>1. Seven layers</td><td>Business clarity: <strong>Medium</strong>. The mechanism is clear, but program quality, backlog refill, controls, and BlackSea economics remain partly uncertain</td></tr>
+<tr><td>2. Basket</td><td><strong>Quality Momentum</strong>, max <strong>3%</strong> position size for risk-tolerant investors</td></tr>
+<tr><td>3. Four traps</td><td>Not a classic value trap; <strong>dilution/M&amp;A trap</strong> and <strong>cycle-timing trap</strong> are active watch items</td></tr>
+<tr><td>4. PQI</td><td><strong>~52/100 - Bronze</strong>. Profit improved, but cash conversion, contract assets, controls, and acquisition risk keep quality mixed</td></tr>
+<tr><td>5. Fair value</td><td>Bear <strong>$8.50</strong> / Base <strong>$14.20</strong> / Bull <strong>$20.60</strong>, vs. current reference <strong>$14.79</strong></td></tr>
+<tr><td>6. ROP scenarios</td><td>Base five-year IRR is about <strong>10-11%</strong>; expected return clears the alpha filter only narrowly</td></tr>
+<tr><td>7. Stress test</td><td>A beta-driven market shock takes the stock to about <strong>$11.09</strong>; recovery depends on backlog refill and BlackSea discipline</td></tr>
+<tr><td>8. QPTA</td><td><strong>Watch / Not Cleared</strong> for standard-size buying because Price and Timing are marginal</td></tr>
+<tr><td>9. Decision card</td><td>Buy zone below <strong>$13-14</strong> if operating signals stay healthy; conservative zone below <strong>$11.50</strong></td></tr>
+<tr><td>10. Earnings check</td><td>Q2 execution was strong; the next proof point is backlog replenishment and acquisition economics</td></tr>
+</table>
+<p><strong>Bottom line by investor profile:</strong> Saver - avoid new buying. Investor - watch or small only below base value with operating signals intact. Speculator - small catalyst exposure only, not a full valuation-backed position.</p>
+<p><em>This is analytical work built from AVEX filings and public market data. It is not investment advice or a trading recommendation.</em></p>
+<hr>
+<h1>AVEX - Company Analysis, Steps 0 &amp; 1</h1>
+<p><em>Applying the "Anatomy of a Good Analysis" framework (<code>Company_Analysis_Prompt.md</code>) to AEVEX Corp. (NYSE: AVEX).</em></p>
+<p><strong>As-of:</strong> 2026-10-02. Current price reference: <strong>$14.79 intraday / $14.13 prior close</strong>. Fully exchanged economic shares used: <strong>114.04M</strong> Class A + exchangeable Class B / Series B units. Q2 2026 cash: <strong>$215.2M</strong>. Debt: <strong>$100.0M</strong> term loan. Funded backlog: <strong>$259.8M</strong>. FY2026 outlook: <strong>$700-720M revenue</strong> and <strong>$105.0-111.5M adjusted EBITDA</strong>.</p>
+<p>Sources: AVEX Q1/Q2 2026 10-Q conversions in <code>AVEX/10-Q_outputs/</code>, AEVEX Q2 2026 earnings release, AEVEX IPO release, StockAnalysis market-price pages, and SEC release/filing pages. Analyst target prices and recommendations were not used.</p>
+<p>Important data-integrity note: the available folder <code>AVEX/Fair_Price_Analysis_AVEX</code> is internally labeled <strong>Infleqtion / INFQ</strong>, not AEVEX / AVEX. It was not used as a valuation source for AVEX. Step 5 therefore uses a fresh AVEX fair-value bridge based on AVEX filings and public market data.</p>
+<hr>
+<h2>0. Archetype classification (internal use only)</h2>
+<p><strong>Primary archetype: externally-dependent defense-budget/program-cycle company, with a partially observable production-conversion overlay.</strong></p>
+<p>AVEX is not mainly a broad commercial drone story. The outside variable is government demand for autonomous systems, ISR, launched effects, counter-UAS, electronic warfare, and mission support. That demand is observable at the budget/priorities level, but contract timing, program scope, classified details, and margin content are only partly visible from outside.</p>
+<p>Two overlays matter:</p>
+<ul><li><strong>Quality Momentum overlay:</strong> Q2/H1 2026 revenue, margin, adjusted EBITDA, and free cash flow improved sharply versus 2025, and management raised 2026 guidance.</li><li><strong>Acquisition / dilution overlay:</strong> the proposed BlackSea Technologies acquisition could strengthen surface/subsea autonomy, but the $600M enterprise value, planned share issuance, cash/debt funding, and integration risk are large relative to AVEX's current public-company base.</li></ul>
+<p>Calibration this implies: AVEX should be treated as a newly public defense-technology production and services platform. The business has real revenue and positive adjusted EBITDA, but the stock thesis depends on whether recent program ramps and M&amp;A become durable free cash flow per fully exchanged share.</p>
+<hr>
+<h2>1. The seven layers of the onion</h2>
+<h3>Layer 1 - The essence of the business</h3>
+<p><strong>One sentence (22 words):</strong> AVEX sells autonomous defense systems and mission services because governments need field-ready drones, launched effects, ISR, and counter-UAS capabilities.</p>
+<p><strong>Working analogy:</strong> It is like a defense contractor that builds and operates specialized autonomous tools for modern battlefields, except its edge is speed, mission tailoring, and production readiness rather than only decades-long prime-contractor scale.</p>
+<p><strong>Economic formula:</strong></p>
+<p>Revenue = funded defense programs x AVEX workshare x unit / service volume x contract price</p>
+<p>Gross profit = revenue x product/service mix margin - execution costs</p>
+<p>Adjusted EBITDA = gross profit - segment overhead - corporate cost</p>
+<p>Free cash flow = adjusted EBITDA - cash interest - cash taxes - capex - working-capital build</p>
+<p>Stock value = future EBITDA / FCF multiple + net cash - debt-like claims - dilution</p>
+<h3>Layer 2 - How the money actually flows</h3>
+<ol><li><strong>What creates the narrative:</strong> autonomous systems, attritable drones, loitering munitions, launched effects, CompassX-enabled autonomy, ISR, counter-UAS, electronic warfare, and the proposed BlackSea expansion into unmanned surface and subsea vessels.</li><li><strong>What creates the cash today:</strong> mostly <strong>Tactical Systems</strong>. In H1 2026, Tactical Systems generated <strong>$365.0M</strong> of segment revenue and <strong>$68.1M</strong> of segment adjusted EBITDA. Global Solutions added <strong>$53.5M</strong> revenue and <strong>$8.1M</strong> segment adjusted EBITDA.</li><li><strong>What creates the multiple:</strong> the possibility that AVEX is a scarce pure-play autonomous defense platform with production scale, not a lower-multiple services contractor. The multiple depends on whether Tactical Systems growth and BlackSea integration compound without consuming too much cash or issuing too many shares.</li></ol>
+<p>The gap that matters: the market narrative is multi-domain autonomy, but the cash proof is still recent. H1 2026 results were strong, yet funded backlog fell from <strong>$503.1M</strong> at December 31, 2025 to <strong>$259.8M</strong> at June 30, 2026 as major programs converted into revenue. New awards must refill the pipeline.</p>
+<h3>Layer 3 - Health metrics</h3>
+<p><strong>North Star Metric: funded backlog and proposal conversion turning into revenue at mid-teens adjusted EBITDA margin, while free cash flow stays positive after capex.</strong></p>
+<p>The crowd watches revenue growth and drone-theme headlines. The better signal is whether funded backlog, contract assets, customer concentration, and adjusted EBITDA margin move together in a way that proves revenue is not simply a one-time program surge.</p>
+<p>Evidence:</p>
+<ul><li>Q2 2026 revenue was <strong>$201.8M</strong>, up <strong>99.5% YoY</strong>; H1 revenue was <strong>$418.5M</strong>, up <strong>171.1% YoY</strong>.</li><li>Q2 adjusted EBITDA was <strong>$28.1M</strong> at <strong>13.9%</strong> margin; H1 adjusted EBITDA was <strong>$64.6M</strong> at <strong>15.4%</strong> margin.</li><li>H1 operating cash flow was <strong>$8.6M</strong> and free cash flow was <strong>$5.3M</strong>, far better than <strong>-$32.1M</strong> in H1 2025 but still low versus net income and adjusted EBITDA.</li><li>Funded backlog was <strong>$259.8M</strong> at Q2, down from <strong>$503.1M</strong> at year-end 2025. Management says <strong>95.1%</strong> of remaining performance obligations should convert within 12 months.</li></ul>
+<p><strong>ROIC vs. WACC:</strong> annualized H1 operating income is roughly <strong>$90.0M</strong>. After a 24% tax assumption, NOPAT is about <strong>$68M</strong>. Using an operating invested-capital proxy that adjusts for the Up-C structure, net cash, debt, and redeemable noncontrolling interest, ROIC is roughly <strong>low-teens</strong>, near or slightly above an estimated <strong>~11.5% WACC</strong>. This is encouraging but not yet a clean long-run spread because the capital structure was reset by the April 2026 IPO.</p>
+<p><strong>ROE:</strong> GAAP ROE is not economically meaningful because the Up-C / redeemable noncontrolling interest accounting produces negative stockholders' equity. <strong>Beta:</strong> insufficient public history; this report uses <strong>1.25 proxy beta</strong> for stress testing.</p>
+<h3>Layer 4 - The hidden variable</h3>
+<p>What actually moves AVEX is not simply "drones are hot." The hidden variable is:</p>
+<p><strong>conversion of funded autonomous-defense demand into replenished backlog, repeatable mid-teens EBITDA margins, and free cash flow per fully exchanged share.</strong></p>
+<p><strong>Causal chain:</strong> defense customers prioritize attritable autonomy and ISR -&gt; AVEX wins funded programs and expands production -&gt; backlog converts into product revenue -&gt; Tactical Systems margin stays in the high-teens while Global Solutions remains profitable -&gt; free cash flow proves the ramp is not working-capital funded -&gt; the market pays a defense-tech EBITDA multiple. If backlog is not replenished or BlackSea integration adds dilution/debt without EBITDA, the multiple compresses.</p>
+<p>Interlocking drivers:</p>
+<ol><li><strong>Funded award cadence:</strong> large awards can swing backlog and revenue between quarters.</li><li><strong>Tactical Systems production ramp:</strong> H1 2026 growth came primarily from products; this segment must stay the profit engine.</li><li><strong>Global Solutions durability:</strong> services revenue is steadier but lower-growth; it can stabilize cash if margins remain mid-teens.</li><li><strong>Working capital:</strong> contract assets rose to <strong>$119.6M</strong> and accounts receivable to <strong>$69.1M</strong> at Q2; cash conversion is the proof point.</li><li><strong>BlackSea acquisition:</strong> adds multi-domain capability but also purchase price, share issuance, borrowing needs, integration risk, and contingent consideration.</li><li><strong>Up-C / public-company complexity:</strong> Class A/Class B exchangeability, TRA payments, and PSUs can dilute or redirect cash flows.</li></ol>
+<p><strong>The thesis breaks if:</strong> (A) funded backlog remains below <strong>$250M</strong> for two quarters without large new awards; (B) adjusted EBITDA margin falls below <strong>12%</strong> for two quarters; (C) free cash flow turns negative while revenue is still growing; (D) BlackSea closes but fails to meet revenue/gross-profit milestones; (E) customer concentration or government-budget delays interrupt Tactical Systems production; (F) fully exchanged share count rises faster than per-share EBITDA.</p>
+<h3>Layer 5 - The business cycle</h3>
+<p>AVEX sits inside a <strong>defense autonomy adoption and production-capacity cycle</strong>.</p>
+<ol><li><strong>Current phase:</strong> expansion / early public-company scale-up. War lessons, U.S. and allied procurement priorities, and autonomy demand support revenue growth.</li><li><strong>What happens to the business in this phase:</strong> revenue can grow fast as programs ramp, while working capital, acquisitions, and public-company costs absorb cash.</li><li><strong>What happens to the stock:</strong> the stock can re-rate quickly if investors believe AVEX is a scarce autonomy pure play, but can de-rate just as quickly if backlog falls or dilution rises.</li><li><strong>Next phase:</strong> production harvesting, where revenue growth slows from the H1 surge but margin, cash conversion, and backlog replenishment become more reliable.</li><li><strong>Earliest signal of transition:</strong> funded backlog stabilizes above <strong>$300M</strong>, adjusted EBITDA margin stays at or above <strong>15%</strong>, and FCF/revenue exceeds <strong>3%</strong> without unusually favorable working capital.</li></ol>
+<p><strong>Classification: soft-cyclical / budget-cycle dependent.</strong> Defense demand is less recession-sensitive than consumer demand, but program timing, continuing resolutions, customer concentration, and M&amp;A funding make the equity cyclical in practice.</p>
+<h3>Layer 6 - Competitive moat and the external thesis-killer</h3>
+<p><strong>Primary moat candidate: mission-proven autonomous systems engineering, production know-how, customer trust, and program-execution credibility.</strong></p>
+<ol><li><strong>What it is made of:</strong> fielded UxS products, mission software, ISR and C-UAS capabilities, cleared defense relationships, integration know-how, and a production footprint that can support urgent customer needs.</li><li><strong>What a competitor needs to overcome it:</strong> win customer trust, qualify platforms, meet defense cybersecurity/export-control requirements, build production capacity, prove reliability in operational environments, and displace an incumbent in active programs.</li><li><strong>Time and money to overcome:</strong> years and likely hundreds of millions of dollars, especially for competitors that need both hardware production and mission-service credibility. Large primes and well-funded defense startups can still attack specific niches.</li></ol>
+<p><strong>Moat destruction scenario:</strong> the moat weakens if the Department of War / DoD standardizes procurement around larger prime-led architectures, if a cheaper competitor becomes the preferred platform for attritable systems, or if AVEX's production ramp fails to meet schedule/cost expectations.</p>
+<p><strong>External thesis-killers:</strong></p>
+<ul><li><strong>If U.S. and allied autonomous-systems funding shifts away from AVEX-relevant programs for 2+ budget cycles, the growth multiple breaks.</strong> Earliest signal: funded backlog and proposal wins fail to recover after current backlog conversion.</li><li><strong>If BlackSea integration consumes cash/debt/share issuance without hitting the disclosed revenue and gross-profit milestones by 2027, M&amp;A becomes value leakage rather than capability expansion.</strong> Earliest signal: acquisition-related borrowings rise while adjusted EBITDA guidance is not raised.</li><li><strong>If material weaknesses remain unresolved through the next annual filing, reported profit quality deserves a persistent discount.</strong> Earliest signal: controls language remains materially unchanged in the FY2026 10-K.</li></ul>
+<h3>Layer 7 - Synthesis and business clarity</h3>
+<p><strong>One thesis (3 sentences, 49 words):</strong> AVEX is a newly public defense-autonomy platform selling tactical unmanned systems and mission solutions into high-priority government demand. The stock moves on whether funded programs convert into replenished backlog, mid-teens EBITDA, and free cash flow per fully exchanged share. The main risk is backlog/M&amp;A/dilution outpacing cash conversion.</p>
+<p><strong>Ideal buying scenario:</strong> attractive below the <strong>$13-14 base fair-value zone</strong> if funded backlog stabilizes above <strong>$300M</strong>, FY2026 adjusted EBITDA margin remains <strong>15%+</strong>, FCF/revenue exceeds <strong>3%</strong>, and BlackSea financing does not push net debt/EBITDA above <strong>2.0x</strong>. More conservative entry is below <strong>$11.50</strong>.</p>
+<p><strong>Business clarity score: Medium.</strong> The revenue mechanism is understandable and current execution is strong, but AVEX has a short public history, high customer/government concentration, major acquisition uncertainty, material-weakness disclosures, and only partial visibility into funded program quality.</p>
+<h3>Layer 7b - Leading signals</h3>
+<table>
+<tr><th>Field</th><th>Signal 1</th><th>Signal 2</th><th>Signal 3</th></tr>
+<tr><td><strong>Metric</strong></td><td>Funded backlog / RPO</td><td>Adjusted EBITDA margin by quarter</td><td>FCF conversion and contract assets</td></tr>
+<tr><td><strong>Source</strong></td><td>AVEX 10-Q/10-K, earnings releases, award releases</td><td>AVEX earnings release and 10-Q segment tables</td><td>Cash-flow statement and balance sheet</td></tr>
+<tr><td><strong>Frequency</strong></td><td>Quarterly, with award checks monthly</td><td>Quarterly</td><td>Quarterly</td></tr>
+<tr><td><strong>Lead time</strong></td><td>1-3 quarters before revenue</td><td>Same quarter</td><td>Same quarter</td></tr>
+<tr><td><strong>Bull threshold</strong></td><td>Backlog &gt;$300M and recovering after H1 conversion</td><td>Consolidated adjusted EBITDA margin &gt;=15%</td><td>FCF/revenue &gt;3%; contract assets not outgrowing revenue</td></tr>
+<tr><td><strong>Bear threshold</strong></td><td>Backlog &lt; $250M for two quarters with no major wins</td><td>Margin &lt;12% for two quarters</td><td>Negative FCF while revenue grows; contract assets rise faster than revenue</td></tr>
+<tr><td><strong>Current state</strong></td><td>$259.8M at Q2 2026, down from $503.1M</td><td>H1 2026 15.4%; Q2 13.9%</td><td>H1 FCF $5.3M; contract assets $119.6M</td></tr>
+<tr><td><strong>Edge vs. consensus</strong></td><td>Requires tying awards, RPO, and revenue conversion, not only drone headlines</td><td>Separates real scale economics from theme multiple</td><td>Tests whether growth is cash-backed</td></tr>
+<tr><td><strong>False-positive risk</strong></td><td>Lumpy programs make one quarter noisy</td><td>IPO/M&amp;A costs distort GAAP but not adjusted EBITDA</td><td>Timing of customer billings can swing quarterly FCF</td></tr>
+</table>
+<hr>
+<p><em>This document covers Steps 0-1. Steps 2-10 are produced in companion intermediate reports and consolidated into the final AVEX full report.</em></p>
+<hr>
+<h1>AVEX - Company Analysis, Steps 2-4</h1>
+<p><em>Continues <code>AVEX_Step0-1_Archetype_SevenLayers.md</code>. Applies Sections 2 (basket), 3 (four traps), and 4 (Profit Quality Index) of <code>Company_Analysis_Prompt.md</code>.</em></p>
+<p><strong>As-of:</strong> 2026-10-02. Price reference <strong>$14.79 intraday / $14.13 prior close</strong>. Derived fair-value range: bear <strong>$8.50</strong>, base <strong>$14.20</strong>, bull <strong>$20.60</strong>. Business clarity from Step 1: <strong>Medium</strong>.</p>
+<hr>
+<h2>2. Basket classification</h2>
+<p><strong>Best-fit basket: Quality Momentum, with defense-tech growth and M&amp;A overlays.</strong></p>
+<p>Why this basket is the cleanest fit:</p>
+<ul><li><strong>Rocket Growth:</strong> partly fits H1 2026 revenue growth of <strong>171.1%</strong>, but AVEX is not a pure early-stage software company. It is an operating defense contractor with positive adjusted EBITDA and real production/service revenue.</li><li><strong>Expansion Compounder:</strong> possible future fit if ROIC stays above WACC and backlog replenishment proves durable. It is not proven yet because public history is short and acquisition risk is large.</li><li><strong>Steady Compounder / Dividend Stability:</strong> rejected. The company is newly public, uses M&amp;A, and has no dividend profile.</li><li><strong>Deep Value / Special Situation:</strong> rejected. The stock trades near base fair value, not at a distressed multiple.</li><li><strong>Quality Momentum:</strong> best fit. Growth, EBITDA margin, free cash flow, and guidance are improving, but entry discipline matters because the story depends on continued execution.</li></ul>
+<p><strong>Horizon / size / exit rule:</strong> 1-3 years, up to <strong>3%</strong> position size for a risk-tolerant investor. This is below the framework's normal 5% Quality Momentum cap because business clarity is Medium, backlog fell materially, and the BlackSea acquisition can change the balance sheet and share count. Exit/reduce if backlog fails to refill, adjusted EBITDA margin falls below 12%, BlackSea integration disappoints, or FCF turns negative while revenue keeps rising.</p>
+<hr>
+<h2>3. Check for the four traps</h2>
+<h3>1. Value trap - not the main trap</h3>
+<p>AVEX is not optically cheap on a fully exchanged market-cap basis. The stock is near the derived base value and well below the IPO high/early enthusiasm, but the setup is not a classic low-P/E value trap. The risk is paying a fair multiple for a growth spike before backlog replenishment and acquisition economics are proven.</p>
+<h3>2. Dilution trap - active watch item</h3>
+<p>The capital structure includes <strong>56.47M Class A shares</strong> plus <strong>57.57M Class B / Series B exchangeable units</strong>, or about <strong>114.04M</strong> fully exchanged economic shares. The proposed BlackSea transaction includes <strong>12.73M Class A shares</strong> valued at <strong>$350M</strong> and could issue more contingent shares subject to the share cap. PSUs and RSUs add additional possible dilution. If revenue and adjusted EBITDA grow but per-share EBITDA does not, AVEX becomes a dilution trap.</p>
+<h3>3. Liquidity trap - not a concern for ordinary sizing</h3>
+<p>AVEX trades on the NYSE, and recent daily volumes around late September / early October 2026 are generally high enough for ordinary individual-investor sizing. Liquidity is not the main issue. The issue is valuation versus execution risk.</p>
+<h3>4. Cyclical trap - partial concern</h3>
+<p>Defense demand is not a normal consumer cycle, but AVEX can still become a cyclical trap if investors buy at a moment when program revenue is converting unusually fast, backlog is being consumed, management is raising guidance, and the market extrapolates a high growth rate. If the next phase is award delay, continuing resolution, or acquisition digestion, earnings can look good just before the multiple compresses.</p>
+<hr>
+<h2>4. Quality-of-earnings check (Profit Quality Index)</h2>
+<p>All figures use H1 2026 and Q2 2026 where they best represent the current public-company state.</p>
+<table>
+<tr><th>#</th><th>Metric</th><th>Value</th><th>Assessment</th></tr>
+<tr><td>1</td><td><strong>QoE (OCF / Net income)</strong></td><td><strong>$8.6M / $27.7M = 0.31x</strong></td><td><strong>RED/YELLOW.</strong> H1 net income is not fully cash-backed yet. Working capital absorbed much of the profit improvement.</td></tr>
+<tr><td>2</td><td><strong>FCF vs. earnings</strong></td><td>H1 FCF <strong>$5.3M</strong> vs. net income <strong>$27.7M</strong></td><td><strong>YELLOW.</strong> FCF turned positive, but remains small versus earnings and adjusted EBITDA.</td></tr>
+<tr><td>3</td><td><strong>Sloan Accrual Ratio</strong></td><td>approx. <strong>2.4%</strong> using average assets</td><td><strong>GREEN/YELLOW.</strong> Not an accrual red flag, but contract assets need watching.</td></tr>
+<tr><td>4</td><td><strong>Beneish M-Score</strong></td><td>Not computed from the available structured dataset</td><td><strong>DATA GAP.</strong> No manipulation conclusion is drawn. Material-weakness disclosures raise the need for caution.</td></tr>
+<tr><td>5</td><td><strong>DSO / contract asset intensity</strong></td><td>AR <strong>$69.1M</strong>; contract assets <strong>$119.6M</strong></td><td><strong>YELLOW.</strong> AR alone is moderate; AR plus contract assets equals a meaningful revenue-timing asset.</td></tr>
+<tr><td>6</td><td><strong>Inventory days</strong></td><td>Inventory <strong>$12.7M</strong> vs. H1 COGS <strong>$314.3M</strong></td><td><strong>GREEN/YELLOW.</strong> Inventory is not large, but it tripled from year-end as products ramped.</td></tr>
+<tr><td>7</td><td><strong>SBC / CFO</strong></td><td><strong>$1.8M / $8.6M = 21.0%</strong></td><td><strong>YELLOW.</strong> Near the framework's 20% warning line; newly public equity awards can rise.</td></tr>
+<tr><td>8</td><td><strong>CapEx &amp; intangibles</strong></td><td>H1 capex <strong>$3.3M</strong>; goodwill + intangibles about <strong>$396M</strong></td><td><strong>YELLOW.</strong> Capex is modest, but acquired intangible/goodwill intensity and pending M&amp;A are meaningful.</td></tr>
+</table>
+<p><strong>Composite Profit Quality Index (PQI): ~52/100 -&gt; Bronze.</strong></p>
+<p>The score is not low because the business is suddenly broken; it is Bronze because recent profitability is new, free cash flow is still thin, contract assets are meaningful, controls have material-weakness disclosures, and the balance sheet / share count may change after BlackSea.</p>
+<h3>Leverage, assessed separately</h3>
+<ul><li><strong>Net Debt / EBITDA:</strong> cash of <strong>$215.2M</strong> and debt of <strong>$100.0M</strong> create net cash of about <strong>$115.2M</strong> before leases and TRA. Against FY2026 adjusted EBITDA guidance midpoint of <strong>$108.25M</strong>, current leverage is comfortable.</li><li><strong>Debt-like claims:</strong> operating lease liabilities are about <strong>$9.0M</strong> and TRA liability is <strong>$95.9M</strong>. The TRA is tax-benefit dependent, but it is still a cash-flow claim that deserves a valuation haircut.</li><li><strong>Interest coverage:</strong> H1 operating income of <strong>$45.0M</strong> against interest expense of <strong>$10.5M</strong> is about <strong>4.3x</strong>, normal but not fortress-like. Management estimates FY2026 net interest expense of about <strong>$11.5M</strong> after the refinancing.</li></ul>
+<p><strong>Net takeaway:</strong> balance-sheet survivability is currently good, but the quality score remains Bronze because free cash flow, controls, backlog, and acquisition financing have to prove themselves over more than one strong half-year.</p>
+<hr>
+<p><em>This document covers Steps 2-4. Steps 5-10 are produced in the companion valuation-decision report and consolidated final report.</em></p>
+<hr>
+<h1>AVEX - Company Analysis, Steps 5-10</h1>
+<p><em>Continues <code>AVEX_Step0-1_Archetype_SevenLayers.md</code> and <code>AVEX_Step2-4_Basket_Traps_PQI.md</code>. Applies Sections 5-10 of <code>Company_Analysis_Prompt.md</code>.</em></p>
+<p><strong>As-of:</strong> 2026-10-02. Price reference <strong>$14.79 intraday / $14.13 prior close</strong>. Beta used in stress test: <strong>1.25 proxy</strong>. WACC estimate: <strong>~11.5%</strong>.</p>
+<hr>
+<h2>5. Fair value via four anchors</h2>
+<p>The user's requested source path <code>AVEX/Fair_Price_Analysis/05_Final_Valuation_Report.*</code> is not present in this workspace. The available <code>AVEX/Fair_Price_Analysis_AVEX/05_Final_Valuation_Report.*</code> is internally labeled <strong>Infleqtion / INFQ</strong> and is not an AVEX valuation. To avoid carrying forward the wrong company's numbers, this section builds an AVEX-specific fair-value bridge from the Q2 2026 filing and earnings release.</p>
+<table>
+<tr><th>Scenario</th><th>2026E adjusted EBITDA</th><th>EV/EBITDA anchor</th><th>Implied EV</th><th>Net cash / claims bridge</th><th>Final fair value/share</th><th>Gap to $14.79</th></tr>
+<tr><td>Bear</td><td>$95M</td><td>10.0x</td><td>$950M</td><td>+cash - debt - leases - TRA</td><td><strong>$8.50</strong></td><td><strong>-42.5%</strong></td></tr>
+<tr><td>Base</td><td>$108.25M</td><td>15.0x</td><td>$1.624B</td><td>+cash - debt - leases - TRA</td><td><strong>$14.20</strong></td><td><strong>-4.0%</strong></td></tr>
+<tr><td>Bull</td><td>$130M</td><td>18.0x</td><td>$2.340B</td><td>+cash - debt - leases - TRA</td><td><strong>$20.60</strong></td><td><strong>+39.3%</strong></td></tr>
+</table>
+<p>The bridge uses <strong>114.04M</strong> fully exchanged shares, <strong>$215.2M</strong> cash, <strong>$100.0M</strong> term debt, <strong>$9.0M</strong> lease liabilities, and <strong>$95.9M</strong> TRA liability. The TRA is not debt in the same way as a loan, but it is a real future cash-flow claim and belongs in the valuation haircut.</p>
+<p>Mapping the framework's four anchors:</p>
+<table>
+<tr><th>Framework anchor</th><th>AVEX equivalent</th><th>Interpretation</th></tr>
+<tr><td><strong>1. Sector norm</strong></td><td>Defense-tech / government-services EV/EBITDA</td><td>A high-growth autonomy pure play deserves a premium to slower contractors, but not an uncapped theme multiple.</td></tr>
+<tr><td><strong>2. Company's own history</strong></td><td>IPO price and post-IPO trading range</td><td>Own-history evidence is thin. IPO was $20; current price is below IPO but above the low-price zone from July/August.</td></tr>
+<tr><td><strong>3. Cycle-normalized valuation</strong></td><td>Base EV/EBITDA on 2026 guide</td><td>Base value of about <strong>$14.20</strong> assumes guidance is real and mid-teens EBITDA margin persists.</td></tr>
+<tr><td><strong>4. Scenario-based ROP</strong></td><td>Bear/base/bull five-year model below</td><td>ROP is acceptable only if growth continues and dilution stays contained.</td></tr>
+</table>
+<p><strong>Adopted fair value for this analysis:</strong> bear <strong>$8.50</strong>, base <strong>$14.20</strong>, bull <strong>$20.60</strong>. At roughly <strong>$14.79</strong>, AVEX is close to base value and below bull value. This is a watchlist / selective-entry setup, not a deep margin-of-safety setup.</p>
+<hr>
+<h2>6. ROP scenario model (Realist / Optimist / Pessimist)</h2>
+<p>The ROP model uses EBITDA and EV/EBITDA because AVEX's post-IPO EPS is distorted by the Up-C structure, noncontrolling interests, and public-company transition.</p>
+<table>
+<tr><th>Scenario</th><th>Revenue CAGR</th><th>FY2031 revenue</th><th>FY2031 EBITDA margin</th><th>Exit EV/EBITDA</th><th>Share-count assumption</th><th>Approx. FY2031 price</th><th>5-yr IRR from $14.79</th></tr>
+<tr><td>Bear</td><td>5%</td><td>$906M</td><td>14%</td><td>9.0x</td><td>2.5% annual dilution</td><td><strong>$9-10</strong></td><td><strong>~-8%</strong></td></tr>
+<tr><td>Base</td><td>13%</td><td>$1.31B</td><td>18%</td><td>13.0x</td><td>2.0% annual dilution</td><td><strong>$24-25</strong></td><td><strong>~10-11%</strong></td></tr>
+<tr><td>Bull</td><td>18%</td><td>$1.63B</td><td>22%</td><td>16.0x</td><td>1.5% annual dilution</td><td><strong>$44-46</strong></td><td><strong>~24-25%</strong></td></tr>
+</table>
+<p><strong>Probability blend:</strong> 25% bear / 50% base / 25% bull gives an expected terminal price around <strong>$25-26</strong>, or roughly <strong>11-12%</strong> annualized. That clears a 10% alpha-filter hurdle only narrowly and depends heavily on the bull case not being offset by BlackSea dilution or integration issues.</p>
+<p><strong>Discipline check:</strong> the scenarios match the hidden variable. Bear means backlog does not refill and the multiple compresses. Base means growth normalizes but EBITDA margins persist. Bull means AVEX scales Tactical Systems, BlackSea adds capability without value leakage, and the market rewards a scarce defense-autonomy platform.</p>
+<hr>
+<h2>7. Position-level stress test (beta x -20% market)</h2>
+<ul><li>Beta: <strong>1.25 proxy</strong> because AVEX has a short public trading history.</li><li>Market shock: <strong>-20%</strong></li><li>Stock-specific shock: <strong>1.25 x -20% = -25%</strong></li><li>Stressed price from <strong>$14.79</strong>: <strong>$11.09</strong></li><li>Partial recovery assumption: <strong>60%</strong> of the shock recovered over about two years</li><li>Recovered price after two years: <strong>$13.31</strong></li></ul>
+<p>The stress test is tolerable only because the current price is close to the derived base value rather than wildly above it. It does not create a strong buy signal: a broad selloff could push AVEX below fair value, and recovery still depends on backlog refill and BlackSea discipline.</p>
+<p><strong>Pass condition:</strong> stressed IRR should still clear the alpha filter. AVEX is borderline. The base case is adequate, but the bear case is severe enough that position size should remain below a full Quality Momentum allocation.</p>
+<hr>
+<h2>8. QPTA test and investability state</h2>
+<table>
+<tr><th>Check</th><th>Verdict</th><th>Reasoning</th></tr>
+<tr><td><strong>Q - Quality</strong></td><td><strong>Pass, but Medium clarity</strong></td><td>Real revenue, positive adjusted EBITDA, net-cash starting point, and defense demand support quality. Controls, backlog concentration, short history, and M&amp;A risk keep clarity at Medium.</td></tr>
+<tr><td><strong>P - Price</strong></td><td><strong>Marginal / not a clear yes</strong></td><td>Price is close to the <strong>$14.20</strong> base fair value. Upside exists, but there is not enough margin of safety for a full-size new position.</td></tr>
+<tr><td><strong>T - Timing</strong></td><td><strong>Watch</strong></td><td>Momentum is strong, but backlog has fallen and BlackSea will likely reshape the balance sheet and share count. Better timing is below base value or after acquisition economics are visible.</td></tr>
+<tr><td><strong>A - Allocation</strong></td><td><strong>Yes if capped</strong></td><td>A small Quality Momentum / speculation-sized position can fit a risk-tolerant portfolio; standard-size buying is not cleared.</td></tr>
+</table>
+<p><strong>Framework result:</strong> AVEX is <strong>Watch / Not Cleared for a standard-size new position at $14.79</strong>. A small, capped position can be defended only for investors explicitly underwriting defense-autonomy momentum and acquisition risk.</p>
+<p><strong>Investability state: State 3, with State 2 overlay.</strong> The edge is partial because the decisive variable is partly observable: backlog, awards, EBITDA margin, and FCF are public, but program quality and BlackSea integration are not fully visible. The State 2 overlay is valuation gravity: the stock is not cheap enough to ignore execution risk.</p>
+<hr>
+<h2>9. Final one-page decision card</h2>
+<table>
+<tr><th>Field</th><th>Value</th></tr>
+<tr><td><strong>1. Ticker</strong></td><td>AVEX</td></tr>
+<tr><td><strong>2. Basket</strong></td><td>Quality Momentum with defense-tech growth and M&amp;A overlays; max <strong>3%</strong> position size</td></tr>
+<tr><td><strong>3. Business clarity</strong></td><td>Medium</td></tr>
+<tr><td><strong>4. PQI / Net Debt-EBITDA</strong></td><td>PQI approx. <strong>52/100 (Bronze)</strong> / current net cash before leases and TRA; pro forma BlackSea leverage needs review</td></tr>
+<tr><td><strong>5. Investability state</strong></td><td>State 3 partial edge, with State 2 valuation-gravity overlay</td></tr>
+<tr><td><strong>6. Verdict</strong></td><td><strong>Watch / Not Cleared for standard-size buying at $14.79</strong></td></tr>
+<tr><td><strong>7. One-sentence thesis</strong></td><td>AVEX is a defense-autonomy scale-up whose value depends on converting funded programs and BlackSea expansion into replenished backlog, mid-teens EBITDA, and positive FCF per fully exchanged share.</td></tr>
+<tr><td><strong>8. Buy zone</strong></td><td>Preferred: <strong>below $13-14</strong> if backlog stabilizes and EBITDA margin remains 15%+. Conservative: <strong>below $11.50</strong>. Momentum add only after backlog recovery and BlackSea funding clarity.</td></tr>
+<tr><td><strong>9. Thesis-cancellation conditions</strong></td><td>Backlog &lt; $250M for 2 quarters; adjusted EBITDA margin &lt;12% for 2 quarters; FCF negative while revenue grows; BlackSea misses 2027 revenue/gross-profit milestones; fully exchanged shares rise faster than per-share EBITDA.</td></tr>
+<tr><td><strong>10. Next mandatory review date</strong></td><td>Next AVEX earnings release / Q3 2026 10-Q, or immediately after BlackSea closing/funding details are filed.</td></tr>
+</table>
+<p><strong>Three action lines:</strong></p>
+<ul><li><strong>Saver:</strong> Avoid new buying. The company is too newly public and acquisition-sensitive for capital-preservation money.</li><li><strong>Investor:</strong> Watch or buy only in small size below base value. Require backlog recovery, margin durability, and BlackSea funding clarity before full allocation.</li><li><strong>Speculator:</strong> A small catalyst position can be defensible around defense-autonomy awards and acquisition updates, but it should be treated as a momentum/M&amp;A execution trade, not a deep-value investment.</li></ul>
+<p><strong>Compact monitoring table:</strong></p>
+<table>
+<tr><th>Metric</th><th>Source</th><th>Frequency</th><th>Bull / Bear threshold</th><th>Lead time</th></tr>
+<tr><td>Funded backlog and RPO</td><td>AVEX 10-Q/10-K, earnings releases</td><td>Quarterly</td><td>&gt;$300M and recovering / &lt;$250M for 2 quarters</td><td>1-3 quarters</td></tr>
+<tr><td>Adjusted EBITDA margin</td><td>Earnings release, segment tables</td><td>Quarterly</td><td>&gt;=15% / &lt;12% for 2 quarters</td><td>Same quarter</td></tr>
+<tr><td>FCF conversion and contract assets</td><td>Cash-flow statement, balance sheet</td><td>Quarterly</td><td>FCF/revenue &gt;3%, contract assets stable / negative FCF and rising contract assets</td><td>Same quarter</td></tr>
+</table>
+<hr>
+<h2>10. Quarterly earnings check - ten pillars</h2>
+<p>Applied to the most recent available period in this project: <strong>Q2 2026 / H1 2026</strong>, with the Q2 release and 10-Q dated August 2026.</p>
+<ol><li><strong>Management confidence in guidance:</strong> positive. Management raised full-year 2026 outlook to <strong>$700-720M</strong> revenue and <strong>$105.0-111.5M</strong> adjusted EBITDA.</li><li><strong>Capital allocation discipline:</strong> mixed. IPO refinancing reduced debt, but BlackSea is a large acquisition funded with stock plus cash/debt.</li><li><strong>Tone and body language:</strong> confident. The release emphasizes strong execution, demand, backlog conversion, and customer need; the key question is whether management quantifies replenishment and M&amp;A economics over time.</li><li><strong>Response to hard analyst questions:</strong> data gap. Earnings-call transcript review would improve this pillar.</li><li><strong>Operational execution:</strong> strong. Q2 revenue nearly doubled YoY and H1 adjusted EBITDA margin was <strong>15.4%</strong>.</li><li><strong>Competitive positioning:</strong> favorable but contested. AVEX sits in high-priority autonomy and ISR lanes, but large primes and specialized startups compete for funding.</li><li><strong>Macro-risk awareness:</strong> adequate. Filings explicitly cite government budget, procurement, export-control, supply-chain, and customer-concentration risks.</li><li><strong>Pricing power:</strong> mixed. Specialized systems and urgent customer needs help, but government contracting and competitive procurement limit pricing freedom.</li><li><strong>Forward demand visibility:</strong> mixed. Remaining performance obligations convert quickly, but funded backlog fell to <strong>$259.8M</strong> after major program revenue conversion.</li><li><strong>The unsaid:</strong> the biggest unsaid is not demand. It is whether backlog can refill after the H1 surge and whether BlackSea adds per-share value after stock issuance, cash use, and integration costs.</li></ol>
+<hr>
+<p><em>This completes Sections 5-10 of <code>Company_Analysis_Prompt.md</code> for AVEX. Combined with Steps 0-1 and 2-4, the full company-analysis pipeline is covered.</em></p>
+<hr>
+<h1>Source register</h1>
+<table>
+<tr><th>Source</th><th>Use</th></tr>
+<tr><td><code>AVEX/10-Q_outputs/2026-2-10-Q.md</code></td><td>Q2/H1 2026 revenue, segment adjusted EBITDA, cash, debt, backlog, share count, TRA, BlackSea transaction details, material weaknesses</td></tr>
+<tr><td><code>AVEX/10-Q_outputs/2026-1-10-Q.md</code></td><td>Q1 2026 context, IPO structure, backlog and segment history</td></tr>
+<tr><td>AEVEX Q2 2026 earnings release</td><td>FY2026 revenue and adjusted EBITDA outlook; Q2 headline metrics</td></tr>
+<tr><td>SEC Q2 2026 10-Q / 8-K exhibits</td><td>Primary-source validation for release and subsequent BlackSea transaction</td></tr>
+<tr><td>StockAnalysis AVEX market cap and price-history pages</td><td>Current price, market cap, enterprise value, daily trading reference</td></tr>
+<tr><td>AEVEX IPO release</td><td>IPO price, shares offered, and timing</td></tr>
+</table>
+<h2>Data-integrity note</h2>
+<p>The workspace contains <code>AVEX/Fair_Price_Analysis_AVEX/05_Final_Valuation_Report.*</code>, but those files are internally labeled <strong>Infleqtion, Inc. / INFQ</strong>. They were not used as AVEX valuation sources. The AVEX Step 5 valuation in this report is therefore a fresh fair-value bridge using AVEX-specific financials and market data.</p></div></article>
+  </div>
+</section>
+</main>
+<footer class="footer"><div class="container footer-inner"><a class="brand" href="#top"><span class="brand-lockup"><strong>AVEX</strong><small>UX report</small></span></a><div>Standalone UX HTML generated from the AVEX final report using the KTOS visual reference.</div></div></footer>
+<button class="back-top" id="backTop" aria-label="Back to top" type="button">^</button>
+<script>
+const progress=document.getElementById('progress');
+const backTop=document.getElementById('backTop');
+function updateUI(){const h=document.documentElement.scrollHeight-innerHeight;progress.style.width=(h?scrollY/h*100:0)+'%';backTop.classList.toggle('visible',scrollY>700);}
+addEventListener('scroll',updateUI,{passive:true});updateUI();backTop.addEventListener('click',()=>scrollTo({top:0,behavior:'smooth'}));
+</script></body>
+</html>

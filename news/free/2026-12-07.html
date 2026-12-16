@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Daily brief, 7 December 2026 | Finaware</title>
+<meta charset="utf-8">
+<!--fw:head-->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Tech slides again as Nvidia and Tesla sink. The Nasdaq fell 1.49%, about 3.8% in two days. Nvidia fell 5.7% and Tesla 10.4% on company-specific news. A…">
+<meta property="og:title" content="Daily brief, 7 December 2026 | Finaware">
+<meta property="og:description" content="Tech slides again as Nvidia and Tesla sink. The Nasdaq fell 1.49%, about 3.8% in two days. Nvidia fell 5.7% and Tesla 10.4% on company-specific news. A…">
+<meta property="og:image" content="https://edbilous.github.io/finaware-site/assets/img/og-image.png">
+<meta property="og:type" content="website">
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<!--/fw:head--><style>
+@page { size: 1280px 720px; margin: 0; }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: "DejaVu Sans", sans-serif; color: #FFFFFF; }
+.slide { width: 1280px; height: 720px; background: #0E1A2B; page-break-after: always; position: relative; padding: 60px 80px; overflow: hidden; }
+.slide:last-child { page-break-after: avoid; }
+.footer-l { position: absolute; bottom: 28px; left: 80px; font-size: 14px; color: #5A6B7E; }
+.footer-r { position: absolute; bottom: 28px; right: 80px; font-size: 14px; color: #5A6B7E; }
+.kicker { font-size: 16px; letter-spacing: 4px; color: #F5A623; font-weight: bold; margin-bottom: 16px; }
+.headline { font-size: 40px; font-weight: bold; line-height: 1.15; margin-bottom: 14px; }
+.rule { width: 90px; height: 4px; background: #F5A623; margin-bottom: 26px; }
+.body { font-size: 22px; line-height: 1.55; color: #D7DEE6; max-width: 1040px; }
+.why { margin-top: 30px; border-left: 5px solid #F5A623; background: rgba(245,166,35,0.08); padding: 18px 26px; max-width: 1040px; }
+.why .wlabel { font-size: 14px; letter-spacing: 3px; color: #F5A623; font-weight: bold; margin-bottom: 7px; }
+.why .wtext { font-size: 21px; line-height: 1.4; color: #FFFFFF; }
+.pos { color: #2ECC71; } .neg { color: #E74C3C; }
+.gray { color: #9AA8B8; }
+.cover { padding-top: 150px; }
+.cover .brand { font-size: 20px; letter-spacing: 6px; color: #F5A623; font-weight: bold; margin-bottom: 26px; }
+.cover h1 { font-size: 78px; font-weight: bold; line-height: 1.05; margin-bottom: 24px; }
+.cover .date { font-size: 26px; color: #9AA8B8; margin-bottom: 44px; }
+.cover .mood { font-size: 30px; color: #FFFFFF; border-left: 6px solid #F5A623; padding-left: 22px; line-height: 1.3; }
+.grid { display: flex; flex-wrap: wrap; gap: 18px; margin-top: 8px; }
+.card { width: 258px; background: #16273C; border-radius: 12px; padding: 20px 22px; }
+.card .aname { font-size: 16px; color: #9AA8B8; margin-bottom: 10px; }
+.card .aval { font-size: 18px; font-weight: bold; margin-bottom: 8px; }
+.card .achg { font-size: 14px; font-weight: bold; }
+.dash-summary { margin-top: 28px; font-size: 23px; color: #FFFFFF; }
+.dash-note { margin-top: 10px; font-size: 15px; color: #5A6B7E; max-width: 1080px; }
+.num-wrap { display: flex; flex-direction: column; align-items: center; justify-content: center; height: 540px; text-align: center; }
+.num-wrap .bignum { font-size: 200px; font-weight: bold; color: #F5A623; line-height: 1; }
+.num-wrap .numctx { font-size: 28px; color: #D7DEE6; margin-top: 30px; max-width: 900px; line-height: 1.4; }
+.spot-wrap { display: flex; margin-top: 26px; }
+.spot-left { width: 430px; padding-top: 16px; }
+.spot-left .ticker { font-size: 92px; font-weight: bold; line-height: 1; }
+.spot-left .move { font-size: 56px; font-weight: bold; margin-top: 14px; }
+.spot-left .price { font-size: 22px; color: #9AA8B8; margin-top: 12px; }
+.spot-right { flex: 1; padding-left: 50px; padding-top: 10px; }
+.wl-wrap { display: flex; gap: 40px; margin-top: 14px; }
+.wl-col { flex: 1; }
+.wl-head { font-size: 18px; letter-spacing: 3px; font-weight: bold; margin-bottom: 16px; }
+.wl-item { background: #16273C; border-radius: 10px; padding: 16px 20px; margin-bottom: 14px; }
+.wl-row { display: flex; justify-content: space-between; align-items: baseline; }
+.wl-tkr { font-size: 23px; font-weight: bold; }
+.wl-pct { font-size: 20px; font-weight: bold; }
+.wl-rsn { font-size: 17px; color: #9AA8B8; margin-top: 5px; }
+.inset { margin-top: 28px; background: #16273C; border-radius: 12px; padding: 22px 28px; max-width: 1040px; }
+.inset .ilabel { font-size: 14px; letter-spacing: 3px; color: #F5A623; font-weight: bold; margin-bottom: 8px; }
+.inset .itext { font-size: 21px; line-height: 1.5; color: #D7DEE6; }
+.macro-callout { margin-top: 24px; font-size: 24px; font-weight: bold; color: #E74C3C; }
+.sec-wrap { margin-top: 10px; }
+.sec-take { margin-top: 26px; font-size: 22px; color: #FFFFFF; }
+.sec-note { margin-top: 8px; font-size: 14px; color: #5A6B7E; }
+.watch-row { display: flex; align-items: center; margin-top: 22px; }
+.chip { width: 150px; text-align: center; background: rgba(245,166,35,0.15); color: #F5A623; font-weight: bold; font-size: 16px; border-radius: 20px; padding: 9px 0; margin-right: 30px; }
+.watch-text { font-size: 23px; color: #FFFFFF; }
+.take { display: flex; margin-top: 30px; align-items: flex-start; }
+.tnum { font-size: 44px; font-weight: bold; color: #F5A623; width: 80px; }
+.ttext { font-size: 25px; line-height: 1.4; padding-top: 8px; max-width: 950px; }
+.disclaimer { position: absolute; bottom: 62px; left: 80px; font-size: 16px; color: #5A6B7E; }
+</style>
+</head>
+<body>
+<!--fw:chrome--><script src="../../assets/js/chrome.js" data-root="../../" data-ctx="{&quot;section&quot;: &quot;news&quot;, &quot;crumbs&quot;: [[&quot;Home&quot;, &quot;index.html&quot;], [&quot;Financial News&quot;, &quot;news/index.html&quot;], [&quot;Free briefs&quot;, &quot;news/index.html#free&quot;], [&quot;7 December 2026&quot;, null]], &quot;top&quot;: [], &quot;bottom&quot;: [[&quot;Newer&quot;, &quot;news/free/2026-12-08.html&quot;], [&quot;Older&quot;, &quot;news/free/2026-12-06.html&quot;]], &quot;subnav&quot;: [], &quot;rule&quot;: null}"></script><!--/fw:chrome-->
+<div class="slide cover">
+  <div class="brand">OPTIVUS · DAILY</div>
+  <h1>Daily Market Brief</h1>
+  <div class="date">Monday, December 7, 2026</div>
+  <div class="mood">Tech slides again as<br>Nvidia and Tesla sink.</div>
+  <div class="footer-l">Daily Market Brief · December 7, 2026</div>
+  <div class="footer-r">1/15</div>
+</div>
+
+<div class="slide">
+  <div class="kicker">MARKET DASHBOARD</div>
+  <div class="headline">Tech selloff deepens ahead of the Fed</div>
+  <div class="rule"></div>
+  <div class="grid"><div class="card"><div class="aname">S&amp;P 500</div><div class="aval">7,222.54</div><div class="achg neg">▼ −1.02%</div></div><div class="card"><div class="aname">Dow Jones</div><div class="aval">50,420.61</div><div class="achg neg">▼ −0.67%</div></div><div class="card"><div class="aname">Nasdaq</div><div class="aval">23,826.04</div><div class="achg neg">▼ −1.49%</div></div><div class="card"><div class="aname">Russell 2000</div><div class="aval">2,722.83</div><div class="achg neg">▼ −1.81%</div></div><div class="card"><div class="aname">Nvidia</div><div class="aval">$130.87</div><div class="achg neg">▼ −5.72%</div></div><div class="card"><div class="aname">VIX</div><div class="aval">≈23.3</div><div class="achg pos">▲ ≈+7.5%</div></div><div class="card"><div class="aname">10Y Treasury</div><div class="aval">≈5.00%</div><div class="achg gray">▬ slipped</div></div><div class="card"><div class="aname">Gold</div><div class="aval">≈$3,804</div><div class="achg pos">▲ ≈+0.54%</div></div></div>
+  <div class="dash-summary">Small caps and tech fell most; the Nasdaq lost 1.49%.</div>
+  <div class="dash-note">Index closes are from the 4pm ET close. VIX, the yield and gold come from a single market summary (≈).</div>
+  <div class="footer-l">Daily Market Brief · December 7, 2026</div>
+  <div class="footer-r">2/15</div>
+</div>
+
+<div class="slide">
+  <div class="kicker">STORY OF THE DAY</div>
+  <div class="headline">Tech slump deepens for a second day</div>
+  <div class="rule"></div>
+  <div class="body">The Nasdaq fell 1.49% after Friday's 2.4% drop, about 3.8% in two days. Chipmakers fell roughly 4%: Micron about 8%, AMD and Intel about 5%, Broadcom about 3%.</div><div class="why"><div class="wlabel">WHY IT MATTERS</div><div class="wtext">Tech stocks are a large share of the market, so their slide drags everything.</div></div>
+  <div class="footer-l">Daily Market Brief · December 7, 2026</div>
+  <div class="footer-r">3/15</div>
+</div>
+
+<div class="slide">
+  <div class="kicker">NUMBER OF THE DAY</div>
+  
+  <div class="num-wrap"><div class="bignum">≈3.8%</div><div class="numctx">How much the Nasdaq Composite lost over Friday and Monday combined.</div></div>
+  <div class="footer-l">Daily Market Brief · December 7, 2026</div>
+  <div class="footer-r">4/15</div>
+</div>
+
+<div class="slide">
+  <div class="kicker">STORY #2</div>
+  <div class="headline">Nvidia falls again after delaying its filing</div>
+  <div class="rule"></div>
+  <div class="body">Nvidia dropped 5.72% to $130.87 in its first full session since delaying its quarterly SEC filing. Reports say the filing flagged material weaknesses in its financial controls.</div><div class="why"><div class="wlabel">WHY IT MATTERS</div><div class="wtext">Accounting doubts can make investors question a company's reported numbers.</div></div>
+  <div class="footer-l">Daily Market Brief · December 7, 2026</div>
+  <div class="footer-r">5/15</div>
+</div>
+
+<div class="slide">
+  <div class="kicker">STORY #3</div>
+  <div class="headline">Tesla sinks as SpaceX talks end</div>
+  <div class="rule"></div>
+  <div class="body">Tesla fell 10.36% after it and SpaceX ended merger talks over valuation. Special committees on both sides could not agree on terms. SpaceX shares fell about 2%.</div><div class="why"><div class="wlabel">WHY IT MATTERS</div><div class="wtext">A merger collapse removes a deal many investors had priced in.</div></div>
+  <div class="footer-l">Daily Market Brief · December 7, 2026</div>
+  <div class="footer-r">6/15</div>
+</div>
+
+<div class="slide">
+  <div class="kicker">STOCK SPOTLIGHT</div>
+  <div class="headline">Meta Platforms</div>
+  <div class="rule"></div>
+  <div class="spot-wrap"><div class="spot-left"><div class="ticker">META</div><div class="move pos">≈+4%</div><div class="price">Monday</div></div>
+    <div class="spot-right"><div class="body">Meta bucked the selloff after Morgan Stanley reiterated its overweight rating. Microsoft and Alphabet also edged higher, based on a market-page snapshot.</div></div></div>
+  <div class="footer-l">Daily Market Brief · December 7, 2026</div>
+  <div class="footer-r">7/15</div>
+</div>
+
+<div class="slide">
+  <div class="kicker">WINNERS &amp; LOSERS</div>
+  <div class="headline">Who moved</div>
+  <div class="rule"></div>
+  <div class="wl-wrap"><div class="wl-col"><div class="wl-head pos">▲ GAINERS</div><div class="wl-item"><div class="wl-row"><div class="wl-tkr">Meta</div><div class="wl-pct pos">≈+4%</div></div><div class="wl-rsn">Analyst reiterated overweight</div></div><div class="wl-item"><div class="wl-row"><div class="wl-tkr">Microsoft</div><div class="wl-pct pos">≈+1.9%</div></div><div class="wl-rsn">Snapshot figure</div></div><div class="wl-item"><div class="wl-row"><div class="wl-tkr">Alphabet</div><div class="wl-pct pos">≈+0.9%</div></div><div class="wl-rsn">Snapshot figure</div></div></div><div class="wl-col"><div class="wl-head neg">▼ LOSERS</div><div class="wl-item"><div class="wl-row"><div class="wl-tkr">Tesla</div><div class="wl-pct neg">−10.36%</div></div><div class="wl-rsn">SpaceX merger talks ended</div></div><div class="wl-item"><div class="wl-row"><div class="wl-tkr">Micron</div><div class="wl-pct neg">≈−8%</div></div><div class="wl-rsn">Bernstein downgrade</div></div><div class="wl-item"><div class="wl-row"><div class="wl-tkr">Nvidia</div><div class="wl-pct neg">−5.72%</div></div><div class="wl-rsn">Delayed filing, control gaps</div></div></div></div>
+  <div class="sec-note" style="margin-top:18px;">Tesla and Nvidia are closing moves; Microsoft and Alphabet come from a page snapshot with unclear timing.</div>
+  <div class="footer-l">Daily Market Brief · December 7, 2026</div>
+  <div class="footer-r">8/15</div>
+</div>
+
+<div class="slide">
+  <div class="kicker">MACRO CORNER</div>
+  <div class="headline">The Fed decides on Wednesday</div>
+  <div class="rule"></div>
+  <div class="body">Markets fully price a quarter-point Fed hike, with a press conference from Chair Kevin Warsh. Bank of America expects three hikes, and Governor Waller has floated a half-point move. November inflation data comes Thursday.</div><div class="inset"><div class="ilabel">THINK OF IT THIS WAY</div><div class="itext">A rate hike raises the price of borrowing money, so loans and mortgages tend to cost more.</div></div><div class="macro-callout">Fed decision: Wednesday, Dec. 9</div>
+  <div class="footer-l">Daily Market Brief · December 7, 2026</div>
+  <div class="footer-r">9/15</div>
+</div>
+
+<div class="slide">
+  <div class="kicker">CHART OF THE DAY</div>
+  <div class="headline">Tesla and Micron fell the most</div>
+  <div class="rule"></div>
+  <svg width="1060" height="360" viewBox="0 0 1060 360">
+    <line x1="60" y1="120" x2="1010" y2="120" stroke="#3D5A80" stroke-width="2"/>
+    <text x="52" y="126" fill="#9AA8B8" font-size="15" text-anchor="end">0</text>
+    <rect x="80" y="52" width="110" height="68" rx="6" fill="#2ECC71"/>
+    <text x="135" y="40" fill="#2ECC71" font-size="22" font-weight="bold" text-anchor="middle">+4%</text>
+    <text x="135" y="352" fill="#D7DEE6" font-size="19" font-weight="bold" text-anchor="middle">Meta</text>
+    <rect x="230" y="120" width="110" height="17" rx="6" fill="#E74C3C"/>
+    <text x="285" y="161" fill="#E74C3C" font-size="22" font-weight="bold" text-anchor="middle">−1.0%</text>
+    <text x="285" y="352" fill="#D7DEE6" font-size="19" font-weight="bold" text-anchor="middle">S&amp;P 500</text>
+    <rect x="380" y="120" width="110" height="25" rx="6" fill="#E74C3C"/>
+    <text x="435" y="169" fill="#E74C3C" font-size="22" font-weight="bold" text-anchor="middle">−1.5%</text>
+    <text x="435" y="352" fill="#D7DEE6" font-size="19" font-weight="bold" text-anchor="middle">Nasdaq</text>
+    <rect x="530" y="120" width="110" height="97" rx="6" fill="#E74C3C"/>
+    <text x="585" y="241" fill="#E74C3C" font-size="22" font-weight="bold" text-anchor="middle">−5.7%</text>
+    <text x="585" y="352" fill="#D7DEE6" font-size="19" font-weight="bold" text-anchor="middle">Nvidia</text>
+    <rect x="680" y="120" width="110" height="136" rx="6" fill="#E74C3C"/>
+    <text x="735" y="280" fill="#E74C3C" font-size="22" font-weight="bold" text-anchor="middle">−8%</text>
+    <text x="735" y="352" fill="#D7DEE6" font-size="19" font-weight="bold" text-anchor="middle">Micron</text>
+    <rect x="830" y="120" width="110" height="176" rx="6" fill="#E74C3C"/>
+    <text x="885" y="320" fill="#E74C3C" font-size="22" font-weight="bold" text-anchor="middle">−10.4%</text>
+    <text x="885" y="352" fill="#D7DEE6" font-size="19" font-weight="bold" text-anchor="middle">Tesla</text>
+  </svg>
+  <div class="body" style="margin-top:2px; font-size:20px;">Monday moves; Micron is approximate. <span class="gray">(Closing figures, December 7)</span></div>
+  <div class="footer-l">Daily Market Brief · December 7, 2026</div>
+  <div class="footer-r">10/15</div>
+</div>
+
+<div class="slide">
+  <div class="kicker">SECTOR PULSE</div>
+  <div class="headline">Chips and small caps fell most</div>
+  <div class="rule"></div>
+  <div class="sec-wrap"><svg width="1060" height="250" viewBox="0 0 1060 250">
+      <line x1="530" y1="14" x2="530" y2="236" stroke="#3D5A80" stroke-width="2"/>
+      <text x="512" y="44" fill="#D7DEE6" font-size="20" text-anchor="end">Internet &amp; software</text>
+      <rect x="530" y="22" width="150" height="34" rx="6" fill="#2ECC71"/>
+      <text x="692" y="44" fill="#2ECC71" font-size="19" font-weight="bold">Meta, Microsoft up</text>
+      <text x="512" y="94" fill="#D7DEE6" font-size="20" text-anchor="end">Energy</text>
+      <rect x="530" y="72" width="40" height="34" rx="6" fill="#9AA8B8"/>
+      <text x="582" y="94" fill="#9AA8B8" font-size="19" font-weight="bold">Crude −2.2%</text>
+      <text x="512" y="144" fill="#D7DEE6" font-size="20" text-anchor="end">Small caps</text>
+      <rect x="530" y="122" width="40" height="34" rx="6" fill="#9AA8B8"/>
+      <text x="582" y="144" fill="#9AA8B8" font-size="19" font-weight="bold">Russell −1.8%</text>
+      <text x="512" y="194" fill="#D7DEE6" font-size="20" text-anchor="end">Semiconductors</text>
+      <rect x="530" y="172" width="40" height="34" rx="6" fill="#9AA8B8"/>
+      <text x="582" y="194" fill="#9AA8B8" font-size="19" font-weight="bold">Fell about 4%</text>
+    </svg></div>
+  <div class="sec-take">Selling hit chips, small caps and AI-linked names hardest.</div>
+  <div class="sec-note">Directional only; sector percentages were not found, so bar lengths are illustrative.</div>
+  <div class="footer-l">Daily Market Brief · December 7, 2026</div>
+  <div class="footer-r">11/15</div>
+</div>
+
+<div class="slide">
+  <div class="kicker">GLOBAL SNAPSHOT</div>
+  <div class="headline">Rates held near 5%; global data missing</div>
+  <div class="rule"></div>
+  <div class="grid"><div class="card"><div class="aname">10Y Treasury</div><div class="aval">≈5.00%</div><div class="achg gray">▬ slipped</div></div><div class="card"><div class="aname">VIX</div><div class="aval">≈23.3</div><div class="achg pos">▲ ≈+7.5%</div></div><div class="card"><div class="aname">Europe</div><div class="aval">Not found</div><div class="achg gray">▬ no data</div></div><div class="card"><div class="aname">Asia</div><div class="aval">Not found</div><div class="achg gray">▬ no data</div></div></div>
+  <div class="dash-summary">We could not confirm Monday's European or Asian index moves.</div>
+  <div class="dash-note">Nasdaq and NYSE Arca also began 23-hour, five-day trading on Monday; regular hours are unchanged.</div>
+  <div class="footer-l">Daily Market Brief · December 7, 2026</div>
+  <div class="footer-r">12/15</div>
+</div>
+
+<div class="slide">
+  <div class="kicker">CRYPTO &amp; COMMODITIES</div>
+  <div class="headline">Bitcoin bounces after a weekend plunge</div>
+  <div class="rule"></div>
+  <div class="grid"><div class="card"><div class="aname">Bitcoin</div><div class="aval">≈$47,626</div><div class="achg pos">▲ ≈+2.4%</div></div><div class="card"><div class="aname">Gold</div><div class="aval">≈$3,804</div><div class="achg pos">▲ ≈+0.54%</div></div><div class="card"><div class="aname">Crude (Jan)</div><div class="aval">$81.29</div><div class="achg neg">▼ −2.24%</div></div><div class="card"><div class="aname">Brent oil</div><div class="aval">Not found</div><div class="achg gray">▬ no data</div></div></div>
+  <div class="dash-summary">Bitcoin dipped to about $40,900 on Saturday before rebounding.</div>
+  <div class="dash-note">Bitcoin and its weekend low come from a single source; gold and crude as of the close.</div>
+  <div class="footer-l">Daily Market Brief · December 7, 2026</div>
+  <div class="footer-r">13/15</div>
+</div>
+
+<div class="slide">
+  <div class="kicker">WHAT TO WATCH NEXT</div>
+  <div class="headline">On the calendar</div>
+  <div class="rule"></div>
+  <div class="watch-row"><div class="chip">Tue Dec 8</div><div class="watch-text">Earnings: Synopsys, GameStop, Lululemon</div></div><div class="watch-row"><div class="chip">Wed Dec 9</div><div class="watch-text">Fed decision; Broadcom and Adobe earnings</div></div><div class="watch-row"><div class="chip">Thu Dec 10</div><div class="watch-text">November inflation (CPI); Costco earnings</div></div><div class="watch-row"><div class="chip">Pending</div><div class="watch-text">Nvidia's delayed quarterly filing (date not found)</div></div>
+  <div class="footer-l">Daily Market Brief · December 7, 2026</div>
+  <div class="footer-r">14/15</div>
+</div>
+
+<div class="slide" style="page-break-after: auto;">
+  <div class="kicker">KEY TAKEAWAYS</div>
+  <div class="headline">Three things to remember</div>
+  <div class="rule"></div>
+  <div class="take"><div class="tnum">01</div><div class="ttext">The Nasdaq fell 1.49%, about 3.8% in two days.</div></div><div class="take"><div class="tnum">02</div><div class="ttext">Nvidia fell 5.7% and Tesla 10.4% on company-specific news.</div></div><div class="take"><div class="tnum">03</div><div class="ttext">A Fed hike is expected Wednesday; inflation data follows Thursday.</div></div><div class="disclaimer">Not financial advice. For information only.</div>
+  <div class="footer-l">Daily Market Brief · December 7, 2026</div>
+  <div class="footer-r">15/15</div>
+</div></body>
+</html>

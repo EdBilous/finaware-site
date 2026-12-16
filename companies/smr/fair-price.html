@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<!--fw:head-->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="NuScale Power (SMR): Fair Price Valuation. Independent Fair Value Analysis · Current price $8.52 (2026-07-22) · Base fair value $2.60 · Confidence 45/100">
+<meta property="og:title" content="NuScale Power Corporation (SMR) — Independent Fair Value Analysis">
+<meta property="og:description" content="NuScale Power (SMR): Fair Price Valuation. Independent Fair Value Analysis · Current price $8.52 (2026-07-22) · Base fair value $2.60 · Confidence 45/100">
+<meta property="og:image" content="https://edbilous.github.io/finaware-site/assets/img/og-image.png">
+<meta property="og:type" content="website">
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<!--/fw:head--><title>NuScale Power Corporation (SMR) — Independent Fair Value Analysis</title>
+<style>
+  :root {
+    --navy:#12213b; --navy2:#1c3358; --ink:#1a1f2b; --muted:#5b6472;
+    --red:#c0392b; --red-bg:#fdecea; --yellow:#a9740a; --yellow-bg:#fff6df;
+    --green:#1e7e46; --green-bg:#e9f8ef; --blue:#1a5fb4; --blue-bg:#eaf2fd;
+    --card-bd:#e2e5ea; --page-bg:#fbfbfc;
+  }
+  * { box-sizing: border-box; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; color: var(--ink); background: var(--page-bg); margin:0; line-height:1.55; }
+  .wrap { max-width: 980px; margin: 0 auto; padding: 32px 24px 80px; }
+  header.hero { background: linear-gradient(135deg, var(--navy), var(--navy2)); color:#fff; padding: 36px 32px; border-radius: 14px; margin-bottom: 28px; }
+  header.hero h1 { margin:0 0 6px; font-size: 26px; }
+  header.hero p { margin:4px 0 0; opacity:.85; font-size:14px; }
+  .badge { display:inline-block; padding:4px 12px; border-radius:999px; font-weight:700; font-size:13px; letter-spacing:.02em; }
+  .badge.expensive { background:#fff; color:var(--red); }
+  h2.section-title { font-size: 22px; border-bottom: 3px solid var(--navy); padding-bottom:8px; margin-top:44px; }
+  h3 { font-size:17px; margin-top:28px; }
+  table { border-collapse: collapse; width:100%; margin: 14px 0 22px; font-size: 14px; }
+  th, td { border: 1px solid var(--card-bd); padding: 8px 10px; text-align: left; }
+  th { background:#f1f3f7; font-weight:700; }
+  td.num, th.num { text-align:right; font-variant-numeric: tabular-nums; }
+  .callout { border-left: 5px solid var(--navy); background:#f4f6fa; padding: 14px 18px; border-radius:6px; margin: 16px 0; }
+  .takeaway { border-left: 5px solid var(--blue); background: var(--blue-bg); padding: 10px 16px; border-radius:6px; margin-top:8px; font-size:14px; }
+  .takeaway b { color: var(--blue); }
+  .glossary dt { font-weight:700; margin-top:10px; }
+  .glossary dd { margin:2px 0 0 0; color:var(--muted); }
+
+  /* Thermometer */
+  .thermo-track { position:relative; height:54px; background: linear-gradient(90deg,#dff1e2,#fff6df,#fdecea); border-radius:10px; margin: 18px 0 34px; border:1px solid var(--card-bd); }
+  .thermo-mark { position:absolute; top:-22px; transform: translateX(-50%); font-size:12px; font-weight:700; text-align:center; white-space:nowrap; }
+  .thermo-mark .dot { width:10px; height:10px; border-radius:50%; background:var(--navy); margin:0 auto 4px; }
+  .thermo-mark.price { top:-30px; color:var(--red); }
+  .thermo-mark.price .pin { font-size:22px; line-height:1; }
+
+  /* Scenario cards */
+  .cards { display:grid; grid-template-columns: repeat(3, 1fr); gap:14px; margin: 16px 0 8px; }
+  .card { border:1px solid var(--card-bd); border-radius:12px; padding:16px; background:#fff; }
+  .card h4 { margin:0 0 6px; font-size:15px; }
+  .card .fv { font-size:26px; font-weight:800; color:var(--navy); margin:4px 0 10px; }
+  .card ul { margin:6px 0; padding-left:18px; font-size:13px; color:var(--muted); }
+  .card p.meaning { font-size:13px; margin-top:8px; }
+  .card.bear { border-top:5px solid var(--red); }
+  .card.base { border-top:5px solid var(--yellow); }
+  .card.bull { border-top:5px solid var(--green); }
+
+  /* Gauge */
+  .gauge-track { display:flex; height:34px; border-radius:8px; overflow:hidden; margin:16px 0; border:1px solid var(--card-bd);}
+  .gauge-seg { flex:1; display:flex; align-items:center; justify-content:center; font-size:12px; font-weight:700; color:#fff; }
+  .gauge-seg.none { background:#8a8f98; }
+  .gauge-seg.weak { background:#d9a441; }
+  .gauge-seg.moderate { background:#4c9a5c; }
+  .gauge-seg.strong { background:#1e7e46; }
+  .gauge-current { font-size:13px; font-weight:700; color:var(--red); }
+
+  /* Traffic lights */
+  .light-row { display:flex; align-items:center; gap:10px; padding:8px 0; border-bottom:1px solid var(--card-bd); }
+  .light { width:16px; height:16px; border-radius:50%; flex:none; }
+  .light.red { background:var(--red); } .light.yellow { background:#d9a441; } .light.green { background:var(--green); }
+  .light-label { font-weight:700; width:170px; flex:none; font-size:14px; }
+  .light-reason { font-size:13px; color:var(--muted); }
+
+  /* Heatmap */
+  .heat-cell { text-align:center; font-variant-numeric: tabular-nums; }
+  .heat-lo { background:#e9f8ef; } .heat-mid { background:#fff6df; } .heat-hi { background:#fdecea; }
+
+  /* Risk map */
+  .risk-neg { color: var(--red); font-weight:700; }
+  .risk-pos { color: var(--green); font-weight:700; }
+
+  .footer-note { margin-top: 50px; padding-top:16px; border-top:1px solid var(--card-bd); font-size:12px; color:var(--muted); }
+  .toc { columns: 2; font-size:14px; }
+  .toc a { color: var(--navy2); text-decoration:none; }
+  @media print {
+    body { background:#fff; }
+    header.hero { background: var(--navy) !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .card, .callout, .takeaway { break-inside: avoid; }
+    h2.section-title { break-after: avoid; }
+  }
+</style>
+</head>
+<body>
+<!--fw:chrome--><script src="../../assets/js/chrome.js" data-root="../../" data-ctx="{&quot;section&quot;: &quot;companies&quot;, &quot;crumbs&quot;: [[&quot;Home&quot;, &quot;index.html&quot;], [&quot;Company Analysis&quot;, &quot;companies/index.html&quot;], [&quot;SMR&quot;, &quot;companies/smr/index.html&quot;], [&quot;Fair Price Valuation&quot;, null]], &quot;top&quot;: [[&quot;All companies&quot;, &quot;companies/index.html&quot;]], &quot;bottom&quot;: [], &quot;subnav&quot;: [[&quot;Full Analysis&quot;, &quot;companies/smr/full-analysis.html&quot;, false], [&quot;Fair Price&quot;, &quot;companies/smr/fair-price.html&quot;, true]], &quot;rule&quot;: null}"></script><!--/fw:chrome--><div class="wrap">
+
+<header class="hero">
+  <span class="badge expensive">EXPENSIVE — no margin of safety</span>
+  <h1>NuScale Power Corporation (NYSE: SMR)</h1>
+  <p>Independent Fair Value Analysis · Current price $8.52 (2026-07-22) · Base fair value $2.60 · Confidence 45/100</p>
+  <p>Produced by a 5-agent research &amp; valuation flow using only company filings and named macro/sector sources. No analyst price targets used. Not investment advice.</p>
+</header>
+
+<h2 class="section-title" id="summary">Ordinary Investor Summary</h2>
+
+<h3>1. Final view</h3>
+<p>NuScale Power Corporation appears <b>EXPENSIVE</b> at the current price of <b>$8.52</b> (as of 2026-07-22).</p>
+
+<h3>2. Fair value range</h3>
+<table>
+<tr><th>Bear case</th><th>Base case</th><th>Bull case</th><th>Current market price</th></tr>
+<tr><td class="num">$1.57</td><td class="num">$2.60</td><td class="num">$5.31</td><td class="num"><b>$8.52</b></td></tr>
+</table>
+
+<h3>3. Simple interpretation</h3>
+<p>NuScale's stock price today sits above even this analysis's most optimistic (bull-case) fair-value estimate. That doesn't automatically mean the price is "wrong" — it means the market is pricing in a bigger, faster commercial success story than a disciplined, five-year cash-flow forecast grounded in NuScale's own disclosed (and mostly non-binding) project pipeline can support. There is no cushion at today's price: the base-case fair value sits roughly 70% below the current price. Investors buying today are betting on outcomes well beyond what is currently contracted or guaranteed.</p>
+
+<h3>4. Main reason to buy</h3>
+<p>NuScale holds the nuclear industry's only two NRC-approved small modular reactor (SMR) designs, carries almost no debt against a very large cash cushion (<b>$1.25 billion</b> in cash and short-term investments at 2025 year-end), uses conventional nuclear fuel that sidesteps a supply bottleneck several competitors face, and operates in a sector with genuine, independently-verified multi-decade growth tailwinds — rising electricity demand, especially from AI data centers, and steadily-rising global nuclear capacity forecasts.</p>
+
+<h3>5. Main reason to avoid</h3>
+<p>The company has never turned a profit, burned about <b>$460 million</b> in cash from operations in 2025 alone, depends on a single related company (Fluor) for the large majority of its revenue, faces an active and unresolved securities lawsuit tied to its key commercialization partner ENTRA1, and — in every growth scenario modeled here, including the optimistic one — does not reach operating profitability within the next five years.</p>
+
+<h3>6. What must improve for the bull case</h3>
+<ul>
+<li>NuScale's non-binding pipeline with partner ENTRA1 (a stated 72 reactor modules) needs to convert into binding, revenue-generating orders faster than history would suggest is likely.</li>
+<li>The RoPower/Doicesti project in Romania needs to move from its current investment-decision stage to actual construction-linked billing within five years.</li>
+<li>The Truesdson securities lawsuit needs to resolve without a material financial or reputational hit.</li>
+<li>Operating costs need to grow more slowly than assumed here, so revenue growth actually narrows losses instead of being absorbed by a larger organization.</li>
+<li>The company needs to avoid further large one-time charges like the 2025 ENTRA1 milestone payment.</li>
+</ul>
+
+<h3>7. What would break the thesis</h3>
+<ul>
+<li>A costly outcome in the Truesdson securities lawsuit.</li>
+<li>ENTRA1 proving unable to convert its non-binding pipeline into real, paying projects.</li>
+<li>Competitors (Kairos Power, X-energy/Dow) securing construction permits well ahead of NuScale converting its design-approval head start into orders.</li>
+<li>The need to raise substantial additional shareholder capital at a much lower share price, diluting existing shareholders further.</li>
+<li>A broader cooling of investor enthusiasm for nuclear/SMR stocks.</li>
+</ul>
+
+<h3>8. Price-zone decision map</h3>
+<table>
+<tr><th>Zone</th><th>Meaning</th></tr>
+<tr><td>Below $1.57 (bear)</td><td>Potentially attractive if risks are stable</td></tr>
+<tr><td>$1.57 – $2.60 (bear to base)</td><td>Reasonable value zone</td></tr>
+<tr><td>$2.60 – $5.31 (base to bull)</td><td>Fair-value zone, limited margin of safety</td></tr>
+<tr><td>Above $5.31 (bull)</td><td><b>Expensive unless bull-case assumptions become more likely</b></td></tr>
+</table>
+<div class="callout"><b>Current price $8.52 falls ABOVE the bull value — the expensive zone.</b></div>
+
+<h3>9. Confidence</h3>
+<p><b>Confidence score: 45 / 100.</b> Held back by: fewer than three "clean" post-merger commercial years; LOW peer-comparison reliability (thin, weakly comparable peer set); MEDIUM WACC confidence given an unstable beta for a young, volatile stock; and a 5-year forecast built from Agent 4's own scenario construction rather than company guidance. The <i>direction</i> of the conclusion is robust across a wide range of alternative assumptions (see the sensitivity heatmap), but the precise dollar figures should be read as a reasoned range, not an exact target.</p>
+
+<h2 class="section-title" id="glossary">Key Terms in Plain English</h2>
+<dl class="glossary">
+<dt>WACC (Weighted Average Cost of Capital)</dt><dd>The minimum yearly return the company needs to earn to satisfy shareholders and lenders — its "hurdle rate" for converting future cash into today's dollars. A higher WACC lowers fair value; a lower WACC raises it.</dd>
+<dt>DCF (Discounted Cash Flow)</dt><dd>Estimating what a business is worth today by adding up its expected future cash and shrinking each future dollar to reflect that money later is worth less than money now.</dd>
+<dt>EBITDA</dt><dd>Earnings before interest, taxes, depreciation, and amortization — a rough operating cash-profit measure. NuScale's is negative every year studied.</dd>
+<dt>Enterprise Value (EV)</dt><dd>The price to buy the whole operating business: share value plus debt, minus cash.</dd>
+<dt>Terminal value</dt><dd>The estimated value of a business beyond the detailed forecast period, in one lump sum brought back to today's dollars.</dd>
+<dt>Peer / comparable multiple</dt><dd>A ratio (like price ÷ sales) from similar public companies, used to estimate value if priced the way the market prices its peers.</dd>
+<dt>Margin of safety</dt><dd>The cushion between a stock's price and its estimated fair value.</dd>
+<dt>ROE and DuPont decomposition</dt><dd>ROE measures profit per dollar of shareholder money; DuPont splits it into margin, asset efficiency, and debt use to show whether returns come from a better business or more borrowing.</dd>
+<dt>Triangulation</dt><dd>Combining several valuation methods into one final estimate instead of relying on just one.</dd>
+<dt>Quality score</dt><dd>A 0–100 score summarizing business health, separate from stock price.</dd>
+</dl>
+
+<h2 class="section-title" id="infographics">Investor Infographics</h2>
+
+<h3>A. Fair-value thermometer / price-zone bar</h3>
+<div class="thermo-track">
+  <div class="thermo-mark" style="left:0%"><div class="dot"></div>$0</div>
+  <div class="thermo-mark" style="left:15%"><div class="dot"></div>Bear $1.57</div>
+  <div class="thermo-mark" style="left:26%"><div class="dot"></div>Base $2.60</div>
+  <div class="thermo-mark" style="left:52%"><div class="dot"></div>Bull $5.31</div>
+  <div class="thermo-mark price" style="left:100%"><div class="pin">📍</div>Price $8.52</div>
+</div>
+<div class="takeaway"><b>Investor takeaway:</b> At $8.52, NuScale's price sits above this analysis's bull-case fair value of $5.31 — the market is pricing in more success than our most optimistic, pipeline-grounded scenario delivers.</div>
+
+<h3>B. Scenario comparison cards</h3>
+<div class="cards">
+  <div class="card bear"><h4>🐻 Bear</h4><div class="fv">$1.57</div><ul><li>No new binding orders convert</li><li>2030 revenue: $38M</li><li>Cost growth: 3%/yr</li></ul><p class="meaning">Worth mostly its cash pile minus ongoing losses.</p></div>
+  <div class="card base"><h4>📊 Base</h4><div class="fv">$2.60</div><ul><li>RoPower + some ENTRA1 projects begin billing</li><li>2030 revenue: $230M</li><li>Cost growth: 8%/yr</li></ul><p class="meaning">Still deeply loss-making through 2030 despite strong growth.</p></div>
+  <div class="card bull"><h4>🐂 Bull</h4><div class="fv">$5.31</div><ul><li>Multiple projects reach FID</li><li>2030 revenue: $520M</li><li>Cost growth: 12%/yr</li></ul><p class="meaning">Still not operating-profitable by 2030 in this model.</p></div>
+</div>
+
+<h3>C. Margin-of-safety gauge</h3>
+<div class="gauge-track">
+  <div class="gauge-seg none">NONE</div><div class="gauge-seg weak">WEAK</div><div class="gauge-seg moderate">MODERATE</div><div class="gauge-seg strong">STRONG</div>
+</div>
+<p class="gauge-current">Current reading: −69.5% → classified NONE</p>
+<div class="takeaway"><b>Investor takeaway:</b> Today's price is roughly 3.3x this report's base fair value — no cushion if growth disappoints.</div>
+
+<h3>D. Valuation-method contribution chart</h3>
+<table>
+<tr><th>Method</th><th>Weight in blend</th><th class="num">Base-case value/share</th></tr>
+<tr><td>DCF (cash-flow forecast)</td><td>65% of value layer</td><td class="num">$2.69</td></tr>
+<tr><td>Peer multiple (quality-adjusted)</td><td>35% of value layer</td><td class="num">$2.93</td></tr>
+<tr><td>Quality adjustment</td><td>multiplicative</td><td class="num">−8%</td></tr>
+<tr><td>DuPont trend adjustment</td><td>multiplicative</td><td class="num">+2%</td></tr>
+</table>
+<div class="takeaway"><b>Investor takeaway:</b> The cash-flow forecast — grounded directly in NuScale's own numbers and disclosed contracts — drives the low fair-value estimate, not the peer comparison.</div>
+
+<h3>E. Sensitivity heatmap — Base case fair value/share</h3>
+<table>
+<tr><th>WACC ↓ \ Terminal sales multiple →</th><th class="num">3.0x</th><th class="num">6.0x</th><th class="num">8.5x</th><th class="num">12.0x</th><th class="num">15.0x</th></tr>
+<tr><td>10.0% (lower required return)</td><td class="num heat-cell heat-lo">$1.67</td><td class="num heat-cell heat-lo">$2.91</td><td class="num heat-cell heat-mid">$3.96</td><td class="num heat-cell heat-mid">$5.41</td><td class="num heat-cell heat-hi">$6.66</td></tr>
+<tr><td>12.5%</td><td class="num heat-cell heat-lo">$1.67</td><td class="num heat-cell heat-lo">$2.78</td><td class="num heat-cell heat-mid">$3.71</td><td class="num heat-cell heat-mid">$5.02</td><td class="num heat-cell heat-hi">$6.13</td></tr>
+<tr><td>14.64% (this report's estimate)</td><td class="num heat-cell heat-lo">$1.67</td><td class="num heat-cell heat-lo">$2.69</td><td class="num heat-cell heat-mid">$3.53</td><td class="num heat-cell heat-mid">$4.72</td><td class="num heat-cell heat-hi">$5.73</td></tr>
+<tr><td>17.0%</td><td class="num heat-cell heat-lo">$1.68</td><td class="num heat-cell heat-lo">$2.60</td><td class="num heat-cell heat-mid">$3.36</td><td class="num heat-cell heat-mid">$4.43</td><td class="num heat-cell heat-hi">$5.35</td></tr>
+<tr><td>20.0% (higher required return)</td><td class="num heat-cell heat-lo">$1.69</td><td class="num heat-cell heat-lo">$2.50</td><td class="num heat-cell heat-mid">$3.17</td><td class="num heat-cell heat-mid">$4.12</td><td class="num heat-cell heat-hi">$4.93</td></tr>
+</table>
+<div class="takeaway"><b>Investor takeaway:</b> Even the most generous corner of this table reaches only $6.66 — still below today's $8.52. Matching today's price would need roughly a <b>23x</b> future-sales multiple, far above where mature, profitable nuclear peers trade today (5–6x).</div>
+
+<h3>F. Key-risk impact map</h3>
+<table>
+<tr><th>Risk</th><th>Mainly affects</th><th>Direction</th></tr>
+<tr><td>Active securities lawsuit (ENTRA1 allegations)</td><td>Liabilities / Terminal Value</td><td class="risk-neg">Negative</td></tr>
+<tr><td>76% of FY2025 revenue from one related party (Fluor)</td><td>Revenue</td><td class="risk-neg">Negative</td></tr>
+<tr><td>Competitors closing the licensing gap in 2026</td><td>Terminal Value / Revenue</td><td class="risk-neg">Negative</td></tr>
+<tr><td>Heavy shareholder dilution funding losses</td><td>Per-share value</td><td class="risk-neg">Negative</td></tr>
+<tr><td>Very strong cash position, near-zero debt</td><td>WACC / Liabilities</td><td class="risk-pos">Positive</td></tr>
+<tr><td>Two NRC design approvals already in hand</td><td>Terminal Value</td><td class="risk-pos">Positive</td></tr>
+<tr><td>Conventional (non-HALEU) fuel avoids supply bottleneck</td><td>Margin / Terminal Value</td><td class="risk-pos">Positive</td></tr>
+</table>
+
+<h3>G. Bear/base/bull assumption bridge</h3>
+<table>
+<tr><th>Assumption</th><th class="num">Bear</th><th class="num">Base</th><th class="num">Bull</th></tr>
+<tr><td>2030 revenue</td><td class="num">$38M</td><td class="num">$230M</td><td class="num">$520M</td></tr>
+<tr><td>2030 gross margin</td><td class="num">18%</td><td class="num">25%</td><td class="num">30%</td></tr>
+<tr><td>Operating cost growth/yr</td><td class="num">3%</td><td class="num">8%</td><td class="num">12%</td></tr>
+<tr><td>Terminal sales multiple</td><td class="num">3.5x</td><td class="num">6.0x</td><td class="num">8.5x</td></tr>
+</table>
+
+<h3>H. What is WACC, and how is it built?</h3>
+<table>
+<tr><th>Building block</th><th class="num">Value</th></tr>
+<tr><td>Risk-free rate (10-Year US Treasury)</td><td class="num">4.63%</td></tr>
+<tr><td>Beta</td><td class="num">2.25</td></tr>
+<tr><td>Equity risk premium</td><td class="num">4.45%</td></tr>
+<tr><td>Beta × ERP</td><td class="num">10.01%</td></tr>
+<tr><td><b>Cost of equity</b></td><td class="num"><b>14.64%</b></td></tr>
+<tr><td>Debt weight (NuScale carries ~$0 debt)</td><td class="num">0%</td></tr>
+<tr><td><b>WACC</b></td><td class="num"><b>14.64%</b></td></tr>
+</table>
+<div class="takeaway"><b>Investor takeaway:</b> NuScale's WACC is high mainly because its beta of 2.25 shows the stock has historically moved about twice as much as the broader market, raising the bar future cash flows must clear to support today's price.</div>
+
+<h3>I. Quality scorecard (traffic lights)</h3>
+<div class="light-row"><div class="light red"></div><div class="light-label">Profitability</div><div class="light-reason">Losses every year since inception, no disclosed breakeven date</div></div>
+<div class="light-row"><div class="light yellow"></div><div class="light-label">Cash conversion</div><div class="light-reason">2025's cash efficiency was flattered by a payable that reversed in early 2026</div></div>
+<div class="light-row"><div class="light green"></div><div class="light-label">Balance sheet</div><div class="light-reason">~$1.25B cash and short-term investments, almost no debt</div></div>
+<div class="light-row"><div class="light yellow"></div><div class="light-label">Capital allocation</div><div class="light-reason">~$260M committed to one relatively new partner, non-binding framework</div></div>
+<div class="light-row"><div class="light red"></div><div class="light-label">Legal/regulatory risk</div><div class="light-reason">Active, unresolved securities lawsuit</div></div>
+<div class="light-row"><div class="light green"></div><div class="light-label">Asset quality</div><div class="light-reason">Assets are mostly cash, not hard-to-value goodwill</div></div>
+<div class="light-row"><div class="light yellow"></div><div class="light-label">Overall (56/100)</div><div class="light-reason">Strong balance sheet offset by weak profitability and legal risk</div></div>
+
+<h3>J. How does this company's price compare to peers?</h3>
+<table>
+<tr><th>Company</th><th class="num">EV / Sales</th></tr>
+<tr><td><b>NuScale (current)</b></td><td class="num"><b>~65x</b></td></tr>
+<tr><td>BWX Technologies</td><td class="num">5.6x</td></tr>
+<tr><td>Centrus Energy</td><td class="num">5.3x</td></tr>
+<tr><td>Peer median</td><td class="num">5.45x</td></tr>
+</table>
+<div class="takeaway"><b>Investor takeaway:</b> NuScale trades at roughly 12x the peer median multiple on sales — the market's growth/option-value expectations, not current financial performance.</div>
+
+<h3>K. What makes up NuScale's disclosed future commitments?</h3>
+<table>
+<tr><th>Component (as of 2025-12-31)</th><th class="num">Amount</th></tr>
+<tr><td>PMA contributions to ENTRA1 (mostly paid in Q1 2026)</td><td class="num">$259.9M</td></tr>
+<tr><td>Materials purchase commitments (future)</td><td class="num">$48.9M</td></tr>
+<tr><td>Services commitments — other</td><td class="num">$42.0M</td></tr>
+<tr><td>Sales and marketing agreements</td><td class="num">$34.8M</td></tr>
+<tr><td>Supply chain readiness and manufacturing</td><td class="num">$12.4M</td></tr>
+<tr><td><b>Total</b></td><td class="num"><b>$398.0M</b></td></tr>
+</table>
+<div class="takeaway"><b>Investor takeaway:</b> About two-thirds of disclosed commitments were the ENTRA1 milestone payment, largely paid in Q1 2026 — remaining forward commitments are closer to $138M.</div>
+
+<h3>Bonus: Is the underlying loss trend improving or worsening?</h3>
+<table>
+<tr><th>Year</th><th class="num">Operating loss ÷ revenue</th></tr>
+<tr><td>2021</td><td class="num">−6,092%</td></tr>
+<tr><td>2022</td><td class="num">−1,948%</td></tr>
+<tr><td>2023</td><td class="num">−1,208%</td></tr>
+<tr><td>2024</td><td class="num">−375%</td></tr>
+<tr><td>2025 (as reported)</td><td class="num">−2,191%</td></tr>
+<tr><td>2025 (excluding ENTRA1 one-off)</td><td class="num">−1,365%</td></tr>
+</table>
+
+<h2 class="section-title" id="appendix">Technical Appendix</h2>
+
+<h3>1. DCF model and UFCF forecast ($ thousands)</h3>
+<table>
+<tr><th>Scenario</th><th class="num">2026</th><th class="num">2027</th><th class="num">2028</th><th class="num">2029</th><th class="num">2030</th></tr>
+<tr><td>Bear</td><td class="num">−171,508</td><td class="num">−176,237</td><td class="num">−180,774</td><td class="num">−185,454</td><td class="num">−190,682</td></tr>
+<tr><td>Base</td><td class="num">−178,322</td><td class="num">−190,160</td><td class="num">−200,650</td><td class="num">−206,716</td><td class="num">−207,110</td></tr>
+<tr><td>Bull</td><td class="num">−184,626</td><td class="num">−202,293</td><td class="num">−213,208</td><td class="num">−211,409</td><td class="num">−184,566</td></tr>
+</table>
+<p>Tax rate is 0% throughout (full valuation allowance against U.S. deferred tax assets). All three scenarios remain UFCF-negative through 2030.</p>
+
+<h3>2. WACC calculation</h3>
+<table>
+<tr><th>Input</th><th>Value</th><th>Source</th></tr>
+<tr><td>Risk-free rate</td><td>4.63%</td><td>10-Year US Treasury, 2026-07-21, Federal Reserve H.15</td></tr>
+<tr><td>Beta</td><td>2.25</td><td>Yahoo Finance 5-yr monthly beta (Google Finance: 2.24)</td></tr>
+<tr><td>Equity risk premium</td><td>4.45%</td><td>Damodaran implied US ERP, July 2026</td></tr>
+<tr><td><b>Cost of equity</b></td><td><b>14.64%</b></td><td>Risk-free + Beta × ERP</td></tr>
+<tr><td>Cost of debt</td><td>N/A</td><td>Total debt ≈ $0 at 2026-03-31</td></tr>
+<tr><td>Equity / Debt weight</td><td>100% / 0%</td><td>Market cap $2,923,355K vs. debt $0</td></tr>
+<tr><td><b>WACC</b></td><td><b>14.64%</b></td><td>= Cost of equity</td></tr>
+</table>
+<p><b>WACC confidence: MEDIUM</b> — inputs are directly sourced, but beta carries inherent instability for a young, volatile, thinly-traded stock.</p>
+
+<h3>3. Terminal value methods</h3>
+<p>Year-5 UFCF is negative in every scenario, so a Gordon-growth perpetuity is not usable as the primary method. This report uses the <b>exit-multiple (EV/Sales) method</b> as primary, per Agent 4's recommendation; perpetuity growth is calculated only as a reference-only sensitivity check.</p>
+<table>
+<tr><th>Scenario</th><th class="num">2030 revenue</th><th class="num">Terminal multiple</th><th class="num">Terminal value (undisc.)</th><th class="num">PV of terminal value</th></tr>
+<tr><td>Bear</td><td class="num">$38,000K</td><td class="num">3.5x</td><td class="num">$133,000K</td><td class="num">$67,162K</td></tr>
+<tr><td>Base</td><td class="num">$230,000K</td><td class="num">6.0x</td><td class="num">$1,380,000K</td><td class="num">$696,869K</td></tr>
+<tr><td>Bull</td><td class="num">$520,000K</td><td class="num">8.5x</td><td class="num">$4,420,000K</td><td class="num">$2,231,999K</td></tr>
+</table>
+
+<h3>4. Enterprise-to-equity bridge ($ thousands, except per-share)</h3>
+<table>
+<tr><th></th><th class="num">Bear</th><th class="num">Base</th><th class="num">Bull</th></tr>
+<tr><td>Sum of PV(UFCF), 2026–2030</td><td class="num">−607,325</td><td class="num">−657,659</td><td class="num">−672,057</td></tr>
+<tr><td>PV of terminal value</td><td class="num">67,162</td><td class="num">696,869</td><td class="num">2,231,999</td></tr>
+<tr><td><b>DCF Enterprise Value</b></td><td class="num"><b>−540,163</b></td><td class="num"><b>39,210</b></td><td class="num"><b>1,559,942</b></td></tr>
+<tr><td>Plus: Cash &amp; short-term investments (2026-03-31)</td><td class="num">890,129</td><td class="num">890,129</td><td class="num">890,129</td></tr>
+<tr><td>Less: Total debt</td><td class="num">0</td><td class="num">0</td><td class="num">0</td></tr>
+<tr><td>Less: USTDA contingent obligation</td><td class="num">7,057</td><td class="num">7,057</td><td class="num">7,057</td></tr>
+<tr><td><b>DCF-only Equity Value</b></td><td class="num"><b>342,909</b></td><td class="num"><b>922,282</b></td><td class="num"><b>2,443,014</b></td></tr>
+<tr><td>Diluted shares outstanding (thousands)</td><td class="num">343,117</td><td class="num">343,117</td><td class="num">343,117</td></tr>
+<tr><td><b>DCF-only fair value/share</b></td><td class="num"><b>$1.00</b></td><td class="num"><b>$2.69</b></td><td class="num"><b>$7.12</b></td></tr>
+</table>
+<p>The $259,884K ENTRA1 PMA liability is <b>not</b> separately deducted — it is already reflected in NuScale's reported balance sheet (largely paid in cash during Q1 2026). The Truesdson lawsuit is <b>not</b> assigned a dollar deduction because the Company states the potential loss is unquantifiable; it is reflected qualitatively instead.</p>
+
+<h3>5. Peer multiple valuation</h3>
+<table>
+<tr><th>Basis</th><th class="num">Multiple</th><th class="num">Implied EV</th><th class="num">Implied equity value</th><th class="num">Implied fair value/share</th></tr>
+<tr><td>Raw peer median</td><td class="num">5.45x</td><td class="num">$171,561K</td><td class="num">$1,054,633K</td><td class="num">$3.07</td></tr>
+<tr><td>Raw peer 25th pct.</td><td class="num">5.28x</td><td class="num">$166,209K</td><td class="num">$1,049,281K</td><td class="num">$3.06</td></tr>
+<tr><td>Raw peer 75th pct.</td><td class="num">5.62x</td><td class="num">$176,912K</td><td class="num">$1,059,984K</td><td class="num">$3.09</td></tr>
+<tr><td><b>Quality-adjusted (used)</b></td><td class="num"><b>3.924x</b></td><td class="num"><b>$123,524K</b></td><td class="num"><b>$1,006,596K</b></td><td class="num"><b>$2.93</b></td></tr>
+</table>
+<p>A 28% discount is applied to the raw peer median, reflecting RED profitability-quality and RED legal/regulatory-risk scores plus weak comparability to BWXT/Centrus.</p>
+
+<h3>6. Quality and DuPont adjustments</h3>
+<p><b>Quality adjustment: −8%.</b> Overall quality score 56/100 falls in the "40–59: discount required" band.</p>
+<p><b>DuPont trend adjustment: +2%.</b> ROE improvement 2021→2024 was margin-driven, not leverage-driven (equity multiplier stayed low, 1.25x–1.83x) — normally a positive signal, tempered by FY2025's reversal and an unstable, heavily-diluted equity base.</p>
+
+<h3>7. Triangulation table</h3>
+<table>
+<tr><th>Scenario</th><th class="num">DCF value</th><th class="num">Peer value</th><th class="num">Blended (pre-adj.)</th><th class="num">× Q/DuPont factor</th><th class="num"><b>Final fair value/share</b></th></tr>
+<tr><td>Bear</td><td class="num">$1.00</td><td class="num">$2.93</td><td class="num">$1.68</td><td class="num">0.9384</td><td class="num"><b>$1.57</b></td></tr>
+<tr><td>Base</td><td class="num">$2.69</td><td class="num">$2.93</td><td class="num">$2.77</td><td class="num">0.9384</td><td class="num"><b>$2.60</b></td></tr>
+<tr><td>Bull</td><td class="num">$7.12</td><td class="num">$2.93</td><td class="num">$5.65</td><td class="num">0.9384</td><td class="num"><b>$5.31</b></td></tr>
+</table>
+
+<h3>8. Sensitivity analysis</h3>
+<p>See infographic E for the full WACC × terminal-multiple heatmap. Year-5 revenue ±30% (base case): −30% → $2.67/share; base → $3.53/share; +30% → $4.40/share (DCF-only cuts). Terminal multiple needed to justify current price at 14.64% WACC: <b>~23.2x</b> EV/Sales.</p>
+
+<h3>9. Source register and data-quality warnings</h3>
+<ul>
+<li>No analyst price targets, consensus ratings, or third-party fair-value estimates were used anywhere in this analysis.</li>
+<li>FY2020 balance sheet detail is unavailable (pre-Merger SPAC shell filings contain no NuScale operating financials).</li>
+<li>The 5-year forecast is this report's own scenario construction bounded by disclosed milestones and Agent 1 macro/sector data — not company guidance (none exists) or analyst estimates.</li>
+<li>Peer multiple valuation reliability is LOW (thin samples, weak comparability); weighting reduced accordingly.</li>
+<li>WACC confidence is MEDIUM given beta estimation instability.</li>
+<li>The Truesdson lawsuit's financial impact is unquantifiable per Company disclosure and is not reflected as a dollar deduction.</li>
+<li>All dollar figures are USD thousands unless stated as per-share.</li>
+</ul>
+
+<div class="footer-note">
+This report was produced by a 5-agent sequential research and valuation flow (External Market Intelligence → Financial Statement Extraction → Quality/DuPont Analysis → Multipliers/Forecasting → DCF/Triangulation), using only company filings (10-K/10-Q), named macroeconomic and sector sources, and named peer-company filings/press releases. It contains no analyst price targets, consensus ratings, or invented data. It is independent analysis for informational purposes, not investment advice or a solicitation to buy or sell any security.
+</div>
+
+</div></body>
+</html>

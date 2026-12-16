@@ -1,0 +1,729 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+<!--fw:head-->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Eaton (ETN): Fair Price Valuation. Independent Fair Value Analysis · Current price $422.13 · Base fair value $273.81 · Confidence 61/100">
+<meta property="og:title" content="ETN Final Valuation Report">
+<meta property="og:description" content="Eaton (ETN): Fair Price Valuation. Independent Fair Value Analysis · Current price $422.13 · Base fair value $273.81 · Confidence 61/100">
+<meta property="og:image" content="https://edbilous.github.io/finaware-site/assets/img/og-image.png">
+<meta property="og:type" content="website">
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<!--/fw:head-->  <title>ETN Final Valuation Report</title>
+  <style>
+    :root {
+      --navy:#12213b; --navy2:#1c3358; --ink:#1a1f2b; --muted:#5b6472;
+      --red:#c0392b; --red-bg:#fdecea; --yellow:#a9740a; --yellow-bg:#fff6df;
+      --green:#1e7e46; --green-bg:#e9f8ef; --blue:#1a5fb4; --blue-bg:#eaf2fd;
+      --card-bd:#e2e5ea; --page-bg:#fbfbfc; --line:#e2e5ea; --soft:#f4f6fa;
+    }
+    * { box-sizing: border-box; }
+    body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif; color:var(--ink); background:var(--page-bg); line-height:1.55; font-size:14px; }
+    main.wrap { max-width:980px; margin:0 auto; padding:32px 24px 80px; }
+    header.hero { background:linear-gradient(135deg,var(--navy),var(--navy2)); color:#fff; padding:36px 32px; border-radius:14px; margin-bottom:28px; }
+    header.hero h1 { margin:0 0 6px; font-size:26px; color:#fff; }
+    header.hero p { margin:4px 0 0; opacity:.86; font-size:14px; }
+    .badge { display:inline-block; padding:4px 12px; border-radius:999px; font-weight:700; font-size:13px; letter-spacing:.02em; }
+    .badge.expensive { background:#fff; color:var(--red); }
+    h1 { font-size:22px; border-bottom:3px solid var(--navy); padding-bottom:8px; margin:44px 0 14px; color:#101828; page-break-after: avoid; }
+    h2 { font-size:18px; margin:24px 0 10px; color:#1e3558; page-break-after: avoid; }
+    h2.section-title { font-size:22px; border-bottom:3px solid var(--navy); padding-bottom:8px; margin-top:44px; }
+    h3 { font-size:17px; margin:28px 0 8px; color:#263b59; page-break-after: avoid; }
+    p, li { max-width: 980px; }
+    table { width:100%; border-collapse:collapse; margin:14px 0 22px; font-size:13px; page-break-inside: avoid; }
+    th, td { border:1px solid var(--card-bd); padding:8px 10px; text-align:left; vertical-align:top; }
+    th { background:#f1f3f7; font-weight:700; }
+    td.num, th.num { text-align:right; font-variant-numeric:tabular-nums; }
+    pre { white-space:pre-wrap; border:1px solid var(--card-bd); background:var(--soft); border-radius:6px; padding:12px; font-size:12px; page-break-inside: avoid; }
+    hr { border:0; border-top:1px solid var(--line); margin:22px 0; }
+    strong { color:#101828; }
+    .takeaway { border-left:5px solid var(--blue); background:var(--blue-bg); padding:10px 16px; border-radius:6px; margin:8px 0 18px; font-size:14px; }
+    .takeaway b { color:var(--blue); }
+    .callout { border-left:5px solid var(--navy); background:#f4f6fa; padding:14px 18px; border-radius:6px; margin:16px 0; }
+    .summary-strip { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:10px; margin:18px 0 0; }
+    .metric { border:1px solid rgba(255,255,255,.25); border-radius:8px; padding:12px; background:rgba(255,255,255,.08); }
+    .metric span { display:block; color:rgba(255,255,255,.76); font-size:11px; text-transform:uppercase; letter-spacing:.02em; }
+    .metric b { display:block; color:#fff; font-size:20px; margin-top:4px; }
+    .thermo-track { position:relative; height:54px; background:linear-gradient(90deg,#dff1e2,#fff6df,#fdecea); border-radius:10px; margin:24px 0 38px; border:1px solid var(--card-bd); }
+    .thermo-mark { position:absolute; top:-22px; transform:translateX(-50%); font-size:12px; font-weight:700; text-align:center; white-space:nowrap; }
+    .thermo-mark .dot { width:10px; height:10px; border-radius:50%; background:var(--navy); margin:0 auto 4px; }
+    .thermo-mark.start { transform:translateX(0); text-align:left; }
+    .thermo-mark.start .dot { margin:0 0 4px; }
+    .thermo-mark.price { top:-30px; color:var(--red); transform:translateX(-100%); text-align:right; }
+    .thermo-mark.price .pin { font-size:12px; line-height:1; border:1px solid var(--red); border-radius:999px; padding:1px 6px; background:#fff; margin-bottom:3px; }
+    .cards { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin:16px 0 8px; }
+    .card { border:1px solid var(--card-bd); border-radius:12px; padding:16px; background:#fff; break-inside:avoid; }
+    .card h4 { margin:0 0 6px; font-size:15px; }
+    .card .fv { font-size:26px; font-weight:800; color:var(--navy); margin:4px 0 10px; }
+    .card ul { margin:6px 0; padding-left:18px; font-size:13px; color:var(--muted); }
+    .card p.meaning { font-size:13px; margin-top:8px; }
+    .card.bear { border-top:5px solid var(--red); }
+    .card.base { border-top:5px solid var(--yellow); }
+    .card.bull { border-top:5px solid var(--green); }
+    .gauge-track { display:flex; height:34px; border-radius:8px; overflow:hidden; margin:16px 0; border:1px solid var(--card-bd); }
+    .gauge-seg { flex:1; display:flex; align-items:center; justify-content:center; font-size:12px; font-weight:700; color:#fff; }
+    .gauge-seg.none { background:#8a8f98; } .gauge-seg.weak { background:#d9a441; } .gauge-seg.moderate { background:#4c9a5c; } .gauge-seg.strong { background:#1e7e46; }
+    .gauge-current { font-size:13px; font-weight:700; color:var(--red); }
+    .bar-chart, .peer-bars, .lights { border:1px solid var(--card-bd); border-radius:8px; padding:12px; background:#fff; break-inside:avoid; }
+    .bar-row, .peer-row { display:grid; grid-template-columns:210px 1fr 120px; gap:10px; align-items:center; margin:8px 0; }
+    .bar-label, .peer-name { font-weight:700; font-size:13px; }
+    .bar-track, .peer-bar { height:16px; background:#eef1f5; border-radius:999px; overflow:hidden; }
+    .bar-fill, .peer-bar div { height:100%; background:var(--blue); border-radius:999px; }
+    .bar-value, .peer-value { text-align:right; font-variant-numeric:tabular-nums; font-size:13px; }
+    .light-row { display:flex; align-items:center; gap:10px; padding:8px 0; border-bottom:1px solid var(--card-bd); }
+    .light-row:last-child { border-bottom:0; }
+    .light { width:16px; height:16px; border-radius:50%; flex:none; }
+    .light.red { background:var(--red); } .light.yellow { background:#d9a441; } .light.green { background:var(--green); }
+    .light-label { font-weight:700; width:170px; flex:none; font-size:14px; }
+    .light-reason { font-size:13px; color:var(--muted); }
+    .heat-cell { text-align:center; font-variant-numeric:tabular-nums; }
+    .heat-lo { background:#e9f8ef; } .heat-mid { background:#fff6df; } .heat-hi { background:#fdecea; }
+    .risk-neg { color:var(--red); font-weight:700; } .risk-pos { color:var(--green); font-weight:700; }
+    @media print {
+      body { background:#fff; font-size:11px; }
+      main.wrap { max-width:none; padding:0; }
+      header.hero { background:var(--navy) !important; -webkit-print-color-adjust:exact; print-color-adjust:exact; border-radius:8px; }
+      h1 { font-size:18px; } h2 { font-size:15px; } h3 { font-size:13px; }
+      table { font-size:9.2px; } pre { font-size:9.5px; }
+      .summary-strip, .cards, .card, .callout, .takeaway, .bar-chart, .peer-bars, .lights { break-inside:avoid; }
+      .cards { gap:8px; }
+      .card { padding:10px; }
+      .card .fv { font-size:18px; }
+      .bar-row, .peer-row { grid-template-columns:170px 1fr 80px; }
+    }
+  </style>
+</head>
+<body>
+<!--fw:chrome--><script src="../../assets/js/chrome.js" data-root="../../" data-ctx="{&quot;section&quot;: &quot;companies&quot;, &quot;crumbs&quot;: [[&quot;Home&quot;, &quot;index.html&quot;], [&quot;Company Analysis&quot;, &quot;companies/index.html&quot;], [&quot;ETN&quot;, &quot;companies/etn/index.html&quot;], [&quot;Fair Price Valuation&quot;, null]], &quot;top&quot;: [[&quot;All companies&quot;, &quot;companies/index.html&quot;]], &quot;bottom&quot;: [], &quot;subnav&quot;: [[&quot;Full Analysis&quot;, &quot;companies/etn/full-analysis.html&quot;, false], [&quot;Fair Price&quot;, &quot;companies/etn/fair-price.html&quot;, true]], &quot;rule&quot;: null}"></script><!--/fw:chrome--><main class="wrap">
+  <header class="hero">
+    <span class="badge expensive">EXPENSIVE - no margin of safety</span>
+    <h1>Eaton Corporation plc (NYSE: ETN)</h1>
+    <p>Independent Fair Value Analysis · Current price $422.13 · Base fair value $273.81 · Confidence 61/100</p>
+    <p>Produced by a 5-agent research and valuation flow using company filings and named macro/sector sources. No analyst price targets used. Not investment advice.</p>
+    <div class="summary-strip">
+      <div class="metric"><span>Bear fair value</span><b>$167.81</b></div>
+      <div class="metric"><span>Base fair value</span><b>$273.81</b></div>
+      <div class="metric"><span>Bull fair value</span><b>$362.97</b></div>
+      <div class="metric"><span>Current price</span><b>$422.13</b></div>
+    </div>
+  </header>
+  <h1>Ordinary Investor Summary</h1>
+<h2>1. Final view</h2>
+<p>Eaton Corporation plc appears <strong>EXPENSIVE</strong> at the current price of <strong>$422.13</strong>.</p>
+<h2>2. Fair value range</h2>
+<ul>
+<li>Bear case: <strong>$167.81</strong></li>
+<li>Base case: <strong>$273.81</strong></li>
+<li>Bull case: <strong>$362.97</strong></li>
+<li>Current market price: <strong>$422.13</strong></li>
+</ul>
+<h2>3. Simple interpretation</h2>
+<p>Eaton is a high-quality industrial company, but the stock price already asks a lot from the business. The current price is about <strong>35.1% above</strong> this report's base fair value. It is also above the bull-case value, even after giving Eaton credit for strong electrical, data-center, grid and aerospace demand. That means there is <strong>no margin of safety</strong> at today's price.</p>
+<h2>4. Main reason to buy</h2>
+<p>Eaton is tied to durable growth markets. Electrical equipment for data centers, grid upgrades, industrial power systems and aerospace can support years of revenue growth. The company also turns a large share of profit into cash. That cash gives management room to pay dividends, reduce debt and keep investing.</p>
+<h2>5. Main reason to avoid</h2>
+<p>The price leaves little room for disappointment. Eaton added a large amount of debt in 2026 for Ultra PCS and Boyd Thermal. If integration, margins or debt paydown fall short, the equity value can fall even if the operating business remains strong.</p>
+<h2>6. What must improve for the bull case</h2>
+<ul>
+<li>Acquisition synergies from Ultra PCS and Boyd Thermal need to arrive on time.</li>
+<li>Electrical Americas, Electrical Global and Aerospace need to keep growing after the Mobility separation.</li>
+<li>Margins need to improve despite tariffs, metals costs and supplier pressure.</li>
+<li>The expected Mobility cash distribution needs to close without delay.</li>
+<li>Debt should fall faster than the base case assumes.</li>
+</ul>
+<h2>7. What would break the thesis</h2>
+<ul>
+<li>The Mobility separation is delayed, blocked or delivers less cash than expected.</li>
+<li>Higher interest expense keeps eating into shareholder returns.</li>
+<li>Tariffs or input costs reduce margins more than Eaton can offset with pricing.</li>
+<li>Boyd Thermal or Ultra PCS underperform, leading to weak returns on acquired goodwill and intangibles.</li>
+<li>Data-center, grid or aerospace demand cools before debt is reduced.</li>
+</ul>
+<h2>8. Price-zone decision map</h2>
+<ul>
+<li><strong>Below bear value ($167.81 and under):</strong> Potentially attractive if risks are stable.</li>
+<li><strong>Bear to base value ($167.81-$273.81):</strong> Reasonable value zone.</li>
+<li><strong>Base to bull value ($273.81-$362.97):</strong> Fair-value zone with limited margin of safety.</li>
+<li><strong>Above bull value (above $362.97):</strong> Expensive unless bull-case assumptions become more likely.</li>
+<li><strong>Current price ($422.13) falls: ABOVE BULL VALUE - the expensive zone.</strong></li>
+</ul>
+<h2>9. Confidence</h2>
+<p><strong>Confidence score: 61 out of 100.</strong></p>
+<p>This score is not higher for three reasons. First, WACC (the required yearly return used to convert future cash into today's dollars) uses a beta proxy, not a direct 5-year monthly beta from the allowed inputs. Second, Eaton's 2026 acquisitions changed the balance sheet quickly. Third, the 2027-2031 forecast assumes a continuing Eaton after the Mobility separation. The direction of the conclusion is still clear: today's price is above the base value and above the bull value.</p>
+<p>The Agent 2 filing base used <strong>14 Form 10-K reports</strong> and <strong>8 Form 10-Q reports</strong>.</p>
+<hr>
+<h1>Key Terms in Plain English</h1>
+<ul>
+<li><strong>WACC (Weighted Average Cost of Capital)</strong> = the minimum yearly return the company needs to earn to satisfy both shareholders and lenders - its hurdle rate, used to convert future cash into today's dollars. A higher WACC lowers fair value; a lower WACC raises fair value.</li>
+<li><strong>DCF (Discounted Cash Flow)</strong> = a way to estimate what a business is worth today by adding up future cash and shrinking those future dollars back to today's value.</li>
+<li><strong>EBITDA</strong> = earnings before interest, taxes, depreciation and amortization. It is a rough measure of operating cash profit before some accounting and financing costs.</li>
+<li><strong>Enterprise Value (EV)</strong> = the value of the operating business before deciding how much belongs to lenders and how much belongs to shareholders.</li>
+<li><strong>Terminal value</strong> = the estimated value of the business after the detailed five-year forecast.</li>
+<li><strong>Peer multiple</strong> = a market ratio from similar public companies, used as a cross-check on the cash-flow model.</li>
+<li><strong>Margin of safety</strong> = the cushion between estimated fair value and the current stock price.</li>
+<li><strong>ROE and DuPont decomposition</strong> = ROE shows profit earned on shareholder money. DuPont breaks it into margin, asset use and leverage.</li>
+<li><strong>Triangulation</strong> = combining several valuation methods into one final estimate.</li>
+<li><strong>Quality score</strong> = a 0-100 score for the strength and reliability of the business, separate from whether the stock price is attractive.</li>
+</ul>
+<hr>
+<h2 class="section-title" id="infographics">Investor Infographics</h2>
+
+<h3>A. Fair-value thermometer / price-zone bar</h3>
+<div class="thermo-track">
+  <div class="thermo-mark start" style="left:0%"><div class="dot"></div>$0</div>
+  <div class="thermo-mark" style="left:39.75407216951851%"><div class="dot"></div>Bear $167.81</div>
+  <div class="thermo-mark" style="left:64.86491443724096%"><div class="dot"></div>Base $273.81</div>
+  <div class="thermo-mark" style="left:85.98519095845207%"><div class="dot"></div>Bull $362.97</div>
+  <div class="thermo-mark price" style="left:100%"><div class="pin">Price</div>$422.13</div>
+</div>
+<div class="takeaway"><b>Investor takeaway:</b> At $422.13, Eaton trades above this report's bull-case fair value of $362.97.</div>
+
+<h3>B. Scenario comparison cards</h3>
+<div class="cards"><div class="card bear">
+      <h4>Bear</h4>
+      <div class="fv">$167.81</div>
+      <ul>
+        <li>2027 revenue: $29.9B</li>
+        <li>2031 revenue: $34.6B</li>
+        <li>2031 EBIT margin: 17.3%</li>
+        <li>Exit EBITDA multiple: 14.0x</li>
+      </ul>
+      <p class="meaning">Assumes weaker demand conversion, cost pressure, and no Mobility proceeds.</p>
+    </div>
+<div class="card base">
+      <h4>Base</h4>
+      <div class="fv">$273.81</div>
+      <ul>
+        <li>2027 revenue: $31.9B</li>
+        <li>2031 revenue: $39.8B</li>
+        <li>2031 EBIT margin: 19.7%</li>
+        <li>Exit EBITDA multiple: 16.0x</li>
+      </ul>
+      <p class="meaning">Assumes healthy electrical and aerospace demand with gradual debt repair.</p>
+    </div>
+<div class="card bull">
+      <h4>Bull</h4>
+      <div class="fv">$362.97</div>
+      <ul>
+        <li>2027 revenue: $33.4B</li>
+        <li>2031 revenue: $44.5B</li>
+        <li>2031 EBIT margin: 21.0%</li>
+        <li>Exit EBITDA multiple: 18.0x</li>
+      </ul>
+      <p class="meaning">Assumes stronger growth, smoother integration, and better debt repair.</p>
+    </div></div>
+<div class="takeaway"><b>Investor takeaway:</b> The valuation range depends mostly on revenue durability, margin recovery, debt repair and the terminal multiple.</div>
+
+<h3>C. Margin-of-safety gauge</h3>
+<div class="gauge-track">
+  <div class="gauge-seg none">NONE</div><div class="gauge-seg weak">WEAK</div><div class="gauge-seg moderate">MODERATE</div><div class="gauge-seg strong">STRONG</div>
+</div>
+<p class="gauge-current">Current reading: -35.1% -> classified NONE</p>
+<div class="takeaway"><b>Investor takeaway:</b> Today's price is above base fair value, so the cushion is negative.</div>
+
+<h3>D. Valuation-method contribution chart</h3>
+<div class="bar-chart"><div class="bar-row">
+      <div class="bar-label">DCF cash-flow model</div>
+      <div class="bar-track"><div class="bar-fill" style="width:65%"></div></div>
+      <div class="bar-value">65% / $245.17</div>
+    </div>
+<div class="bar-row">
+      <div class="bar-label">Peer multiple cross-check</div>
+      <div class="bar-track"><div class="bar-fill" style="width:25%"></div></div>
+      <div class="bar-value">25% / $358.27</div>
+    </div>
+<div class="bar-row">
+      <div class="bar-label">Fundamental quality adjustment</div>
+      <div class="bar-track"><div class="bar-fill" style="width:8%"></div></div>
+      <div class="bar-value">5% / $245.17</div>
+    </div>
+<div class="bar-row">
+      <div class="bar-label">DuPont trajectory adjustment</div>
+      <div class="bar-track"><div class="bar-fill" style="width:8%"></div></div>
+      <div class="bar-value">5% / $252.53</div>
+    </div></div>
+<div class="takeaway"><b>Investor takeaway:</b> Peer multiples lift the base value, but DCF remains the main anchor because peer valuation is capped at 25%.</div>
+
+<h3>E. Sensitivity heatmap - Base DCF fair value/share</h3>
+<table>
+<tr><th>Required return / Exit EBITDA multiple</th><th class="num">14.0x</th><th class="num">16.0x</th><th class="num">18.0x</th><th class="num">21.38x peer median</th></tr>
+<tr>
+    <td>8.8% WACC</td>
+    <td class="num heat-cell heat-lo">$229</td><td class="num heat-cell heat-mid">$262</td><td class="num heat-cell heat-mid">$294</td><td class="num heat-cell heat-hi">$349</td>
+  </tr>
+<tr>
+    <td>9.5% WACC</td>
+    <td class="num heat-cell heat-lo">$221</td><td class="num heat-cell heat-mid">$252</td><td class="num heat-cell heat-mid">$283</td><td class="num heat-cell heat-hi">$336</td>
+  </tr>
+<tr>
+    <td>10.0% WACC</td>
+    <td class="num heat-cell heat-lo">$215</td><td class="num heat-cell heat-lo">$245</td><td class="num heat-cell heat-mid">$276</td><td class="num heat-cell heat-hi">$327</td>
+  </tr>
+<tr>
+    <td>10.8% WACC</td>
+    <td class="num heat-cell heat-lo">$207</td><td class="num heat-cell heat-lo">$236</td><td class="num heat-cell heat-mid">$266</td><td class="num heat-cell heat-hi">$316</td>
+  </tr>
+<tr>
+    <td>11.8% WACC</td>
+    <td class="num heat-cell heat-lo">$196</td><td class="num heat-cell heat-lo">$225</td><td class="num heat-cell heat-mid">$253</td><td class="num heat-cell heat-mid">$301</td>
+  </tr>
+</table>
+<div class="takeaway"><b>Investor takeaway:</b> Lower WACC and higher terminal multiples help value, but the current price still needs an optimistic combination.</div>
+
+<h3>F. Key-risk impact map</h3>
+<table><tr><th>Risk</th><th>Main valuation lever</th><th>Direction</th><th>Investor meaning</th></tr><tr><td>Debt step-up after acquisitions</td><td>Liabilities / WACC</td><td class="risk-neg">Negative</td><td>Higher debt leaves less room for integration mistakes.</td></tr>
+<tr><td>Ultra PCS and Boyd Thermal integration</td><td>Margin / cash flow</td><td class="risk-neg">Negative if synergies lag</td><td>The acquired businesses must earn enough to justify added debt and intangibles.</td></tr>
+<tr><td>Mobility separation timing</td><td>Revenue mix / debt bridge</td><td class="">Mixed</td><td>The expected $1.1B distribution helps debt, but delays would hurt the bridge.</td></tr>
+<tr><td>Tariffs and input costs</td><td>Margin / working capital</td><td class="risk-neg">Negative</td><td>Higher steel, copper, aluminum or component costs can squeeze profits.</td></tr>
+<tr><td>Data-center, grid and aerospace demand</td><td>Revenue / terminal value</td><td class="risk-pos">Positive</td><td>These end markets are the main upside engine.</td></tr>
+<tr><td>Goodwill and acquired intangibles</td><td>Quality / terminal value</td><td class="risk-neg">Negative if returns disappoint</td><td>A write-down would signal poor acquired returns.</td></tr></table>
+<div class="takeaway"><b>Investor takeaway:</b> The biggest risks hit the debt bridge, margins and terminal value.</div>
+
+<h3>G. Bear/base/bull assumption bridge</h3>
+<table><tr><th>Scenario</th><th class="num">2027 revenue</th><th class="num">2031 revenue</th><th class="num">2031 EBIT margin</th><th class="num">WACC</th><th class="num">Exit EBITDA multiple</th><th class="num">Net claims deducted</th></tr><tr>
+      <td>Bear</td>
+      <td class="num">$29.9B</td>
+      <td class="num">$34.6B</td>
+      <td class="num">17.3%</td>
+      <td class="num">10.8%</td>
+      <td class="num">14.0x</td>
+      <td class="num">$21.4B</td>
+    </tr>
+<tr>
+      <td>Base</td>
+      <td class="num">$31.9B</td>
+      <td class="num">$39.8B</td>
+      <td class="num">19.7%</td>
+      <td class="num">10.0%</td>
+      <td class="num">16.0x</td>
+      <td class="num">$20.3B</td>
+    </tr>
+<tr>
+      <td>Bull</td>
+      <td class="num">$33.4B</td>
+      <td class="num">$44.5B</td>
+      <td class="num">21.0%</td>
+      <td class="num">9.3%</td>
+      <td class="num">18.0x</td>
+      <td class="num">$20.3B</td>
+    </tr></table>
+<div class="takeaway"><b>Investor takeaway:</b> The bull case needs stronger growth, better margins and smoother execution after the acquisitions.</div>
+
+<h3>H. What is WACC, and how is it built?</h3>
+<p>WACC (Weighted Average Cost of Capital) is the minimum yearly return Eaton needs to earn to satisfy shareholders and lenders. A higher WACC lowers fair value; a lower WACC raises it.</p>
+<table><tr><th>Building block</th><th class="num">Value</th><th>Source / meaning</th></tr><tr><td>Risk-free rate</td><td class="num">4.8%</td><td>Federal Reserve H.15 input</td></tr>
+<tr><td>Beta</td><td class="num">1.48</td><td>Trefis 3-year beta proxy</td></tr>
+<tr><td>Equity risk premium</td><td class="num">4.1%</td><td>Damodaran September 1, 2026 input</td></tr>
+<tr><td>Cost of equity</td><td class="num">10.9%</td><td>Risk-free plus beta times ERP</td></tr>
+<tr><td>Pre-tax cost of debt</td><td class="num">3.9%</td><td>Proxy from Q2 2026 interest and debt</td></tr>
+<tr><td>After-tax cost of debt</td><td class="num">3.1%</td><td>After 21% tax shield</td></tr>
+<tr><td>Equity / debt weights</td><td class="num">88.9% / 11.1%</td><td>Market cap and Q2 debt</td></tr>
+<tr><td>Base WACC</td><td class="num">10.0%</td><td>Blended required return</td></tr></table>
+<div class="takeaway"><b>Investor takeaway:</b> The base WACC is 10.0%. It is sensitive to the beta proxy, so WACC confidence is capped.</div>
+
+<h3>I. Quality scorecard - traffic lights</h3>
+<div class="lights"><div class="light-row">
+    <div class="light green"></div>
+    <div class="light-label">Profitability</div>
+    <div class="light-reason">Eaton earns strong profits, and profit margins have improved materially since 2020.</div>
+  </div>
+<div class="light-row">
+    <div class="light green"></div>
+    <div class="light-label">Cash conversion</div>
+    <div class="light-reason">Most reported profit turns into real cash, even after capital spending.</div>
+  </div>
+<div class="light-row">
+    <div class="light yellow"></div>
+    <div class="light-label">Balance sheet</div>
+    <div class="light-reason">Debt rose sharply in 2026 after the Ultra PCS and Boyd Thermal acquisitions.</div>
+  </div>
+<div class="light-row">
+    <div class="light yellow"></div>
+    <div class="light-label">Capital allocation</div>
+    <div class="light-reason">The dividend is well covered, but recent value creation now depends heavily on large acquisitions and the Mobility separation.</div>
+  </div>
+<div class="light-row">
+    <div class="light yellow"></div>
+    <div class="light-label">Legal/regulatory risk</div>
+    <div class="light-reason">Eaton has ordinary industrial legal and environmental exposure, plus regulatory approvals needed for the Mobility separation.</div>
+  </div>
+<div class="light-row">
+    <div class="light yellow"></div>
+    <div class="light-label">Asset quality</div>
+    <div class="light-reason">A large share of Eaton assets is goodwill and acquired intangible assets, especially after the 2026 acquisitions.</div>
+  </div>
+<div class="light-row">
+    <div class="light yellow"></div>
+    <div class="light-label">Overall (73.6/100)</div>
+    <div class="light-reason">Overall quality is good but not clean: strong profits and cash flow are offset by acquisition-heavy assets and higher 2026 debt.</div>
+  </div></div>
+<div class="takeaway"><b>Investor takeaway:</b> Eaton is a good business, but the overall light is yellow because acquisition debt and acquired intangibles raise execution risk.</div>
+
+<h3>J. How does Eaton compare with peers?</h3>
+<div class="peer-bars"><div class="peer-row">
+    <div class="peer-name">Rockwell Automation, Inc. (ROK)</div>
+    <div class="peer-bar"><div style="width:100%"></div></div>
+    <div class="peer-value">25.30x</div>
+  </div>
+<div class="peer-row">
+    <div class="peer-name">Hubbell Incorporated (HUBB)</div>
+    <div class="peer-bar"><div style="width:83.04347826086958%"></div></div>
+    <div class="peer-value">21.01x</div>
+  </div>
+<div class="peer-row">
+    <div class="peer-name">Emerson Electric Co. (EMR)</div>
+    <div class="peer-bar"><div style="width:85.96837944664031%"></div></div>
+    <div class="peer-value">21.75x</div>
+  </div>
+<div class="peer-row">
+    <div class="peer-name">TE Connectivity plc (TEL)</div>
+    <div class="peer-bar"><div style="width:62.41106719367588%"></div></div>
+    <div class="peer-value">15.79x</div>
+  </div>
+<div class="peer-row">
+    <div class="peer-name">Peer median</div>
+    <div class="peer-bar"><div style="width:84.50592885375492%"></div></div>
+    <div class="peer-value">21.38x</div>
+  </div>
+<div class="peer-row">
+    <div class="peer-name">Eaton current market EV / 2027 EBITDA</div>
+    <div class="peer-bar"><div style="width:97.97316670666669%"></div></div>
+    <div class="peer-value">24.79x</div>
+  </div></div>
+<div class="takeaway"><b>Investor takeaway:</b> Eaton's current market valuation is above the peer median on 2027 base EBITDA.</div>
+
+<h3>K. What makes up the estimated liability deduction?</h3>
+<table><tr><th>Component</th><th class="num">Amount</th><th>Treatment</th><th>Plain meaning</th></tr><tr><td>Q2 2026 net debt</td><td class="num">$19.9B</td><td>Subtract</td><td>Largest claim; required post-acquisition bridge input</td></tr>
+<tr><td>Operating lease liabilities</td><td class="num">$0.8B</td><td>Subtract</td><td>Debt-like lease claims</td></tr>
+<tr><td>Pension/OPEB funded-status deficit</td><td class="num">$0.7B</td><td>Subtract</td><td>Retirement claim ahead of shareholders</td></tr>
+<tr><td>Expected Mobility distribution</td><td class="num">($1.1B)</td><td>Add in base/bull</td><td>Expected cash distribution if transaction closes</td></tr>
+<tr><td>Environmental accrual</td><td class="num">$0.1B</td><td>Scenario only</td><td>Already accrued; not double-counted in base bridge</td></tr></table>
+<div class="takeaway"><b>Investor takeaway:</b> Net debt is by far the largest claim deducted from enterprise value.</div>
+
+<hr>
+<h1>Technical Appendix</h1>
+<h2>1. DCF model and UFCF forecast</h2>
+<p>Unlevered Free Cash Flow (UFCF) is cash flow before financing costs. Agent 5 uses Agent 4's 2027-2031 UFCF scenario forecast.</p>
+<table>
+<thead><tr>
+<th>Year</th>
+<th>Revenue</th>
+<th>EBIT</th>
+<th>EBITDA</th>
+<th>UFCF</th>
+<th>Discount factor</th>
+<th>PV of UFCF</th>
+</tr></thead>
+<tbody><tr>
+<td>2027</td>
+<td>$31.9B</td>
+<td>$5.8B</td>
+<td>$7.4B</td>
+<td>$4.6B</td>
+<td>0.909</td>
+<td>$4.2B</td>
+</tr>
+<tr>
+<td>2028</td>
+<td>$34.0B</td>
+<td>$6.4B</td>
+<td>$8.0B</td>
+<td>$5.1B</td>
+<td>0.826</td>
+<td>$4.2B</td>
+</tr>
+<tr>
+<td>2029</td>
+<td>$36.1B</td>
+<td>$6.9B</td>
+<td>$8.6B</td>
+<td>$5.6B</td>
+<td>0.751</td>
+<td>$4.2B</td>
+</tr>
+<tr>
+<td>2030</td>
+<td>$38.1B</td>
+<td>$7.4B</td>
+<td>$9.1B</td>
+<td>$6.0B</td>
+<td>0.682</td>
+<td>$4.1B</td>
+</tr>
+<tr>
+<td>2031</td>
+<td>$39.8B</td>
+<td>$7.8B</td>
+<td>$9.6B</td>
+<td>$6.4B</td>
+<td>0.620</td>
+<td>$3.9B</td>
+</tr>
+</tbody></table>
+<p>Base DCF enterprise value is <strong>$115.9B</strong>. Base DCF equity value is <strong>$95.6B</strong>, or <strong>$245.17</strong> per share.</p>
+<h2>2. WACC calculation</h2>
+<p>Cost of equity = risk-free rate + beta x equity risk premium. The risk-free rate is <strong>4.78%</strong>, the equity risk premium is <strong>4.14%</strong>, and the beta proxy is <strong>1.48</strong>. This gives a cost of equity of <strong>10.9%</strong>.</p>
+<p>The pre-tax cost of debt is a <strong>PROXY_ASSUMPTION</strong>. It uses annualized Q2 2026 net interest expense of about <strong>$804M</strong> divided by Q2 2026 total debt of <strong>$20.6B</strong>, giving <strong>3.9%</strong> before tax and <strong>3.1%</strong> after tax.</p>
+<p>Market cap of <strong>$164.6B</strong> and debt of <strong>$20.6B</strong> imply an equity weight of <strong>88.9%</strong> and debt weight of <strong>11.1%</strong>. The resulting base WACC is <strong>10.0%</strong>. WACC confidence is <strong>LOW</strong> because beta and cost of debt are proxied.</p>
+<h2>3. Terminal value methods</h2>
+<p>The main DCF uses exit EV/EBITDA multiples from Agent 4's recommended range: <strong>14.0x bear</strong>, <strong>16.0x base</strong>, and <strong>18.0x bull</strong>. These are below the peer median because Eaton is still absorbing acquisition debt and because terminal valuation should reflect a more mature continuing company.</p>
+<p>A perpetuity-growth cross-check at 2.5% long-term growth produces a lower base value than the 16.0x exit multiple, so the final range does not rely on perpetual growth optimism.</p>
+<h2>4. Enterprise-to-equity bridge</h2>
+<table>
+<thead><tr>
+<th>Scenario</th>
+<th>DCF EV</th>
+<th>Q2 2026 net debt</th>
+<th>Operating leases</th>
+<th>Pension/OPEB deficit</th>
+<th>Mobility distribution</th>
+<th>Equity value</th>
+<th>DCF/share</th>
+</tr></thead>
+<tbody><tr>
+<td>Bear</td>
+<td>$80.4B</td>
+<td>-$19.9B</td>
+<td>-$0.8B</td>
+<td>-$0.7B</td>
+<td>$0.0B</td>
+<td>$59.0B</td>
+<td>$151.43</td>
+</tr>
+<tr>
+<td>Base</td>
+<td>$115.9B</td>
+<td>-$19.9B</td>
+<td>-$0.8B</td>
+<td>-$0.7B</td>
+<td>+$1.1B</td>
+<td>$95.6B</td>
+<td>$245.17</td>
+</tr>
+<tr>
+<td>Bull</td>
+<td>$153.1B</td>
+<td>-$19.9B</td>
+<td>-$0.8B</td>
+<td>-$0.7B</td>
+<td>+$1.1B</td>
+<td>$132.8B</td>
+<td>$340.68</td>
+</tr>
+</tbody></table>
+<p>Finance leases are already included in total debt including finance leases and are not added again. The <strong>$69M</strong> environmental accrual is already accrued, so it is treated as a risk item rather than a duplicate base-case deduction.</p>
+<h2>5. Peer multiple valuation</h2>
+<p>Peer reliability is <strong>MEDIUM</strong>. Agent 4's peer medians are EV/Sales <strong>5.23x</strong>, EV/EBITDA <strong>21.38x</strong>, EV/EBIT <strong>27.36x</strong>, P/E <strong>37.17x</strong>, and FCF yield <strong>3.13%</strong>. Peer valuation receives a maximum <strong>25%</strong> weight.</p>
+<table>
+<thead><tr>
+<th>Method</th>
+<th>Multiple / yield</th>
+<th>2027 base metric</th>
+<th>Implied equity value</th>
+<th>Value/share</th>
+</tr></thead>
+<tbody><tr>
+<td>EV/Sales</td>
+<td>5.23x</td>
+<td>$31.9B</td>
+<td>$146.8B</td>
+<td>$376.54</td>
+</tr>
+<tr>
+<td>EV/EBITDA</td>
+<td>21.38x</td>
+<td>$7.4B</td>
+<td>$138.9B</td>
+<td>$356.16</td>
+</tr>
+<tr>
+<td>EV/EBIT</td>
+<td>27.36x</td>
+<td>$5.8B</td>
+<td>$139.7B</td>
+<td>$358.27</td>
+</tr>
+<tr>
+<td>P/E</td>
+<td>37.17x</td>
+<td>$4.0B</td>
+<td>$148.8B</td>
+<td>$381.59</td>
+</tr>
+<tr>
+<td>FCF yield</td>
+<td>3.1%</td>
+<td>$4.0B</td>
+<td>$127.4B</td>
+<td>$326.84</td>
+</tr>
+</tbody></table>
+<h2>6. Quality and DuPont adjustments</h2>
+<p>Agent 3's overall quality score is <strong>73.6/100</strong>. Profitability and cash conversion are green. Balance sheet, asset quality, capital allocation and legal/regulatory risk are yellow. This supports no broad discount to the core business, but it does not justify a large premium after the 2026 debt-funded acquisitions.</p>
+<p>The DuPont trend is positive. ROE improved from <strong>9.1% in 2020</strong> to <strong>21.5% in 2025</strong>, mostly from margin recovery and better asset use rather than only more leverage. Agent 5 gives this a small positive adjustment, tempered for 2026 acquisition leverage.</p>
+<h2>7. Triangulation table</h2>
+<table>
+<thead><tr>
+<th>Scenario</th>
+<th>Component</th>
+<th>Weight</th>
+<th>Value/share</th>
+<th>Reliability</th>
+</tr></thead>
+<tbody><tr>
+<td>Bear</td>
+<td>DCF cash-flow model</td>
+<td>65%</td>
+<td>$151.43</td>
+<td>MEDIUM</td>
+</tr>
+<tr>
+<td>Bear</td>
+<td>Peer multiple cross-check</td>
+<td>25%</td>
+<td>$218.48</td>
+<td>MEDIUM</td>
+</tr>
+<tr>
+<td>Bear</td>
+<td>Fundamental quality adjustment</td>
+<td>5%</td>
+<td>$143.86</td>
+<td>MEDIUM</td>
+</tr>
+<tr>
+<td>Bear</td>
+<td>DuPont trajectory adjustment</td>
+<td>5%</td>
+<td>$151.43</td>
+<td>MEDIUM</td>
+</tr>
+<tr>
+<td>Bear</td>
+<td>Final blended fair value</td>
+<td>100%</td>
+<td>$167.81</td>
+<td>MEDIUM</td>
+</tr>
+<tr>
+<td>Base</td>
+<td>DCF cash-flow model</td>
+<td>65%</td>
+<td>$245.17</td>
+<td>MEDIUM</td>
+</tr>
+<tr>
+<td>Base</td>
+<td>Peer multiple cross-check</td>
+<td>25%</td>
+<td>$358.27</td>
+<td>MEDIUM</td>
+</tr>
+<tr>
+<td>Base</td>
+<td>Fundamental quality adjustment</td>
+<td>5%</td>
+<td>$245.17</td>
+<td>MEDIUM</td>
+</tr>
+<tr>
+<td>Base</td>
+<td>DuPont trajectory adjustment</td>
+<td>5%</td>
+<td>$252.53</td>
+<td>MEDIUM</td>
+</tr>
+<tr>
+<td>Base</td>
+<td>Final blended fair value</td>
+<td>100%</td>
+<td>$273.81</td>
+<td>MEDIUM</td>
+</tr>
+<tr>
+<td>Bull</td>
+<td>DCF cash-flow model</td>
+<td>65%</td>
+<td>$340.68</td>
+<td>MEDIUM</td>
+</tr>
+<tr>
+<td>Bull</td>
+<td>Peer multiple cross-check</td>
+<td>25%</td>
+<td>$424.40</td>
+<td>MEDIUM</td>
+</tr>
+<tr>
+<td>Bull</td>
+<td>Fundamental quality adjustment</td>
+<td>5%</td>
+<td>$350.90</td>
+<td>MEDIUM</td>
+</tr>
+<tr>
+<td>Bull</td>
+<td>DuPont trajectory adjustment</td>
+<td>5%</td>
+<td>$357.71</td>
+<td>MEDIUM</td>
+</tr>
+<tr>
+<td>Bull</td>
+<td>Final blended fair value</td>
+<td>100%</td>
+<td>$362.97</td>
+<td>MEDIUM</td>
+</tr>
+</tbody></table>
+<p>Final fair value per share is <strong>$167.81 bear</strong>, <strong>$273.81 base</strong>, and <strong>$362.97 bull</strong>.</p>
+<h2>8. Sensitivity analysis</h2>
+<p>The heatmap above shows WACC and terminal EV/EBITDA sensitivity. The factor table below shows other important moving parts.</p>
+<table>
+<thead><tr>
+<th>Case</th>
+<th>Base DCF value/share</th>
+<th>Change vs base DCF</th>
+</tr></thead>
+<tbody><tr>
+<td>Revenue CAGR -1 point</td>
+<td>$242.56</td>
+<td>$-2.61</td>
+</tr>
+<tr>
+<td>Revenue CAGR +1 point</td>
+<td>$247.79</td>
+<td>$2.62</td>
+</tr>
+<tr>
+<td>EBIT margin -1 point</td>
+<td>$242.43</td>
+<td>$-2.74</td>
+</tr>
+<tr>
+<td>EBIT margin +1 point</td>
+<td>$247.92</td>
+<td>$2.74</td>
+</tr>
+<tr>
+<td>CapEx / D&amp;A rises to 90%</td>
+<td>$241.95</td>
+<td>$-3.22</td>
+</tr>
+</tbody></table>
+<p>The most sensitive assumptions are terminal multiple, WACC, 2031 margin, and whether Mobility proceeds reduce debt as expected.</p>
+<h2>9. Source register and data-quality warnings</h2>
+<ul>
+<li>Input files used: 01_External_Data.json, 02_Internal_Financials.json, 03_Quality_Risk_Report.json, and 04_Multipliers_Forecast_Report.json.</li>
+<li>Agent 2 filing base: <strong>14 10-K reports</strong> and <strong>8 10-Q reports</strong>.</li>
+<li>Current price: MarketWatch/MarketMinute market input supplied by user. ETN rose 2.75% to close at <strong>$422.13</strong> on September 8, 2026. MarketMinute historical table also shows September 8, 2026 close of <strong>$422.13</strong>.</li>
+<li>Market-cap cross-check: Upstox market input supplied by user on September 9, 2026, about <strong>$164.6B</strong> market cap and price <strong>$422.17</strong>. No target-price content was used.</li>
+<li>Risk-free rate: Federal Reserve H.15 input supplied by user, release September 8, 2026; 10-year Treasury constant maturity was <strong>4.78%</strong> on September 4, 2026.</li>
+<li>Equity risk premium: Damodaran implied ERP input supplied by user, <strong>4.14%</strong> on September 1, 2026.</li>
+<li>Beta: Trefis 3-year beta <strong>1.48</strong> as of July 31, 2026, used as <strong>PROXY_ASSUMPTION</strong>.</li>
+<li>Cost of debt: <strong>PROXY_ASSUMPTION</strong> from Eaton Q2 2026 interest and debt because a direct bond yield was not available in allowed inputs.</li>
+<li>No analyst targets, analyst recommendations or third-party fair-value estimates were used.</li>
+</ul>
+</main></body>
+</html>

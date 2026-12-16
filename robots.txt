@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://edbilous.github.io/finaware-site/sitemap.xml

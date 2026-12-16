@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<!--fw:head-->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Rigetti Computing (RGTI): Fair Price Valuation. Independent Fair Price Analysis | Current price $15.62 (2026-08-11) | Base fair value $1.21 | Confidence…">
+<meta property="og:title" content="Rigetti Computing (RGTI) - Independent Fair Price Analysis">
+<meta property="og:description" content="Rigetti Computing (RGTI): Fair Price Valuation. Independent Fair Price Analysis | Current price $15.62 (2026-08-11) | Base fair value $1.21 | Confidence…">
+<meta property="og:image" content="https://edbilous.github.io/finaware-site/assets/img/og-image.png">
+<meta property="og:type" content="website">
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<!--/fw:head--><title>Rigetti Computing (RGTI) - Independent Fair Price Analysis</title>
+<style>
+  :root {
+    --navy:#12213b; --navy2:#1c3358; --ink:#1a1f2b; --muted:#5b6472;
+    --red:#c0392b; --red-bg:#fdecea; --yellow:#a9740a; --yellow-bg:#fff6df;
+    --green:#1e7e46; --green-bg:#e9f8ef; --blue:#1a5fb4; --blue-bg:#eaf2fd;
+    --card-bd:#e2e5ea; --page-bg:#fbfbfc; --gray:#8a8f98;
+  }
+  * { box-sizing:border-box; }
+  body { font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif; color:var(--ink); background:var(--page-bg); margin:0; line-height:1.55; }
+  .wrap { max-width:980px; margin:0 auto; padding:32px 24px 80px; }
+  header.hero { background:linear-gradient(135deg,var(--navy),var(--navy2)); color:#fff; padding:36px 32px; border-radius:14px; margin-bottom:28px; }
+  header.hero h1 { margin:8px 0 6px; font-size:27px; }
+  header.hero p { margin:4px 0 0; opacity:.88; font-size:14px; }
+  .badge { display:inline-block; padding:4px 12px; border-radius:999px; font-weight:700; font-size:13px; background:#fff; color:var(--red); }
+  h2.section-title { font-size:22px; border-bottom:3px solid var(--navy); padding-bottom:8px; margin-top:44px; }
+  h3 { font-size:17px; margin-top:28px; }
+  table { border-collapse:collapse; width:100%; margin:14px 0 22px; font-size:14px; }
+  th,td { border:1px solid var(--card-bd); padding:8px 10px; text-align:left; }
+  th { background:#f1f3f7; font-weight:700; }
+  td.num,th.num { text-align:right; font-variant-numeric:tabular-nums; }
+  .callout { border-left:5px solid var(--navy); background:#f4f6fa; padding:14px 18px; border-radius:6px; margin:16px 0; }
+  .takeaway { border-left:5px solid var(--blue); background:var(--blue-bg); padding:10px 16px; border-radius:6px; margin-top:8px; font-size:14px; }
+  .takeaway b { color:var(--blue); }
+  .glossary dt { font-weight:700; margin-top:10px; }
+  .glossary dd { margin:2px 0 0; color:var(--muted); }
+  .viz { break-inside:avoid; page-break-inside:avoid; }
+  .thermo-track { position:relative; height:54px; background:linear-gradient(90deg,#dff1e2,#fff6df,#fdecea); border-radius:10px; margin:28px 4px 58px; border:1px solid var(--card-bd); }
+  .thermo-mark { position:absolute; top:-22px; transform:translateX(-50%); font-size:12px; font-weight:700; text-align:center; white-space:nowrap; }
+  .thermo-mark .dot { width:10px; height:10px; border-radius:50%; background:var(--navy); margin:0 auto 4px; }
+  .thermo-mark.zero { top:57px; transform:none; }
+  .thermo-mark.base { top:57px; }
+  .thermo-mark.price { top:-31px; color:var(--red); transform:translateX(-100%); }
+  .thermo-mark.price .pin { width:12px; height:22px; background:var(--red); border-radius:8px 8px 8px 0; transform:rotate(-45deg); margin:0 0 2px auto; }
+  .cards { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin:16px 0 8px; }
+  .card { border:1px solid var(--card-bd); border-radius:12px; padding:16px; background:#fff; }
+  .card h4 { margin:0 0 6px; font-size:15px; } .card .fv { font-size:26px; font-weight:800; color:var(--navy); }
+  .card ul { margin:8px 0; padding-left:18px; font-size:13px; color:var(--muted); } .card p.meaning { font-size:13px; }
+  .card.bear { border-top:5px solid var(--red); } .card.base { border-top:5px solid var(--yellow); } .card.bull { border-top:5px solid var(--green); }
+  .gauge-track { display:flex; height:34px; border-radius:8px; overflow:hidden; margin:16px 0; border:1px solid var(--card-bd); }
+  .gauge-seg { flex:1; display:flex; align-items:center; justify-content:center; font-size:12px; font-weight:700; color:#fff; }
+  .gauge-seg.none { background:var(--gray); } .gauge-seg.weak { background:#d9a441; } .gauge-seg.moderate { background:#4c9a5c; } .gauge-seg.strong { background:var(--green); }
+  .gauge-current { font-size:13px; font-weight:700; color:var(--red); }
+  .bar-row { display:grid; grid-template-columns:210px 1fr 110px; gap:10px; align-items:center; margin:10px 0; font-size:13px; }
+  .bar-track { height:20px; background:#edf0f4; border-radius:5px; overflow:hidden; } .bar { height:100%; background:var(--blue); }
+  .bar.cash { background:var(--green); } .bar.peer { background:var(--yellow); } .bar.rgti { background:var(--red); } .bar.missing { background:#d8dce2; }
+  .heat-cell { text-align:center; } .heat-lo { background:#e9f8ef; } .heat-mid { background:#fff6df; } .heat-hi { background:#fdecea; }
+  .risk-neg { color:var(--red); font-weight:700; } .risk-pos { color:var(--green); font-weight:700; } .risk-mix { color:var(--yellow); font-weight:700; }
+  .light-row { display:flex; align-items:center; gap:10px; padding:8px 0; border-bottom:1px solid var(--card-bd); }
+  .light { width:16px; height:16px; border-radius:50%; flex:none; } .light.red { background:var(--red); } .light.yellow { background:#d9a441; } .light.green { background:var(--green); }
+  .light-label { font-weight:700; width:180px; flex:none; font-size:14px; } .light-reason { font-size:13px; color:var(--muted); }
+  .stack { display:flex; height:40px; border-radius:8px; overflow:hidden; color:#fff; font-weight:700; font-size:12px; margin:15px 0; }
+  .stack div { display:flex; align-items:center; justify-content:center; text-align:center; padding:4px; } .stack .warrant { background:var(--red); } .stack .lease { background:var(--yellow); }
+  .footer-note { margin-top:50px; padding-top:16px; border-top:1px solid var(--card-bd); font-size:12px; color:var(--muted); }
+  @media print { body { background:#fff; } header.hero { background:var(--navy)!important; -webkit-print-color-adjust:exact; print-color-adjust:exact; } .viz,.card,.callout,.takeaway,table { break-inside:avoid; page-break-inside:avoid; } h2.section-title,h3 { break-after:avoid; page-break-after:avoid; } }
+</style>
+</head>
+<body>
+<!--fw:chrome--><script src="../../assets/js/chrome.js" data-root="../../" data-ctx="{&quot;section&quot;: &quot;companies&quot;, &quot;crumbs&quot;: [[&quot;Home&quot;, &quot;index.html&quot;], [&quot;Company Analysis&quot;, &quot;companies/index.html&quot;], [&quot;RGTI&quot;, &quot;companies/rgti/index.html&quot;], [&quot;Fair Price Valuation&quot;, null]], &quot;top&quot;: [[&quot;All companies&quot;, &quot;companies/index.html&quot;]], &quot;bottom&quot;: [], &quot;subnav&quot;: [[&quot;Full Analysis&quot;, &quot;companies/rgti/full-analysis.html&quot;, false], [&quot;Fair Price&quot;, &quot;companies/rgti/fair-price.html&quot;, true]], &quot;rule&quot;: null}"></script><!--/fw:chrome--><div class="wrap">
+<header class="hero">
+  <span class="badge">EXPENSIVE - no margin of safety</span>
+  <h1>Rigetti Computing, Inc. (NASDAQ: RGTI)</h1>
+  <p>Independent Fair Price Analysis | Current price $15.62 (2026-08-11) | Base fair value $1.21 | Confidence 42/100</p>
+  <p>Produced by a five-agent research and valuation flow. No analyst price targets used. Not investment advice.</p>
+</header>
+
+<h2 class="section-title">Ordinary Investor Summary</h2>
+<h3>1. Final view</h3><p>Rigetti appears <b>EXPENSIVE</b> at $15.62. The market price is above the modeled bull value of $2.64.</p>
+<h3>2. Fair value range</h3>
+<table><tr><th>Bear case</th><th>Base case</th><th>Bull case</th><th>Current market price</th></tr><tr><td class="num">$0.67</td><td class="num">$1.21</td><td class="num">$2.64</td><td class="num"><b>$15.62</b></td></tr></table>
+<h2 class="section-title">Triangulation table - final fair-value synthesis</h2><table><tr><th>Scenario</th><th>DCF value/share</th><th>Cash/liquidity floor/share</th><th>Peer cross-check/share</th><th>Final fair value/share</th><th>Gap to current price</th></tr><tr><td>Bear</td><td class="num">$0.42</td><td class="num">$1.27</td><td class="num">$0.67</td><td class="num"><b>$0.67</b></td><td class="num"><b>-95.7%</b></td></tr><tr><td>Base</td><td class="num">$0.92</td><td class="num">$1.27</td><td class="num">$2.30</td><td class="num"><b>$1.21</b></td><td class="num"><b>-92.3%</b></td></tr><tr><td>Bull</td><td class="num">$2.87</td><td class="num">$1.27</td><td class="num">$4.00</td><td class="num"><b>$2.64</b></td><td class="num"><b>-83.1%</b></td></tr></table><p class="takeaway"><b>Investor takeaway:</b> The adopted fair values are the report's Final fair value/share values. The synthesis weights DCF at 60%, the cash/liquidity floor at 25%, and the incomplete peer cross-check at 15%.</p>
+<h3>3. Simple interpretation</h3><p>The current price assumes a much faster and more profitable commercialization path than the filing-based model supports. The base estimate is 92.3% below the market price.</p>
+<h3>4. Main reason to buy</h3><p>Rigetti has $541.3M of cash and investments, real superconducting quantum-computing technology, and exposure to a potentially large market.</p>
+<h3>5. Main reason to avoid</h3><p>FY2025 revenue was only $7.1M, while net loss was $216.2M and operating cash flow was negative $58.5M. Technical progress has not yet produced a self-funding business.</p>
+<h3>6. What must improve for the bull case</h3><ul><li>Sustained revenue growth and stronger gross margins.</li><li>Lower operating cash burn as revenue scales.</li><li>Less dilution from warrants, awards, and future financing.</li></ul>
+<h3>7. What would break the thesis</h3><ul><li>Technical milestones fail to become repeatable commercial orders.</li><li>Cash burn stays high and requires repeated equity issuance.</li><li>Customer concentration or execution delays reduce the revenue path.</li></ul>
+<h3>8. Price-zone decision map</h3><table><tr><th>Zone</th><th>Meaning</th></tr><tr><td>Below $0.67</td><td>Potentially attractive if risks are stable</td></tr><tr><td>$0.67 - $1.21</td><td>Reasonable value zone</td></tr><tr><td>$1.21 - $2.64</td><td>Fair-value zone with limited margin of safety</td></tr><tr><td>Above $2.64</td><td><b>Expensive unless bull assumptions become more likely</b></td></tr></table>
+<div class="callout"><b>Current price $15.62 is above the bull value - the expensive zone.</b></div>
+<h3>9. Confidence</h3><p><b>42 / 100.</b> Confidence is held back by limited commercial history, negative cash flow, LOW peer reliability, and heavy dependence on terminal assumptions.</p>
+
+<h2 class="section-title">Key Terms in Plain English</h2><dl class="glossary"><dt>WACC</dt><dd>The required yearly return used to convert future cash into today’s value.</dd><dt>DCF</dt><dd>A method that forecasts future cash and discounts it back to today.</dd><dt>EBITDA</dt><dd>A rough measure of operating cash profit before interest, taxes, depreciation, and amortization; RGTI is negative.</dd><dt>Enterprise Value</dt><dd>The value of the operating business after adding debt-like claims and subtracting cash.</dd><dt>terminal value</dt><dd>The estimated value after the detailed forecast period.</dd><dt>peer/comparable multiple</dt><dd>A ratio based on similar companies, such as value divided by sales.</dd><dt>margin of safety</dt><dd>The cushion between current price and fair value.</dd><dt>ROE and DuPont decomposition</dt><dd>ROE measures profit relative to shareholder capital; DuPont breaks it into margin, asset use, and leverage.</dd><dt>triangulation</dt><dd>Combining several valuation methods into one conclusion.</dd><dt>quality score</dt><dd>A 0-100 summary of business health and reliability.</dd></dl>
+
+<h2 class="section-title">Investor Infographics</h2>
+
+<div class="viz"><h3>A. Fair-value thermometer / price-zone bar</h3>
+<div class="thermo-track">
+  <div class="thermo-mark zero" style="left:0%"><div class="dot"></div>$0</div>
+  <div class="thermo-mark bear" style="left:4.2%"><div class="dot"></div>Bear $0.67</div>
+  <div class="thermo-mark base" style="left:7.6%"><div class="dot"></div>Base $1.21</div>
+  <div class="thermo-mark bull" style="left:16.6%"><div class="dot"></div>Bull $2.64</div>
+  <div class="thermo-mark price" style="left:98.0%"><div class="pin"></div>Price $15.62</div>
+</div><div class="takeaway"><b>Investor takeaway:</b> The current price is almost six times the bull estimate and about thirteen times the base estimate.</div></div>
+
+<div class="viz"><h3>B. Scenario comparison cards</h3><div class="cards">
+    <div class="card bear">
+      <h4>Bear case</h4>
+      <div class="fv">$0.67</div>
+      <ul>
+        <li>2030 revenue: $8.5M</li>
+        <li>Gross margin: 25%</li>
+        <li>Terminal EV/Sales: 4.0x</li>
+      </ul>
+      <p class="meaning"><b>Commercialization stalls.</b> Revenue remains near today's small base.</p>
+    </div>
+    <div class="card base">
+      <h4>Base case</h4>
+      <div class="fv">$1.21</div>
+      <ul>
+        <li>2030 revenue: $52.0M</li>
+        <li>Gross margin: 40%</li>
+        <li>Terminal EV/Sales: 8.0x</li>
+      </ul>
+      <p class="meaning"><b>Revenue scales, but losses persist.</b> Cash burn remains substantial through 2030.</p>
+    </div>
+    <div class="card bull">
+      <h4>Bull case</h4>
+      <div class="fv">$2.64</div>
+      <ul>
+        <li>2030 revenue: $130.0M</li>
+        <li>Gross margin: 55%</li>
+        <li>Terminal EV/Sales: 14.0x</li>
+      </ul>
+      <p class="meaning"><b>Technical progress becomes recurring demand.</b> Execution improves, but the valuation still assumes high risk.</p>
+    </div></div></div>
+
+<div class="viz"><h3>C. Margin-of-safety gauge</h3><div class="gauge-track"><div class="gauge-seg none">NONE</div><div class="gauge-seg weak">WEAK</div><div class="gauge-seg moderate">MODERATE</div><div class="gauge-seg strong">STRONG</div></div><p class="gauge-current">Current reading: -92.3% - classified NONE</p><div class="takeaway"><b>Investor takeaway:</b> Base fair value is 92.3% below the market price, so there is no cushion if commercialization disappoints.</div></div>
+
+<div class="viz"><h3>D. Valuation-method contribution chart</h3>
+<div class="bar-row"><b>DCF / future cash</b><div class="bar-track"><div class="bar" style="width:60%"></div></div><span>60% | $0.92</span></div>
+<div class="bar-row"><b>Cash/liquidity floor</b><div class="bar-track"><div class="bar cash" style="width:25%"></div></div><span>25% | $1.27</span></div>
+<div class="bar-row"><b>Peer cross-check</b><div class="bar-track"><div class="bar peer" style="width:15%"></div></div><span>15% | $2.30</span></div>
+<div class="takeaway"><b>Investor takeaway:</b> Future cash flow has the largest weight. The peer method is capped because the comparable-company data is incomplete.</div></div>
+
+<div class="viz"><h3>E. Sensitivity heatmap - base-case DCF value/share</h3><table><tr><th>WACC / terminal EV-Sales</th><th class="num">4x</th><th class="num">8x</th><th class="num">12x</th><th class="num">16x</th></tr><tr><td>12%</td><td class="num heat-cell heat-lo">$0.59</td><td class="num heat-cell heat-mid">$0.92</td><td class="num heat-cell heat-hi">$1.25</td><td class="num heat-cell heat-hi">$1.58</td></tr><tr><td>15% (model)</td><td class="num heat-cell heat-lo">$0.63</td><td class="num heat-cell heat-mid">$0.92</td><td class="num heat-cell heat-hi">$1.20</td><td class="num heat-cell heat-hi">$1.49</td></tr><tr><td>18%</td><td class="num heat-cell heat-lo">$0.66</td><td class="num heat-cell heat-mid">$0.91</td><td class="num heat-cell heat-mid">$1.17</td><td class="num heat-cell heat-hi">$1.42</td></tr><tr><td>20%</td><td class="num heat-cell heat-lo">$0.68</td><td class="num heat-cell heat-mid">$0.91</td><td class="num heat-cell heat-mid">$1.14</td><td class="num heat-cell heat-hi">$1.38</td></tr></table><div class="takeaway"><b>Investor takeaway:</b> Even the most generous tested combination reaches only $1.58, far below $15.62.</div></div>
+
+<div class="viz"><h3>F. Key-risk impact map</h3><table><tr><th>Risk or strength</th><th>Mainly affects</th><th>Direction</th></tr><tr><td>Continued operating cash burn</td><td>Cash balance / dilution</td><td class="risk-neg">Negative</td></tr><tr><td>Warrants, options, RSUs, and future financing</td><td>Per-share value</td><td class="risk-neg">Negative</td></tr><tr><td>Technical milestones without recurring orders</td><td>Revenue / terminal value</td><td class="risk-neg">Negative</td></tr><tr><td>Customer concentration</td><td>Revenue stability</td><td class="risk-mix">Mixed</td></tr><tr><td>$541.3M cash and investments</td><td>Equity bridge / runway</td><td class="risk-pos">Positive</td></tr><tr><td>No material legal proceeding disclosed</td><td>Liability risk</td><td class="risk-pos">Positive</td></tr></table></div>
+
+<div class="viz"><h3>G. Bear/base/bull assumption bridge</h3><table><tr><th>Assumption</th><th class="num">Bear</th><th class="num">Base</th><th class="num">Bull</th></tr><tr><td>2030 revenue</td><td class="num">$8.5M</td><td class="num">$52.0M</td><td class="num">$130.0M</td></tr><tr><td>2030 gross margin</td><td class="num">25%</td><td class="num">40%</td><td class="num">55%</td></tr><tr><td>Operating cost growth/year</td><td class="num">3%</td><td class="num">10%</td><td class="num">18%</td></tr><tr><td>Terminal EV/Sales</td><td class="num">4.0x</td><td class="num">8.0x</td><td class="num">14.0x</td></tr></table></div>
+
+<div class="viz"><h3>H. What is WACC, and how is it built?</h3><table><tr><th>Building block</th><th class="num">Value</th></tr><tr><td>Risk-free rate</td><td class="num">4.6%</td></tr><tr><td>Beta proxy</td><td class="num">2.00</td></tr><tr><td>Equity risk premium</td><td class="num">5.2%</td></tr><tr><td>Beta x equity risk premium</td><td class="num">10.4%</td></tr><tr><td><b>Cost of equity / WACC</b></td><td class="num"><b>15.0%</b></td></tr></table><div class="takeaway"><b>Investor takeaway:</b> WACC is high because this is a volatile, loss-making business. WACC confidence is LOW because beta and the equity premium are proxy inputs.</div></div>
+
+<div class="viz"><h3>I. Quality scorecard (traffic lights)</h3><div class="light-row"><div class="light red"></div><div class="light-label">Profitability</div><div class="light-reason">Large operating and net losses continue.</div></div><div class="light-row"><div class="light red"></div><div class="light-label">Cash conversion</div><div class="light-reason">Operating cash flow remains negative.</div></div><div class="light-row"><div class="light green"></div><div class="light-label">Balance sheet</div><div class="light-reason">$541M of cash and investments versus $111M liabilities.</div></div><div class="light-row"><div class="light yellow"></div><div class="light-label">Capital allocation</div><div class="light-reason">R&amp;D investment is strategically logical but not yet earning a return.</div></div><div class="light-row"><div class="light green"></div><div class="light-label">Legal/regulatory risk</div><div class="light-reason">No material legal proceeding disclosed as of Q2 2026.</div></div><div class="light-row"><div class="light green"></div><div class="light-label">Asset quality</div><div class="light-reason">Assets are mostly cash, investments, and equipment.</div></div><div class="light-row"><div class="light red"></div><div class="light-label">Overall (28/100)</div><div class="light-reason">Liquidity is strong but the business is not self-funding.</div></div></div>
+
+<div class="viz"><h3>J. How does the company's valuation compare with peers?</h3>
+<div class="bar-row"><b>RGTI annualized EV/Sales</b><div class="bar-track"><div class="bar rgti" style="width:100%"></div></div><span>~250.9x</span></div>
+<div class="bar-row"><b>IonQ (IONQ)</b><div class="bar-track"><div class="bar missing" style="width:100%"></div></div><span>MISSING</span></div>
+<div class="bar-row"><b>D-Wave (QBTS)</b><div class="bar-track"><div class="bar missing" style="width:100%"></div></div><span>MISSING</span></div>
+<div class="bar-row"><b>Quantum Computing (QUBT)</b><div class="bar-track"><div class="bar missing" style="width:100%"></div></div><span>MISSING</span></div>
+<div class="bar-row"><b>Arqit (ARQQ)</b><div class="bar-track"><div class="bar missing" style="width:100%"></div></div><span>MISSING</span></div>
+<div class="takeaway"><b>Investor takeaway:</b> The RGTI multiple is an approximation based on annualized H1 2026 revenue. Clean peer fields are unavailable, so peer valuation receives only 15% weight.</div></div>
+
+<div class="viz"><h3>K. What makes up RGTI's debt-like claims?</h3><div class="stack"><div class="warrant" style="width:91.1%">Warrant liability<br>$78.4M</div><div class="lease" style="width:8.9%">Leases<br>$7.7M</div></div><table><tr><th>Component</th><th class="num">Amount</th><th>Investor meaning</th></tr><tr><td>Derivative warrant liability</td><td class="num">$78.4M</td><td>Debt-like accounting claim and dilution risk</td></tr><tr><td>Operating lease liabilities</td><td class="num">$7.7M</td><td>Contractual facility obligations</td></tr><tr><td>Material legal claims</td><td class="num">$0 modeled</td><td>No material proceeding disclosed at Q2 2026</td></tr><tr><td><b>Total debt-like claims</b></td><td class="num"><b>$86.1M</b></td><td>Deducted in the equity bridge</td></tr></table><div class="takeaway"><b>Investor takeaway:</b> The warrant liability is the dominant reported claim. The analysis also uses 358.3M fully diluted shares versus 333.7M basic shares.</div></div>
+
+<div class="viz"><h3>Bonus: Is the operating loss improving or worsening?</h3><table><tr><th>Period</th><th class="num">Revenue</th><th class="num">Operating margin</th><th class="num">Operating cash flow</th></tr><tr><td>FY2024</td><td class='num'>$10.8M</td><td class='num'>-635%</td><td class='num'>$-50.6M</td></tr><tr><td>FY2025</td><td class='num'>$7.1M</td><td class='num'>-1194%</td><td class='num'>$-58.5M</td></tr><tr><td>H1 2025</td><td class='num'>$3.3M</td><td class='num'>-1268%</td><td class='num'>$-29.8M</td></tr><tr><td>H1 2026</td><td class='num'>$9.5M</td><td class='num'>-566%</td><td class='num'>$-32.0M</td></tr></table><div class="takeaway"><b>Investor takeaway:</b> H1 2026 revenue improved sharply, but operating loss and cash burn remain large. The business is still far from break-even.</div></div>
+
+<h2 class="section-title">Technical Appendix</h2>
+<h3>DCF and triangulation summary</h3><table><tr><th>Scenario</th><th class="num">DCF value/share</th><th class="num">Final fair value/share</th><th class="num">2030 revenue</th></tr><tr><td>Bear</td><td class="num">$0.42</td><td class="num"><b>$0.67</b></td><td class="num">$8.5M</td></tr><tr><td>Base</td><td class="num">$0.92</td><td class="num"><b>$1.21</b></td><td class="num">$52.0M</td></tr><tr><td>Bull</td><td class="num">$2.87</td><td class="num"><b>$2.64</b></td><td class="num">$130.0M</td></tr></table>
+<h3>Weights and limitations</h3><p>DCF weight: 60%. Cash/liquidity floor: 25%. Peer cross-check: 15%. P/E and EV/EBITDA are not meaningful because earnings are negative. Forecasts are independent scenarios, not company guidance. The current market price can change after the valuation date.</p>
+<div class="footer-note">Independent analysis for informational purposes. Not investment advice or a solicitation to buy or sell securities.</div>
+</div></body></html>

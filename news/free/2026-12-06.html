@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Sunday Weekly brief, 6 December 2026 | Finaware</title>
+<meta charset="utf-8">
+<!--fw:head-->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Jobs fall, chips slide, Bitcoin breaks: a flat week hides a fragile market before the Fed. Payrolls fell 6,000, but a Fed hike on Wednesday is still ~95%…">
+<meta property="og:title" content="Sunday Weekly brief, 6 December 2026 | Finaware">
+<meta property="og:description" content="Jobs fall, chips slide, Bitcoin breaks: a flat week hides a fragile market before the Fed. Payrolls fell 6,000, but a Fed hike on Wednesday is still ~95%…">
+<meta property="og:image" content="https://edbilous.github.io/finaware-site/assets/img/og-image.png">
+<meta property="og:type" content="website">
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<!--/fw:head--><style>
+@page { size: 1280px 720px; margin: 0; }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: "DejaVu Sans", sans-serif; color: #FFFFFF; }
+.slide { width: 1280px; height: 720px; background: #0E1A2B; page-break-after: always; position: relative; padding: 60px 80px; overflow: hidden; }
+.slide:last-child { page-break-after: avoid; }
+.footer-l { position: absolute; bottom: 28px; left: 80px; font-size: 14px; color: #5A6B7E; }
+.footer-r { position: absolute; bottom: 28px; right: 80px; font-size: 14px; color: #5A6B7E; }
+.kicker { font-size: 16px; letter-spacing: 4px; color: #F5A623; font-weight: bold; margin-bottom: 16px; }
+.headline { font-size: 40px; font-weight: bold; line-height: 1.15; margin-bottom: 14px; }
+.rule { width: 90px; height: 4px; background: #F5A623; margin-bottom: 26px; }
+.body { font-size: 21px; line-height: 1.5; color: #D7DEE6; max-width: 1080px; }
+.why { margin-top: 22px; border-left: 5px solid #F5A623; background: rgba(245,166,35,0.08); padding: 16px 26px; max-width: 1080px; }
+.why .wlabel { font-size: 14px; letter-spacing: 3px; color: #F5A623; font-weight: bold; margin-bottom: 7px; }
+.why .wtext { font-size: 20px; line-height: 1.4; color: #FFFFFF; }
+.pos { color: #2ECC71; } .neg { color: #E74C3C; } .gray { color: #9AA8B8; }
+.cover { padding-top: 140px; }
+.cover .brand { font-size: 20px; letter-spacing: 6px; color: #F5A623; font-weight: bold; margin-bottom: 26px; }
+.cover h1 { font-size: 78px; font-weight: bold; line-height: 1.05; margin-bottom: 24px; }
+.cover .date { font-size: 26px; color: #9AA8B8; margin-bottom: 44px; }
+.cover .mood { font-size: 26px; color: #FFFFFF; border-left: 6px solid #F5A623; padding-left: 22px; line-height: 1.35; }
+.badge { position: absolute; top: 60px; right: 80px; background: #F5A623; color: #0E1A2B; font-size: 15px; letter-spacing: 3px; font-weight: bold; padding: 8px 18px; border-radius: 20px; }
+.grid { display: flex; flex-wrap: wrap; gap: 18px; margin-top: 8px; }
+.card { width: 258px; background: #16273C; border-radius: 12px; padding: 18px 20px; }
+.card .aname { font-size: 15px; color: #9AA8B8; margin-bottom: 9px; }
+.card .aval { font-size: 23px; font-weight: bold; margin-bottom: 7px; }
+.card .achg { font-size: 14px; font-weight: bold; }
+.dash-summary { margin-top: 22px; font-size: 21px; color: #FFFFFF; max-width: 1080px; line-height: 1.4; }
+.dash-note { margin-top: 10px; font-size: 15px; color: #5A6B7E; }
+.num-wrap { display: flex; flex-direction: column; align-items: center; justify-content: center; height: 540px; text-align: center; }
+.num-wrap .bignum { font-size: 150px; font-weight: bold; color: #F5A623; line-height: 1; }
+.num-wrap .numctx { font-size: 26px; color: #D7DEE6; margin-top: 36px; max-width: 900px; line-height: 1.4; }
+.spot-wrap { display: flex; margin-top: 26px; }
+.spot-left { width: 430px; padding-top: 16px; }
+.spot-left .ticker { font-size: 78px; font-weight: bold; line-height: 1; }
+.spot-left .move { font-size: 40px; font-weight: bold; margin-top: 14px; }
+.spot-left .price { font-size: 21px; color: #9AA8B8; margin-top: 12px; }
+.spot-right { flex: 1; padding-left: 50px; padding-top: 10px; }
+.wl-wrap { display: flex; gap: 40px; margin-top: 14px; }
+.wl-col { flex: 1; }
+.wl-head { font-size: 18px; letter-spacing: 3px; font-weight: bold; margin-bottom: 16px; }
+.wl-item { background: #16273C; border-radius: 10px; padding: 15px 20px; margin-bottom: 13px; }
+.wl-row { display: flex; justify-content: space-between; align-items: baseline; }
+.wl-tkr { font-size: 22px; font-weight: bold; }
+.wl-pct { font-size: 19px; font-weight: bold; }
+.wl-rsn { font-size: 15px; color: #9AA8B8; margin-top: 5px; }
+.sec-take { margin-top: 22px; font-size: 21px; color: #FFFFFF; }
+.sec-note { margin-top: 8px; font-size: 14px; color: #5A6B7E; }
+.watch-row { display: flex; align-items: center; margin-top: 16px; }
+.chip { width: 210px; text-align: center; background: rgba(245,166,35,0.15); color: #F5A623; font-weight: bold; font-size: 16px; border-radius: 20px; padding: 9px 0; margin-right: 30px; flex-shrink: 0; }
+.watch-text { font-size: 20px; color: #FFFFFF; }
+.kp { background: #16273C; border-radius: 12px; padding: 16px 24px; margin-top: 14px; display: flex; max-width: 1100px; }
+.kp .kpn { font-size: 28px; font-weight: bold; color: #F5A623; width: 46px; flex-shrink: 0; }
+.kp .kpt { font-size: 19px; line-height: 1.35; color: #D7DEE6; }
+.kp .kpt b { color: #FFFFFF; }
+.kp-note { margin-top: 16px; font-size: 15px; color: #5A6B7E; }
+.sc-summary { font-size: 21px; color: #FFFFFF; margin-bottom: 16px; }
+.sc-summary b { color: #F5A623; }
+.sc-row { display: flex; align-items: center; background: #16273C; border-radius: 9px; padding: 9px 20px; margin-bottom: 7px; max-width: 1100px; }
+.sc-row .c1 { flex: 2.2; font-size: 18px; color: #D7DEE6; }
+.sc-row .c2 { flex: 1.6; font-size: 18px; color: #9AA8B8; }
+.sc-row .c3 { width: 130px; text-align: right; font-size: 18px; font-weight: bold; }
+.take { display: flex; margin-top: 26px; align-items: flex-start; }
+.tnum { font-size: 42px; font-weight: bold; color: #F5A623; width: 78px; }
+.ttext { font-size: 23px; line-height: 1.4; padding-top: 8px; max-width: 970px; }
+.disclaimer { position: absolute; bottom: 62px; left: 80px; font-size: 16px; color: #5A6B7E; }
+</style>
+</head>
+<body>
+<!--fw:chrome--><script src="../../assets/js/chrome.js" data-root="../../" data-ctx="{&quot;section&quot;: &quot;news&quot;, &quot;crumbs&quot;: [[&quot;Home&quot;, &quot;index.html&quot;], [&quot;Financial News&quot;, &quot;news/index.html&quot;], [&quot;Free briefs&quot;, &quot;news/index.html#free&quot;], [&quot;6 December 2026&quot;, null]], &quot;top&quot;: [], &quot;bottom&quot;: [[&quot;Newer&quot;, &quot;news/free/2026-12-07.html&quot;], [&quot;Older&quot;, &quot;news/free/2026-12-05.html&quot;]], &quot;subnav&quot;: [], &quot;rule&quot;: null}"></script><!--/fw:chrome--><div class="slide cover">
+  <div class="badge">SUNDAY WEEKLY</div>
+  <div class="brand">OPTIVUS · SUNDAY WEEKLY</div>
+  <h1>Sunday Weekly Brief</h1>
+  <div class="date">Week of November 30 – December 4, 2026</div>
+  <div class="mood">Jobs fall, chips slide, Bitcoin breaks: a flat week hides<br>a fragile market before the Fed.</div>
+  <div class="footer-l">OPTIVUS · Week of Nov 30–Dec 4, 2026</div>
+  <div class="footer-r">1/15</div>
+</div>
+
+<div class="slide">
+  <div class="kicker">WEEKLY DASHBOARD · OUTPUT 1</div>
+  <div class="headline">The week in numbers</div>
+  <div class="rule"></div>
+  <div class="grid">
+    <div class="card"><div class="aname">S&amp;P 500</div><div class="aval">7,297.07</div><div class="achg gray">▼ −0.01% wk</div></div><div class="card"><div class="aname">Nasdaq</div><div class="aval">24,186.78</div><div class="achg pos">▲ +0.2% wk</div></div><div class="card"><div class="aname">Dow Jones</div><div class="aval">50,760.79</div><div class="achg gray">▼ −0.03% wk</div></div><div class="card"><div class="aname">10Y Treasury yield</div><div class="aval">≈ 5.02%</div><div class="achg neg">▲ ≈ +9 bps wk</div></div><div class="card"><div class="aname">Brent oil</div><div class="aval">≈ $91.6</div><div class="achg neg">▼ ≈ −4% wk</div></div><div class="card"><div class="aname">Gold</div><div class="aval">≈ $3,800</div><div class="achg pos">▲ ≈ +3–5% wk</div></div><div class="card"><div class="aname">Bitcoin</div><div class="aval">≈ $48,500</div><div class="achg neg">▼ ≈ −19% wk · 2-yr low</div></div>
+  </div>
+  <div class="dash-summary">Stocks were up about 1.5% through Thursday — and flat by Friday's close. The VIX ("fear gauge") ended at 21.67.</div>
+  <div class="dash-note">Weekly % = Fri Dec 4 vs Fri Nov 27 closes. Flat moves shown gray. 10Y: 5.01–5.02% across sources. Brent and Bitcoin weekly changes are approximate (derived / single source).</div>
+  <div class="footer-l">OPTIVUS · Week of Nov 30–Dec 4, 2026</div>
+  <div class="footer-r">2/15</div>
+</div>
+
+<div class="slide">
+  <div class="kicker">STORY OF THE WEEK</div>
+  <div class="headline">Payrolls fall — and the Fed still plans to hike</div>
+  <div class="rule"></div>
+  <div class="body">Employers cut 6,000 jobs in November, against about 90,000 expected — the first decline since July. Unemployment dipped to 4.0%, but only because 178,000 people left the workforce; wages rose just 0.2%. Even so, markets still price a ~92–97% chance the Fed raises rates by a quarter point on Wednesday, Dec 9, and the 10-year yield stayed near 5.02%.</div>
+  <div class="why"><div class="wlabel">WHY IT MATTERS</div><div class="wtext">A weakening job market combined with higher borrowing costs is a tougher mix for stocks and households.</div></div>
+  <div class="footer-l">OPTIVUS · Week of Nov 30–Dec 4, 2026</div>
+  <div class="footer-r">3/15</div>
+</div>
+
+<div class="slide">
+  <div class="kicker">NUMBER OF THE WEEK · OUTPUT 1</div>
+  <div class="num-wrap">
+    <div class="bignum">−6,000</div>
+    <div class="numctx">November's change in US payrolls — the first decline since July, versus about +90,000 expected.</div>
+  </div>
+  <div class="footer-l">OPTIVUS · Week of Nov 30–Dec 4, 2026</div>
+  <div class="footer-r">4/15</div>
+</div>
+
+<div class="slide">
+  <div class="kicker">STORY #2 OF THE WEEK</div>
+  <div class="headline">Friday's AI selloff wipes out the week</div>
+  <div class="rule"></div>
+  <div class="body">Stocks rose about 1.5% through Thursday. Then on Friday Nvidia fell 7.8% after reports it would delay a quarterly filing, AMD and Broadcom dropped about 8% and the chip index 6.4%. A report that OpenAI's revenue ran about 20% below an internal target added to doubts, and tech funds saw their first outflows in 10 weeks.</div>
+  <div class="why"><div class="wlabel">WHY IT MATTERS</div><div class="wtext">One day of AI worries can erase a week of gains for tech-heavy index funds.</div></div>
+  <div class="footer-l">OPTIVUS · Week of Nov 30–Dec 4, 2026</div>
+  <div class="footer-r">5/15</div>
+</div>
+
+<div class="slide">
+  <div class="kicker">STORY #3 OF THE WEEK</div>
+  <div class="headline">Bitcoin hits a two-year low; Warren Buffett dies at 96</div>
+  <div class="rule"></div>
+  <div class="body">A US National Security Agency warning that AI could expose weaknesses in encryption sent Bitcoin below $51,000 on Thursday and to about $48,500 by Friday; the crypto market lost about $170B in a day, while cybersecurity stocks such as CrowdStrike jumped. Separately, Berkshire Hathaway announced Tuesday that Warren Buffett had died at 96; its shares were flat the next day.</div>
+  <div class="why"><div class="wlabel">WHY IT MATTERS</div><div class="wtext">Crypto's slide shows how fragile riskier assets remain — gold, not Bitcoin, was the haven this week.</div></div>
+  <div class="footer-l">OPTIVUS · Week of Nov 30–Dec 4, 2026</div>
+  <div class="footer-r">6/15</div>
+</div>
+
+<div class="slide">
+  <div class="kicker">STOCK OF THE WEEK</div>
+  <div class="headline">Nvidia</div>
+  <div class="rule"></div>
+  <div class="spot-wrap">
+    <div class="spot-left">
+      <div class="ticker">NVDA</div>
+      <div class="move neg">≈ −7.8% wk</div>
+      <div class="price">$138.81 Fri · −7.81% Friday</div>
+    </div>
+    <div class="spot-right">
+      <div class="body">Nvidia slipped Monday, rose 2.7% Tuesday, then fell the next three days. Friday's drop came on a reported delay to its quarterly filing and fresh AI-demand doubts; CEO Jensen Huang faced Senate questions on chip smuggling Thursday.</div>
+    </div>
+  </div>
+  <div class="footer-l">OPTIVUS · Week of Nov 30–Dec 4, 2026</div>
+  <div class="footer-r">7/15</div>
+</div>
+
+<div class="slide">
+  <div class="kicker">WINNERS &amp; LOSERS · OUTPUT 1</div>
+  <div class="headline">Who moved this week</div>
+  <div class="rule"></div>
+  <div class="wl-wrap">
+    <div class="wl-col">
+      <div class="wl-head pos">▲ GAINERS</div>
+      <div class="wl-item"><div class="wl-row"><div class="wl-tkr">Summit Therapeutics</div><div class="wl-pct pos">≈ +71% Mon</div></div><div class="wl-rsn">Lung-cancer trial beat Keytruda</div></div><div class="wl-item"><div class="wl-row"><div class="wl-tkr">Netskope</div><div class="wl-pct pos">+30.8% Thu</div></div><div class="wl-rsn">Cybersecurity surge</div></div><div class="wl-item"><div class="wl-row"><div class="wl-tkr">CrowdStrike</div><div class="wl-pct pos">≈ +16% Thu</div></div><div class="wl-rsn">NSA encryption warning</div></div>
+    </div>
+    <div class="wl-col">
+      <div class="wl-head neg">▼ LOSERS</div>
+      <div class="wl-item"><div class="wl-row"><div class="wl-tkr">Freedom Holding</div><div class="wl-pct neg">−25.4% Fri</div></div><div class="wl-rsn">SEC fraud-charge report</div></div><div class="wl-item"><div class="wl-row"><div class="wl-tkr">Vaxcyte</div><div class="wl-pct neg">−23.1% Tue</div></div><div class="wl-rsn">Reason not reported</div></div><div class="wl-item"><div class="wl-row"><div class="wl-tkr">MongoDB</div><div class="wl-pct neg">−19.4% Wed</div></div><div class="wl-rsn">Fell despite earnings beat</div></div>
+    </div>
+  </div>
+  <div class="sec-note">Single-day moves. Netskope, Freedom, Vaxcyte, MongoDB via Current Logic; Summit ≈ +71–75% across sources. Nvidia on slide 7.</div>
+  <div class="footer-l">OPTIVUS · Week of Nov 30–Dec 4, 2026</div>
+  <div class="footer-r">8/15</div>
+</div>
+
+<div class="slide">
+  <div class="kicker">SECTOR SCOREBOARD · OUTPUT 1</div>
+  <div class="headline">Best and worst sectors</div>
+  <div class="rule"></div>
+  <svg width="1060" height="330" viewBox="0 0 1060 330">
+<line x1="530" y1="14" x2="530" y2="316" stroke="#3D5A80" stroke-width="2"/>
+<text x="512" y="44" fill="#D7DEE6" font-size="20" text-anchor="end">Industrials</text>
+<rect x="530" y="22" width="276" height="34" rx="6" fill="#2ECC71"/>
+<text x="818" y="44" fill="#2ECC71" font-size="19" font-weight="bold">+3.07%</text>
+<text x="512" y="94" fill="#D7DEE6" font-size="20" text-anchor="end">Energy</text>
+<rect x="530" y="72" width="181" height="34" rx="6" fill="#2ECC71"/>
+<text x="723" y="94" fill="#2ECC71" font-size="19" font-weight="bold">+2.01%</text>
+<text x="512" y="144" fill="#D7DEE6" font-size="20" text-anchor="end">Utilities</text>
+<rect x="530" y="122" width="140" height="34" rx="6" fill="#2ECC71"/>
+<text x="682" y="144" fill="#2ECC71" font-size="19" font-weight="bold">+1.55%</text>
+<text x="548" y="194" fill="#D7DEE6" font-size="20">Consumer Discretionary</text>
+<rect x="526" y="172" width="4" height="34" rx="3" fill="#E74C3C"/>
+<text x="514" y="194" fill="#E74C3C" font-size="19" font-weight="bold" text-anchor="end">−0.02%</text>
+<text x="548" y="244" fill="#D7DEE6" font-size="20">Consumer Staples</text>
+<rect x="525" y="222" width="5" height="34" rx="3" fill="#E74C3C"/>
+<text x="513" y="244" fill="#E74C3C" font-size="19" font-weight="bold" text-anchor="end">−0.06%</text>
+<text x="548" y="294" fill="#D7DEE6" font-size="20">Financials</text>
+<rect x="418" y="272" width="112" height="34" rx="3" fill="#E74C3C"/>
+<text x="406" y="294" fill="#E74C3C" font-size="19" font-weight="bold" text-anchor="end">−1.24%</text>
+</svg>
+  <div class="sec-take">Industrials and energy led; financials lagged in a flat week.</div>
+  <div class="sec-note">SPDR sector ETFs, Nov 30–Dec 4 (Current Logic); SPY −0.03%. Single secondary source — treat as directional.</div>
+  <div class="footer-l">OPTIVUS · Week of Nov 30–Dec 4, 2026</div>
+  <div class="footer-r">9/15</div>
+</div>
+
+<div class="slide">
+  <div class="kicker">CHART OF THE WEEK · OUTPUT 1</div>
+  <div class="headline">Nasdaq daily change, week of Nov 30</div>
+  <div class="rule"></div>
+  <svg width="1000" height="330" viewBox="0 0 1000 330">
+<line x1="20" y1="150" x2="980" y2="150" stroke="#3D5A80" stroke-width="2"/>
+<rect x="60" y="83" width="120" height="67" rx="5" fill="#2ECC71"/>
+<text x="120" y="73" fill="#2ECC71" font-size="22" font-weight="bold" text-anchor="middle">≈ +1.4%</text>
+<text x="120" y="322" fill="#D7DEE6" font-size="18" font-weight="bold" text-anchor="middle">Mon</text>
+<rect x="250" y="87" width="120" height="63" rx="5" fill="#2ECC71"/>
+<text x="310" y="77" fill="#2ECC71" font-size="22" font-weight="bold" text-anchor="middle">+1.31%</text>
+<text x="310" y="322" fill="#D7DEE6" font-size="18" font-weight="bold" text-anchor="middle">Tue</text>
+<rect x="440" y="150" width="120" height="22" rx="5" fill="#E74C3C"/>
+<text x="500" y="198" fill="#E74C3C" font-size="22" font-weight="bold" text-anchor="middle">−0.45%</text>
+<text x="500" y="322" fill="#D7DEE6" font-size="18" font-weight="bold" text-anchor="middle">Wed</text>
+<rect x="630" y="134" width="120" height="16" rx="5" fill="#2ECC71"/>
+<text x="690" y="124" fill="#2ECC71" font-size="22" font-weight="bold" text-anchor="middle">+0.34%</text>
+<text x="690" y="322" fill="#D7DEE6" font-size="18" font-weight="bold" text-anchor="middle">Thu</text>
+<rect x="820" y="150" width="120" height="114" rx="5" fill="#F5A623"/>
+<text x="880" y="290" fill="#F5A623" font-size="22" font-weight="bold" text-anchor="middle">−2.37%</text>
+<text x="880" y="322" fill="#D7DEE6" font-size="18" font-weight="bold" text-anchor="middle">Fri</text>
+</svg>
+  <div class="body" style="margin-top:2px; font-size:21px;">Friday's drop erased almost all of the week's gains. <span class="gray">(Monday derived from Tuesday's close)</span></div>
+  <div class="footer-l">OPTIVUS · Week of Nov 30–Dec 4, 2026</div>
+  <div class="footer-r">10/15</div>
+</div>
+
+<div class="slide">
+  <div class="kicker">THE WEEK AHEAD · CALENDAR</div>
+  <div class="headline">What to watch · Dec 7–11</div>
+  <div class="rule"></div>
+  <div class="watch-row"><div class="chip">Mon Dec 7</div><div class="watch-text">Toll Brothers results (after close)</div></div><div class="watch-row"><div class="chip">Tue Dec 8</div><div class="watch-text">Lululemon, Synopsys results; SpaceX share lock-up ends</div></div><div class="watch-row"><div class="chip">Wed Dec 9</div><div class="watch-text">Fed decision 2pm ET (25 bp hike ≈ 95% priced); Broadcom, Adobe</div></div><div class="watch-row"><div class="chip">Thu Dec 10</div><div class="watch-text">November CPI inflation; jobless claims; Costco results</div></div><div class="watch-row"><div class="chip">Fri Dec 11</div><div class="watch-text">Government funding deadline (shutdown odds ≈ 16%)</div></div><div class="watch-row"><div class="chip">Later</div><div class="watch-text">Oracle results Dec 14 · China trade truce ends Jan 10</div></div>
+  <div class="footer-l">OPTIVUS · Week of Nov 30–Dec 4, 2026</div>
+  <div class="footer-r">11/15</div>
+</div>
+
+<div class="slide">
+  <div class="kicker">NEXT WEEK · HYPOTHESES · OUTPUT 3</div>
+  <div class="headline">Macro &amp; markets</div>
+  <div class="rule"></div>
+  <div class="kp"><div class="kpn">1</div><div class="kpt">The Fed raises rates by <b>exactly 25 bp, to 4.00–4.25%</b>, on Wednesday.</div></div><div class="kp"><div class="kpn">2</div><div class="kpt">November core CPI (Thursday) rises <b>less than 0.3%</b> month on month (October: 0.3%).</div></div><div class="kp"><div class="kpn">3</div><div class="kpt">The 10-year yield <b>closes Friday below 5.00%</b> (now ≈ 5.02%).</div></div><div class="kp"><div class="kpn">4</div><div class="kpt">Congress <b>extends government funding</b> before Friday's deadline — no shutdown.</div></div>
+  <div class="kp-note">Measured through Friday, December 11, 2026, inclusive.</div>
+  <div class="footer-l">OPTIVUS · Week of Nov 30–Dec 4, 2026</div>
+  <div class="footer-r">12/15</div>
+</div>
+
+<div class="slide">
+  <div class="kicker">NEXT WEEK · HYPOTHESES · OUTPUT 3</div>
+  <div class="headline">Stocks &amp; themes</div>
+  <div class="rule"></div>
+  <div class="kp"><div class="kpn">1</div><div class="kpt">Broadcom (Wednesday) reports revenue <b>above $34.89B</b> consensus.</div></div><div class="kp"><div class="kpn">2</div><div class="kpt">Nvidia <b>closes Friday above $138.81</b>, its Dec 4 close.</div></div><div class="kp"><div class="kpn">3</div><div class="kpt">The S&amp;P 500 <b>closes Friday above 7,297.07</b>, its Dec 4 close.</div></div>
+  <div class="kp-note">Measured through Friday, December 11, 2026, inclusive; next Sunday's Results page (slide 14) grades them.</div>
+  <div class="footer-l">OPTIVUS · Week of Nov 30–Dec 4, 2026</div>
+  <div class="footer-r">13/15</div>
+</div>
+
+<div class="slide">
+  <div class="kicker">RESULTS · PRIOR HYPOTHESES · OUTPUT 2</div>
+  <div class="headline">Grading last week's calls</div>
+  <div class="rule"></div>
+  <div class="sc-summary">Last Sunday's 7 hypotheses, scored: <b>3 satisfied · 0 partial · 4 not</b>.</div>
+  <div class="sc-row"><div class="c1">Payrolls above 92K</div><div class="c2">−6,000</div><div class="c3 neg">✗ not met</div></div><div class="sc-row"><div class="c1">Unemployment at or below 4.1%</div><div class="c2">4.0%</div><div class="c3 pos">✓ satisfied</div></div><div class="sc-row"><div class="c1">VIX closes below 25</div><div class="c2">21.67 Friday</div><div class="c3 pos">✓ satisfied</div></div><div class="sc-row"><div class="c1">10Y closes below 5.00%</div><div class="c2">5.01–5.02% Friday</div><div class="c3 neg">✗ not met</div></div><div class="sc-row"><div class="c1">S&amp;P 500 above 7,297.49</div><div class="c2">7,297.07 — missed by 0.42</div><div class="c3 neg">✗ not met</div></div><div class="sc-row"><div class="c1">Nvidia above $150.49</div><div class="c2">$138.81</div><div class="c3 neg">✗ not met</div></div><div class="sc-row"><div class="c1">Salesforce revenue above ~$11.46B</div><div class="c2">$11.6B (+13%)</div><div class="c3 pos">✓ satisfied</div></div>
+  <div class="footer-l">OPTIVUS · Week of Nov 30–Dec 4, 2026</div>
+  <div class="footer-r">14/15</div>
+</div>
+
+<div class="slide" style="page-break-after: auto;">
+  <div class="kicker">KEY TAKEAWAYS</div>
+  <div class="headline">Three things to remember</div>
+  <div class="rule"></div>
+  <div class="take"><div class="tnum">01</div><div class="ttext">Payrolls fell 6,000, but a Fed hike on Wednesday is still ~95% priced.</div></div>
+  <div class="take"><div class="tnum">02</div><div class="ttext">Friday's AI selloff erased the week's gains; Nvidia fell 7.8%.</div></div>
+  <div class="take"><div class="tnum">03</div><div class="ttext">Bitcoin hit a two-year low while gold rose.</div></div>
+  <div class="disclaimer">Not financial advice. For information only.</div>
+  <div class="footer-l">OPTIVUS · Week of Nov 30–Dec 4, 2026</div>
+  <div class="footer-r">15/15</div>
+</div></body>
+</html>

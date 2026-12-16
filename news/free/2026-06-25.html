@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Daily brief, 25 June 2026 | Finaware</title>
+<meta charset="utf-8">
+<!--fw:head-->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Chips soar worldwide as gold and oil sink. Micron&#x27;s blowout sparked a global chip rally, led by Asia. Apple and Microsoft slipped on price hikes, capping…">
+<meta property="og:title" content="Daily brief, 25 June 2026 | Finaware">
+<meta property="og:description" content="Chips soar worldwide as gold and oil sink. Micron&#x27;s blowout sparked a global chip rally, led by Asia. Apple and Microsoft slipped on price hikes, capping…">
+<meta property="og:image" content="https://edbilous.github.io/finaware-site/assets/img/og-image.png">
+<meta property="og:type" content="website">
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<!--/fw:head--><style>
+@page { size: 1280px 720px; margin: 0; }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: "DejaVu Sans", sans-serif; color: #FFFFFF; }
+.slide {
+  width: 1280px; height: 720px;
+  background: #0E1A2B;
+  page-break-after: always;
+  position: relative;
+  padding: 60px 80px;
+  overflow: hidden;
+}
+.slide:last-child { page-break-after: avoid; }
+.footer-l { position: absolute; bottom: 28px; left: 80px; font-size: 14px; color: #5A6B7E; }
+.footer-r { position: absolute; bottom: 28px; right: 80px; font-size: 14px; color: #5A6B7E; }
+.kicker { font-size: 16px; letter-spacing: 4px; color: #F5A623; font-weight: bold; margin-bottom: 16px; }
+.headline { font-size: 40px; font-weight: bold; line-height: 1.15; margin-bottom: 14px; }
+.rule { width: 90px; height: 4px; background: #F5A623; margin-bottom: 26px; }
+.body { font-size: 22px; line-height: 1.55; color: #D7DEE6; max-width: 1040px; }
+.why { margin-top: 30px; border-left: 5px solid #F5A623; background: rgba(245,166,35,0.08); padding: 18px 26px; max-width: 1040px; }
+.why .wlabel { font-size: 14px; letter-spacing: 3px; color: #F5A623; font-weight: bold; margin-bottom: 7px; }
+.why .wtext { font-size: 21px; line-height: 1.4; color: #FFFFFF; }
+.pos { color: #2ECC71; } .neg { color: #E74C3C; }
+.gray { color: #9AA8B8; }
+
+/* Cover */
+.cover { padding-top: 150px; }
+.cover .brand { font-size: 20px; letter-spacing: 6px; color: #F5A623; font-weight: bold; margin-bottom: 26px; }
+.cover h1 { font-size: 78px; font-weight: bold; line-height: 1.05; margin-bottom: 24px; }
+.cover .date { font-size: 26px; color: #9AA8B8; margin-bottom: 44px; }
+.cover .mood { font-size: 30px; color: #FFFFFF; border-left: 6px solid #F5A623; padding-left: 22px; line-height: 1.3; }
+
+/* Dashboard */
+.grid { display: flex; flex-wrap: wrap; gap: 18px; margin-top: 8px; }
+.card { width: 258px; background: #16273C; border-radius: 12px; padding: 20px 22px; }
+.card .aname { font-size: 16px; color: #9AA8B8; margin-bottom: 10px; }
+.card .aval { font-size: 29px; font-weight: bold; margin-bottom: 8px; }
+.card .achg { font-size: 19px; font-weight: bold; }
+.dash-summary { margin-top: 28px; font-size: 23px; color: #FFFFFF; }
+.dash-note { margin-top: 10px; font-size: 15px; color: #5A6B7E; max-width: 1080px; }
+
+/* Number of the day */
+.num-wrap { display: flex; flex-direction: column; align-items: center; justify-content: center; height: 540px; text-align: center; }
+.num-wrap .bignum { font-size: 200px; font-weight: bold; color: #E74C3C; line-height: 1; }
+.num-wrap .numctx { font-size: 28px; color: #D7DEE6; margin-top: 30px; max-width: 900px; line-height: 1.4; }
+
+/* Spotlight */
+.spot-wrap { display: flex; margin-top: 26px; }
+.spot-left { width: 430px; padding-top: 16px; }
+.spot-left .ticker { font-size: 92px; font-weight: bold; line-height: 1; }
+.spot-left .move { font-size: 56px; font-weight: bold; margin-top: 14px; }
+.spot-left .price { font-size: 22px; color: #9AA8B8; margin-top: 12px; }
+.spot-right { flex: 1; padding-left: 50px; padding-top: 10px; }
+
+/* Winners & Losers */
+.wl-wrap { display: flex; gap: 40px; margin-top: 14px; }
+.wl-col { flex: 1; }
+.wl-head { font-size: 18px; letter-spacing: 3px; font-weight: bold; margin-bottom: 16px; }
+.wl-item { background: #16273C; border-radius: 10px; padding: 16px 20px; margin-bottom: 14px; }
+.wl-row { display: flex; justify-content: space-between; align-items: baseline; }
+.wl-tkr { font-size: 24px; font-weight: bold; }
+.wl-pct { font-size: 21px; font-weight: bold; }
+.wl-rsn { font-size: 17px; color: #9AA8B8; margin-top: 5px; }
+
+/* Macro inset */
+.inset { margin-top: 28px; background: #16273C; border-radius: 12px; padding: 22px 28px; max-width: 1040px; }
+.inset .ilabel { font-size: 14px; letter-spacing: 3px; color: #F5A623; font-weight: bold; margin-bottom: 8px; }
+.inset .itext { font-size: 21px; line-height: 1.5; color: #D7DEE6; }
+.macro-callout { margin-top: 24px; font-size: 30px; font-weight: bold; color: #2ECC71; }
+
+/* Sector bars */
+.sec-wrap { margin-top: 10px; }
+.sec-take { margin-top: 26px; font-size: 22px; color: #FFFFFF; }
+.sec-note { margin-top: 8px; font-size: 14px; color: #5A6B7E; }
+
+/* Watch list */
+.watch-row { display: flex; align-items: center; margin-top: 22px; }
+.chip { width: 150px; text-align: center; background: rgba(245,166,35,0.15); color: #F5A623; font-weight: bold; font-size: 16px; border-radius: 20px; padding: 9px 0; margin-right: 30px; }
+.watch-text { font-size: 23px; color: #FFFFFF; }
+
+/* Takeaways */
+.take { display: flex; margin-top: 30px; align-items: flex-start; }
+.tnum { font-size: 44px; font-weight: bold; color: #F5A623; width: 80px; }
+.ttext { font-size: 25px; line-height: 1.4; padding-top: 8px; max-width: 950px; }
+.disclaimer { position: absolute; bottom: 62px; left: 80px; font-size: 16px; color: #5A6B7E; }
+</style>
+</head>
+<body>
+<!--fw:chrome--><script src="../../assets/js/chrome.js" data-root="../../" data-ctx="{&quot;section&quot;: &quot;news&quot;, &quot;crumbs&quot;: [[&quot;Home&quot;, &quot;index.html&quot;], [&quot;Financial News&quot;, &quot;news/index.html&quot;], [&quot;Free briefs&quot;, &quot;news/index.html#free&quot;], [&quot;25 June 2026&quot;, null]], &quot;top&quot;: [], &quot;bottom&quot;: [[&quot;Newer&quot;, &quot;news/free/2026-06-26.html&quot;], [&quot;Older&quot;, &quot;news/free/2026-06-24.html&quot;]], &quot;subnav&quot;: [], &quot;rule&quot;: null}"></script><!--/fw:chrome-->
+<!-- SLIDE 1: COVER -->
+<div class="slide cover">
+  <div class="brand">OPTIVUS · DAILY</div>
+  <h1>Daily Market Brief</h1>
+  <div class="date">Thursday, June 25, 2026</div>
+  <div class="mood">Chips soar worldwide<br>as gold and oil sink.</div>
+  <div class="footer-l">Daily Market Brief · June 25, 2026</div>
+  <div class="footer-r">1/15</div>
+</div>
+
+<!-- SLIDE 2: DASHBOARD -->
+<div class="slide">
+  <div class="kicker">MARKET DASHBOARD</div>
+  <div class="headline">The day in numbers</div>
+  <div class="rule"></div>
+  <div class="grid">
+    <div class="card"><div class="aname">Dow Jones</div><div class="aval">+0.65%</div><div class="achg pos">▲ higher</div></div>
+    <div class="card"><div class="aname">S&amp;P 500</div><div class="aval">+0.52%</div><div class="achg pos">▲ higher</div></div>
+    <div class="card"><div class="aname">Nasdaq</div><div class="aval">+0.24%</div><div class="achg pos">▲ lagged</div></div>
+    <div class="card"><div class="aname">WTI oil</div><div class="aval">$69.36</div><div class="achg neg">▼ below $70</div></div>
+    <div class="card"><div class="aname">Gold</div><div class="aval">~$3,990</div><div class="achg neg">▼ below $4,000</div></div>
+    <div class="card"><div class="aname">Bitcoin</div><div class="aval">~$60,700</div><div class="achg pos">▲ +1.5%</div></div>
+    <div class="card"><div class="aname">10Y Treasury yield</div><div class="aval">~4.5%</div><div class="achg gray">≈ steady</div></div>
+  </div>
+  <div class="dash-summary">Micron lit a global chip rally; gold and oil tumbled as the dollar firmed.</div>
+  <div class="dash-note">Broad gains, but the Nasdaq lagged as mega-caps fell. The 10Y is carried; some figures are intraday.</div>
+  <div class="footer-l">Daily Market Brief · June 25, 2026</div>
+  <div class="footer-r">2/15</div>
+</div>
+
+<!-- SLIDE 3: STORY OF THE DAY -->
+<div class="slide">
+  <div class="kicker">STORY OF THE DAY</div>
+  <div class="headline">The chip rally goes global</div>
+  <div class="rule"></div>
+  <div class="body">Micron's blockbuster earnings flipped fear into euphoria. Its stock jumped about 14%, and the optimism swept the world. In Asia, where chip stocks had crashed just two days earlier, the rebound was dramatic: Japan's market rose 4.4%, South Korea's 5.2%, and chipmaker SK Hynix soared nearly 12%. Micron proved AI demand is still red-hot, and chipmakers everywhere rode the wave.</div>
+  <div class="why"><div class="wlabel">WHY IT MATTERS</div><div class="wtext">The AI-demand scare that rattled markets this week was answered — loudly.</div></div>
+  <div class="footer-l">Daily Market Brief · June 25, 2026</div>
+  <div class="footer-r">3/15</div>
+</div>
+
+<!-- SLIDE 4: NUMBER OF THE DAY -->
+<div class="slide">
+  <div class="kicker">NUMBER OF THE DAY</div>
+  <div class="num-wrap">
+    <div class="bignum">$4,000</div>
+    <div class="numctx">Gold dropped below this level for the first time in 2026, as a strong dollar and bets on higher interest rates sapped demand for the metal.</div>
+  </div>
+  <div class="footer-l">Daily Market Brief · June 25, 2026</div>
+  <div class="footer-r">4/15</div>
+</div>
+
+<!-- SLIDE 5: STORY 2 -->
+<div class="slide">
+  <div class="kicker">STORY #2</div>
+  <div class="headline">Apple and Microsoft slip</div>
+  <div class="rule"></div>
+  <div class="body">Not all of tech joined the party. Apple and Microsoft both fell after announcing price increases — a pricier iPhone and a pricier Xbox. Investors worried the hikes signal weaker demand and questioned the stocks' lofty valuations. Because these giants are so large, their slide held the Nasdaq back even as smaller chipmakers soared. Tech split in two today.</div>
+  <div class="why"><div class="wlabel">WHY IT MATTERS</div><div class="wtext">When the market's biggest names stumble, they can mask strength elsewhere.</div></div>
+  <div class="footer-l">Daily Market Brief · June 25, 2026</div>
+  <div class="footer-r">5/15</div>
+</div>
+
+<!-- SLIDE 6: STORY 3 -->
+<div class="slide">
+  <div class="kicker">STORY #3</div>
+  <div class="headline">Inflation cools, just a little</div>
+  <div class="rule"></div>
+  <div class="body">The Federal Reserve's favorite inflation gauge, called PCE, came out today. The "core" reading — stripping out food and fuel — rose 3.4% over the past year, exactly as expected. That in-line number was a relief. But the headline figure hit 4.1%, a three-year high, pushed up by energy. Inflation is easing slightly, but it's still too hot for rate cuts.</div>
+  <div class="why"><div class="wlabel">WHY IT MATTERS</div><div class="wtext">Cooler-than-feared inflation gives stocks room to breathe — but not a green light.</div></div>
+  <div class="footer-l">Daily Market Brief · June 25, 2026</div>
+  <div class="footer-r">6/15</div>
+</div>
+
+<!-- SLIDE 7: SPOTLIGHT -->
+<div class="slide">
+  <div class="kicker">STOCK SPOTLIGHT</div>
+  <div class="headline">Micron</div>
+  <div class="rule"></div>
+  <div class="spot-wrap">
+    <div class="spot-left">
+      <div class="ticker">MU</div>
+      <div class="move pos">+14%</div>
+      <div class="price">the rally's engine</div>
+    </div>
+    <div class="spot-right">
+      <div class="body">A day after its earnings shocked Wall Street, Micron's stock surged about 14% in regular trading. The maker of AI memory chips reported sold-out demand, profit margins above 80%, and a forecast far above expectations. Its results didn't just lift Micron — they reignited the entire global chip trade, from Silicon Valley to Seoul. One report turned the week's fear into a rally.</div>
+    </div>
+  </div>
+  <div class="footer-l">Daily Market Brief · June 25, 2026</div>
+  <div class="footer-r">7/15</div>
+</div>
+
+<!-- SLIDE 8: WINNERS & LOSERS -->
+<div class="slide">
+  <div class="kicker">WINNERS &amp; LOSERS</div>
+  <div class="headline">Who moved today</div>
+  <div class="rule"></div>
+  <div class="wl-wrap">
+    <div class="wl-col">
+      <div class="wl-head pos">▲ GAINERS</div>
+      <div class="wl-item"><div class="wl-row"><div class="wl-tkr">MU</div><div class="wl-pct pos">+14%</div></div><div class="wl-rsn">Blowout earnings</div></div>
+      <div class="wl-item"><div class="wl-row"><div class="wl-tkr">SK Hynix</div><div class="wl-pct pos">+11.6%</div></div><div class="wl-rsn">Asia chips roar back</div></div>
+      <div class="wl-item"><div class="wl-row"><div class="wl-tkr">Samsung</div><div class="wl-pct pos">+6.2%</div></div><div class="wl-rsn">Memory demand confirmed</div></div>
+    </div>
+    <div class="wl-col">
+      <div class="wl-head neg">▼ LOSERS</div>
+      <div class="wl-item"><div class="wl-row"><div class="wl-tkr">AAPL</div><div class="wl-pct neg">Lower</div></div><div class="wl-rsn">iPhone price hike</div></div>
+      <div class="wl-item"><div class="wl-row"><div class="wl-tkr">MSFT</div><div class="wl-pct neg">Lower</div></div><div class="wl-rsn">Xbox price hike</div></div>
+      <div class="wl-item"><div class="wl-row"><div class="wl-tkr">Gold</div><div class="wl-pct neg">▼</div></div><div class="wl-rsn">Below $4,000</div></div>
+    </div>
+  </div>
+  <div class="sec-note" style="margin-top:18px;">Chip gains sourced; Apple/Microsoft shown directionally (exact % not confirmed).</div>
+  <div class="footer-l">Daily Market Brief · June 25, 2026</div>
+  <div class="footer-r">8/15</div>
+</div>
+
+<!-- SLIDE 9: MACRO CORNER -->
+<div class="slide">
+  <div class="kicker">MACRO CORNER</div>
+  <div class="headline">Meet the Fed's favorite gauge</div>
+  <div class="rule"></div>
+  <div class="body">There are many ways to measure inflation, but the Fed watches one most closely: PCE. It tracks what people actually buy, adjusting as shoppers swap pricey items for cheaper ones. Today's "core" PCE matched expectations at 3.4%.</div>
+  <div class="inset"><div class="ilabel">THINK OF IT THIS WAY</div><div class="itext">Think of PCE as the Fed's bathroom scale — the one number it trusts most to judge whether the economy is running too hot.</div></div>
+  <div class="macro-callout">Core PCE 3.4% — in line with forecasts</div>
+  <div class="footer-l">Daily Market Brief · June 25, 2026</div>
+  <div class="footer-r">9/15</div>
+</div>
+
+<!-- SLIDE 10: CHART OF THE DAY -->
+<div class="slide">
+  <div class="kicker">CHART OF THE DAY</div>
+  <div class="headline">The chip rally goes global</div>
+  <div class="rule"></div>
+  <svg width="1060" height="400" viewBox="0 0 1060 400">
+    <!-- baseline 0% at y=350; scale 18px per 1% -->
+    <line x1="60" y1="350" x2="1020" y2="350" stroke="#3D5A80" stroke-width="2"/>
+    <text x="48" y="356" fill="#9AA8B8" font-size="15" text-anchor="end">0%</text>
+    <line x1="60" y1="260" x2="1020" y2="260" stroke="#1E2F45" stroke-width="1"/>
+    <text x="48" y="266" fill="#5A6B7E" font-size="13" text-anchor="end">+5%</text>
+    <line x1="60" y1="170" x2="1020" y2="170" stroke="#1E2F45" stroke-width="1"/>
+    <text x="48" y="176" fill="#5A6B7E" font-size="13" text-anchor="end">+10%</text>
+
+    <!-- MU +14 -> h252, top y=98 (amber hero) -->
+    <rect x="130" y="98" width="110" height="252" rx="5" fill="#F5A623"/>
+    <text x="185" y="84" fill="#F5A623" font-size="20" font-weight="bold" text-anchor="middle">+14%</text>
+    <text x="185" y="376" fill="#F5A623" font-size="18" font-weight="bold" text-anchor="middle">MU</text>
+    <!-- SK Hynix +11.6 -> h209, top y=141 -->
+    <rect x="320" y="141" width="110" height="209" rx="5" fill="#2ECC71"/>
+    <text x="375" y="127" fill="#2ECC71" font-size="20" font-weight="bold" text-anchor="middle">+11.6%</text>
+    <text x="375" y="376" fill="#D7DEE6" font-size="18" font-weight="bold" text-anchor="middle">SK Hynix</text>
+    <!-- Samsung +6.2 -> h112, top y=238 -->
+    <rect x="510" y="238" width="110" height="112" rx="5" fill="#2ECC71"/>
+    <text x="565" y="224" fill="#2ECC71" font-size="20" font-weight="bold" text-anchor="middle">+6.2%</text>
+    <text x="565" y="376" fill="#D7DEE6" font-size="18" font-weight="bold" text-anchor="middle">Samsung</text>
+    <!-- KOSPI +5.2 -> h94, top y=256 -->
+    <rect x="700" y="256" width="110" height="94" rx="5" fill="#2ECC71"/>
+    <text x="755" y="242" fill="#2ECC71" font-size="20" font-weight="bold" text-anchor="middle">+5.2%</text>
+    <text x="755" y="376" fill="#D7DEE6" font-size="18" font-weight="bold" text-anchor="middle">KOSPI</text>
+    <!-- Nikkei +4.4 -> h79, top y=271 -->
+    <rect x="890" y="271" width="110" height="79" rx="5" fill="#2ECC71"/>
+    <text x="945" y="257" fill="#2ECC71" font-size="20" font-weight="bold" text-anchor="middle">+4.4%</text>
+    <text x="945" y="376" fill="#D7DEE6" font-size="18" font-weight="bold" text-anchor="middle">Nikkei</text>
+  </svg>
+  <div class="body" style="margin-top:4px; font-size:21px;">From Micron in the US to SK Hynix in Korea, chipmakers surged together. <span class="gray">(single-session % move; KOSPI &amp; Nikkei are indices)</span></div>
+  <div class="footer-l">Daily Market Brief · June 25, 2026</div>
+  <div class="footer-r">10/15</div>
+</div>
+
+<!-- SLIDE 11: SECTOR PULSE -->
+<div class="slide">
+  <div class="kicker">SECTOR PULSE</div>
+  <div class="headline">Best and worst sectors</div>
+  <div class="rule"></div>
+  <div class="sec-wrap">
+    <svg width="1060" height="330" viewBox="0 0 1060 330">
+      <line x1="530" y1="14" x2="530" y2="316" stroke="#3D5A80" stroke-width="2"/>
+      <!-- Best (right, green) -->
+      <text x="512" y="44" fill="#D7DEE6" font-size="20" text-anchor="end">Semiconductors</text>
+      <rect x="530" y="22" width="160" height="34" rx="6" fill="#2ECC71"/>
+      <text x="702" y="44" fill="#2ECC71" font-size="19" font-weight="bold">Micron halo</text>
+      <text x="512" y="94" fill="#D7DEE6" font-size="20" text-anchor="end">Financials</text>
+      <rect x="530" y="72" width="110" height="34" rx="6" fill="#2ECC71"/>
+      <text x="652" y="94" fill="#2ECC71" font-size="19" font-weight="bold">Higher</text>
+      <text x="512" y="144" fill="#D7DEE6" font-size="20" text-anchor="end">Industrials</text>
+      <rect x="530" y="122" width="90" height="34" rx="6" fill="#2ECC71"/>
+      <text x="632" y="144" fill="#2ECC71" font-size="19" font-weight="bold">Higher</text>
+      <!-- Worst (left, red) -->
+      <text x="548" y="194" fill="#D7DEE6" font-size="20">Mega-cap Tech</text>
+      <rect x="370" y="172" width="160" height="34" rx="6" fill="#E74C3C"/>
+      <text x="358" y="194" fill="#E74C3C" font-size="19" font-weight="bold" text-anchor="end">Apple, MSFT</text>
+      <text x="548" y="244" fill="#D7DEE6" font-size="20">Energy</text>
+      <rect x="400" y="222" width="130" height="34" rx="6" fill="#E74C3C"/>
+      <text x="388" y="244" fill="#E74C3C" font-size="19" font-weight="bold" text-anchor="end">Oil &lt; $70</text>
+      <text x="548" y="294" fill="#D7DEE6" font-size="20">Materials</text>
+      <rect x="430" y="272" width="100" height="34" rx="6" fill="#E74C3C"/>
+      <text x="418" y="294" fill="#E74C3C" font-size="19" font-weight="bold" text-anchor="end">Metals fell</text>
+    </svg>
+  </div>
+  <div class="sec-take">Chips led, but mega-cap tech and commodities pulled the other way.</div>
+  <div class="sec-note">Directional estimates, not confirmed closing figures.</div>
+  <div class="footer-l">Daily Market Brief · June 25, 2026</div>
+  <div class="footer-r">11/15</div>
+</div>
+
+<!-- SLIDE 12: GLOBAL SNAPSHOT -->
+<div class="slide">
+  <div class="kicker">GLOBAL SNAPSHOT</div>
+  <div class="headline">Asia's V-shaped chip recovery</div>
+  <div class="rule"></div>
+  <div class="body">Two days after crashing, Asia's chip giants came roaring back. Japan's Nikkei jumped 4.4% and South Korea's KOSPI rose 5.2%, with Samsung up 6.2% and SK Hynix up nearly 12% — which also unveiled plans for a $29 billion US share listing. Micron's results convinced global investors the AI boom is far from over. Hong Kong was the exception, slipping 1.4%.</div>
+  <div class="why"><div class="wlabel">WHY IT MATTERS</div><div class="wtext">A scare that starts overseas can reverse overseas too — and lift your holdings with it.</div></div>
+  <div class="footer-l">Daily Market Brief · June 25, 2026</div>
+  <div class="footer-r">12/15</div>
+</div>
+
+<!-- SLIDE 13: CRYPTO & COMMODITIES -->
+<div class="slide">
+  <div class="kicker">CRYPTO &amp; COMMODITIES</div>
+  <div class="headline">Oil erases its war premium</div>
+  <div class="rule"></div>
+  <div class="grid">
+    <div class="card"><div class="aname">Bitcoin</div><div class="aval">~$60,700</div><div class="achg pos">▲ +1.5%</div></div>
+    <div class="card"><div class="aname">Ethereum</div><div class="aval">~$1,700</div><div class="achg gray">≈ mixed</div></div>
+    <div class="card"><div class="aname">WTI oil</div><div class="aval">$69.36</div><div class="achg neg">▼ below $70</div></div>
+    <div class="card"><div class="aname">Gold</div><div class="aval">~$3,990</div><div class="achg neg">▼ below $4,000</div></div>
+  </div>
+  <div class="dash-summary">Oil erased every penny of its wartime gains, falling below $70; gold broke under $4,000 for the first time in 2026.</div>
+  <div class="dash-note">Ethereum approximate; some commodity quotes are intraday.</div>
+  <div class="footer-l">Daily Market Brief · June 25, 2026</div>
+  <div class="footer-r">13/15</div>
+</div>
+
+<!-- SLIDE 14: WHAT TO WATCH TOMORROW -->
+<div class="slide">
+  <div class="kicker">WHAT TO WATCH TOMORROW</div>
+  <div class="headline">On the calendar</div>
+  <div class="rule"></div>
+  <div class="watch-row"><div class="chip">Fri</div><div class="watch-text">Consumer sentiment (final June)</div></div>
+  <div class="watch-row"><div class="chip">Fri</div><div class="watch-text">More Fed speakers on rates</div></div>
+  <div class="watch-row"><div class="chip">This week</div><div class="watch-text">Quarter-end rebalancing nears</div></div>
+  <div class="watch-row"><div class="chip">Key</div><div class="watch-text">Does the chip rally hold?</div></div>
+  <div class="footer-l">Daily Market Brief · June 25, 2026</div>
+  <div class="footer-r">14/15</div>
+</div>
+
+<!-- SLIDE 15: TAKEAWAYS -->
+<div class="slide" style="page-break-after: auto;">
+  <div class="kicker">KEY TAKEAWAYS</div>
+  <div class="headline">Three things to remember</div>
+  <div class="rule"></div>
+  <div class="take"><div class="tnum">01</div><div class="ttext">Micron's blowout sparked a global chip rally, led by Asia.</div></div>
+  <div class="take"><div class="tnum">02</div><div class="ttext">Apple and Microsoft slipped on price hikes, capping the Nasdaq.</div></div>
+  <div class="take"><div class="tnum">03</div><div class="ttext">Gold fell below $4,000 and oil below $70 as the dollar firmed.</div></div>
+  <div class="disclaimer">Not financial advice. For information only.</div>
+  <div class="footer-l">Daily Market Brief · June 25, 2026</div>
+  <div class="footer-r">15/15</div>
+</div></body>
+</html>

@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!--fw:head-->
+<meta name="description" content="Learn seven asset classes with lessons and hands-on simulators.">
+<meta property="og:title" content="Stock Investment Simulator">
+<meta property="og:description" content="Learn seven asset classes with lessons and hands-on simulators.">
+<meta property="og:image" content="https://edbilous.github.io/finaware-site/assets/img/og-image.png">
+<meta property="og:type" content="website">
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<!--/fw:head--><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stock Investment Simulator</title>
+<style>
+  :root{
+    --accent:#1f7a8c; --accent-dark:#15616d; --bg:#f4f7f9; --card:#ffffff;
+    --ink:#13293d; --muted:#5b6b7b; --line:#e2e8ee;
+    --good:#1b998b; --warn:#e08a00; --bad:#d1495b; --best:#1b998b; --base:#1f7a8c; --down:#d1495b;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    background:var(--bg);color:var(--ink);line-height:1.55}
+  .wrap{max-width:960px;margin:0 auto;padding:24px 16px 64px}
+  header h1{font-size:1.7rem;margin:0 0 4px}
+  header p{color:var(--muted);margin:0 0 18px}
+  .disclaimer{background:#fff8e6;border:1px solid #ffe2a8;color:#7a5b00;
+    padding:10px 14px;border-radius:10px;font-size:.86rem;margin-bottom:22px}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+  @media(max-width:760px){.grid{grid-template-columns:1fr}}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;
+    box-shadow:0 1px 3px rgba(20,41,61,.05)}
+  .card h2{font-size:1.05rem;margin:0 0 14px;color:var(--accent-dark)}
+  label{display:block;font-size:.85rem;font-weight:600;margin:14px 0 5px;display:flex;align-items:center;gap:6px}
+  label:first-of-type{margin-top:0}
+  .tip{display:inline-flex;align-items:center;justify-content:center;width:16px;height:16px;
+    border-radius:50%;background:var(--accent);color:#fff;font-size:.66rem;cursor:help;font-weight:700}
+  input[type=number]{width:100%;padding:9px 11px;border:1px solid var(--line);border-radius:8px;font-size:1rem}
+  input[type=range]{width:100%;accent-color:var(--accent)}
+  .rangeRow{display:flex;align-items:center;gap:10px}
+  .rangeRow output{min-width:58px;text-align:right;font-variant-numeric:tabular-nums;font-weight:700;color:var(--accent-dark)}
+  .btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+  button{cursor:pointer;border:none;border-radius:9px;padding:11px 16px;font-size:.92rem;font-weight:600}
+  .primary{background:var(--accent);color:#fff}
+  .ghost{background:#eef3f6;color:var(--accent-dark)}
+  .results{margin-top:22px}
+  .resultGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+  @media(max-width:620px){.resultGrid{grid-template-columns:1fr 1fr}}
+  .stat{background:#f7fafb;border:1px solid var(--line);border-radius:11px;padding:14px}
+  .stat .k{font-size:.75rem;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.03em}
+  .stat .v{font-size:1.28rem;font-weight:700;margin-top:4px;font-variant-numeric:tabular-nums}
+  .pos{color:var(--good)} .neg{color:var(--bad)}
+  .chart{margin-top:24px}
+  .bars{display:flex;align-items:flex-end;gap:18px;height:210px;padding:10px 6px 0;border-bottom:2px solid var(--line)}
+  .bar{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%}
+  .bar .fill{width:100%;border-radius:8px 8px 0 0;transition:height .5s ease;min-height:3px}
+  .bar .amt{font-size:.8rem;font-weight:700;margin-bottom:6px;font-variant-numeric:tabular-nums}
+  .bar .lbl{font-size:.78rem;color:var(--muted);margin-top:8px;text-align:center}
+  .scenarios{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:18px}
+  @media(max-width:620px){.scenarios{grid-template-columns:1fr}}
+  .scn{border-radius:11px;padding:14px;border:1px solid var(--line)}
+  .scn.best{background:#e9f7f4;border-color:#bfe6df}
+  .scn.base{background:#e8f2f5;border-color:#c4e0e8}
+  .scn.down{background:#fbeaed;border-color:#f3c6cf}
+  .scn .t{font-size:.8rem;font-weight:700;text-transform:uppercase;letter-spacing:.03em}
+  .scn .n{font-size:1.2rem;font-weight:700;margin-top:4px;font-variant-numeric:tabular-nums}
+  .scn .d{font-size:.78rem;color:var(--muted);margin-top:4px}
+  .riskbox{margin-top:18px;padding:12px 14px;border-radius:10px;font-size:.88rem;display:none}
+  .riskbox.show{display:block}
+  .riskbox.hi{background:#fbeaed;border:1px solid #f3c6cf;color:#8c2230}
+  .riskbox.med{background:#fff8e6;border:1px solid #ffe2a8;color:#7a5b00}
+  details{margin-top:14px;border:1px solid var(--line);border-radius:10px;padding:0 14px;background:var(--card)}
+  details summary{cursor:pointer;font-weight:600;padding:13px 0;color:var(--accent-dark)}
+  details p{margin:0 0 13px;color:var(--muted);font-size:.92rem}
+  .examples{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+  .chip{background:#eef3f6;border:1px solid var(--line);border-radius:20px;padding:6px 13px;font-size:.82rem;cursor:pointer;color:var(--accent-dark);font-weight:600}
+  .chip:hover{background:var(--accent);color:#fff}
+  .foot{margin-top:30px;font-size:.8rem;color:var(--muted);text-align:center}
+  h2.section{font-size:1.15rem;margin:34px 0 8px}
+  .tools{display:flex;flex-direction:column;gap:18px;margin-top:14px}
+  .toolgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px 16px}
+  @media(max-width:620px){.toolgrid{grid-template-columns:1fr}}
+  .toolgrid label{margin:6px 0 3px}
+  table.mini{width:100%;border-collapse:collapse;margin-top:14px;font-size:.88rem}
+  table.mini th,table.mini td{border:1px solid var(--line);padding:7px 9px;text-align:left}
+  table.mini th{background:#f7fafb;color:var(--accent-dark)}
+  .verdict{margin-top:14px;padding:12px 14px;border-radius:10px;font-size:.9rem;background:#f7fafb;border:1px solid var(--line)}
+  .verdict.good{background:#e9f7f4;border-color:#bfe6df;color:#0f5c52}
+  .verdict.warn{background:#fff8e6;border-color:#ffe2a8;color:#7a5b00}
+  .verdict.bad{background:#fbeaed;border-color:#f3c6cf;color:#8c2230}
+  .rowline{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:10px;margin-top:8px}
+  @media(max-width:620px){.rowline{grid-template-columns:1fr}}
+  .rowline input{width:100%}
+  .small{font-size:.78rem;color:var(--muted);margin-top:6px}
+</style>
+</head>
+<body>
+<!--fw:chrome--><script src="../../assets/js/chrome.js" data-root="../../" data-ctx="{&quot;section&quot;: &quot;learn&quot;, &quot;crumbs&quot;: [[&quot;Home&quot;, &quot;index.html&quot;], [&quot;Learning Hub&quot;, &quot;learn/index.html&quot;], [&quot;Stocks&quot;, &quot;learn/stocks/index.html&quot;], [&quot;Simulator&quot;, null]], &quot;top&quot;: [[&quot;Back to Stocks lessons&quot;, &quot;learn/stocks/index.html&quot;]], &quot;bottom&quot;: [[&quot;Next asset class: Bonds&quot;, &quot;learn/bonds/index.html&quot;]], &quot;subnav&quot;: [], &quot;rule&quot;: null}"></script><!--/fw:chrome--><div class="wrap">
+  <header>
+    <h1>📈 Stock Investment Simulator</h1>
+    <p>See how price growth, dividends, contributions, and risk shape a long-term stock investment.</p>
+  </header>
+
+  <div class="disclaimer">⚠️ This simulator is for education only. It is not financial advice and does not predict future returns.</div>
+
+  <p style="font-weight:600;margin:0 0 8px">Try an example scenario:</p>
+  <div class="examples">
+    <span class="chip" onclick="loadExample('starter')">Cautious starter</span>
+    <span class="chip" onclick="loadExample('balanced')">Balanced long-term</span>
+    <span class="chip" onclick="loadExample('aggressive')">Aggressive growth</span>
+  </div>
+
+  <div class="grid">
+    <div class="card">
+      <h2>Your inputs</h2>
+
+      <label>Initial investment ($)
+        <span class="tip" title="The lump sum you start with.">?</span></label>
+      <input type="number" id="initial" value="5000" min="0" step="100">
+
+      <label>Stock price today ($)
+        <span class="tip" title="The current price of one share.">?</span></label>
+      <input type="number" id="price" value="50" min="0.01" step="0.5">
+
+      <label>Expected annual price growth (%)
+        <span class="tip" title="Your assumed yearly rise in the share price. Uncertain — this is just an assumption.">?</span></label>
+      <div class="rangeRow"><input type="range" id="growth" min="-10" max="25" value="7" step="0.5"><output id="growthOut">7%</output></div>
+
+      <label>Dividend yield (%)
+        <span class="tip" title="Annual dividend as a percentage of price. Set 0 for non-dividend stocks. Dividends are reinvested here.">?</span></label>
+      <div class="rangeRow"><input type="range" id="dividend" min="0" max="10" value="2" step="0.1"><output id="dividendOut">2%</output></div>
+
+      <label>Investment period (years)
+        <span class="tip" title="How long you stay invested.">?</span></label>
+      <div class="rangeRow"><input type="range" id="years" min="1" max="40" value="20" step="1"><output id="yearsOut">20</output></div>
+
+      <label>Annual volatility assumption (%)
+        <span class="tip" title="How much returns swing year to year. Used to build best- and worst-case scenarios.">?</span></label>
+      <div class="rangeRow"><input type="range" id="vol" min="0" max="40" value="15" step="1"><output id="volOut">15%</output></div>
+
+      <label>Monthly contribution ($, optional)
+        <span class="tip" title="Extra amount added every month. Leave 0 if none.">?</span></label>
+      <input type="number" id="monthly" value="200" min="0" step="25">
+
+      <div class="btns">
+        <button class="primary" onclick="run()">Calculate</button>
+        <button class="ghost" onclick="resetAll()">Reset</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Results (base case)</h2>
+      <div class="resultGrid">
+        <div class="stat"><div class="k">Final value</div><div class="v" id="rFinal">—</div></div>
+        <div class="stat"><div class="k">Total invested</div><div class="v" id="rInvested">—</div></div>
+        <div class="stat"><div class="k">Gain / loss</div><div class="v" id="rGain">—</div></div>
+        <div class="stat"><div class="k">Dividend income</div><div class="v" id="rDiv">—</div></div>
+        <div class="stat"><div class="k">Future share price</div><div class="v" id="rPrice">—</div></div>
+        <div class="stat"><div class="k">Annualized return*</div><div class="v" id="rAnn">—</div></div>
+      </div>
+      <div class="riskbox" id="riskbox"></div>
+      <p style="font-size:.76rem;color:var(--muted);margin:14px 0 0">*Simplified annualized growth of your total contributions; not a precise rate of return.</p>
+    </div>
+  </div>
+
+  <div class="card results">
+    <h2>Scenario comparison</h2>
+    <div class="scenarios">
+      <div class="scn best"><div class="t" style="color:var(--best)">Best case</div><div class="n" id="sBest">—</div><div class="d">Growth + volatility</div></div>
+      <div class="scn base"><div class="t" style="color:var(--base)">Base case</div><div class="n" id="sBase">—</div><div class="d">Your expected growth</div></div>
+      <div class="scn down"><div class="t" style="color:var(--down)">Downside</div><div class="n" id="sDown">—</div><div class="d">Growth − volatility</div></div>
+    </div>
+    <div class="chart">
+      <div class="bars" id="bars">
+        <div class="bar"><div class="amt" id="bBestAmt"></div><div class="fill" style="background:var(--best)" id="bBest"></div><div class="lbl">Best</div></div>
+        <div class="bar"><div class="amt" id="bBaseAmt"></div><div class="fill" style="background:var(--base)" id="bBase"></div><div class="lbl">Base</div></div>
+        <div class="bar"><div class="amt" id="bDownAmt"></div><div class="fill" style="background:var(--down)" id="bDown"></div><div class="lbl">Downside</div></div>
+        <div class="bar"><div class="amt" id="bInvAmt"></div><div class="fill" style="background:#9aa5b1" id="bInv"></div><div class="lbl">Invested</div></div>
+      </div>
+    </div>
+  </div>
+
+  <h2 class="section">Company &amp; Portfolio Tools</h2>
+  <p style="color:var(--muted);margin:0 0 14px;font-size:.92rem">Five quick checkers from the curriculum — try them with CoffeeCo's numbers from the lessons, then with a real company you're researching.</p>
+
+  <div class="tools">
+
+    <div class="card">
+      <h2>1. Ownership Calculator <span style="font-weight:400;color:var(--muted);font-size:.8rem">(Lesson 1)</span></h2>
+      <div class="toolgrid">
+        <div>
+          <label>Total company shares</label>
+          <input type="number" id="ownTotal" value="1000000" min="1" step="1">
+        </div>
+        <div>
+          <label>Shares you own</label>
+          <input type="number" id="ownMine" value="100" min="0" step="1">
+        </div>
+        <div>
+          <label>Sample annual profit ($)</label>
+          <input type="number" id="ownProfit" value="1000000" min="0" step="1000">
+        </div>
+      </div>
+      <div class="btns"><button class="primary" onclick="calcOwnership()">Calculate</button></div>
+      <div class="resultGrid" style="grid-template-columns:1fr 1fr;margin-top:14px">
+        <div class="stat"><div class="k">Your ownership %</div><div class="v" id="ownPct">—</div></div>
+        <div class="stat"><div class="k">Your profit slice</div><div class="v" id="ownSlice">—</div></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>2. Company Health Score <span style="font-weight:400;color:var(--muted);font-size:.8rem">(Lesson 6 &amp; 14, 0–8)</span></h2>
+      <div class="toolgrid">
+        <div><label>Net income ($)</label><input type="number" id="hsNI" value="80000" step="1000"></div>
+        <div><label>Operating cash flow ($)</label><input type="number" id="hsOCF" value="90000" step="1000"></div>
+        <div><label>Total assets ($)</label><input type="number" id="hsAssets" value="1000000" step="1000"></div>
+        <div><label>Total liabilities ($)</label><input type="number" id="hsLiab" value="600000" step="1000"></div>
+        <div><label>Revenue this year ($)</label><input type="number" id="hsRevNow" value="530000000" step="1000"></div>
+        <div><label>Revenue last year ($)</label><input type="number" id="hsRevPrev" value="460000000" step="1000"></div>
+      </div>
+      <div class="btns"><button class="primary" onclick="calcHealth()">Score it</button></div>
+      <div id="healthVerdict" class="verdict">Enter numbers and click "Score it".</div>
+    </div>
+
+    <div class="card">
+      <h2>3. Valuation Peer Comparison <span style="font-weight:400;color:var(--muted);font-size:.8rem">(Lesson 7)</span></h2>
+      <div class="rowline"><input placeholder="Company name" id="pName1" value="CoffeeCo"><input type="number" placeholder="Price" id="pPrice1" value="50"><input type="number" placeholder="EPS" id="pEPS1" value="2.50"></div>
+      <div class="rowline"><input placeholder="Company name" id="pName2" value="BrewMart"><input type="number" placeholder="Price" id="pPrice2" value="30"><input type="number" placeholder="EPS" id="pEPS2" value="1.00"></div>
+      <div class="rowline"><input placeholder="Company name" id="pName3" value="DailyGrind"><input type="number" placeholder="Price" id="pPrice3" value="22"><input type="number" placeholder="EPS" id="pEPS3" value="2.00"></div>
+      <div class="btns"><button class="primary" onclick="calcPeers()">Compare</button></div>
+      <table class="mini" id="peerTable" style="display:none">
+        <thead><tr><th>Company</th><th>Price</th><th>EPS</th><th>P/E</th></tr></thead>
+        <tbody id="peerBody"></tbody>
+      </table>
+      <div class="small">Lower P/E isn't automatically "cheaper" — it only means something next to a peer, which is exactly what this table gives you.</div>
+    </div>
+
+    <div class="card">
+      <h2>4. Drawdown &amp; Recovery Calculator <span style="font-weight:400;color:var(--muted);font-size:.8rem">(Lesson 5)</span></h2>
+      <div class="toolgrid">
+        <div><label>Peak price ($)</label><input type="number" id="ddPeak" value="50" step="0.5"></div>
+        <div><label>Low price ($)</label><input type="number" id="ddLow" value="35" step="0.5"></div>
+      </div>
+      <div class="btns"><button class="primary" onclick="calcDrawdown()">Calculate</button></div>
+      <div class="resultGrid" style="grid-template-columns:1fr 1fr;margin-top:14px">
+        <div class="stat"><div class="k">Drawdown</div><div class="v neg" id="ddDrop">—</div></div>
+        <div class="stat"><div class="k">Gain needed to recover</div><div class="v" id="ddRecover">—</div></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>5. Concentration Risk Test <span style="font-weight:400;color:var(--muted);font-size:.8rem">(Lesson 11)</span></h2>
+      <div class="rowline"><input placeholder="Holding name" id="cName1" value="CoffeeCo"><input placeholder="Sector" id="cSector1" value="Consumer/Coffee"><input type="number" placeholder="% of portfolio" id="cPct1" value="20"></div>
+      <div class="rowline"><input placeholder="Holding name" id="cName2" value="BrewMart"><input placeholder="Sector" id="cSector2" value="Consumer/Coffee"><input type="number" placeholder="% of portfolio" id="cPct2" value="15"></div>
+      <div class="rowline"><input placeholder="Holding name" id="cName3" value="DailyGrind"><input placeholder="Sector" id="cSector3" value="Consumer/Coffee"><input type="number" placeholder="% of portfolio" id="cPct3" value="10"></div>
+      <div class="rowline"><input placeholder="Holding name" id="cName4" value="Broad index fund"><input placeholder="Sector" id="cSector4" value="Diversified"><input type="number" placeholder="% of portfolio" id="cPct4" value="55"></div>
+      <div class="btns"><button class="primary" onclick="calcConcentration()">Test concentration</button></div>
+      <div id="concVerdict" class="verdict">Enter your holdings and click "Test concentration".</div>
+    </div>
+
+  </div>
+
+  <h2 class="section">Learn the concepts</h2>
+  <details><summary>What is a stock?</summary><p>A stock is a small piece of ownership in a company. When the company grows more valuable, your shares usually do too. You can earn from a rising share price and, with some companies, from dividends.</p></details>
+  <details><summary>What is dividend yield?</summary><p>Dividend yield is the yearly dividend divided by the share price. A $50 stock paying $1 per year yields 2%. In this simulator dividends are reinvested to buy more shares, which is how compounding builds up over time.</p></details>
+  <details><summary>What is volatility?</summary><p>Volatility is how much returns swing up and down from year to year. Higher volatility means a wider range between the best and worst outcomes. It is the reason your real result will differ from any single estimate.</p></details>
+  <details><summary>Why price growth is uncertain</summary><p>Nobody knows future returns. The growth percentage here is an assumption, not a promise. Markets rise and fall with earnings, interest rates, and investor mood. Always treat projections as a range of possibilities, not a guarantee.</p></details>
+  <details><summary>Common beginner mistakes</summary><p>Expecting steady, guaranteed returns; putting everything into one stock; panic-selling during drops; chasing whatever just went up; and ignoring fees and taxes. A simple, diversified, automatic plan beats most attempts to time the market.</p></details>
+
+  <div class="foot">Educational tool • No live data • No trading • This is educational content, not financial advice.</div>
+</div>
+
+<script>
+const $=id=>document.getElementById(id);
+const fmt=n=>n.toLocaleString('en-US',{style:'currency',currency:'USD',maximumFractionDigits:0});
+const fmt2=n=>n.toLocaleString('en-US',{style:'currency',currency:'USD',maximumFractionDigits:2});
+
+const sliders=[['growth','growthOut','%'],['dividend','dividendOut','%'],['years','yearsOut',''],['vol','volOut','%']];
+sliders.forEach(([id,out,suf])=>{
+  $(id).addEventListener('input',()=>{$(out).textContent=$(id).value+suf;run();});
+});
+['initial','price','monthly'].forEach(id=>$(id).addEventListener('input',run));
+
+// Year-by-year simulation. Returns {finalValue, invested, divTotal, growthTotal}
+function simulate(initial, price, growthPct, divPct, years, monthly){
+  const g=growthPct/100, d=divPct/100;
+  let value=initial, invested=initial, divTotal=0, growthTotal=0;
+  for(let y=0;y<years;y++){
+    const contrib=monthly*12;
+    value+=contrib; invested+=contrib;        // contributions added through the year
+    const gain=value*g; value+=gain; growthTotal+=gain;   // price growth
+    const div=value*d; divTotal+=div; value+=div;         // dividends reinvested
+  }
+  return {finalValue:value, invested, divTotal, growthTotal};
+}
+
+function run(){
+  const initial=Math.max(0,+$('initial').value||0);
+  const price=Math.max(0.01,+$('price').value||0.01);
+  const growth=+$('growth').value;
+  const div=+$('dividend').value;
+  const years=+$('years').value;
+  const vol=+$('vol').value;
+  const monthly=Math.max(0,+$('monthly').value||0);
+
+  const base=simulate(initial,price,growth,div,years,monthly);
+  const best=simulate(initial,price,growth+vol,div,years,monthly);
+  const down=simulate(initial,price,growth-vol,div,years,monthly);
+
+  const gain=base.finalValue-base.invested;
+  const futurePrice=price*Math.pow(1+growth/100,years);
+  const ann=base.invested>0?(Math.pow(base.finalValue/base.invested,1/years)-1)*100:0;
+
+  $('rFinal').textContent=fmt(base.finalValue);
+  $('rInvested').textContent=fmt(base.invested);
+  const ge=$('rGain'); ge.textContent=(gain>=0?'+':'')+fmt(gain); ge.className='v '+(gain>=0?'pos':'neg');
+  $('rDiv').textContent=fmt(base.divTotal);
+  $('rPrice').textContent=fmt2(futurePrice);
+  const ae=$('rAnn'); ae.textContent=ann.toFixed(1)+'%'; ae.className='v '+(ann>=0?'pos':'neg');
+
+  $('sBest').textContent=fmt(best.finalValue);
+  $('sBase').textContent=fmt(base.finalValue);
+  $('sDown').textContent=fmt(down.finalValue);
+
+  // chart
+  const vals={Best:best.finalValue,Base:base.finalValue,Down:down.finalValue,Inv:base.invested};
+  const max=Math.max(...Object.values(vals),1);
+  const setBar=(fillId,amtId,v)=>{$(fillId).style.height=(Math.max(v,0)/max*100)+'%';$(amtId).textContent=fmt(v);};
+  setBar('bBest','bBestAmt',best.finalValue);
+  setBar('bBase','bBaseAmt',base.finalValue);
+  setBar('bDown','bDownAmt',down.finalValue);
+  setBar('bInv','bInvAmt',base.invested);
+
+  // risk messaging
+  const rb=$('riskbox');
+  const downLoss=down.finalValue<down.invested;
+  if(vol>=25){
+    rb.className='riskbox show hi';
+    rb.innerHTML='<strong>High volatility.</strong> Your downside scenario shows '+fmt(down.finalValue)+
+      (downLoss?' — that is a loss versus the '+fmt(down.invested)+' you put in.':' .')+
+      ' Big swings are normal for concentrated or aggressive stock bets. Diversify and only invest money you won’t need soon.';
+  } else if(vol>=12 || downLoss){
+    rb.className='riskbox show med';
+    rb.innerHTML='<strong>Remember the range.</strong> The gap between best ('+fmt(best.finalValue)+') and downside ('+fmt(down.finalValue)+') shows how uncertain stock returns are. The base case is just one possibility.';
+  } else {
+    rb.className='riskbox';
+  }
+}
+
+const examples={
+  starter:{initial:1000,price:40,growth:5,dividend:3,years:10,vol:10,monthly:100},
+  balanced:{initial:5000,price:50,growth:7,dividend:2,years:20,vol:15,monthly:200},
+  aggressive:{initial:3000,price:80,growth:12,dividend:0,years:25,vol:30,monthly:300}
+};
+function loadExample(k){
+  const e=examples[k];
+  for(const id in e){$(id).value=e[id];}
+  sliders.forEach(([id,out,suf])=>$(out).textContent=$(id).value+suf);
+  run();
+}
+function resetAll(){loadExample('balanced');}
+
+// --- Tool 1: Ownership Calculator ---
+function calcOwnership(){
+  const total=Math.max(1,+$('ownTotal').value||1);
+  const mine=Math.max(0,+$('ownMine').value||0);
+  const profit=Math.max(0,+$('ownProfit').value||0);
+  const pct=mine/total*100;
+  $('ownPct').textContent=pct.toFixed(4)+'%';
+  $('ownSlice').textContent=fmt2(profit*(pct/100));
+}
+
+// --- Tool 2: Company Health Score (0-8) ---
+function calcHealth(){
+  const ni=+$('hsNI').value||0, ocf=+$('hsOCF').value||0;
+  const assets=+$('hsAssets').value||0, liab=+$('hsLiab').value||0;
+  const revNow=+$('hsRevNow').value||0, revPrev=+$('hsRevPrev').value||0;
+  let score=0; const notes=[];
+  if(ni>0){score+=2;notes.push('Profitable (net income positive): +2');} else notes.push('Not profitable: +0');
+  if(ocf>=ni){score+=2;notes.push('Cash flow backs up profit (OCF ≥ net income): +2');} else notes.push('Cash flow lags net income — watch this: +0');
+  const equity=assets-liab;
+  if(equity>0 && liab>0 && equity/assets>=0.3){score+=2;notes.push('Healthy equity cushion vs. liabilities: +2');}
+  else if(equity>0){score+=1;notes.push('Equity positive but leveraged: +1');}
+  else notes.push('Liabilities exceed assets — red flag: +0');
+  if(revPrev>0 && revNow>revPrev){score+=2;notes.push('Revenue grew year over year: +2');} else notes.push('Revenue flat or shrinking: +0');
+  const vb=$('healthVerdict');
+  let cls='verdict ', label;
+  if(score>=7){cls+='good';label='Confident, financially sound.';}
+  else if(score>=5){cls+='good';label='Reasonably healthy, keep checking trends.';}
+  else if(score>=3){cls+='warn';label='Mixed signals — dig into the weak areas before investing.';}
+  else {cls+='bad';label='Multiple red flags — treat with real caution.';}
+  vb.className=cls;
+  vb.innerHTML='<strong>Score: '+score+'/8 — '+label+'</strong><br><span style="font-size:.85rem">'+notes.join(' • ')+'</span>';
+}
+
+// --- Tool 3: Valuation Peer Comparison ---
+function calcPeers(){
+  const rows=[1,2,3].map(i=>({
+    name:$('pName'+i).value||('Company '+i),
+    price:+$('pPrice'+i).value||0,
+    eps:+$('pEPS'+i).value||0
+  }));
+  const body=rows.map(r=>{
+    const pe=r.eps>0?(r.price/r.eps):null;
+    return '<tr><td>'+r.name+'</td><td>'+fmt2(r.price)+'</td><td>'+r.eps.toFixed(2)+'</td><td>'+(pe?pe.toFixed(1):'—')+'</td></tr>';
+  }).join('');
+  $('peerBody').innerHTML=body;
+  $('peerTable').style.display='table';
+}
+
+// --- Tool 4: Drawdown & Recovery ---
+function calcDrawdown(){
+  const peak=Math.max(0.01,+$('ddPeak').value||0.01);
+  const low=Math.max(0,+$('ddLow').value||0);
+  const drop=(peak-low)/peak*100;
+  const recover=low>0?((peak-low)/low*100):Infinity;
+  $('ddDrop').textContent='-'+drop.toFixed(1)+'%';
+  $('ddRecover').textContent=isFinite(recover)?'+'+recover.toFixed(1)+'%':'∞ (fell to zero)';
+}
+
+// --- Tool 5: Concentration Risk Test ---
+function calcConcentration(){
+  const rows=[1,2,3,4].map(i=>({
+    name:$('cName'+i).value||('Holding '+i),
+    sector:($('cSector'+i).value||'Unspecified').trim(),
+    pct:+$('cPct'+i).value||0
+  })).filter(r=>r.pct>0);
+  const bySector={};
+  rows.forEach(r=>{bySector[r.sector]=(bySector[r.sector]||0)+r.pct;});
+  const totalPct=rows.reduce((s,r)=>s+r.pct,0);
+  let worstSector=null, worstPct=0;
+  for(const s in bySector){ if(bySector[s]>worstPct){worstPct=bySector[s]; worstSector=s;} }
+  const vb=$('concVerdict');
+  const breakdown=Object.entries(bySector).map(([s,p])=>s+': '+p.toFixed(0)+'%').join(' • ');
+  let cls='verdict ', msg;
+  if(worstPct>=50){cls+='bad';msg='High concentration risk: "'+worstSector+'" is '+worstPct.toFixed(0)+'% of this portfolio. A bad year for that one sector hits over half your money at once.';}
+  else if(worstPct>=30){cls+='warn';msg='Moderate concentration: "'+worstSector+'" makes up '+worstPct.toFixed(0)+'% — above the ~25-30% guideline from Lesson 11. Consider trimming or diversifying further.';}
+  else {cls+='good';msg='No single sector dominates (largest is "'+worstSector+'" at '+worstPct.toFixed(0)+'%). This looks reasonably diversified by sector.';}
+  vb.className=cls;
+  vb.innerHTML='<strong>'+msg+'</strong><br><span style="font-size:.85rem">By sector — '+breakdown+' (total allocated: '+totalPct.toFixed(0)+'%)</span>';
+}
+
+// init
+sliders.forEach(([id,out,suf])=>$(out).textContent=$(id).value+suf);
+run();
+calcOwnership(); calcHealth(); calcPeers(); calcDrawdown(); calcConcentration();
+</script></body>
+</html>

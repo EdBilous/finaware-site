@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Daily brief, 19 October 2026 | Finaware</title>
+<meta charset="utf-8">
+<!--fw:head-->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Tech rebounds after last week&#x27;s rout as oil rises on Houthi strikes. The Nasdaq rose 1.11% as tech rebounded from last week&#x27;s sell-off. Amazon jumped…">
+<meta property="og:title" content="Daily brief, 19 October 2026 | Finaware">
+<meta property="og:description" content="Tech rebounds after last week&#x27;s rout as oil rises on Houthi strikes. The Nasdaq rose 1.11% as tech rebounded from last week&#x27;s sell-off. Amazon jumped…">
+<meta property="og:image" content="https://edbilous.github.io/finaware-site/assets/img/og-image.png">
+<meta property="og:type" content="website">
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<!--/fw:head--><style>
+@page { size: 1280px 720px; margin: 0; }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: "DejaVu Sans", sans-serif; color: #FFFFFF; }
+.slide {
+  width: 1280px; height: 720px;
+  background: #0E1A2B;
+  page-break-after: always;
+  position: relative;
+  padding: 60px 80px;
+  overflow: hidden;
+}
+.slide:last-child { page-break-after: avoid; }
+.footer-l { position: absolute; bottom: 28px; left: 80px; font-size: 14px; color: #5A6B7E; }
+.footer-r { position: absolute; bottom: 28px; right: 80px; font-size: 14px; color: #5A6B7E; }
+.kicker { font-size: 16px; letter-spacing: 4px; color: #F5A623; font-weight: bold; margin-bottom: 16px; }
+.headline { font-size: 40px; font-weight: bold; line-height: 1.15; margin-bottom: 14px; }
+.rule { width: 90px; height: 4px; background: #F5A623; margin-bottom: 26px; }
+.body { font-size: 22px; line-height: 1.55; color: #D7DEE6; max-width: 1040px; }
+.why { margin-top: 30px; border-left: 5px solid #F5A623; background: rgba(245,166,35,0.08); padding: 18px 26px; max-width: 1040px; }
+.why .wlabel { font-size: 14px; letter-spacing: 3px; color: #F5A623; font-weight: bold; margin-bottom: 7px; }
+.why .wtext { font-size: 21px; line-height: 1.4; color: #FFFFFF; }
+.pos { color: #2ECC71; } .neg { color: #E74C3C; }
+.gray { color: #9AA8B8; }
+
+/* Cover */
+.cover { padding-top: 150px; }
+.cover .brand { font-size: 20px; letter-spacing: 6px; color: #F5A623; font-weight: bold; margin-bottom: 26px; }
+.cover h1 { font-size: 78px; font-weight: bold; line-height: 1.05; margin-bottom: 24px; }
+.cover .date { font-size: 26px; color: #9AA8B8; margin-bottom: 44px; }
+.cover .mood { font-size: 30px; color: #FFFFFF; border-left: 6px solid #F5A623; padding-left: 22px; line-height: 1.3; }
+
+/* Dashboard */
+.grid { display: flex; flex-wrap: wrap; gap: 18px; margin-top: 8px; }
+.card { width: 258px; background: #16273C; border-radius: 12px; padding: 20px 22px; }
+.card .aname { font-size: 16px; color: #9AA8B8; margin-bottom: 10px; }
+.card .aval { font-size: 26px; font-weight: bold; margin-bottom: 8px; }
+.card .achg { font-size: 18px; font-weight: bold; }
+.dash-summary { margin-top: 28px; font-size: 23px; color: #FFFFFF; }
+.dash-note { margin-top: 10px; font-size: 15px; color: #5A6B7E; max-width: 1080px; }
+
+/* Number of the day */
+.num-wrap { display: flex; flex-direction: column; align-items: center; justify-content: center; height: 540px; text-align: center; }
+.num-wrap .bignum { font-size: 200px; font-weight: bold; color: #E74C3C; line-height: 1; }
+.num-wrap .numctx { font-size: 28px; color: #D7DEE6; margin-top: 30px; max-width: 900px; line-height: 1.4; }
+
+/* Spotlight */
+.spot-wrap { display: flex; margin-top: 26px; }
+.spot-left { width: 430px; padding-top: 16px; }
+.spot-left .ticker { font-size: 92px; font-weight: bold; line-height: 1; }
+.spot-left .move { font-size: 56px; font-weight: bold; margin-top: 14px; }
+.spot-left .price { font-size: 22px; color: #9AA8B8; margin-top: 12px; }
+.spot-right { flex: 1; padding-left: 50px; padding-top: 10px; }
+
+/* Winners & Losers */
+.wl-wrap { display: flex; gap: 40px; margin-top: 14px; }
+.wl-col { flex: 1; }
+.wl-head { font-size: 18px; letter-spacing: 3px; font-weight: bold; margin-bottom: 16px; }
+.wl-item { background: #16273C; border-radius: 10px; padding: 16px 20px; margin-bottom: 14px; }
+.wl-row { display: flex; justify-content: space-between; align-items: baseline; }
+.wl-tkr { font-size: 23px; font-weight: bold; }
+.wl-pct { font-size: 20px; font-weight: bold; }
+.wl-rsn { font-size: 17px; color: #9AA8B8; margin-top: 5px; }
+
+/* Macro inset */
+.inset { margin-top: 28px; background: #16273C; border-radius: 12px; padding: 22px 28px; max-width: 1040px; }
+.inset .ilabel { font-size: 14px; letter-spacing: 3px; color: #F5A623; font-weight: bold; margin-bottom: 8px; }
+.inset .itext { font-size: 21px; line-height: 1.5; color: #D7DEE6; }
+.macro-callout { margin-top: 24px; font-size: 28px; font-weight: bold; color: #2ECC71; }
+
+/* Sector bars */
+.sec-wrap { margin-top: 10px; }
+.sec-take { margin-top: 26px; font-size: 22px; color: #FFFFFF; }
+.sec-note { margin-top: 8px; font-size: 14px; color: #5A6B7E; }
+
+/* Watch list */
+.watch-row { display: flex; align-items: center; margin-top: 22px; }
+.chip { width: 150px; text-align: center; background: rgba(245,166,35,0.15); color: #F5A623; font-weight: bold; font-size: 16px; border-radius: 20px; padding: 9px 0; margin-right: 30px; }
+.watch-text { font-size: 22px; color: #FFFFFF; }
+
+/* Takeaways */
+.take { display: flex; margin-top: 30px; align-items: flex-start; }
+.tnum { font-size: 44px; font-weight: bold; color: #F5A623; width: 80px; }
+.ttext { font-size: 25px; line-height: 1.4; padding-top: 8px; max-width: 950px; }
+.disclaimer { position: absolute; bottom: 62px; left: 80px; font-size: 16px; color: #5A6B7E; }
+</style>
+</head>
+<body>
+<!--fw:chrome--><script src="../../assets/js/chrome.js" data-root="../../" data-ctx="{&quot;section&quot;: &quot;news&quot;, &quot;crumbs&quot;: [[&quot;Home&quot;, &quot;index.html&quot;], [&quot;Financial News&quot;, &quot;news/index.html&quot;], [&quot;Free briefs&quot;, &quot;news/index.html#free&quot;], [&quot;19 October 2026&quot;, null]], &quot;top&quot;: [], &quot;bottom&quot;: [[&quot;Newer&quot;, &quot;news/free/2026-10-20.html&quot;], [&quot;Older&quot;, &quot;news/free/2026-10-18.html&quot;]], &quot;subnav&quot;: [], &quot;rule&quot;: null}"></script><!--/fw:chrome-->
+<div class="slide cover">
+  <div class="brand">OPTIVUS · DAILY</div>
+  <h1>Daily Market Brief</h1>
+  <div class="date">Monday, October 19, 2026</div>
+  <div class="mood">Tech rebounds after last week's rout<br>as oil rises on Houthi strikes.</div>
+  <div class="footer-l">Daily Market Brief · October 19, 2026</div>
+  <div class="footer-r">1/15</div>
+</div>
+<div class="slide">
+  <div class="kicker">MARKET DASHBOARD</div>
+  <div class="headline">The day in numbers</div>
+  <div class="rule"></div>
+  <div class="grid"><div class="card"><div class="aname">S&amp;P 500</div><div class="aval">7,690.73</div><div class="achg pos">▲ +0.41%</div></div><div class="card"><div class="aname">Dow Jones</div><div class="aval">51,966.03</div><div class="achg neg">▼ −0.07%</div></div><div class="card"><div class="aname">Nasdaq</div><div class="aval">26,430.89</div><div class="achg pos">▲ +1.11%</div></div><div class="card"><div class="aname">10Y Treasury</div><div class="aval">5.13%</div><div class="achg neg">▲ +3 bps (am)</div></div><div class="card"><div class="aname">WTI oil</div><div class="aval">~$103.73</div><div class="achg pos">▲ +2.36%</div></div><div class="card"><div class="aname">Gold</div><div class="aval">$4,145.56</div><div class="achg neg">▼ −0.51%</div></div><div class="card"><div class="aname">Bitcoin</div><div class="aval">$81,943</div><div class="achg pos">▲ +1.4%</div></div></div>
+  <div class="dash-summary">Tech led a rebound from last week's worst stretch since June.</div>
+  <div class="dash-note">The Russell 2000 close was not found. Yield and gold are late-morning reads.</div>
+  <div class="footer-l">Daily Market Brief · October 19, 2026</div>
+  <div class="footer-r">2/15</div>
+</div>
+<div class="slide">
+  <div class="kicker">STORY OF THE DAY</div>
+  <div class="headline">Tech rebounds after a rough week</div>
+  <div class="rule"></div>
+  <div class="body">The Nasdaq rose 1.11% and the S&amp;P 500 gained 0.41%, recovering after last week's sell-off, when the S&amp;P fell nearly 2% and the Nasdaq 4.5%. Amazon jumped about 5%, Tesla 3.7% and Micron 3%. Upgrades lifted Intel and CoreWeave, which rebounded 6% on a Goldman Sachs upgrade.</div>
+  <div class="why"><div class="wlabel">WHY IT MATTERS</div><div class="wtext">Investors are re-engaging with AI stocks ahead of a heavy week of Big Tech earnings.</div></div>
+  <div class="footer-l">Daily Market Brief · October 19, 2026</div>
+  <div class="footer-r">3/15</div>
+</div>
+<div class="slide">
+  <div class="kicker">NUMBER OF THE DAY</div>
+  <div class="num-wrap">
+    <div class="bignum" style="color:#2ECC71;">+4.95%</div>
+    <div class="numctx">Amazon's gain after Morgan Stanley raised its price target and named it a top pick.</div>
+  </div>
+  <div class="footer-l">Daily Market Brief · October 19, 2026</div>
+  <div class="footer-r">4/15</div>
+</div>
+<div class="slide">
+  <div class="kicker">STORY #2</div>
+  <div class="headline">Oil rises on Houthi attacks</div>
+  <div class="rule"></div>
+  <div class="body">WTI futures climbed about 2.4% to roughly $103.73 after Houthi forces claimed six attacks on Saudi oil and airport targets over two days. Oil had dipped earlier when the US waived sanctions on Russian fuel. Saudi Arabia postponed an investor conference.</div>
+  <div class="why"><div class="wlabel">WHY IT MATTERS</div><div class="wtext">Gulf supply risks keep energy prices, and inflation fears, elevated.</div></div>
+  <div class="footer-l">Daily Market Brief · October 19, 2026</div>
+  <div class="footer-r">5/15</div>
+</div>
+<div class="slide">
+  <div class="kicker">STORY #3</div>
+  <div class="headline">Cleveland-Cliffs beats estimates</div>
+  <div class="rule"></div>
+  <div class="body">Cleveland-Cliffs surged about 12% premarket after the steelmaker beat third-quarter earnings and revenue estimates. Steel prices have been rising, and Nucor is among peers due to report later this month.</div>
+  <div class="why"><div class="wlabel">WHY IT MATTERS</div><div class="wtext">Rising steel prices are boosting results at US producers.</div></div>
+  <div class="footer-l">Daily Market Brief · October 19, 2026</div>
+  <div class="footer-r">6/15</div>
+</div>
+<div class="slide">
+  <div class="kicker">STOCK SPOTLIGHT</div>
+  <div class="headline">Amazon</div>
+  <div class="rule"></div>
+  <div class="spot-wrap">
+    <div class="spot-left">
+      <div class="ticker">AMZN</div>
+      <div class="move pos">+4.95%</div>
+      <div class="price">Monday's move</div>
+    </div>
+    <div class="spot-right">
+      <div class="body">Morgan Stanley raised its price target and named Amazon a top pick, citing cloud optimism. Amazon led gains among the Nasdaq's largest components.</div>
+    </div>
+  </div>
+  <div class="footer-l">Daily Market Brief · October 19, 2026</div>
+  <div class="footer-r">7/15</div>
+</div>
+<div class="slide">
+  <div class="kicker">WINNERS &amp; LOSERS</div>
+  <div class="headline">Who moved today</div>
+  <div class="rule"></div>
+  <div class="wl-wrap">
+    <div class="wl-col">
+      <div class="wl-head pos">▲ GAINERS</div>
+<div class="wl-item"><div class="wl-row"><div class="wl-tkr">Cleveland-Cliffs</div><div class="wl-pct pos">+12.4%</div></div><div class="wl-rsn">Earnings beat (premarket)</div></div><div class="wl-item"><div class="wl-row"><div class="wl-tkr">CoreWeave</div><div class="wl-pct pos">+6.1%</div></div><div class="wl-rsn">Goldman upgrade</div></div><div class="wl-item"><div class="wl-row"><div class="wl-tkr">Datadog</div><div class="wl-pct pos">+5.5%</div></div><div class="wl-rsn">Bernstein upgrade</div></div>
+    </div>
+    <div class="wl-col">
+      <div class="wl-head neg">▼ LOSERS</div>
+<div class="wl-item"><div class="wl-row"><div class="wl-tkr">Mosaic</div><div class="wl-pct neg">−3.7%</div></div><div class="wl-rsn">52-week low</div></div><div class="wl-item"><div class="wl-row"><div class="wl-tkr">Mattel</div><div class="wl-pct neg">−2.9%</div></div><div class="wl-rsn">Leadership change</div></div><div class="wl-item"><div class="wl-row"><div class="wl-tkr">Stellantis</div><div class="wl-pct neg">−2.5%</div></div><div class="wl-rsn">Weak shipments</div></div>
+    </div>
+  </div>
+  <div class="sec-note" style="margin-top:18px;">Premarket and morning reads, not closing figures.</div>
+  <div class="footer-l">Daily Market Brief · October 19, 2026</div>
+  <div class="footer-r">8/15</div>
+</div>
+<div class="slide">
+  <div class="kicker">MACRO CORNER</div>
+  <div class="headline">Housing sentiment sinks</div>
+  <div class="rule"></div>
+  <div class="body">Homebuilder sentiment fell to near a 14½-year low in October, as high mortgage rates weigh on housing. The 10-year Treasury yield ticked up about 3 bps to roughly 5.13% in late-morning trading.</div>
+  <div class="inset"><div class="ilabel">THINK OF IT THIS WAY</div><div class="itext">When borrowing costs stay high, builders feel it first as buyers step back.</div></div>
+  <div class="macro-callout">10Y yield: ≈ 5.13%</div>
+  <div class="footer-l">Daily Market Brief · October 19, 2026</div>
+  <div class="footer-r">9/15</div>
+</div>
+<div class="slide">
+  <div class="kicker">CHART OF THE DAY</div>
+  <div class="headline">Today's most extreme movers</div>
+  <div class="rule"></div>
+  <svg width="1060" height="400" viewBox="0 0 1060 400">
+    <line x1="60" y1="170" x2="1000" y2="170" stroke="#3D5A80" stroke-width="2"/>
+    <text x="48" y="176" fill="#9AA8B8" font-size="15" text-anchor="end">0%</text>
+    <line x1="60" y1="30" x2="1000" y2="30" stroke="#1E2F45" stroke-width="1"/>
+    <text x="48" y="36" fill="#5A6B7E" font-size="13" text-anchor="end">+12.4%</text>
+    <line x1="60" y1="211" x2="1000" y2="211" stroke="#1E2F45" stroke-width="1"/>
+    <text x="48" y="217" fill="#5A6B7E" font-size="13" text-anchor="end">-3.7%</text>
+    <rect x="290" y="30" width="220" height="140" rx="6" fill="#F5A623"/>
+    <text x="400" y="62" fill="#0E1A2B" font-size="26" font-weight="bold" text-anchor="middle">+12.4%</text>
+    <text x="400" y="196" fill="#F5A623" font-size="22" font-weight="bold" text-anchor="middle">Cleveland-Cliffs</text>
+    <rect x="580" y="170" width="220" height="41" rx="6" fill="#E74C3C"/>
+    <text x="690" y="156" fill="#D7DEE6" font-size="22" font-weight="bold" text-anchor="middle">Mosaic</text>
+    <text x="690" y="245" fill="#E74C3C" font-size="26" font-weight="bold" text-anchor="middle">−3.7%</text>
+  </svg>
+  <div class="body" style="margin-top:2px; font-size:21px;">Cleveland-Cliffs jumped on an earnings beat while Mosaic hit a 52-week low. <span class="gray">(premarket/morning % move)</span></div>
+  <div class="footer-l">Daily Market Brief · October 19, 2026</div>
+  <div class="footer-r">10/15</div>
+</div>
+<div class="slide">
+  <div class="kicker">SECTOR PULSE</div>
+  <div class="headline">Best and worst sectors</div>
+  <div class="rule"></div>
+  <div class="sec-wrap">
+    <svg width="1060" height="330" viewBox="0 0 1060 330">
+      <line x1="530" y1="14" x2="530" y2="316" stroke="#3D5A80" stroke-width="2"/>
+      <text x="512" y="44" fill="#D7DEE6" font-size="20" text-anchor="end">Technology</text>
+      <rect x="530" y="22" width="170" height="34" rx="6" fill="#2ECC71"/>
+      <text x="712" y="44" fill="#2ECC71" font-size="19" font-weight="bold">AMZN, MU, TSLA</text>
+      <text x="512" y="94" fill="#D7DEE6" font-size="20" text-anchor="end">Consumer Cyclical</text>
+      <rect x="530" y="72" width="120" height="34" rx="6" fill="#2ECC71"/>
+      <text x="662" y="94" fill="#2ECC71" font-size="19" font-weight="bold">led gains</text>
+      <text x="512" y="144" fill="#D7DEE6" font-size="20" text-anchor="end">Steel</text>
+      <rect x="530" y="122" width="100" height="34" rx="6" fill="#2ECC71"/>
+      <text x="642" y="144" fill="#2ECC71" font-size="19" font-weight="bold">CLF</text>
+      <text x="548" y="194" fill="#D7DEE6" font-size="20">Real Estate</text>
+      <rect x="380" y="172" width="150" height="34" rx="6" fill="#E74C3C"/>
+      <text x="368" y="194" fill="#E74C3C" font-size="19" font-weight="bold" text-anchor="end">homebuilders</text>
+      <text x="548" y="244" fill="#D7DEE6" font-size="20">Consumer Defensive</text>
+      <rect x="400" y="222" width="130" height="34" rx="6" fill="#E74C3C"/>
+      <text x="388" y="244" fill="#E74C3C" font-size="19" font-weight="bold" text-anchor="end">lagged</text>
+      <text x="548" y="294" fill="#D7DEE6" font-size="20">Utilities</text>
+      <rect x="430" y="272" width="100" height="34" rx="6" fill="#E74C3C"/>
+      <text x="418" y="294" fill="#E74C3C" font-size="19" font-weight="bold" text-anchor="end">NRG</text>
+    </svg>
+  </div>
+  <div class="sec-take">Tech and cyclicals led while real estate and defensives lagged.</div>
+  <div class="sec-note">Directional estimates, not confirmed closing figures.</div>
+  <div class="footer-l">Daily Market Brief · October 19, 2026</div>
+  <div class="footer-r">11/15</div>
+</div>
+<div class="slide">
+  <div class="kicker">GLOBAL SNAPSHOT</div>
+  <div class="headline">Protests weigh on Europe</div>
+  <div class="rule"></div>
+  <div class="body">Violent protests in France and Italy pressured European equities. Russia's Vladimir Putin proposed a three-way summit with Presidents Trump and Xi on the Ukraine war, without Ukraine's Zelenskyy. Saudi Arabia postponed an investor conference amid Houthi attacks.</div>
+  <div class="why"><div class="wlabel">WHY IT MATTERS</div><div class="wtext">Political unrest and war headlines are adding to global risk.</div></div>
+  <div class="footer-l">Daily Market Brief · October 19, 2026</div>
+  <div class="footer-r">12/15</div>
+</div>
+<div class="slide">
+  <div class="kicker">COMMODITIES &amp; CRYPTO</div>
+  <div class="headline">Oil up, gold down</div>
+  <div class="rule"></div>
+  <div class="grid"><div class="card"><div class="aname">WTI oil</div><div class="aval">~$103.73</div><div class="achg pos">▲ +2.36%</div></div><div class="card"><div class="aname">Gold</div><div class="aval">$4,145.56</div><div class="achg neg">▼ −0.51%</div></div><div class="card"><div class="aname">Silver</div><div class="aval">$57.76</div><div class="achg pos">▲ +0.79%</div></div><div class="card"><div class="aname">Bitcoin</div><div class="aval">$81,943</div><div class="achg pos">▲ +1.4%</div></div></div>
+  <div class="dash-summary">Oil reversed an early dip as Houthi attacks on Saudi Arabia escalated.</div>
+  <div class="dash-note">Silver is an early-morning read; gold is late-morning.</div>
+  <div class="footer-l">Daily Market Brief · October 19, 2026</div>
+  <div class="footer-r">13/15</div>
+</div>
+<div class="slide">
+  <div class="kicker">WHAT TO WATCH TOMORROW</div>
+  <div class="headline">On the calendar</div>
+  <div class="rule"></div>
+  <div class="watch-row"><div class="chip">Tue Oct 20</div><div class="watch-text">Netflix third-quarter earnings</div></div>
+  <div class="watch-row"><div class="chip">This week</div><div class="watch-text">Earnings from Tesla, Meta Platforms and SpaceX</div></div>
+  <div class="watch-row"><div class="chip">Ongoing</div><div class="watch-text">Houthi attacks on Saudi Arabia and oil prices</div></div>
+  <div class="watch-row"><div class="chip">Oct 28</div><div class="watch-text">FOMC meeting; another hike possible</div></div>
+  <div class="footer-l">Daily Market Brief · October 19, 2026</div>
+  <div class="footer-r">14/15</div>
+</div>
+<div class="slide" style="page-break-after: auto;">
+  <div class="kicker">KEY TAKEAWAYS</div>
+  <div class="headline">Three things to remember</div>
+  <div class="rule"></div>
+  <div class="take"><div class="tnum">01</div><div class="ttext">The Nasdaq rose 1.11% as tech rebounded from last week's sell-off.</div></div>
+  <div class="take"><div class="tnum">02</div><div class="ttext">Amazon jumped about 5% on a Morgan Stanley price-target hike.</div></div>
+  <div class="take"><div class="tnum">03</div><div class="ttext">Oil rose about 2.4% after Houthi attacks on Saudi targets.</div></div>
+  <div class="disclaimer">Not financial advice. For information only.</div>
+  <div class="footer-l">Daily Market Brief · October 19, 2026</div>
+  <div class="footer-r">15/15</div>
+</div></body>
+</html>

@@ -1,0 +1,1074 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<!--fw:head-->
+<meta name="description" content="NVIDIA (NVDA): Fair Price Valuation. As of 25 November 2026 · USD per share · Financials through fiscal Q3 2027">
+<meta property="og:title" content="NVIDIA Fair Price Report">
+<meta property="og:description" content="NVIDIA (NVDA): Fair Price Valuation. As of 25 November 2026 · USD per share · Financials through fiscal Q3 2027">
+<meta property="og:image" content="https://edbilous.github.io/finaware-site/assets/img/og-image.png">
+<meta property="og:type" content="website">
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<!--/fw:head--><meta name="viewport" content="width=device-width,initial-scale=1"><title>NVIDIA Fair Price Report</title><style>
+  :root {
+    --navy:#12213b; --navy2:#1c3358; --ink:#1a1f2b; --muted:#5b6472;
+    --red:#c0392b; --red-bg:#fdecea; --yellow:#a9740a; --yellow-bg:#fff6df;
+    --green:#1e7e46; --green-bg:#e9f8ef; --blue:#1a5fb4; --blue-bg:#eaf2fd;
+    --card-bd:#e2e5ea; --page-bg:#fbfbfc;
+  }
+  * { box-sizing: border-box; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; color: var(--ink); background: var(--page-bg); margin:0; line-height:1.55; }
+  .wrap { max-width: 980px; margin: 0 auto; padding: 32px 24px 80px; }
+  header.hero { background: linear-gradient(135deg, var(--navy), var(--navy2)); color:#fff; padding: 36px 32px; border-radius: 14px; margin-bottom: 28px; }
+  header.hero h1 { margin:0 0 6px; font-size: 26px; }
+  header.hero p { margin:4px 0 0; opacity:.85; font-size:14px; }
+  .badge { display:inline-block; padding:4px 12px; border-radius:999px; font-weight:700; font-size:13px; letter-spacing:.02em; }
+  .badge.expensive { background:#fff; color:var(--red); }
+  h2.section-title { font-size: 22px; border-bottom: 3px solid var(--navy); padding-bottom:8px; margin-top:44px; }
+  h3 { font-size:17px; margin-top:28px; }
+  table { border-collapse: collapse; width:100%; margin: 14px 0 22px; font-size: 14px; }
+  th, td { border: 1px solid var(--card-bd); padding: 8px 10px; text-align: left; }
+  th { background:#f1f3f7; font-weight:700; }
+  td.num, th.num { text-align:right; font-variant-numeric: tabular-nums; }
+  .callout { border-left: 5px solid var(--navy); background:#f4f6fa; padding: 14px 18px; border-radius:6px; margin: 16px 0; }
+  .takeaway { border-left: 5px solid var(--blue); background: var(--blue-bg); padding: 10px 16px; border-radius:6px; margin-top:8px; font-size:14px; }
+  .takeaway b { color: var(--blue); }
+  .glossary dt { font-weight:700; margin-top:10px; }
+  .glossary dd { margin:2px 0 0 0; color:var(--muted); }
+
+  /* Thermometer */
+  .thermo-track { position:relative; height:54px; background: linear-gradient(90deg,#dff1e2,#fff6df,#fdecea); border-radius:10px; margin: 18px 0 34px; border:1px solid var(--card-bd); }
+  .thermo-mark { position:absolute; top:-22px; transform: translateX(-50%); font-size:12px; font-weight:700; text-align:center; white-space:nowrap; }
+  .thermo-mark .dot { width:10px; height:10px; border-radius:50%; background:var(--navy); margin:0 auto 4px; }
+  .thermo-mark.price { top:-30px; color:var(--red); }
+  .thermo-mark.price .pin { font-size:22px; line-height:1; }
+
+  /* Scenario cards */
+  .cards { display:grid; grid-template-columns: repeat(3, 1fr); gap:14px; margin: 16px 0 8px; }
+  .card { border:1px solid var(--card-bd); border-radius:12px; padding:16px; background:#fff; }
+  .card h4 { margin:0 0 6px; font-size:15px; }
+  .card .fv { font-size:26px; font-weight:800; color:var(--navy); margin:4px 0 10px; }
+  .card ul { margin:6px 0; padding-left:18px; font-size:13px; color:var(--muted); }
+  .card p.meaning { font-size:13px; margin-top:8px; }
+  .card.bear { border-top:5px solid var(--red); }
+  .card.base { border-top:5px solid var(--yellow); }
+  .card.bull { border-top:5px solid var(--green); }
+
+  /* Gauge */
+  .gauge-track { display:flex; height:34px; border-radius:8px; overflow:hidden; margin:16px 0; border:1px solid var(--card-bd);}
+  .gauge-seg { flex:1; display:flex; align-items:center; justify-content:center; font-size:12px; font-weight:700; color:#fff; }
+  .gauge-seg.none { background:#8a8f98; }
+  .gauge-seg.weak { background:#d9a441; }
+  .gauge-seg.moderate { background:#4c9a5c; }
+  .gauge-seg.strong { background:#1e7e46; }
+  .gauge-current { font-size:13px; font-weight:700; color:var(--red); }
+
+  /* Traffic lights */
+  .light-row { display:flex; align-items:center; gap:10px; padding:8px 0; border-bottom:1px solid var(--card-bd); }
+  .light { width:16px; height:16px; border-radius:50%; flex:none; }
+  .light.red { background:var(--red); } .light.yellow { background:#d9a441; } .light.green { background:var(--green); }
+  .light-label { font-weight:700; width:170px; flex:none; font-size:14px; }
+  .light-reason { font-size:13px; color:var(--muted); }
+
+  /* Heatmap */
+  .heat-cell { text-align:center; font-variant-numeric: tabular-nums; }
+  .heat-lo { background:#e9f8ef; } .heat-mid { background:#fff6df; } .heat-hi { background:#fdecea; }
+
+  /* Risk map */
+  .risk-neg { color: var(--red); font-weight:700; }
+  .risk-pos { color: var(--green); font-weight:700; }
+
+  .footer-note { margin-top: 50px; padding-top:16px; border-top:1px solid var(--card-bd); font-size:12px; color:var(--muted); }
+  .toc { columns: 2; font-size:14px; }
+  .toc a { color: var(--navy2); text-decoration:none; }
+  @media print {
+    body { background:#fff; }
+    header.hero { background: var(--navy) !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .card, .callout, .takeaway { break-inside: avoid; }
+    h2.section-title { break-after: avoid; }
+  }
+
+ h2 {font-size:22px;border-bottom:3px solid var(--navy);padding-bottom:8px;margin-top:44px;}
+ h3 {break-after:avoid;color:var(--navy2)}
+ p,li {font-size:14px;}
+ .table-wrap {overflow-x:auto;margin:16px 0 24px;}
+ table {background:#fff;min-width:560px;}
+ th {color:var(--navy);}
+ td {vertical-align:top;}
+ code {background:#f1f3f7;padding:3px 5px;border-radius:4px;white-space:normal;}
+ .triangulation {font-size:11px;min-width:1100px;}
+ .triangulation td,.triangulation th {padding:6px;}
+ .triangulation td:nth-child(n+3):nth-child(-n+9){white-space:nowrap;font-variant-numeric:tabular-nums;}
+ .triangulation tr:last-child {font-weight:700;background:#eaf2fd;}
+ .hero-sub {font-size:14px;opacity:.85;}
+ .price-legend {display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:4px 0 14px;}
+ .price-legend div {background:#fff;border:1px solid var(--card-bd);border-radius:8px;padding:8px;text-align:center;font-size:12px;}
+ .price-legend b {display:block;font-size:15px;color:var(--navy);}
+ .thermo-fill {height:100%;background:linear-gradient(90deg,#72b47f,#e0b847,#d56e5c);border-radius:8px;}
+ .thermo-dot {position:absolute;top:13px;width:18px;height:18px;border-radius:50%;border:3px solid white;box-shadow:0 1px 6px #7f8c9a;}
+ .scenario-cards {display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:12px 0;}
+ .scenario-card {background:#fff;border:1px solid var(--card-bd);border-radius:12px;padding:15px;}
+ .scenario-card.bear{border-top:5px solid var(--red)}.scenario-card.base{border-top:5px solid var(--yellow)}.scenario-card.bull{border-top:5px solid var(--green)}
+ .scenario-card strong {font-size:23px;color:var(--navy);display:block;}
+ .scenario-card span {font-size:12px;color:var(--muted)}
+ blockquote {border-left:4px solid var(--navy);padding:4px 16px;background:#f4f6fa;}
+ @page {size:A4 landscape;margin:12mm;}
+ @media print {
+  body {background:#fff;font-size:10px;}
+  .wrap {max-width:none;padding:0;}
+  header.hero {border-radius:0;margin-bottom:12px;padding:17px 22px;print-color-adjust:exact;-webkit-print-color-adjust:exact;}
+  h2 {font-size:16px;margin-top:19px;break-after:avoid;}
+  h3 {font-size:12px;margin-top:13px;break-after:avoid;}
+  p,li {font-size:10px;line-height:1.35;}
+  table {font-size:9px;min-width:0;margin:8px 0 12px;}
+  th,td {padding:4px 5px;}
+  .triangulation {min-width:0;font-size:7px;}
+  .triangulation th,.triangulation td {padding:3px;}
+  .table-wrap {overflow:visible;margin:7px 0;}
+  tr {break-inside:avoid;}
+ }
+</style></head><body>
+<!--fw:chrome--><script src="../../assets/js/chrome.js" data-root="../../" data-ctx="{&quot;section&quot;: &quot;companies&quot;, &quot;crumbs&quot;: [[&quot;Home&quot;, &quot;index.html&quot;], [&quot;Company Analysis&quot;, &quot;companies/index.html&quot;], [&quot;NVDA&quot;, &quot;companies/nvda/index.html&quot;], [&quot;Fair Price Valuation&quot;, null]], &quot;top&quot;: [[&quot;All companies&quot;, &quot;companies/index.html&quot;]], &quot;bottom&quot;: [], &quot;subnav&quot;: [[&quot;Full Analysis&quot;, &quot;companies/nvda/full-analysis.html&quot;, false], [&quot;Fair Price&quot;, &quot;companies/nvda/fair-price.html&quot;, true], [&quot;12 Questions&quot;, &quot;companies/nvda/12-questions.html&quot;, false]], &quot;rule&quot;: null}"></script><!--/fw:chrome--><div class="wrap"><header class="hero"><h1>NVIDIA (NVDA) — Fair Price Report</h1><p class="hero-sub"><strong>As of 25 November 2026 · USD per share · Financials through fiscal Q3 2027</strong></p><span class="badge expensive">EXPENSIVE · Base fair value $104.16</span></header>
+<h2>Ordinary Investor Summary</h2>
+<h3>1. Final view</h3>
+<p><strong>EXPENSIVE</strong> at the 24 November closing price of <strong>$155.38</strong>. Our base fair value is <strong>$104.16</strong>. The share price is <strong>49.2% above</strong> that estimate and only <strong>1.6% above</strong> our bull value. This is a valuation reading, not a trading instruction.</p>
+<h3>2. Fair value range</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Bear</th>
+<th>Base</th>
+<th>Bull</th>
+<th>Current market price</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>$62.21</td>
+<td>$104.16</td>
+<td>$152.86</td>
+<td>$155.38</td>
+</tr>
+</tbody></table></div>
+<h3>3. Simple interpretation</h3>
+<p>NVIDIA is earning exceptional profits from AI infrastructure. The price still assumes that very fast sales growth and high profit margins last for years. Our required return is high because NVDA shares have been volatile. Small changes to that rate can move fair value sharply.</p>
+<h3>4. Main reason to buy</h3>
+<p>Fiscal Q3 revenue reached <strong>$115.8B</strong>, up <strong>103%</strong> from a year earlier. Data Center revenue was <strong>$107.6B</strong>. Quarterly operating income reached about <strong>$77.5B</strong>. <a href="https://investor.nvidia.com/news/press-release-details/2026/NVIDIA-Announces-Financial-Results-for-Third-Quarter-Fiscal-2027/default.aspx">NVIDIA Q3 release</a>.</p>
+<h3>5. Main reason to avoid</h3>
+<p>The company has <strong>$518B</strong> in future commitments and <strong>$118B</strong> of maximum gross guarantees. These are not all debts due today. They still raise the cost of a demand slowdown or partner default. <a href="https://www.sec.gov/Archives/edgar/data/1045810/000104581026000088/q3fy27cfocommentary.htm">NVIDIA CFO commentary</a>.</p>
+<h3>6. What must improve for the bull case</h3>
+<p>Data Center demand must stay strong. NVIDIA must keep operating margins near the high end of our range while funding chip supply and AI infrastructure.</p>
+<h3>7. What would break the thesis</h3>
+<p>A sustained drop in AI spending, weaker collection of receivables, major partner defaults, or tighter export limits would lower earnings and cash flow.</p>
+<h3>8. Price-zone decision map</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Share price zone</th>
+<th>Plain meaning</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Below $62.21</td>
+<td>Potentially attractive if risks stay stable</td>
+</tr>
+<tr>
+<td>$62.21–$104.16</td>
+<td>Reasonable value zone</td>
+</tr>
+<tr>
+<td>$104.16–$152.86</td>
+<td>Fair-value zone with limited cushion</td>
+</tr>
+<tr>
+<td>Above $152.86</td>
+<td>Expensive unless bull assumptions become likelier</td>
+</tr>
+</tbody></table></div>
+<h3>9. Confidence</h3>
+<p><strong>Medium-low.</strong> The latest company release gives solid current earnings and balance-sheet figures. The five-year growth path, quarterly peer earnings, and possible guarantee losses remain uncertain.</p>
+<h3>10. Margin of safety</h3>
+<p><strong>None.</strong> Margin of safety means the gap between fair value and price. Here it is <strong>-33.0%</strong>, calculated as ($104.16 − $155.38) ÷ $155.38.</p>
+<h2>Key terms in plain English</h2>
+<ul>
+<li><strong>WACC:</strong> The minimum yearly return a company needs to satisfy shareholders and lenders. It is used to turn future cash into today’s dollars; a higher rate lowers fair value.</li>
+<li><strong>DCF:</strong> A cash-flow forecast that estimates what future business cash is worth today.</li>
+<li><strong>EBITDA:</strong> Profit before interest, taxes, depreciation, and amortization. It can make cash generation look stronger when spending on assets matters.</li>
+<li><strong>Enterprise Value (EV):</strong> The value of the operating business before adding excess cash and subtracting debt.</li>
+<li><strong>Terminal value:</strong> The estimated value of cash flows after the detailed forecast years.</li>
+<li><strong>Peer or comparable multiple:</strong> A ratio from similar public companies used to compare prices. It needs care when business models differ.</li>
+<li><strong>Margin of safety:</strong> The cushion between a share price and estimated fair value.</li>
+<li><strong>ROE and DuPont decomposition:</strong> ROE is profit per dollar of shareholder equity. DuPont splits it into margin, asset use, and leverage.</li>
+<li><strong>Triangulation:</strong> Combining several priced valuation methods into one range.</li>
+<li><strong>Quality score:</strong> A 0–100 health check on the business, separate from the share price.</li>
+<li><strong>Residual income:</strong> Profit left after charging shareholders for the capital they have in the company.</li>
+<li><strong>Free cash flow:</strong> Cash from operations after spending on assets.</li>
+</ul>
+<h2>Investor Infographics</h2>
+<h3>A. Where does today’s price sit?</h3><div class="thermo-track"><div class="thermo-fill"></div><span class="thermo-dot" style="left:34.56180179743197%;background:var(--red)"></span><span class="thermo-dot" style="left:57.865041812657815%;background:var(--yellow)"></span><span class="thermo-dot" style="left:84.92286392324083%;background:var(--green)"></span><span class="thermo-dot" style="left:86.32222222222222%;background:var(--navy)"></span></div><div class="price-legend"><div>Bear<b>$62.21</b></div><div>Base<b><h3>A. Where does today’s price sit?</h3>04.16</b></div><div>Bull<b><h3>A. Where does today’s price sit?</h3>52.86</b></div><div>Current<b><h3>A. Where does today’s price sit?</h3>55.38</b></div></div>
+<p><strong>How to read:</strong> Read left to right from the bear case to the current share price.</p>
+<p><code>BEAR $62.21  ─────  BASE $104.16  ─────  BULL $152.86  ● CURRENT $155.38</code></p>
+<p><strong>Investor takeaway:</strong> The current price is $2.52 above the bull case; the narrow gap can change with model inputs.</p>
+<h3>B. Three ways the business could develop</h3><div class="scenario-cards"><div class="scenario-card bear"><b>Bear</b><strong>$62.21</strong><span>FY2032 sales $582B · 46% operating margin</span></div><div class="scenario-card base"><b>Base</b><strong><h3>B. Three ways the business could develop</h3>04.16</strong><span>FY2032 sales $794B · 54% operating margin</span></div><div class="scenario-card bull"><b>Bull</b><strong><h3>B. Three ways the business could develop</h3>52.86</strong><span>FY2032 sales <h3>B. Three ways the business could develop</h3>096B · 58% operating margin</span></div></div>
+<p><strong>How to read:</strong> Each column changes growth, operating margin, and reinvestment together.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Scenario</th>
+<th>Bear</th>
+<th>Base</th>
+<th>Bull</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Fair value/share</td>
+<td>$62.21</td>
+<td>$104.16</td>
+<td>$152.86</td>
+</tr>
+<tr>
+<td>FY2032 sales</td>
+<td>$582B</td>
+<td>$794B</td>
+<td>$1,096B</td>
+</tr>
+<tr>
+<td>FY2032 operating margin</td>
+<td>46%</td>
+<td>54%</td>
+<td>58%</td>
+</tr>
+<tr>
+<td>Main story</td>
+<td>AI spending cools</td>
+<td>Growth fades gradually</td>
+<td>AI buildout stays strong</td>
+</tr>
+</tbody></table></div>
+<p><strong>Investor takeaway:</strong> The bull case is about $152.86 per share and still depends on years of execution.</p>
+<h3>C. How much room is there for error?</h3><div class="gauge-track"><div class="gauge-seg none">NONE</div><div class="gauge-seg weak">WEAK</div><div class="gauge-seg moderate">MODERATE</div><div class="gauge-seg strong">STRONG</div></div><p class="gauge-current">Current: -33.0%</p>
+<p><strong>How to read:</strong> Negative means today’s price is above base fair value.</p>
+<p><code>NONE  ◀ -33.0%   |   WEAK 0–10%   |   MODERATE 10–25%   |   STRONG 25%+</code></p>
+<p><strong>Investor takeaway:</strong> Price exceeds base fair value by 49.2%.</p>
+<h3>D. Which method moves the result?</h3>
+<p><strong>How to read:</strong> The contribution is each method’s base price multiplied by its weight.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Base $/share</th>
+<th>Weight</th>
+<th>Base contribution</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>DCF</td>
+<td>$96.85</td>
+<td>45%</td>
+<td>$43.58</td>
+</tr>
+<tr>
+<td>Peer</td>
+<td>$316.48</td>
+<td>10%</td>
+<td>$31.65</td>
+</tr>
+<tr>
+<td>Fundamental Quality</td>
+<td>$53.68</td>
+<td>25%</td>
+<td>$13.42</td>
+</tr>
+<tr>
+<td>DuPont</td>
+<td>$77.53</td>
+<td>20%</td>
+<td>$15.51</td>
+</tr>
+<tr>
+<td>Total</td>
+<td></td>
+<td>100%</td>
+<td>$104.16</td>
+</tr>
+</tbody></table></div>
+<p><strong>Investor takeaway:</strong> The peer approach pulls value up; three company-based methods stay below the current price.</p>
+<h3>E. What changes fair value the most?</h3>
+<p><strong>How to read:</strong> Rows change the required return (WACC); columns change long-run cash growth. Cells show DCF only.</p>
+<p>WACC (Weighted Average Cost of Capital) is the minimum yearly return required by shareholders and lenders. A higher WACC lowers the value of future cash.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Required return / long-run growth</th>
+<th>2%</th>
+<th>3%</th>
+<th>4%</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>12.8%</td>
+<td>$109.12</td>
+<td>$116.49</td>
+<td>$125.56</td>
+</tr>
+<tr>
+<td>13.8%</td>
+<td>$99.86</td>
+<td>$105.76</td>
+<td>$112.87</td>
+</tr>
+<tr>
+<td>14.8%</td>
+<td>$92.05</td>
+<td>$96.85</td>
+<td>$102.54</td>
+</tr>
+<tr>
+<td>15.8%</td>
+<td>$85.39</td>
+<td>$89.34</td>
+<td>$93.97</td>
+</tr>
+<tr>
+<td>16.8%</td>
+<td>$79.63</td>
+<td>$82.93</td>
+<td>$86.75</td>
+</tr>
+</tbody></table></div>
+<p><strong>Investor takeaway:</strong> The base DCF is $96.85; a two-point change in the required return shifts it materially.</p>
+<h3>F. What could move value up or down?</h3>
+<p><strong>How to read:</strong> The “where” column shows which part of the model changes.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Factor</th>
+<th>Where it hits</th>
+<th>Direction</th>
+<th>Evidence</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>AI customer concentration</td>
+<td>Revenue / terminal</td>
+<td>Down</td>
+<td>Data Center was 93% of Q3 sales</td>
+</tr>
+<tr>
+<td>Receivables and inventory</td>
+<td>Cash flow</td>
+<td>Down</td>
+<td>$81.0B receivables; $39.7B inventory</td>
+</tr>
+<tr>
+<td>Supply and capacity commitments</td>
+<td>Reinvestment / margin</td>
+<td>Down</td>
+<td>$390B committed over time</td>
+</tr>
+<tr>
+<td>Guarantees</td>
+<td>Potential claims</td>
+<td>Down</td>
+<td>$118B maximum; no payments to date</td>
+</tr>
+<tr>
+<td>China restrictions</td>
+<td>Revenue</td>
+<td>Down</td>
+<td>Q4 outlook assumes no China compute</td>
+</tr>
+<tr>
+<td>Strong Q3 profitability</td>
+<td>Cash flow</td>
+<td>Up</td>
+<td>~67% operating margin</td>
+</tr>
+</tbody></table></div>
+<p><strong>Investor takeaway:</strong> The balance sheet is strong, but large commitments make demand quality important.</p>
+<h3>G. Which assumptions separate bear and bull?</h3>
+<p><strong>How to read:</strong> Each row changes one operating driver; these assumptions are tested as a package.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Assumption</th>
+<th>Bear</th>
+<th>Base</th>
+<th>Bull</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>FY2028 revenue growth</td>
+<td>12%</td>
+<td>25%</td>
+<td>38%</td>
+</tr>
+<tr>
+<td>FY2032 revenue growth</td>
+<td>3%</td>
+<td>5%</td>
+<td>8%</td>
+</tr>
+<tr>
+<td>FY2032 operating margin</td>
+<td>46%</td>
+<td>54%</td>
+<td>58%</td>
+</tr>
+<tr>
+<td>CapEx / revenue</td>
+<td>9%</td>
+<td>7%</td>
+<td>6%</td>
+</tr>
+</tbody></table></div>
+<p><strong>Investor takeaway:</strong> All three paths start from $293.7B of nine-month sales plus the company’s $130B Q4 outlook midpoint.</p>
+<h3>H. What return must future cash clear?</h3>
+<p><strong>How to read:</strong> Start with the Treasury yield, add the stock’s market risk, then blend a small debt component.</p>
+<p>WACC is the minimum yearly return NVIDIA needs to satisfy shareholders and lenders. It is also the rate used to translate future cash into today’s dollars.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Building block</th>
+<th>Value</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>10-year Treasury</td>
+<td>4.9%</td>
+<td><a href="https://www.federalreserve.gov/releases/H15/Current/">Federal Reserve</a></td>
+</tr>
+<tr>
+<td>Stock beta</td>
+<td>2.25</td>
+<td><a href="https://finance.yahoo.com/quote/NVDA/key-statistics/">Yahoo Finance</a></td>
+</tr>
+<tr>
+<td>Equity risk premium</td>
+<td>4.4%</td>
+<td><a href="https://pages.stern.nyu.edu/~adamodar/New_Home_Page/home.htm">Damodaran</a></td>
+</tr>
+<tr>
+<td>Cost of equity = Treasury + beta × premium</td>
+<td>14.8%</td>
+<td>Calculated</td>
+</tr>
+<tr>
+<td>After-tax debt cost</td>
+<td>5.0%</td>
+<td><a href="https://bondscovery.com/yield-curve/usd-corporate-technology-media-telecom-united-states-nvidia">Market bond yield</a></td>
+</tr>
+<tr>
+<td>Debt weight</td>
+<td>0.85%</td>
+<td>Calculated</td>
+</tr>
+<tr>
+<td>WACC</td>
+<td>14.8%</td>
+<td>Calculated</td>
+</tr>
+</tbody></table></div>
+<p><strong>Investor takeaway:</strong> A high required return lowers the value of NVIDIA’s distant cash flows.</p>
+<h3>I. How healthy is the business?</h3>
+<p><strong>How to read:</strong> Green supports value; yellow and red require closer attention.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Category</th>
+<th>Light</th>
+<th>Reason</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Profitability</td>
+<td>GREEN</td>
+<td>Q3 operating margin is about 67%.</td>
+</tr>
+<tr>
+<td>Cash conversion</td>
+<td>YELLOW</td>
+<td>Q3 operating cash was 74% of net income while receivables and inventory rose.</td>
+</tr>
+<tr>
+<td>Balance sheet</td>
+<td>GREEN</td>
+<td>$266.7B of equity; $32.4B of debt.</td>
+</tr>
+<tr>
+<td>Capital allocation</td>
+<td>YELLOW</td>
+<td>$518B of commitments and $118B maximum guarantees require monitoring.</td>
+</tr>
+<tr>
+<td>Legal/regulatory risk</td>
+<td>RED</td>
+<td>China export limits and leadership/investigation uncertainty.</td>
+</tr>
+<tr>
+<td>Asset quality</td>
+<td>YELLOW</td>
+<td>$109.7B of marketable and nonmarketable equity securities can fluctuate.</td>
+</tr>
+<tr>
+<td>Overall quality</td>
+<td>YELLOW</td>
+<td>63/100; exceptional profit with material contingent exposure.</td>
+</tr>
+</tbody></table></div>
+<p><strong>Investor takeaway:</strong> The quality score is 63/100; it is a diagnostic, not a price adjustment.</p>
+<h3>J. How does the peer comparison work?</h3>
+<p><strong>How to read:</strong> Each P/E divides the 24 November price by four times the latest quarterly GAAP EPS.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Company</th>
+<th>Price</th>
+<th>Quarter EPS</th>
+<th>Annualized-quarter P/E</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>AMD</td>
+<td>$413.27</td>
+<td>$1.46</td>
+<td>70.8x</td>
+</tr>
+<tr>
+<td>AVGO</td>
+<td>$301.08</td>
+<td>$2.68</td>
+<td>28.1x</td>
+</tr>
+<tr>
+<td>TSM</td>
+<td>$349.20</td>
+<td>$4.60</td>
+<td>19.0x</td>
+</tr>
+<tr>
+<td>Peer median</td>
+<td></td>
+<td></td>
+<td>28.1x</td>
+</tr>
+</tbody></table></div>
+<p><strong>Investor takeaway:</strong> The median is about 28.1x. The method receives 10% weight because quarterly earnings and business mixes differ.</p>
+<h3>K. What makes up the obligations?</h3>
+<p><strong>How to read:</strong> Commitments and guarantees are different. They should not be added as if all were current debt.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Future commitments</th>
+<th>USD B</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Supply and capacity</td>
+<td>390</td>
+</tr>
+<tr>
+<td>Cloud agreements</td>
+<td>28</td>
+</tr>
+<tr>
+<td>Uncommenced data-center leases</td>
+<td>74</td>
+</tr>
+<tr>
+<td>Equity investments</td>
+<td>20</td>
+</tr>
+<tr>
+<td>Capital spending</td>
+<td>6</td>
+</tr>
+<tr>
+<td>Total</td>
+<td>518</td>
+</tr>
+<tr>
+<td>Additional contingent neocloud agreements</td>
+<td>32 (separate)</td>
+</tr>
+</tbody></table></div>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Maximum gross guarantees</th>
+<th>USD B</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Neocloud land/power/shell</td>
+<td>3.5</td>
+</tr>
+<tr>
+<td>SB Energy credit support</td>
+<td>105.0</td>
+</tr>
+<tr>
+<td>Power and systems</td>
+<td>9.5</td>
+</tr>
+<tr>
+<td>Total</td>
+<td>118.0</td>
+</tr>
+</tbody></table></div>
+<p><strong>Investor takeaway:</strong> No guarantee payment had been made at the report date. The model does not deduct the full face amount as a present liability.</p>
+<h3>L. Is growth turning into cash?</h3>
+<p><strong>How to read:</strong> Quarter cash flow is calculated by subtracting the prior quarter’s year-to-date cash flow from the latest year-to-date figure.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Fiscal quarter</th>
+<th>Revenue</th>
+<th>Operating cash</th>
+<th>Capital spending</th>
+<th>Free cash flow</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>FY2027 Q3</td>
+<td>$115.8B</td>
+<td>$48.3B</td>
+<td>$4.4B</td>
+<td>$43.8B</td>
+</tr>
+<tr>
+<td>2027 Q2</td>
+<td>$96.2B</td>
+<td>$24.1B</td>
+<td>$2.7B</td>
+<td>$21.4B</td>
+</tr>
+<tr>
+<td>2027 Q1</td>
+<td>$81.6B</td>
+<td>$50.3B</td>
+<td>$1.8B</td>
+<td>$48.6B</td>
+</tr>
+<tr>
+<td>2026 Q3</td>
+<td>$57.0B</td>
+<td>$23.8B</td>
+<td>$1.6B</td>
+<td>$22.1B</td>
+</tr>
+<tr>
+<td>2026 Q2</td>
+<td>$46.7B</td>
+<td>$15.4B</td>
+<td>$1.9B</td>
+<td>$13.5B</td>
+</tr>
+<tr>
+<td>2026 Q1</td>
+<td>$44.1B</td>
+<td>$27.4B</td>
+<td>$1.2B</td>
+<td>$26.2B</td>
+</tr>
+<tr>
+<td>2025 Q3</td>
+<td>$35.1B</td>
+<td>$17.6B</td>
+<td>$0.8B</td>
+<td>$16.8B</td>
+</tr>
+<tr>
+<td>2025 Q2</td>
+<td>$30.0B</td>
+<td>$14.5B</td>
+<td>$1.0B</td>
+<td>$13.5B</td>
+</tr>
+</tbody></table></div>
+<p><strong>Investor takeaway:</strong> Q3 FY2027 free cash flow rose to $43.8B, but it is below the $65.3B of reported net income.</p>
+<h2>Technical Appendix</h2>
+<h3>1. Evidence and period alignment</h3>
+<p>The local repository contains annual 10-K filings through FY2026 and 10-Q filings through FY2027 Q2. FY2027 Q3 results come from NVIDIA’s SEC-furnished supplemental statements and CFO commentary, both dated 17 November 2026. They are more current than the local 10-Q set. The market close is 24 November 2026. Annual data below are USD billions.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Fiscal year</th>
+<th>Revenue</th>
+<th>Operating income</th>
+<th>Net income</th>
+<th>CFO</th>
+<th>FCF</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>2016</td>
+<td>$5.0B</td>
+<td>$0.7B</td>
+<td>$0.6B</td>
+<td>$1.2B</td>
+<td>$1.1B</td>
+</tr>
+<tr>
+<td>2017</td>
+<td>$6.9B</td>
+<td>$1.9B</td>
+<td>$1.7B</td>
+<td>$1.7B</td>
+<td>$1.5B</td>
+</tr>
+<tr>
+<td>2018</td>
+<td>$9.7B</td>
+<td>$3.2B</td>
+<td>$3.0B</td>
+<td>$3.5B</td>
+<td>$2.9B</td>
+</tr>
+<tr>
+<td>2019</td>
+<td>$11.7B</td>
+<td>$3.8B</td>
+<td>$4.1B</td>
+<td>$3.7B</td>
+<td>$3.1B</td>
+</tr>
+<tr>
+<td>2020</td>
+<td>$10.9B</td>
+<td>$2.8B</td>
+<td>$2.8B</td>
+<td>$4.8B</td>
+<td>$4.3B</td>
+</tr>
+<tr>
+<td>2021</td>
+<td>$16.7B</td>
+<td>$4.5B</td>
+<td>$4.3B</td>
+<td>$5.8B</td>
+<td>$4.7B</td>
+</tr>
+<tr>
+<td>2022</td>
+<td>$26.9B</td>
+<td>$10.0B</td>
+<td>$9.8B</td>
+<td>$9.1B</td>
+<td>$8.1B</td>
+</tr>
+<tr>
+<td>2023</td>
+<td>$27.0B</td>
+<td>$4.2B</td>
+<td>$4.4B</td>
+<td>$5.6B</td>
+<td>$3.8B</td>
+</tr>
+<tr>
+<td>2024</td>
+<td>$60.9B</td>
+<td>$33.0B</td>
+<td>$29.8B</td>
+<td>$28.1B</td>
+<td>$27.0B</td>
+</tr>
+<tr>
+<td>2025</td>
+<td>$130.5B</td>
+<td>$81.5B</td>
+<td>$72.9B</td>
+<td>$64.1B</td>
+<td>$60.9B</td>
+</tr>
+<tr>
+<td>2026</td>
+<td>$215.9B</td>
+<td>$130.4B</td>
+<td>$120.1B</td>
+<td>$102.7B</td>
+<td>$96.7B</td>
+</tr>
+</tbody></table></div>
+<p>External backdrop: the Semiconductor Industry Association reported $517.7B in global chip sales for Q3 2026, up 24.1% quarter over quarter. October US CPI rose 0.4% month over month. BLS could not publish the usual October year-over-year comparison because October 2025 data were unavailable. These are context, not direct sales forecasts. <a href="https://www.semiconductors.org/global-semiconductor-sales-increase-24-1-from-q2-2026-to-q3-2026/">SIA</a>; <a href="https://www.bls.gov/news.release/CPI.htm">BLS</a>.</p>
+<h3>2. Latest quarter and cash quality</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Q3 FY2027 metric</th>
+<th>USD B</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Revenue</td>
+<td>115.844</td>
+</tr>
+<tr>
+<td>Operating income</td>
+<td>77.5</td>
+</tr>
+<tr>
+<td>Net income</td>
+<td>65.287</td>
+</tr>
+<tr>
+<td>Operating cash flow</td>
+<td>48.253</td>
+</tr>
+<tr>
+<td>Capital expenditure</td>
+<td>4.422</td>
+</tr>
+<tr>
+<td>Free cash flow</td>
+<td>43.831</td>
+</tr>
+<tr>
+<td>Accounts receivable</td>
+<td>81.033</td>
+</tr>
+<tr>
+<td>Inventory</td>
+<td>39.724</td>
+</tr>
+</tbody></table></div>
+<p>The Q3 cash conversion ratio was 48.253 ÷ 65.287 = 73.9%. The company attributed some sequential cash-flow change to tax timing. Receivables and inventory rose. <a href="https://www.sec.gov/Archives/edgar/data/1045810/000104581026000088/supplementalfinancialinfor.htm">SEC supplemental statements</a>; <a href="https://www.sec.gov/Archives/edgar/data/1045810/000104581026000088/q3fy27cfocommentary.htm">CFO commentary</a>.</p>
+<h3>3. Forecast construction</h3>
+<p>FY2027 sales anchor = $293.681B nine-month actual + $130B company Q4 revenue outlook midpoint = $423.681B. Forecast FY2028–FY2032 sales grow at the scenario rates shown above. The Q4 FY2027 cash stub is about $55B and is discounted over 0.17 years. It is an explicit estimate based on Q4 guidance, not reported cash flow. No net future share reduction from buybacks is credited.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Scenario</th>
+<th>FY2028 UFCF</th>
+<th>FY2029 UFCF</th>
+<th>FY2030 UFCF</th>
+<th>FY2031 UFCF</th>
+<th>FY2032 UFCF</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Bear</td>
+<td>$178.3B</td>
+<td>$182.5B</td>
+<td>$181.4B</td>
+<td>$180.9B</td>
+<td>$177.6B</td>
+</tr>
+<tr>
+<td>Base</td>
+<td>$233.3B</td>
+<td>$267.9B</td>
+<td>$291.6B</td>
+<td>$304.9B</td>
+<td>$309.1B</td>
+</tr>
+<tr>
+<td>Bull</td>
+<td>$282.7B</td>
+<td>$352.4B</td>
+<td>$411.3B</td>
+<td>$451.5B</td>
+<td>$472.6B</td>
+</tr>
+</tbody></table></div>
+<p>Unlevered free cash flow (UFCF) = operating income × (1 − 17% tax) + depreciation and amortization − capital expenditure − extra working capital. Terminal CapEx exceeds depreciation in every scenario. The $390B supply commitment is reflected through revenue, margin, and working-capital assumptions, rather than deducted again.</p>
+<h3>4. DCF and enterprise-to-equity bridge</h3>
+<p>DCF uses the cost of capital shown above. Terminal value = FY2032 UFCF × (1 + long-run growth) ÷ (WACC − long-run growth). Both cash flow and terminal value are discounted to 25 November 2026.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>USD B</th>
+<th>Bear</th>
+<th>Base</th>
+<th>Bull</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>PV of FY27 Q4 cash stub</td>
+<td>$53.7B</td>
+<td>$53.7B</td>
+<td>$53.7B</td>
+</tr>
+<tr>
+<td>PV of FY28–FY32 cash flows</td>
+<td>$593.4B</td>
+<td>$909.4B</td>
+<td>$1,254.2B</td>
+</tr>
+<tr>
+<td>PV of terminal value</td>
+<td>$696.8B</td>
+<td>$1,329.0B</td>
+<td>$2,132.6B</td>
+</tr>
+<tr>
+<td>Enterprise value</td>
+<td>$1,343.9B</td>
+<td>$2,292.1B</td>
+<td>$3,440.5B</td>
+</tr>
+<tr>
+<td>Net nonoperating addition</td>
+<td>$50.4B</td>
+<td>$50.4B</td>
+<td>$50.4B</td>
+</tr>
+<tr>
+<td>Common equity value</td>
+<td>$1,394.3B</td>
+<td>$2,342.4B</td>
+<td>$3,490.8B</td>
+</tr>
+<tr>
+<td>DCF value/share</td>
+<td>$57.65</td>
+<td>$96.85</td>
+<td>$144.33</td>
+</tr>
+</tbody></table></div>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Base bridge item</th>
+<th>USD B</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Cash</td>
+<td>$29.1B</td>
+</tr>
+<tr>
+<td>Marketable debt securities</td>
+<td>$24.4B</td>
+</tr>
+<tr>
+<td>Marketable equity securities</td>
+<td>$44.2B</td>
+</tr>
+<tr>
+<td>Less debt</td>
+<td>$-32.4B</td>
+</tr>
+<tr>
+<td>Less estimated operating cash reserve</td>
+<td>$-15.0B</td>
+</tr>
+<tr>
+<td>Net addition</td>
+<td>$50.4B</td>
+</tr>
+</tbody></table></div>
+<p>The $15B operating cash reserve is an analyst assumption. Moving it between $0B and $30B changes value by about ±$0.62/share. The $65.5B of nonmarketable equity investments is not added to DCF because its separation from the operating ecosystem is uncertain. Lease costs are reflected in operating forecasts; contingent guarantees have no sourced expected-loss estimate.</p>
+<h3>5. Peer, Fundamental Quality, and DuPont lenses</h3>
+<p><strong>Peer.</strong> The applied FY2028 P/E is 19x bear, 28.1x base, and 35x bull. Each multiplies scenario FY2028 normalized EPS. The base median comes from AMD, AVGO, and TSM ADR using latest-quarter GAAP EPS annualized at the 24 November price. This method is weak because the quarter may not represent a full year and the firms differ.</p>
+<p><strong>Fundamental Quality.</strong> Adjusted parent common book is $266.666B. No unsupported impairment or guarantee deduction is imposed. The remaining FY2027 quarter uses about $68.0B estimated common income from company gross-margin and operating-cost guidance; its book roll-forward precedes FY2028. Residual income each year equals normalized common earnings less 14.84% cost of equity on opening adjusted book. Forecast distributions equal 45% of earnings, close to Q3 actual shareholder returns of $28.1B versus $65.3B net income. Book rises by retained earnings. Excess returns fade to the cost of equity over five years after FY2032. This is a valuation, not a book-value floor.</p>
+<p><strong>DuPont.</strong> Normalized common ROE equals profit margin × revenue/average total assets × total assets/common equity. Forecast assets use the Q3 ratio of assets to common equity, held constant across scenarios. The method is not rewarded for more debt. FY2032 EPS is capitalized with a forward P/E = sustainable payout ÷ (cost of equity − long-run growth). Sustainable payout = 1 − growth/normalized ROE. The FY2027 Q4 and FY2028–FY2032 common distributions are discounted separately. This earnings lens shares operating assumptions with the residual-income and DCF lenses.</p>
+<h3>6. Triangulation Table</h3>
+<p>The four methods are correlated. Weights reflect source quality and method fit, not four independent votes. The peer weight is 10%, below the 15% cap for low-reliability peers. Each contribution is method price × weight.</p>
+<div class="table-wrap"><table class="triangulation">
+<thead>
+<tr>
+<th>Component</th>
+<th>Valuation basis</th>
+<th>Bear $/share</th>
+<th>Base $/share</th>
+<th>Bull $/share</th>
+<th>Weight</th>
+<th>Bear contribution</th>
+<th>Base contribution</th>
+<th>Bull contribution</th>
+<th>Reliability</th>
+<th>Calculation/source reference</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>DCF</td>
+<td>Forecast UFCF + perpetuity</td>
+<td>$57.648</td>
+<td>$96.851</td>
+<td>$144.333</td>
+<td>45%</td>
+<td>$25.942</td>
+<td>$43.583</td>
+<td>$64.950</td>
+<td>MEDIUM</td>
+<td>Stage 4 forecasts; Q3 8-K; Fed; Damodaran</td>
+</tr>
+<tr>
+<td>Peer</td>
+<td>FY2028 EPS × comparable P/E</td>
+<td>$173.266</td>
+<td>$316.477</td>
+<td>$463.494</td>
+<td>10%</td>
+<td>$17.327</td>
+<td>$31.648</td>
+<td>$46.349</td>
+<td>LOW</td>
+<td>AMD/AVGO/TSM Q3 results and 2026-11-24 prices</td>
+</tr>
+<tr>
+<td>Fundamental Quality</td>
+<td>Adjusted common book + PV residual income</td>
+<td>$37.510</td>
+<td>$53.684</td>
+<td>$73.564</td>
+<td>25%</td>
+<td>$9.377</td>
+<td>$13.421</td>
+<td>$18.391</td>
+<td>MEDIUM</td>
+<td>Q3 common equity; Stage 4 normalized earnings</td>
+</tr>
+<tr>
+<td>DuPont</td>
+<td>Normalized ROE/EPS × justified P/E</td>
+<td>$47.828</td>
+<td>$77.527</td>
+<td>$115.854</td>
+<td>20%</td>
+<td>$9.566</td>
+<td>$15.505</td>
+<td>$23.171</td>
+<td>MEDIUM</td>
+<td>Stage 3 DuPont and Stage 4 earnings</td>
+</tr>
+<tr>
+<td>Final weighted price</td>
+<td>Sum of contributions</td>
+<td>$62.211</td>
+<td>$104.157</td>
+<td>$152.861</td>
+<td>100%</td>
+<td>$62.211</td>
+<td>$104.157</td>
+<td>$152.861</td>
+<td>MEDIUM-LOW</td>
+<td>Exact unrounded values in JSON</td>
+</tr>
+</tbody></table></div>
+<p>Adjusted book ($266.666B, or $11.03/share) is an accounting crosscheck, not a fair-price floor. A separate sustainable-dividend utility model is not applicable to NVIDIA; the DuPont model already discounts sustainable common distributions.</p>
+<h3>7. Sensitivity and weighting</h3>
+<p>The WACC × long-run growth table in visual E is DCF only. It should not be read as the four-method blended price. Moving five points from Peer to DCF changes base fair value to $93.18. Moving five points from DCF to Peer changes it to $115.14.</p>
+<h3>8. Risks, uncertainty, and source register</h3>
+<p>The largest uncertainty is how long AI infrastructure demand and today’s margins persist. Reported guarantees are maximum gross exposure, not probability-weighted losses. NVIDIA said no guarantee payments had been made. The local Q3 10-Q and current spot diluted count were not available; 24.186B Q3 diluted weighted-average shares serve as a conservative denominator proxy. A higher actual count would lower per-share values.</p>
+<ul>
+<li><a href="https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=NVDA&type=10-K">NVIDIA FY2026 10-K</a></li>
+<li><a href="https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=NVDA&type=10-Q">NVIDIA FY2027 Q2 10-Q</a></li>
+<li><a href="https://www.sec.gov/Archives/edgar/data/1045810/000104581026000088/supplementalfinancialinfor.htm">NVIDIA Q3 supplemental statements</a></li>
+<li><a href="https://www.sec.gov/Archives/edgar/data/1045810/000104581026000088/q3fy27cfocommentary.htm">NVIDIA Q3 CFO commentary</a></li>
+<li><a href="https://investor.nvidia.com/news/press-release-details/2026/NVIDIA-Announces-Financial-Results-for-Third-Quarter-Fiscal-2027/default.aspx">NVIDIA Q3 results</a></li>
+<li><a href="https://stockanalysis.com/stocks/nvda/history/?period=daily">24 November NVDA close</a></li>
+<li><a href="https://www.federalreserve.gov/releases/H15/Current/">Federal Reserve 10-year yield</a></li>
+<li><a href="https://finance.yahoo.com/quote/NVDA/key-statistics/">NVIDIA beta</a></li>
+<li><a href="https://pages.stern.nyu.edu/~adamodar/New_Home_Page/home.htm">Damodaran November ERP</a></li>
+<li><a href="https://bondscovery.com/yield-curve/usd-corporate-technology-media-telecom-united-states-nvidia">NVIDIA bond yield</a></li>
+<li><a href="https://www.semiconductors.org/global-semiconductor-sales-increase-24-1-from-q2-2026-to-q3-2026/">Semiconductor Industry Association Q3 sales</a></li>
+<li><a href="https://www.bls.gov/news.release/CPI.htm">BLS October CPI</a></li>
+<li><a href="https://www.federalreserve.gov/Releases/g17/Revisions/20261124/DefaultRev.htm">Federal Reserve industrial production revision</a></li>
+<li><a href="https://ir.amd.com/stock-data/price-history">AMD price</a></li>
+<li><a href="https://ir.amd.com/news-events/press-releases/detail/1303/amd-reports-third-quarter-2026-financial-results">AMD earnings</a></li>
+<li><a href="https://stockanalysis.com/stocks/avgo/history/">AVGO price</a></li>
+<li><a href="https://investors.broadcom.com/news-releases/news-release-details/broadcom-inc-announces-third-quarter-fiscal-year-2026-financial">AVGO earnings</a></li>
+<li><a href="https://stockanalysis.com/stocks/tsm/history/?period=daily">TSM price</a></li>
+<li><a href="https://investor.tsmc.com/english/quarterly-results/2026/q3">TSM earnings</a></li>
+</ul>
+<p><strong>Method note:</strong> No analyst target prices, recommendations, or consensus fair values are used. All forecast rates are labeled analyst scenarios. This independent estimate is for information, not a recommendation.</p>
+</div></body></html>

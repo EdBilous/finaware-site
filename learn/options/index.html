@@ -1,0 +1,802 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<!--fw:head-->
+<meta name="description" content="Learn seven asset classes with lessons and hands-on simulators.">
+<meta property="og:title" content="Options: A Practical Learning Path">
+<meta property="og:description" content="Learn seven asset classes with lessons and hands-on simulators.">
+<meta property="og:image" content="https://edbilous.github.io/finaware-site/assets/img/og-image.png">
+<meta property="og:type" content="website">
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<!--/fw:head--><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Options: A Practical Learning Path</title><style>
+:root { --accent: #3a6ea5; }
+* { box-sizing: border-box; }
+body { font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  line-height: 1.7; color: #1f2933; max-width: 820px; margin: 0 auto;
+  padding: 48px 28px 80px; background: #ffffff; }
+.cover { border-bottom: 4px solid var(--accent); padding-bottom: 22px; margin-bottom: 32px; }
+.cover h1 { font-size: 2.2rem; margin: 0 0 6px; color: #102a43; }
+.cover .sub { font-size: 1.05rem; color: #52606d; margin: 0; }
+.cover .badge { display:inline-block; margin-top:14px; background:var(--accent); color:#fff;
+  font-size:.78rem; font-weight:600; letter-spacing:.04em; padding:5px 12px; border-radius:20px; text-transform:uppercase; }
+h2 { color: #102a43; font-size: 1.5rem; margin-top: 2.4em; padding-top: .6em;
+  border-top: 1px solid #e4e7eb; }
+h2:first-of-type { border-top: none; }
+h3 { color: var(--accent); font-size: 1.1rem; margin-top: 1.6em; }
+strong { color: #102a43; }
+blockquote { background: #f5f7fa; border-left: 4px solid var(--accent);
+  margin: 1.2em 0; padding: 12px 18px; border-radius: 0 6px 6px 0; color: #3e4c59; }
+code { background:#f0f4f8; padding:1px 5px; border-radius:4px; font-size:.92em; }
+ul, ol { padding-left: 1.4em; }
+li { margin: .3em 0; }
+hr { border: none; border-top: 1px solid #e4e7eb; margin: 2.4em 0; }
+em { color: #52606d; }
+a { color: var(--accent); }
+@media print { body { padding: 0; } h2 { page-break-after: avoid; } }
+
+/* ---- Lesson carousel ---- */
+html { scroll-behavior: smooth; }
+body.carousel { padding-top: 0; padding-bottom: 120px; }
+.lc-bar { position: sticky; top: 0; z-index: 20; background: rgba(255,255,255,.96);
+  backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+  margin: 0 -28px 28px; padding: 14px 28px 0; border-bottom: 1px solid #e4e7eb; }
+.lc-bar-row { display: flex; align-items: center; gap: 12px; justify-content: space-between; }
+.lc-course { font-size: .82rem; font-weight: 600; color: #52606d; letter-spacing: .02em;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+.lc-count { font-size: .82rem; font-weight: 700; color: var(--accent); white-space: nowrap; }
+.lc-jump { font: inherit; font-size: .85rem; color: #102a43; border: 1px solid #cbd2d9; border-radius: 8px;
+  padding: 6px 8px; background: #fff; max-width: 46%; cursor: pointer; }
+.lc-sim { font-size: .82rem; font-weight: 600; color: var(--accent); text-decoration: none; white-space: nowrap;
+  border: 1px solid var(--accent); border-radius: 8px; padding: 5px 10px; }
+.lc-sim:hover { background: var(--accent); color: #fff; }
+.lc-sim-cta { display: inline-block; margin: .4em 0 1.2em; background: var(--accent); color: #fff !important;
+  text-decoration: none; font-weight: 600; padding: 12px 20px; border-radius: 10px; }
+.lc-sim-cta:hover { filter: brightness(1.08); }
+@media (max-width: 640px) { .lc-course { display: none; } }
+.lc-progress { height: 4px; background: #e4e7eb; border-radius: 4px; margin-top: 12px; overflow: hidden; }
+.lc-progress > span { display: block; height: 100%; width: 0; background: var(--accent);
+  border-radius: 4px; transition: width .35s ease; }
+.lc-dots { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; padding: 10px 0 12px; }
+.lc-dot { width: 10px; height: 10px; border-radius: 50%; border: 0; padding: 0; cursor: pointer;
+  background: #d9e2ec; transition: transform .2s, background .2s; }
+.lc-dot.done { background: color-mix(in srgb, var(--accent) 45%, #ffffff); }
+.lc-dot.active { background: var(--accent); transform: scale(1.35); }
+.lc-dot:focus-visible, .lc-btn:focus-visible, .lc-jump:focus-visible { outline: 3px solid color-mix(in srgb, var(--accent) 40%, transparent); outline-offset: 2px; }
+.lc-viewport { overflow: hidden; }
+.lc-track { display: flex; align-items: flex-start; transition: transform .45s cubic-bezier(.22,.61,.36,1); will-change: transform; }
+.slide { flex: 0 0 100%; min-width: 100%; padding: 0 2px; visibility: hidden; }
+.slide.active { visibility: visible; }
+.slide:not(.active) { height: 0; overflow: hidden; }
+.slide > h2:first-child { margin-top: .2em; padding-top: 0; border-top: none; }
+.slide .lc-kicker { font-size: .78rem; font-weight: 700; text-transform: uppercase; letter-spacing: .08em;
+  color: var(--accent); margin: 0 0 -.4em; }
+.slide table { display: block; overflow-x: auto; }
+.lc-nav { position: fixed; left: 0; right: 0; bottom: 0; z-index: 20; background: rgba(255,255,255,.97);
+  border-top: 1px solid #e4e7eb; backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+.lc-nav-inner { max-width: 820px; margin: 0 auto; padding: 12px 28px calc(12px + env(safe-area-inset-bottom));
+  display: flex; gap: 12px; align-items: center; justify-content: space-between; }
+.lc-btn { font: inherit; font-weight: 600; font-size: .95rem; border-radius: 10px; padding: 10px 18px;
+  cursor: pointer; border: 1px solid #cbd2d9; background: #fff; color: #102a43; max-width: 48%;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.lc-btn.next { background: var(--accent); border-color: var(--accent); color: #fff; }
+.lc-btn:disabled { opacity: .35; cursor: default; }
+.lc-hint { font-size: .78rem; color: #9aa5b1; text-align: center; flex: 1; }
+@media (max-width: 640px) {
+  body.carousel { padding-left: 18px; padding-right: 18px; }
+  .lc-bar { margin: 0 -18px 22px; padding: 12px 18px 0; }
+  .lc-nav-inner { padding-left: 18px; padding-right: 18px; }
+  .lc-hint { display: none; }
+  .lc-btn { flex: 1; max-width: none; }
+  .lc-dot { width: 8px; height: 8px; }
+}
+@media (prefers-reduced-motion: reduce) { .lc-track, .lc-progress > span { transition: none; } html { scroll-behavior: auto; } }
+@media print {
+  .lc-bar, .lc-nav { display: none !important; }
+  .lc-viewport { overflow: visible; }
+  .lc-track { display: block; transform: none !important; }
+  .slide, .slide:not(.active) { visibility: visible; height: auto; overflow: visible; }
+  .slide + .slide { page-break-before: always; }
+}
+</style></head>
+<body class="carousel">
+<!--fw:chrome--><script src="../../assets/js/chrome.js" data-root="../../" data-ctx="{&quot;section&quot;: &quot;learn&quot;, &quot;crumbs&quot;: [[&quot;Home&quot;, &quot;index.html&quot;], [&quot;Learning Hub&quot;, &quot;learn/index.html&quot;], [&quot;Options&quot;, null]], &quot;top&quot;: [[&quot;Try the simulator&quot;, &quot;learn/options/simulator.html&quot;]], &quot;bottom&quot;: [], &quot;subnav&quot;: [], &quot;rule&quot;: null}"></script><!--/fw:chrome--><header class="lc-bar" aria-label="Lesson navigation">
+  <div class="lc-bar-row">
+    <span class="lc-course">Options: A Practical Learning Path</span>
+    <select class="lc-jump" aria-label="Jump to lesson"></select>
+    <a class="lc-sim" href="simulator.html" title="Options Payoff Simulator">▶ Simulator</a>
+    <span class="lc-count" aria-live="polite"></span>
+  </div>
+  <div class="lc-progress" role="presentation"><span></span></div>
+  <div class="lc-dots" role="tablist" aria-label="Lessons"></div>
+</header>
+<main class="lc-viewport" aria-roledescription="carousel">
+<div class="lc-track">
+<section class="slide" id="slide-intro" data-title="Welcome" aria-roledescription="slide" aria-label="Welcome">
+<div class="cover">
+  <h1>Options: A Practical Learning Path</h1>
+  <p class="sub">18 lessons — understanding calls, puts, and their serious risks</p>
+  <span class="badge">Learning Hub</span>
+</div>
+<p><em>This is educational content, not financial, tax, or legal advice.</em></p>
+<p>Welcome. This curriculum explains <strong>options</strong> for advanced beginners to intermediate investors who already understand stocks and ETFs. Options are an <strong>advanced</strong> instrument: some strategies have limited, defined risk, but others (especially selling options) can produce very large losses. These lessons emphasize understanding and risk control. There are <strong>18 lessons</strong>. Lessons 1–13 are free. Lessons 14–15, 17, and 18 are premium lessons on income strategies, options portfolio design, tax optimization, and using options to access US-domiciled ETFs from the EU.</p>
+<p>Each lesson follows a “learn → practice → decide” shape: a learning goal, why it matters in real life, a plain-English explanation, key terms defined the moment they appear, a real example, a decision scenario where you choose an action and see the trade-offs, a small exercise, common mistakes, a red flag, one costly mistake to remember, an action to take before the next lesson, a simulator idea, key takeaways, and a preview of what’s next.</p>
+<p><strong>A running example: CoffeeCo at $50.</strong> Throughout this path you’ll use one consistent underlying stock — <strong>CoffeeCo</strong>, trading at $50/share, the same fictional company followed in this Learning Hub’s Stocks path — so every payoff diagram, Greek, and strategy uses comparable numbers. You’ll also build a running <strong>Greeks Dashboard</strong>, adding one new row (delta, theta, vega) as each is introduced, and every strategy lesson carries an explicit <strong>risk label</strong>: defined risk, stock-like risk, large risk, or advanced only.</p>
+<blockquote>
+<p><strong>Risk warning up front:</strong> Buying options can lose 100% of what you pay. Selling (writing) some options can lose far more than you collect — potentially very large amounts. Treat options carefully.</p>
+</blockquote>
+</section>
+<section class="slide" id="slide-lesson-1-what-are-options-and-where-this-path-will-take-you" data-title="Lesson 1 — What Are Options, and Where This Path Will Take You" aria-roledescription="slide" aria-label="Lesson 1 — What Are Options, and Where This Path Will Take You">
+<h2 id="lesson-1-what-are-options-and-where-this-path-will-take-you">Lesson 1 — What Are Options, and Where This Path Will Take You</h2>
+<p><strong>Learning goal:</strong> Understand what an option is and see the full map of what you’ll learn.</p>
+<p><strong>Why this matters.</strong> You need the buyer/seller asymmetry from lesson one because it’s the single fact that explains every risk warning in this entire path: a buyer can only ever lose what they paid, but a seller can be on the hook for far more.</p>
+<p><strong>Plain-English explanation.</strong> An <strong>option</strong> is a contract that gives you the <em>right</em>, but not the <em>obligation</em>, to buy or sell a stock (or other asset) at a set price within a set time. You pay a fee for this right, called the <strong>premium</strong>. The key word is “right, not obligation”: unlike futures, an option buyer can simply let the option expire if it isn’t useful.</p>
+<p>There are two basic types. A <strong>call option</strong> gives the right to <em>buy</em> at a set price; a <strong>put option</strong> gives the right to <em>sell</em> at a set price. Buyers pay premium for these rights; <strong>sellers</strong> (also called <strong>writers</strong>) collect the premium but take on obligations if the buyer exercises the right.</p>
+<p>Options are used for several purposes: to <strong>speculate</strong> with leverage (a small premium can control a large amount of stock), to <strong>hedge</strong> (protect existing holdings against a drop), and to <strong>generate income</strong> (by selling options). Their flexibility is powerful, but the leverage and the obligations on the selling side make them advanced and potentially very risky.</p>
+<p><strong>Meet the running example: CoffeeCo at $50.</strong> Every lesson from here uses CoffeeCo, trading at $50/share, as the underlying stock. Keeping one stock and one starting price constant lets you compare strategies directly instead of re-learning the numbers each time.</p>
+<p><strong>Your learning path.</strong> Lessons 2–7 build the foundation: calls and puts, premium, strike price, expiration, intrinsic value, and time value. Lesson 8 introduces the “Greeks.” Lessons 9–12 cover practical strategies: covered calls, cash-secured puts, protective puts, and spreads. Lesson 13 covers risk management. Lessons 14–15 are premium: income strategies and portfolio design.</p>
+<p><strong>Important terms explained simply.</strong></p>
+<ul>
+<li><strong>Option:</strong> the right (not obligation) to buy or sell an asset at a set price by a set date.</li>
+<li><strong>Call / put:</strong> the right to buy / the right to sell.</li>
+<li><strong>Premium:</strong> the price paid for the option.</li>
+<li><strong>Writer (seller):</strong> the party who sells an option and takes on the obligation.</li>
+</ul>
+<p><strong>Practical example — the right-vs-obligation visual.</strong> CoffeeCo trades at $50. You buy a call option giving you the right to buy it at $52 within two months, paying a $3 premium per share (options usually cover 100 shares, so $300 total). If CoffeeCo jumps to $65, your right to buy at $52 is valuable — you profit, and the option seller is <em>obligated</em> to sell you shares at $52 regardless of the market price. If CoffeeCo stays below $52, your option expires worthless and you lose only the $300 premium — no more. The seller, meanwhile, had an open-ended obligation the entire time, whether or not you ever exercised.</p>
+<p><strong>Decision scenario.</strong> A friend says selling options is “easy money” because “most options expire worthless, so sellers usually win.” Is that framing complete? A. Yes — if most options expire worthless, selling is close to a sure thing. B. No — selling collects a high-probability, small, steady premium in exchange for an occasional large loss when the underlying moves sharply against the position; “usually wins, small amounts” and “occasionally loses, large amounts” can still net out poorly without careful risk control. <em>B. This asymmetry — small frequent gains versus rare large losses — is exactly why Lesson 13 treats risk management as the most important lesson in this path.</em></p>
+<p><strong>Mini exercise.</strong> An option contract typically covers how many shares? <em>Answer:</em> <strong>100 shares</strong>, so a $3 premium quote means $300 per contract.</p>
+<p><strong>Common mistakes.</strong></p>
+<ul>
+<li>Confusing the right (as a buyer) with the obligation (as a seller).</li>
+<li>Forgetting that buyers can lose 100% of the premium.</li>
+<li>Not realizing that selling certain options carries very large risk.</li>
+</ul>
+<p><strong>Red flag.</strong> Anyone describing option selling as “easy income” without mentioning the obligation side of the trade at all.</p>
+<p><strong>One mistake that costs money.</strong> Selling an option without first working out, in dollars, what the worst-case loss actually looks like.</p>
+<p><strong>Before you continue.</strong> Start a “Greeks Dashboard” note with three empty rows: Delta, Theta, Vega. You’ll fill in the first row in Lesson 8.</p>
+<p><strong>Key takeaways.</strong> An option is the right, not obligation, to buy (call) or sell (put) at a set price by a set date, for a premium. Buyers pay for rights; writers collect premium but take on obligations. Options are flexible but advanced and risky.</p>
+<p><strong>Suggested simulator idea.</strong> A “right vs. obligation” demo: show how a buyer can walk away (lose only premium) while a seller is obligated if exercised, using CoffeeCo at $50 as the default underlying.</p>
+<p><strong>Next lesson preview.</strong> Next we define the two building blocks in detail: calls and puts.</p>
+</section>
+<section class="slide" id="slide-lesson-2-calls-and-puts" data-title="Lesson 2 — Calls and Puts" aria-roledescription="slide" aria-label="Lesson 2 — Calls and Puts">
+<h2 id="lesson-2-calls-and-puts">Lesson 2 — Calls and Puts</h2>
+<p><strong>Learning goal:</strong> Understand calls and puts clearly and when each is used.</p>
+<p><strong>Why this matters.</strong> You need all four positions — not just “calls are bullish, puts are bearish” — because every strategy in this entire path, no matter how complex, is built from combining long call, long put, short call, and short put.</p>
+<p><strong>Plain-English explanation.</strong> The two basic options are calls and puts, and almost everything else is built from them.</p>
+<p>A <strong>call option</strong> gives the right to <em>buy</em> the underlying asset at the strike price. Call buyers profit when the stock rises well above the strike (their right to buy cheaply becomes valuable). You buy a call when you expect the price to go up.</p>
+<p>A <strong>put option</strong> gives the right to <em>sell</em> the underlying at the strike price. Put buyers profit when the stock falls well below the strike (their right to sell at a higher price becomes valuable). You buy a put when you expect the price to fall, or to protect a stock you own against a decline.</p>
+<p>For every buyer there’s a seller. A call <strong>seller</strong> is obligated to sell the stock at the strike if the buyer exercises; a put <strong>seller</strong> is obligated to buy it. Sellers collect premium up front but take on these obligations. Understanding all four positions — long call, long put, short call, short put — is the core of options literacy.</p>
+<p><strong>Important terms explained simply.</strong></p>
+<ul>
+<li><strong>Call option:</strong> the right to buy at the strike price (bullish for the buyer).</li>
+<li><strong>Put option:</strong> the right to sell at the strike price (bearish, or protective).</li>
+<li><strong>Long vs. short:</strong> buying an option vs. selling (writing) it.</li>
+<li><strong>Strike price:</strong> the agreed price to buy or sell (detailed in Lesson 4).</li>
+</ul>
+<p><strong>Practical example — the four-position explorer.</strong> CoffeeCo trades at $50. Long call ($52 strike): profits if CoffeeCo rises well above $52; max loss is the premium. Short call ($52 strike): profits if CoffeeCo stays below $52 (keeps the premium); max loss is large if CoffeeCo soars. Long put ($48 strike): profits if CoffeeCo falls well below $48; max loss is the premium. Short put ($48 strike): profits if CoffeeCo stays above $48 (keeps the premium); max loss is large if CoffeeCo craters. Four positions, two directions, two roles (buyer/seller) — this grid is the entire foundation of the path.</p>
+<p><strong>Decision scenario.</strong> You’re moderately bearish on CoffeeCo, currently $50, expecting a drop to around $45 over the next month. Which single position best expresses that view with defined risk? A. Short call — collect premium betting CoffeeCo won’t rise. B. Long put — pay a premium for the right to sell at a strike above the expected future price, with your loss capped at the premium. <em>B. A long put directly expresses a bearish view with defined risk (Lesson 1’s buyer/seller asymmetry in action); a short call also profits if you’re right, but carries the seller’s larger, less-defined risk if you’re wrong.</em></p>
+<p><strong>Mini exercise.</strong> You expect a stock to fall. Which option would you buy to profit: a call or a put? <em>Answer:</em> a <strong>put</strong> (the right to sell at a higher price as it drops).</p>
+<p><strong>Common mistakes.</strong></p>
+<ul>
+<li>Mixing up calls (bullish) and puts (bearish).</li>
+<li>Selling calls or puts without understanding the obligations.</li>
+<li>Buying options on a hunch without a clear price view.</li>
+</ul>
+<p><strong>Red flag.</strong> Entering any of the four positions without being able to state, out loud, who is obligated to do what if the option is exercised.</p>
+<p><strong>One mistake that costs money.</strong> Buying a put expecting to profit from a stock rising (confusing calls and puts under time pressure).</p>
+<p><strong>Before you continue.</strong> Write out the four-position grid (long call, short call, long put, short put) from memory, one sentence each on when you’d use it.</p>
+<p><strong>Key takeaways.</strong> A call is the right to buy (bullish); a put is the right to sell (bearish or protective). Buyers pay premium for rights; sellers collect premium and take obligations. The four positions — long/short call/put — are the foundation of all options strategies.</p>
+<p><strong>Suggested simulator idea.</strong> A four-position explorer: pick long/short call/put on CoffeeCo, set a stock move, and see who profits and who is obligated.</p>
+<p><strong>Next lesson preview.</strong> Next, the price you pay or receive: the premium.</p>
+</section>
+<section class="slide" id="slide-lesson-3-premium" data-title="Lesson 3 — Premium" aria-roledescription="slide" aria-label="Lesson 3 — Premium">
+<h2 id="lesson-3-premium">Lesson 3 — Premium</h2>
+<p><strong>Learning goal:</strong> Understand what an option premium is and what drives its size.</p>
+<p><strong>Why this matters.</strong> You need to know what actually drives a premium’s size because “the premium looks cheap” is one of this path’s clearest red flags — a low price often means the option needs an equally large, fast move to ever pay off.</p>
+<p><strong>Plain-English explanation.</strong> The <strong>premium</strong> is the price of an option — what the buyer pays and the seller receives. It’s quoted per share, and since one contract usually covers 100 shares, the total cost is the quote × 100. A premium of $2.50 means $250 per contract.</p>
+<p>The premium is determined by several factors. The bigger the chance the option ends up valuable, the higher the premium. Key drivers: how far the strike is from the current price (closer/in-the-money options cost more), <strong>time to expiration</strong> (more time means more chance, so higher premium), and <strong>volatility</strong> (the more the stock swings, the higher the premium, because big moves make options more likely to pay off). Interest rates and dividends play smaller roles.</p>
+<p>For the buyer, the premium is the maximum they can lose. For the seller, it’s the income received — but in exchange for taking on risk that can be much larger than the premium. Understanding what makes premiums expensive or cheap (especially volatility) is central to using options wisely.</p>
+<p><strong>Important terms explained simply.</strong></p>
+<ul>
+<li><strong>Premium:</strong> the price of the option (per share; × 100 per contract).</li>
+<li><strong>Time to expiration:</strong> how long until the option expires; more time, higher premium.</li>
+<li><strong>Implied volatility:</strong> the market’s expectation of future price swings, a big premium driver.</li>
+<li><strong>Max loss (buyer):</strong> the premium is the most an option buyer can lose.</li>
+</ul>
+<p><strong>Practical example — the premium × 100 calculator.</strong> A CoffeeCo call is quoted at $4.00, so one contract costs $4.00 × 100 = <strong>$400</strong>. Of that price, some reflects how close CoffeeCo’s $50 price is to the strike, and some reflects the time left and CoffeeCo’s volatility. A far-out-of-the-money CoffeeCo call quoted at just $0.30 costs only $30 per contract — but needs a much larger, faster move to ever become profitable.</p>
+<p><strong>Decision scenario.</strong> Two CoffeeCo calls expire in the same month. Call A (near-the-money) costs $4.00. Call B (far out-of-the-money) costs $0.30. A friend says B is the “smarter buy because it’s so cheap.” Do you agree? A. Yes — lower premium means less to lose, so it’s the safer, smarter choice. B. No — the cheap premium reflects a low probability of paying off; B needs a large, fast move in CoffeeCo just to become profitable, which is a specific, demanding bet, not a “safer” one. <em>B. “The premium looks cheap, but the option needs a large, fast move to work” is this path’s central red flag, and it applies exactly here.</em></p>
+<p><strong>Mini exercise.</strong> An option is quoted at $1.75. What does one contract cost? <em>Answer:</em> $1.75 × 100 = <strong>$175</strong>.</p>
+<p><strong>Common mistakes.</strong></p>
+<ul>
+<li>Forgetting to multiply the quote by 100.</li>
+<li>Buying options when volatility (and premiums) are very high, overpaying.</li>
+<li>Ignoring that the buyer’s entire premium can be lost.</li>
+</ul>
+<p><strong>Red flag.</strong> A very cheap premium on an option that needs an unusually large, fast move in the stock to ever become profitable.</p>
+<p><strong>One mistake that costs money.</strong> Buying a batch of ultra-cheap, far-out-of-the-money options purely because “you can buy a lot of them,” without checking how unlikely each one is to pay off.</p>
+<p><strong>Before you continue.</strong> Note in your Greeks Dashboard file: “Premium drivers: distance from strike, time to expiration, volatility. Cheap premium = low odds, not a bargain.”</p>
+<p><strong>Key takeaways.</strong> The premium is the option’s price (× 100 per contract), driven mainly by how close the strike is, time to expiration, and volatility. It’s the buyer’s maximum loss and the seller’s income (in exchange for larger risk).</p>
+<p><strong>Suggested simulator idea.</strong> A premium-driver tool: adjust time, volatility, and strike distance on a CoffeeCo option, and watch the premium rise or fall.</p>
+<p><strong>Next lesson preview.</strong> Next, the price that defines the contract: the strike price.</p>
+</section>
+<section class="slide" id="slide-lesson-4-strike-price" data-title="Lesson 4 — Strike Price" aria-roledescription="slide" aria-label="Lesson 4 — Strike Price">
+<h2 id="lesson-4-strike-price">Lesson 4 — Strike Price</h2>
+<p><strong>Learning goal:</strong> Understand the strike price and the “moneyness” of an option.</p>
+<p><strong>Why this matters.</strong> You need moneyness because it’s the vocabulary every later lesson assumes you already have — strategies are described in terms of ITM, ATM, and OTM strikes without re-explaining them each time.</p>
+<p><strong>Plain-English explanation.</strong> The <strong>strike price</strong> (or exercise price) is the fixed price at which the option lets you buy (call) or sell (put) the underlying. It’s the reference point for everything: whether the option has value depends on where the stock price is relative to the strike.</p>
+<p>This relationship is called <strong>moneyness</strong>. An option is <strong>in the money (ITM)</strong> when exercising it would be profitable (a call with a strike <em>below</em> the stock price; a put with a strike <em>above</em> it). It’s <strong>at the money (ATM)</strong> when the strike is roughly equal to the stock price. It’s <strong>out of the money (OTM)</strong> when exercising wouldn’t make sense yet (a call strike <em>above</em> the stock; a put strike <em>below</em> it).</p>
+<p>Strike choice shapes the trade. Out-of-the-money options are cheaper but need a bigger move to pay off; in-the-money options cost more but are more likely to retain value. Choosing the right strike is a balance between cost, probability, and how big a move you expect.</p>
+<p><strong>Important terms explained simply.</strong></p>
+<ul>
+<li><strong>Strike price:</strong> the fixed price to buy (call) or sell (put) the underlying.</li>
+<li><strong>In the money (ITM):</strong> exercising would be profitable.</li>
+<li><strong>At the money (ATM):</strong> strike ≈ current stock price.</li>
+<li><strong>Out of the money (OTM):</strong> exercising wouldn’t yet make sense; cheaper, needs a bigger move.</li>
+</ul>
+<p><strong>Practical example — the moneyness slider.</strong> CoffeeCo trades at $50. A call with a $45 strike is <em>in the money</em> (you could buy at $45, below the $50 market). A call with a $55 strike is <em>out of the money</em> (no point buying at $55 when the market is $50) — it’s cheaper, but CoffeeCo must rise above $55 (plus the premium) to profit. A put with a $55 strike would be <em>in the money</em> (you could sell at $55, above market).</p>
+<p><strong>Decision scenario.</strong> You want to buy a CoffeeCo call and are choosing between a $45 strike (ITM, expensive) and a $60 strike (far OTM, cheap). You believe CoffeeCo will drift up modestly to about $53 over the next month. Which strike better matches that specific view? A. The $60 strike, because it’s cheaper and offers more “leverage” if you’re right. B. The $45 strike (or something closer to at-the-money, like $50-52), because your actual forecast of $53 doesn’t come close to justifying a $60 strike — the cheap option needs a move you don’t actually expect. <em>B. Strike choice should match your actual price forecast, not just your budget — buying the cheapest option regardless of your view is how Lesson 3’s red flag shows up in practice.</em></p>
+<p><strong>Mini exercise.</strong> A stock is at $50. Is a call with a $45 strike in or out of the money? <em>Answer:</em> <strong>in the money</strong> (you could buy at $45, below the $50 market).</p>
+<p><strong>Common mistakes.</strong></p>
+<ul>
+<li>Buying cheap, far-out-of-the-money options that rarely pay off.</li>
+<li>Misjudging moneyness for puts (it’s the mirror image of calls).</li>
+<li>Ignoring how strike choice changes the probability of profit.</li>
+</ul>
+<p><strong>Red flag.</strong> Choosing a strike based purely on how cheap it is, with no connection to an actual price forecast.</p>
+<p><strong>One mistake that costs money.</strong> Buying a far-OTM call because “it’s what I can afford,” instead of sizing a more reasonably-priced position at a strike that matches your actual view.</p>
+<p><strong>Before you continue.</strong> For a CoffeeCo position you might consider, write your own price forecast first, then choose a strike that matches it — in that order.</p>
+<p><strong>Key takeaways.</strong> The strike is the fixed buy/sell price that defines the option. Moneyness (ITM/ATM/OTM) describes the strike relative to the stock price. Strike choice trades off cost, probability, and the size of move needed.</p>
+<p><strong>Suggested simulator idea.</strong> A moneyness slider: move CoffeeCo’s price relative to a fixed strike and watch the option shift between ITM, ATM, and OTM.</p>
+<p><strong>Next lesson preview.</strong> Next, the clock on every option: expiration.</p>
+</section>
+<section class="slide" id="slide-lesson-5-expiration" data-title="Lesson 5 — Expiration" aria-roledescription="slide" aria-label="Lesson 5 — Expiration">
+<h2 id="lesson-5-expiration">Lesson 5 — Expiration</h2>
+<p><strong>Learning goal:</strong> Understand option expiration and how time pressure affects options.</p>
+<p><strong>Why this matters.</strong> You need to respect the expiration clock because it’s the source of this path’s “time-decay clock” idea: being right about direction but too slow can still lose money.</p>
+<p><strong>Plain-English explanation.</strong> Every option has an <strong>expiration date</strong> — the deadline after which it no longer exists. Up to that date, the option holder can <strong>exercise</strong> it (use their right) or, more commonly, sell it to someone else. At expiration, an option that’s out of the money simply expires worthless; one that’s in the money is typically exercised or settled automatically.</p>
+<p>Time is critical because options are <strong>wasting assets</strong> — their value erodes as expiration approaches, all else equal. This erosion is called <strong>time decay</strong> (more in Lesson 7). A long-dated option gives the stock more time to move favorably, so it’s worth more; a near-expiration option has little time left and can lose value quickly even if the stock barely moves.</p>
+<p>Expirations range from weekly to monthly to long-dated (sometimes a year or more out, called <strong>LEAPS</strong>). Short-dated options are cheaper but decay fast and demand quick, correct moves; longer-dated options cost more but give your view time to play out. Choosing expiration is as important as choosing strike.</p>
+<p><strong>Important terms explained simply.</strong></p>
+<ul>
+<li><strong>Expiration date:</strong> the deadline after which the option ends.</li>
+<li><strong>Exercise:</strong> using the option’s right to buy or sell.</li>
+<li><strong>Wasting asset:</strong> something that loses value as time passes.</li>
+<li><strong>LEAPS:</strong> long-dated options (often a year or more to expiration).</li>
+</ul>
+<p><strong>Practical example — the time-decay countdown.</strong> Two CoffeeCo call options have the same $52 strike, but one expires in one week and the other in six months. The six-month option costs much more, because CoffeeCo has far more time to rise above $52. The one-week option is cheap but must be right almost immediately — if CoffeeCo doesn’t move soon, time decay erodes it to nothing within days.</p>
+<p><strong>Decision scenario.</strong> You believe CoffeeCo will eventually rise above $52, but you’re not sure exactly when — it could take anywhere from two weeks to four months. Do you buy the one-week call or the six-month call? A. The one-week call, since it’s cheaper and you can always buy another one later. B. The six-month call (or something with a similar buffer), since your own timeline is uncertain, and a short-dated option’s rapid decay punishes exactly the kind of “right eventually, wrong on timing” scenario you’ve described. <em>B. Matching expiration to the actual uncertainty in your timeline is as important as matching strike to your price forecast (Lesson 4).</em></p>
+<p><strong>Mini exercise.</strong> All else equal, which is worth more: an option expiring next week or one expiring in six months? <em>Answer:</em> the <strong>six-month</strong> option (more time for a favorable move).</p>
+<p><strong>Common mistakes.</strong></p>
+<ul>
+<li>Buying very short-dated options and being killed by rapid time decay.</li>
+<li>Holding options to expiration and forgetting they can expire worthless.</li>
+<li>Ignoring expiration choice when planning a trade.</li>
+</ul>
+<p><strong>Red flag.</strong> Choosing a very short expiration purely because it’s cheap, without a specific reason to expect the move within that exact window.</p>
+<p><strong>One mistake that costs money.</strong> Buying weekly options repeatedly for a view that actually takes months to play out, paying rapid decay costs over and over.</p>
+<p><strong>Before you continue.</strong> For any CoffeeCo trade idea, write down your expected timeline before picking an expiration date — not after.</p>
+<p><strong>Key takeaways.</strong> Options expire on a set date; before then you can exercise or sell. They’re wasting assets that lose value as expiration nears (time decay). Short-dated options are cheap but decay fast; longer-dated ones cost more but give your view time.</p>
+<p><strong>Suggested simulator idea.</strong> A countdown tool: show a CoffeeCo option’s value eroding as days to expiration shrink, all else equal.</p>
+<p><strong>Next lesson preview.</strong> Next, the part of an option’s value that comes from the stock price: intrinsic value.</p>
+</section>
+<section class="slide" id="slide-lesson-6-intrinsic-value" data-title="Lesson 6 — Intrinsic Value" aria-roledescription="slide" aria-label="Lesson 6 — Intrinsic Value">
+<h2 id="lesson-6-intrinsic-value">Lesson 6 — Intrinsic Value</h2>
+<p><strong>Learning goal:</strong> Understand intrinsic value — the “real” portion of an option’s price.</p>
+<p><strong>Why this matters.</strong> You need to split premium into its two parts because “how much of what I’m paying is real value right now, versus a bet on the future” is a question every option buyer should be able to answer before clicking buy.</p>
+<p><strong>Plain-English explanation.</strong> An option’s premium is made of two parts: <strong>intrinsic value</strong> and <strong>time value</strong> (next lesson). <strong>Intrinsic value</strong> is the amount by which an option is in the money — the immediate, real value if you exercised it right now. An out-of-the-money option has zero intrinsic value.</p>
+<p>For a <strong>call</strong>, intrinsic value = stock price − strike price (if positive; otherwise zero). For a <strong>put</strong>, intrinsic value = strike price − stock price (if positive; otherwise zero). It can never be negative, because you’d simply not exercise an option that isn’t beneficial.</p>
+<p>Intrinsic value is the “hard floor” of an in-the-money option’s worth. If a call has $6 of intrinsic value, it can’t sensibly trade for less than about $6 (per share), because that value is locked in by the stock price. Anything above intrinsic value is time value — the price you pay for the <em>possibility</em> of further favorable moves before expiration.</p>
+<p><strong>Important terms explained simply.</strong></p>
+<ul>
+<li><strong>Intrinsic value:</strong> the in-the-money amount; the value if exercised now.</li>
+<li><strong>Call intrinsic value:</strong> stock price − strike (if positive, else zero).</li>
+<li><strong>Put intrinsic value:</strong> strike − stock price (if positive, else zero).</li>
+<li><strong>Floor:</strong> intrinsic value sets a minimum for an in-the-money option’s price.</li>
+</ul>
+<p><strong>Practical example — the premium splitter.</strong> CoffeeCo trades at $58. A call with a $50 strike has intrinsic value of $58 − $50 = <strong>$8</strong> per share. If that call’s premium is $10, then $8 is intrinsic value and $2 is time value. A call with a $65 strike has <em>zero</em> intrinsic value (CoffeeCo is below the strike), so its entire premium would be time value.</p>
+<p><strong>Decision scenario.</strong> CoffeeCo is at $58. A $50-strike call trades at $9 — one dollar <em>below</em> its $8 intrinsic value. Is that possible in a liquid, well-functioning market? A. Sure, prices can be anything the market decides. B. Not normally — intrinsic value is a hard floor for a liquid option; a price below intrinsic value would typically be arbitraged away almost immediately, so this would suggest a stale quote, extremely low liquidity, or a data error, not a genuine bargain. <em>B. Recognizing when a quoted price doesn’t make sense relative to intrinsic value is a basic sanity check worth having.</em></p>
+<p><strong>Mini exercise.</strong> A stock is at $90. A put has a $95 strike. What’s its intrinsic value? <em>Answer:</em> $95 − $90 = <strong>$5</strong> per share.</p>
+<p><strong>Common mistakes.</strong></p>
+<ul>
+<li>Thinking an out-of-the-money option has intrinsic value (it has none).</li>
+<li>Confusing total premium with intrinsic value (premium includes time value).</li>
+<li>Forgetting intrinsic value can’t be negative.</li>
+</ul>
+<p><strong>Red flag.</strong> A quoted option price below its calculable intrinsic value — a sign of a stale quote or illiquidity, not a real opportunity.</p>
+<p><strong>One mistake that costs money.</strong> Assuming an option’s entire premium is “real” value without separating out how much is time value that will decay to zero by expiration.</p>
+<p><strong>Before you continue.</strong> Pick a CoffeeCo call and put from earlier lessons and calculate the intrinsic value of each by hand.</p>
+<p><strong>Key takeaways.</strong> Intrinsic value is the in-the-money amount — the value if exercised now (call: stock − strike; put: strike − stock; never negative). It sets a floor for an in-the-money option’s price; the rest of the premium is time value.</p>
+<p><strong>Suggested simulator idea.</strong> A value-splitter: enter CoffeeCo’s price, a strike, and a premium, and break it into intrinsic and time value.</p>
+<p><strong>Next lesson preview.</strong> Next, the other half of premium, and why it fades: time value.</p>
+</section>
+<section class="slide" id="slide-lesson-7-time-value" data-title="Lesson 7 — Time Value" aria-roledescription="slide" aria-label="Lesson 7 — Time Value">
+<h2 id="lesson-7-time-value">Lesson 7 — Time Value</h2>
+<p><strong>Learning goal:</strong> Understand time value and time decay, and why they matter so much.</p>
+<p><strong>Why this matters.</strong> You need to picture the time-decay clock ticking because it explains the single most common heartbreak in options: being completely right about the stock’s direction while still losing money on the option.</p>
+<p><strong>Plain-English explanation.</strong> <strong>Time value</strong> (or “extrinsic value”) is the part of an option’s premium beyond its intrinsic value. It represents the value of <em>possibility</em> — the chance that the stock moves further in your favor before expiration. The more time remaining and the more volatile the stock, the larger the time value.</p>
+<p>The crucial feature is <strong>time decay</strong> (often called <strong>theta</strong>): time value steadily erodes as expiration approaches, and this erosion <em>accelerates</em> in the final weeks. An option losing time value every day is working against the buyer and in favor of the seller. This is why buyers can be right about direction but still lose money if the move is too slow, and why some sellers aim to profit from decay.</p>
+<p>Time decay is not linear — an option might lose value slowly with months to go, then rapidly in the last weeks. Buyers should respect this clock; sellers harness it but take on the larger directional risks. Understanding time value explains much of why options behave as they do.</p>
+<p><strong>Important terms explained simply.</strong></p>
+<ul>
+<li><strong>Time value (extrinsic value):</strong> premium beyond intrinsic value; the value of possibility.</li>
+<li><strong>Time decay (theta):</strong> the steady erosion of time value as expiration nears.</li>
+<li><strong>Accelerating decay:</strong> time value falls faster in the final weeks.</li>
+<li><strong>Slow-move risk:</strong> being right on direction but losing to decay because the move was too slow.</li>
+</ul>
+<p><strong>Practical example — the time-decay clock.</strong> You buy a CoffeeCo call for $5 when the stock is at the $50 strike (so all $5 is time value, zero intrinsic). CoffeeCo barely moves for several weeks. Even though it hasn’t fallen, your option might now be worth only $3 — time decay ate $2 of value. Picture a clock face ticking down: slow in the early weeks, fast in the final days. You were not wrong about direction (CoffeeCo didn’t drop), but the lack of a <em>timely</em> move cost you. Meanwhile, the option’s seller benefited from that decay.</p>
+<p><strong>Decision scenario.</strong> You bought a CoffeeCo call three weeks ago. CoffeeCo has drifted up slightly, but your option’s value has actually fallen slightly too. Why might that be, and what does it tell you about holding on? A. The market must be wrong; the option should be worth more if the stock rose. B. Time decay likely outpaced the modest price gain — the clock is now ticking faster as expiration nears, and a small favorable move may no longer be enough to offset it. <em>B. This is exactly the “slow-move risk” this lesson describes: correct direction, insufficient speed, decay wins.</em></p>
+<p><strong>Mini exercise.</strong> An option’s premium is $7 and its intrinsic value is $4. How much is time value? <em>Answer:</em> $7 − $4 = <strong>$3</strong>.</p>
+<p><strong>Common mistakes.</strong></p>
+<ul>
+<li>Ignoring time decay and holding losing options hoping for a late move.</li>
+<li>Buying short-dated options where decay is brutal.</li>
+<li>Not realizing you can be right on direction yet lose to slow timing.</li>
+</ul>
+<p><strong>Red flag.</strong> Holding a losing long option purely on hope, with less than a few weeks to expiration and accelerating decay already working against you.</p>
+<p><strong>One mistake that costs money.</strong> Holding a long option through the final, fastest-decaying weeks without a plan, watching time value evaporate while waiting for a move that never quite arrives in time.</p>
+<p><strong>Before you continue.</strong> Fill in the “Theta” row of your Greeks Dashboard: “Time decay accelerates near expiration; it works against long option buyers and for option sellers.”</p>
+<p><strong>Key takeaways.</strong> Time value is the premium beyond intrinsic value — the price of possibility — and it decays over time (theta), accelerating near expiration. Decay works against buyers and can benefit sellers. Respect the clock.</p>
+<p><strong>Suggested simulator idea.</strong> A theta-decay curve: show a CoffeeCo option’s time value eroding over its life, accelerating in the final weeks.</p>
+<p><strong>Next lesson preview.</strong> Next, the measures that describe how options react: the Greeks.</p>
+</section>
+<section class="slide" id="slide-lesson-8-the-greeks" data-title="Lesson 8 — The Greeks" aria-roledescription="slide" aria-label="Lesson 8 — The Greeks">
+<h2 id="lesson-8-the-greeks">Lesson 8 — The Greeks</h2>
+<p><strong>Learning goal:</strong> Get a plain-English grasp of the main option “Greeks.”</p>
+<p><strong>Why this matters.</strong> You need delta, theta, and vega specifically because together they answer the three questions that matter for almost any position: how much does this move with the stock, how much am I losing to time, and how exposed am I to volatility changing?</p>
+<p><strong>Plain-English explanation.</strong> The <strong>Greeks</strong> are a set of measures (named with Greek letters) that describe how an option’s price reacts to different factors. You don’t need to calculate them, but understanding what each one means helps you anticipate how an option will behave.</p>
+<p><strong>Delta</strong> measures how much the option’s price changes when the stock moves $1. A delta of 0.50 means the option gains about $0.50 if the stock rises $1. It also roughly approximates the chance the option finishes in the money. <strong>Gamma</strong> measures how fast delta itself changes — higher gamma means delta shifts quickly as the stock moves. <strong>Theta</strong> measures time decay — how much value the option loses per day (Lesson 7). <strong>Vega</strong> measures sensitivity to volatility — how much the premium changes when expected volatility rises or falls. <strong>Rho</strong> measures sensitivity to interest rates (usually minor).</p>
+<p>In practice, beginners focus mostly on delta (directional exposure), theta (time decay working for or against them), and vega (volatility risk). The Greeks turn vague feelings about an option into concrete sensitivities you can plan around.</p>
+<p><strong>Important terms explained simply.</strong></p>
+<ul>
+<li><strong>Delta:</strong> price change per $1 move in the stock (and rough probability of finishing ITM).</li>
+<li><strong>Gamma:</strong> how fast delta changes as the stock moves.</li>
+<li><strong>Theta:</strong> daily time decay.</li>
+<li><strong>Vega:</strong> sensitivity to changes in volatility.</li>
+</ul>
+<p><strong>Practical example — completing the Greeks Dashboard.</strong> You hold a CoffeeCo call with a delta of 0.40, theta of −0.05, and vega of 0.10. If CoffeeCo rises $1, the option gains about $0.40 (delta). Each day that passes, it loses about $0.05 to time decay (theta). If expected volatility jumps, the option gains about $0.10 per point of volatility (vega). Fill in your Greeks Dashboard: Delta 0.40 (moderate directional exposure) · Theta −0.05/day (modest daily decay) · Vega 0.10 (some volatility sensitivity).</p>
+<p><strong>Decision scenario.</strong> You’re comparing two CoffeeCo calls: Call A has delta 0.20, theta −0.02, vega 0.05. Call B has delta 0.70, theta −0.08, vega 0.15. Which one behaves more like owning the stock outright, and which is more sensitive to time and volatility? A. Call A behaves more like the stock, and is more time/volatility sensitive. B. Call B behaves more like the stock (higher delta means it moves more like a share for share), while also being more sensitive to both time decay and volatility changes (larger theta and vega). <em>B. Higher delta doesn’t reduce the other sensitivities — a deep-ITM option moves more like stock but often still carries meaningful theta and vega exposure alongside that delta.</em></p>
+<p><strong>Mini exercise.</strong> An option has a delta of 0.60. Roughly how much does it gain if the stock rises $1? <em>Answer:</em> about <strong>$0.60</strong> per share.</p>
+<p><strong>Common mistakes.</strong></p>
+<ul>
+<li>Trading options without any sense of delta (directional exposure).</li>
+<li>Ignoring theta and being surprised when time decay eats value.</li>
+<li>Overlooking vega and getting hurt when volatility drops after a purchase.</li>
+</ul>
+<p><strong>Red flag.</strong> Entering a position with no idea of its delta, theta, or vega — trading purely on a price chart with no sense of the option’s actual sensitivities.</p>
+<p><strong>One mistake that costs money.</strong> Buying an option right before a known volatility-crushing event (like an earnings announcement passing), then losing money to a vega decline even though the direction call was correct.</p>
+<p><strong>Before you continue.</strong> Finalize your Greeks Dashboard with all three rows filled in from this lesson’s example, and reuse this template for every future position.</p>
+<p><strong>Key takeaways.</strong> The Greeks describe how an option reacts: delta (stock moves), gamma (how fast delta changes), theta (time decay), vega (volatility), rho (rates). Beginners focus on delta, theta, and vega to anticipate behavior.</p>
+<p><strong>Suggested simulator idea.</strong> A Greeks dashboard: set delta, theta, and vega for a CoffeeCo option, apply a stock move, a day passing, and a volatility change, and show the combined effect on the premium.</p>
+<p><strong>Next lesson preview.</strong> Now we apply options to real strategies, starting with covered calls.</p>
+<hr />
+<h3 id="checkpoint-before-you-continue-after-lesson-8">✅ Checkpoint — Before You Continue (After Lesson 8)</h3>
+<p>Before moving into strategies, make sure you can answer these without looking back:</p>
+<ul>
+<li>Can you explain the difference between a long call and a short call using CoffeeCo as the example?</li>
+<li>Can you calculate an option’s intrinsic value and split it from time value?</li>
+<li>Can you explain why an option can lose value even if you were right about direction?</li>
+<li>Can you read a simple delta/theta/vega dashboard and explain what each number means?</li>
+<li>Can you explain why “the premium looks cheap” is this path’s central red flag?</li>
+</ul>
+<p>If any of these feel shaky, skim back before continuing — Lessons 9 through 13 assume you’re comfortable with all five.</p>
+</section>
+<section class="slide" id="slide-lesson-9-covered-calls" data-title="Lesson 9 — Covered Calls" aria-roledescription="slide" aria-label="Lesson 9 — Covered Calls">
+<h2 id="lesson-9-covered-calls">Lesson 9 — Covered Calls</h2>
+<p><strong>Learning goal:</strong> Understand the covered call strategy, a common income approach.</p>
+<p><strong>Why this matters.</strong> You need to know exactly what you’re giving up in exchange for premium income, because a covered call isn’t free money — it’s a specific, quantifiable trade of upside for cash.</p>
+<p><strong>Risk label: stock-like risk (capped upside, full downside).</strong></p>
+<p><strong>Plain-English explanation.</strong> A <strong>covered call</strong> means owning 100 shares of a stock and selling a call option against them. You collect the premium as income, and the call is “covered” because you already own the shares you’d have to deliver if the buyer exercises — so your risk is limited compared to selling a call without owning the stock.</p>
+<p>The trade-off: in exchange for the premium income, you cap your upside. If the stock rises above the strike, the buyer exercises and you must sell your shares at the strike — you keep the premium and gains up to the strike, but miss any gains beyond it. If the stock stays flat or falls, you keep the premium as a cushion, though you still bear the stock’s downside (minus the premium).</p>
+<p>Covered calls suit investors who own stock they’re willing to sell at a certain price and want extra income from sideways or modestly rising stocks. It’s considered one of the more conservative options strategies, but it’s not risk-free — you still own the stock and can lose money if it drops sharply.</p>
+<p><strong>Important terms explained simply.</strong></p>
+<ul>
+<li><strong>Covered call:</strong> owning 100 shares and selling a call against them.</li>
+<li><strong>Covered (vs. naked):</strong> backed by shares you own (vs. selling without owning — far riskier).</li>
+<li><strong>Capped upside:</strong> your gain is limited to the strike plus the premium.</li>
+<li><strong>Premium income:</strong> the cash you collect for selling the call.</li>
+</ul>
+<p><strong>Practical example — the capped-upside payoff chart.</strong> You own 100 shares of CoffeeCo at $50 and sell a call with a $55 strike for a $2 premium ($200 income). Payoff at expiration: at $45, you keep the $200 premium, cushioning a $500 stock loss to net −$300. At $50 (flat), you keep the $200 premium as pure gain. At $55, you keep the $200 premium plus $500 in stock gains = $700. At $65, you’re still capped at $700 total — the extra $1,000 of stock gain above $55 goes to the call buyer instead of you.</p>
+<p><strong>Decision scenario.</strong> You own CoffeeCo at $50 and strongly believe it could double this year on a specific catalyst. Do you sell a $55 covered call against it for extra income? A. Yes — the extra premium income is always worth collecting. B. Probably not on this specific stock right now — a covered call caps your upside exactly where you believe the biggest gains might occur, which contradicts your own strong bullish view; it fits better on a stock you expect to move sideways or rise only modestly. <em>B. This lesson’s whole point is that covered calls suit a specific view (flat to modestly up), not every stock you own regardless of your outlook.</em></p>
+<p><strong>Mini exercise.</strong> You sell a covered call with a $55 strike for a $2 premium. Above what price do you start missing further gains? <em>Answer:</em> above <strong>$55</strong> (you must sell at the strike, keeping gains only up to $55 plus the premium).</p>
+<p><strong>Common mistakes.</strong></p>
+<ul>
+<li>Selling covered calls on stocks you don’t actually want to sell.</li>
+<li>Forgetting you still bear the full downside of owning the stock.</li>
+<li>Chasing premium with strikes so low you’re likely to lose the shares cheaply.</li>
+</ul>
+<p><strong>Red flag.</strong> Selling a covered call on a stock you strongly expect to make a large, specific move soon — capping the exact upside you’re betting on.</p>
+<p><strong>One mistake that costs money.</strong> Selling a covered call with a strike so close to the current price that a modest, expected rally gets fully capped away for a small premium.</p>
+<p><strong>Before you continue.</strong> For a stock you own (real or the CoffeeCo example), write down the strike you’d be genuinely content to sell at before choosing a covered call strike.</p>
+<p><strong>Key takeaways.</strong> A covered call (own 100 shares, sell a call) generates premium income in exchange for capping upside above the strike. It’s relatively conservative but still carries the stock’s downside risk. Use it on stocks you’d be content to sell at the strike.</p>
+<p><strong>Suggested simulator idea.</strong> A covered-call payoff tool: set CoffeeCo’s price, strike, and premium, and chart the outcome across a range of ending prices.</p>
+<p><strong>Next lesson preview.</strong> Next, a strategy to get paid while waiting to buy: cash-secured puts.</p>
+</section>
+<section class="slide" id="slide-lesson-10-cash-secured-puts" data-title="Lesson 10 — Cash-Secured Puts" aria-roledescription="slide" aria-label="Lesson 10 — Cash-Secured Puts">
+<h2 id="lesson-10-cash-secured-puts">Lesson 10 — Cash-Secured Puts</h2>
+<p><strong>Learning goal:</strong> Understand the cash-secured put, a strategy to earn income or buy stock at a discount.</p>
+<p><strong>Why this matters.</strong> You need to treat this as a genuine willingness-to-buy strategy, not a yield trick, because the worst-case outcome is being forced to buy a falling stock — which only makes sense if you wanted to own it anyway.</p>
+<p><strong>Risk label: stock-like risk (obligated to buy if assigned).</strong></p>
+<p><strong>Plain-English explanation.</strong> A <strong>cash-secured put</strong> means selling a put option while setting aside enough cash to buy the stock if you’re assigned. You collect the premium as income, and you’re “secured” because you have the cash ready to fulfill your obligation to buy at the strike if the buyer exercises.</p>
+<p>There are two good outcomes. If the stock stays <em>above</em> the strike, the put expires worthless and you simply keep the premium as income. If the stock falls <em>below</em> the strike, you’re obligated to buy 100 shares at the strike — but since you wanted to own the stock anyway, you’re buying it at a price you chose, effectively at a discount thanks to the premium you collected. Either way, you get paid for your willingness to buy.</p>
+<p>The risk: if the stock falls far below the strike, you must still buy at the strike, taking a loss on shares now worth much less (cushioned only by the premium). So you should only sell cash-secured puts on stocks you genuinely want to own, at a strike you’d be happy to pay, with the cash truly set aside.</p>
+<p><strong>Important terms explained simply.</strong></p>
+<ul>
+<li><strong>Cash-secured put:</strong> selling a put while reserving cash to buy the stock if assigned.</li>
+<li><strong>Assignment:</strong> being obligated to buy (for a put) when the buyer exercises.</li>
+<li><strong>Effective purchase price:</strong> the strike minus the premium you collected.</li>
+<li><strong>Income or ownership:</strong> you either keep the premium or buy the stock you wanted.</li>
+</ul>
+<p><strong>Practical example — the effective purchase price calculator.</strong> CoffeeCo trades at $52. You’d be happy to own it at $50, so you sell a put with a $50 strike for a $1.50 premium ($150), reserving $5,000 to buy 100 shares if needed. If CoffeeCo stays above $50, you keep the $150 income. If it falls to $48, you must buy at $50 — but your effective cost is $50 − $1.50 = <strong>$48.50</strong>, roughly the current price, on a stock you wanted anyway. The danger is a crash to, say, $35, where you still pay $50.</p>
+<p><strong>Decision scenario.</strong> CoffeeCo trades at $52, but you don’t actually want to own it — you’re just attracted to a high premium on a $50 put. Do you sell it anyway? A. Yes — the premium income is attractive regardless of whether you want the stock. B. No — this lesson is explicit that cash-secured puts belong only on stocks you genuinely want to own; selling one purely for yield on a stock you don’t want turns a reasonable strategy into an unwanted obligation waiting to happen. <em>B. The “effective discount” framing only works if owning the stock was the goal all along.</em></p>
+<p><strong>Mini exercise.</strong> You sell a $50-strike put for a $1.50 premium. If assigned, what’s your effective purchase price per share? <em>Answer:</em> $50 − $1.50 = <strong>$48.50</strong>.</p>
+<p><strong>Common mistakes.</strong></p>
+<ul>
+<li>Selling puts on stocks you don’t actually want to own.</li>
+<li>Not truly reserving the cash, turning it into a far riskier “naked” put.</li>
+<li>Ignoring that a sharp drop forces you to buy well above market value.</li>
+</ul>
+<p><strong>Red flag.</strong> Selling a cash-secured put purely for the premium yield on a stock you have no actual interest in owning.</p>
+<p><strong>One mistake that costs money.</strong> Skipping the “cash-secured” part — not actually setting aside the full purchase amount — turning a defined-risk strategy into an undefined-risk naked put.</p>
+<p><strong>Before you continue.</strong> For a CoffeeCo cash-secured put, write down the actual cash amount you’d need to reserve (strike × 100) before considering the trade.</p>
+<p><strong>Key takeaways.</strong> A cash-secured put sells a put with cash set aside to buy the stock if assigned. You either keep the premium as income or buy a wanted stock at an effective discount. Only use it on stocks you’d happily own, with the cash genuinely reserved.</p>
+<p><strong>Suggested simulator idea.</strong> A cash-secured put tool: set strike and premium on CoffeeCo, and show the income outcome vs. the effective purchase price if assigned across ending prices.</p>
+<p><strong>Next lesson preview.</strong> Next, using options as insurance: protective puts.</p>
+</section>
+<section class="slide" id="slide-lesson-11-protective-puts" data-title="Lesson 11 — Protective Puts" aria-roledescription="slide" aria-label="Lesson 11 — Protective Puts">
+<h2 id="lesson-11-protective-puts">Lesson 11 — Protective Puts</h2>
+<p><strong>Learning goal:</strong> Understand the protective put — using options as insurance for your stocks.</p>
+<p><strong>Why this matters.</strong> You need the insurance framing because it makes the recurring cost visible up front — protection isn’t free, and treating it as a bill rather than a guarantee changes how you use it.</p>
+<p><strong>Risk label: defined risk (loss capped at premium plus the gap to the strike).</strong></p>
+<p><strong>Plain-English explanation.</strong> A <strong>protective put</strong> means buying a put option on a stock you already own, to protect against a price drop. It works like insurance: you pay a premium, and in return you have the right to sell your shares at the strike no matter how far the stock falls. The put gains value as the stock drops, offsetting your losses below the strike.</p>
+<p>This caps your downside. If the stock crashes, your shares lose value but your put rises, so your maximum loss is limited to the distance from your purchase price to the strike, plus the premium you paid. Meanwhile, you keep all the upside if the stock rises (minus the premium cost) — unlike a covered call, which caps the upside.</p>
+<p>The cost is the premium, which can be thought of as an insurance bill that recurs each time you buy protection. Protective puts suit investors who want to stay invested but guard against a specific risk (like earnings or a market drop) without selling. As with all insurance, paying for it constantly can drag on returns, so it’s often used selectively.</p>
+<p><strong>Important terms explained simply.</strong></p>
+<ul>
+<li><strong>Protective put:</strong> buying a put on a stock you own, to limit downside.</li>
+<li><strong>Insurance analogy:</strong> the premium is the cost of protection.</li>
+<li><strong>Downside cap:</strong> your maximum loss is limited to (price − strike) + premium.</li>
+<li><strong>Upside retained:</strong> you keep gains if the stock rises (minus the premium).</li>
+</ul>
+<p><strong>Practical example — the insurance-cost simulator.</strong> You own 100 shares of CoffeeCo at $50 and worry about a possible drop before an earnings report. You buy a put with a $47 strike for a $2 premium ($200). If CoffeeCo crashes to $35, your shares lost $15/share, but your put lets you sell at $47 — limiting your loss to $3/share plus the $2 premium ($500 total) instead of $1,500. If CoffeeCo instead rises to $65, you simply let the put expire, losing the $200 premium but keeping your $1,500 gain.</p>
+<p><strong>Decision scenario.</strong> CoffeeCo has an earnings report in three days, and you’re worried about a sharp drop but don’t want to sell your shares. Do you: A. Do nothing and hope for the best, since selling would mean giving up your position entirely. B. Buy a short-dated protective put through the earnings date, paying a known, limited premium for a defined cap on your downside while keeping full upside if earnings go well. <em>B. This is exactly the “guard against a specific risk without selling” use case this lesson describes — an insurance premium for a known, time-limited event.</em></p>
+<p><strong>Mini exercise.</strong> You own a stock at $100 and buy a $95-strike protective put for $3. What’s your maximum loss per share? <em>Answer:</em> ($100 − $95) + $3 = <strong>$8</strong> per share.</p>
+<p><strong>Common mistakes.</strong></p>
+<ul>
+<li>Buying protection so often that premium costs erode long-term returns.</li>
+<li>Choosing a strike so low it provides little real protection.</li>
+<li>Forgetting the premium is a real, recurring cost.</li>
+</ul>
+<p><strong>Red flag.</strong> Buying protective puts continuously, on every holding, regardless of whether a specific risk is actually present — turning a targeted tool into a constant drag.</p>
+<p><strong>One mistake that costs money.</strong> Choosing a protective put strike so far below the current price that it provides almost no meaningful protection, while still paying a premium for it.</p>
+<p><strong>Before you continue.</strong> Identify one specific, time-limited risk (an earnings date, a product launch) where a protective put would make sense for a stock you hold — rather than buying protection indefinitely.</p>
+<p><strong>Key takeaways.</strong> A protective put is insurance for a stock you own: pay a premium for the right to sell at the strike, capping downside while keeping upside. Useful for guarding against specific risks, but the recurring premium cost means it’s often used selectively.</p>
+<p><strong>Suggested simulator idea.</strong> A protective-put tool: set CoffeeCo’s price, strike, and premium, and chart the protected outcome vs. holding the stock alone.</p>
+<p><strong>Next lesson preview.</strong> Next, combining options to define risk and reward: spreads.</p>
+</section>
+<section class="slide" id="slide-lesson-12-spreads" data-title="Lesson 12 — Spreads" aria-roledescription="slide" aria-label="Lesson 12 — Spreads">
+<h2 id="lesson-12-spreads">Lesson 12 — Spreads</h2>
+<p><strong>Learning goal:</strong> Understand option spreads and how they define risk and reduce cost.</p>
+<p><strong>Why this matters.</strong> You need spreads because they resolve Lesson 3’s whole “cheap premium, needs a big move” problem — by selling one leg to offset the cost of the other, you get a lower-cost position with both gain and loss fully defined in advance.</p>
+<p><strong>Risk label: defined risk (maximum gain and maximum loss both capped).</strong></p>
+<p><strong>Plain-English explanation.</strong> A <strong>spread</strong> combines two (or more) options of the same type on the same stock — buying one and selling another at a different strike or expiration — to create a position with defined, limited risk and reward. Spreads are popular because they lower cost and cap losses compared with single options.</p>
+<p>A common example is the <strong>vertical spread</strong>. A <strong>bull call spread</strong> buys a call at a lower strike and sells a call at a higher strike: you pay less than buying the call alone (the sold call offsets some cost), and both your maximum gain and maximum loss are capped. A <strong>bear put spread</strong> does the mirror image for a bearish view. By selling the further option, you reduce the premium you pay (or collect), in exchange for capping your potential profit.</p>
+<p>Spreads let you express a specific view (modestly bullish, modestly bearish) with a known maximum loss and gain, which makes risk easier to manage than open-ended single options. They’re more complex — two legs, more commissions — but the defined risk is exactly why many intermediate traders prefer them.</p>
+<p><strong>Important terms explained simply.</strong></p>
+<ul>
+<li><strong>Spread:</strong> combining options (buy one, sell another) to define risk and reward.</li>
+<li><strong>Vertical spread:</strong> two options of the same type, different strikes.</li>
+<li><strong>Bull call spread / bear put spread:</strong> defined-risk bullish / bearish positions.</li>
+<li><strong>Defined risk:</strong> both maximum gain and maximum loss are known in advance.</li>
+</ul>
+<p><strong>Practical example — the max gain/loss payoff chart.</strong> CoffeeCo is at $50 and you’re moderately bullish. Instead of buying a $50 call for $5, you create a bull call spread: buy the $50 call for $5 and sell the $60 call for $2, a net cost of $3 ($300). Payoff at expiration: at $45, you lose the full $300. At $50, you lose the full $300 (both calls worthless). At $53, the $50 call is worth $3, spread breaks even. At $60 or above, your maximum gain is the $10 difference in strikes minus the $3 cost = $7/share ($700), capped even if CoffeeCo goes to $100.</p>
+<p><strong>Decision scenario.</strong> You’re moderately bullish on CoffeeCo (target ~$58) but want to reduce your cost versus buying a single $50 call outright. A bull call spread (buy $50 call, sell $60 call) costs less but caps your gain at $60. Is that trade-off reasonable given your $58 target? A. No — capping any potential gain is always worse than an uncapped position. B. Yes — since your actual target ($58) is below the $60 cap, you’re not meaningfully giving up expected profit in exchange for the lower cost and defined risk. <em>B. A spread’s cap only costs you real upside if your view extends meaningfully beyond it — here it doesn’t, making the lower cost close to a free improvement.</em></p>
+<p><strong>Mini exercise.</strong> In the bull call spread above (net cost $3, strikes $50 and $60), what’s the maximum gain per share? <em>Answer:</em> ($60 − $50) − $3 = <strong>$7</strong> per share.</p>
+<p><strong>Common mistakes.</strong></p>
+<ul>
+<li>Trading complex spreads without understanding both legs.</li>
+<li>Forgetting that capping risk also caps reward.</li>
+<li>Underestimating extra commissions and the effect of early assignment.</li>
+</ul>
+<p><strong>Red flag.</strong> Entering a spread without being able to state both the maximum gain and maximum loss in dollars before the trade.</p>
+<p><strong>One mistake that costs money.</strong> Choosing a spread’s short strike so close to the current price that it caps gains well below your actual price target, giving up upside for no real reason.</p>
+<p><strong>Before you continue.</strong> For a CoffeeCo bull call spread, calculate the max gain, max loss, and breakeven by hand before checking any tool.</p>
+<p><strong>Key takeaways.</strong> A spread combines options to create defined, limited risk and reward at lower cost. Vertical spreads (bull call, bear put) express a directional view with a known maximum gain and loss. More complex, but the defined risk aids management.</p>
+<p><strong>Suggested simulator idea.</strong> A spread builder: set two strikes and premiums on CoffeeCo, and chart the defined-risk payoff with max gain and max loss marked.</p>
+<p><strong>Next lesson preview.</strong> The most important lesson is next: managing options risk.</p>
+</section>
+<section class="slide" id="slide-lesson-13-risk-management" data-title="Lesson 13 — Risk Management" aria-roledescription="slide" aria-label="Lesson 13 — Risk Management">
+<h2 id="lesson-13-risk-management">Lesson 13 — Risk Management</h2>
+<p><strong>Learning goal:</strong> Learn the essential risk controls for trading options safely.</p>
+<p><strong>Why this matters.</strong> You need to know the maximum loss of every position before you enter it, because this is the one habit that separates every disciplined strategy in Lessons 9-12 from the “advanced only” strategies this lesson explicitly warns you away from.</p>
+<p><strong>Plain-English explanation.</strong> Options can be powerful, but their leverage and the open-ended risk of certain strategies make <strong>risk management</strong> essential. The single biggest rule: understand the <strong>maximum loss</strong> of every position <em>before</em> you enter it, and make sure you can afford it.</p>
+<p>Know the risk profile of each strategy. <strong>Buying</strong> options (calls or puts) risks only the premium — a defined, limited loss, though you can lose 100% of it. <strong>Selling covered calls</strong> and <strong>cash-secured puts</strong> are more conservative but still carry the stock’s risk. <strong>Selling “naked” options</strong> (without owning the stock or reserving cash) can produce <strong>very large, even catastrophic losses</strong> — a sold naked call has theoretically unlimited loss if the stock soars. Beginners should avoid naked selling entirely.</p>
+<p>Other controls: <strong>size positions small</strong> so no single trade can badly hurt you; respect <strong>time decay</strong> (don’t hold losing long options hoping for a miracle); be wary of buying when <strong>volatility (and premiums) are very high</strong>; and avoid letting options dominate a portfolio. Many experts advise beginners to start with paper trading and small, defined-risk strategies. The flexibility of options is matched by the discipline they demand.</p>
+<p><strong>Risk label reference — every strategy in this path so far:</strong> long call/put = defined risk (premium only). Covered call = stock-like risk (capped upside, full downside). Cash-secured put = stock-like risk (obligated to buy if assigned). Protective put = defined risk (capped loss). Spreads = defined risk (capped gain and loss). Naked call/put selling = <strong>large risk / advanced only</strong> — avoid as a beginner.</p>
+<p><strong>Important terms explained simply.</strong></p>
+<ul>
+<li><strong>Maximum loss:</strong> the most a position can lose; always know it before entering.</li>
+<li><strong>Defined vs. undefined risk:</strong> capped loss (buying, spreads) vs. potentially huge loss (naked selling).</li>
+<li><strong>Naked option:</strong> a sold option not backed by stock or reserved cash; very risky.</li>
+<li><strong>Position sizing:</strong> keeping each trade small enough to survive being wrong.</li>
+</ul>
+<p><strong>Practical example.</strong> A disciplined trader uses only defined-risk strategies on CoffeeCo: buying puts for protection, and bull call spreads where the maximum loss is the small net premium. They size each trade so the worst case is a tiny fraction of their portfolio, and they never sell naked calls. A reckless trader sells naked CoffeeCo calls to collect premium; when CoffeeCo unexpectedly doubles, the loss is enormous — far beyond the premium collected. Same market, opposite outcomes, because of risk control.</p>
+<p><strong>Decision scenario.</strong> You’re offered two ways to express a bullish CoffeeCo view: (1) a bull call spread with a known $300 maximum loss, or (2) selling a naked put that would collect more premium upfront but has a maximum loss equal to the full strike price (minus premium) if CoffeeCo goes to zero. Which fits a beginner’s risk management approach? A. The naked put, since it collects more premium today. B. The bull call spread, since its maximum loss is small, known, and capped — exactly the defined-risk default this lesson recommends, versus a naked position with a far larger, less controlled worst case. <em>B. More upfront premium is compensation for more risk, not a free improvement — this is the core trade-off Lesson 13 is built to teach.</em></p>
+<p><strong>Mini exercise.</strong> Which has potentially unlimited loss: buying a call, or selling a naked call? <em>Answer:</em> <strong>selling a naked call</strong> — if the stock soars, the loss is theoretically unlimited.</p>
+<p><strong>Common mistakes.</strong></p>
+<ul>
+<li>Selling naked options without grasping the catastrophic risk.</li>
+<li>Entering trades without knowing the maximum loss.</li>
+<li>Oversizing options positions relative to the portfolio.</li>
+</ul>
+<p><strong>Red flag.</strong> Any naked (uncovered, uncollateralized) option sale, by a beginner, for any reason.</p>
+<p><strong>One mistake that costs money.</strong> Selling a naked call for “just a little extra premium,” then facing a loss many multiples of the premium collected when the stock moves sharply.</p>
+<p><strong>Before you continue.</strong> Write the maximum loss, in dollars, for every strategy you’ve learned in this path so far (Lessons 9-12), from memory.</p>
+<p><strong>Key takeaways.</strong> Options risk management starts with knowing each position’s maximum loss. Buying and spreads have defined risk; naked selling can be catastrophic and should be avoided by beginners. Size small, respect time decay and volatility, and keep options a controlled part of a portfolio.</p>
+<p><strong>Suggested simulator idea.</strong> A max-loss explorer: pick a strategy and inputs on CoffeeCo, and clearly display the defined (or warn about undefined) maximum loss before “entering.”</p>
+<p><strong>Next lesson preview.</strong> You’ve finished the free path. Lessons 14–15 are premium: income strategies, then options portfolio design.</p>
+<hr />
+<h3 id="checkpoint-before-you-continue-after-lesson-13">✅ Checkpoint — Before You Continue (After Lesson 13)</h3>
+<ul>
+<li>Can you state the risk label (defined risk, stock-like risk, large risk, advanced only) for each strategy covered so far?</li>
+<li>Can you calculate the maximum loss for a covered call, a cash-secured put, a protective put, and a bull call spread?</li>
+<li>Can you explain why naked option selling is categorically different in risk from the other strategies?</li>
+<li>Does your Greeks Dashboard have all three rows (delta, theta, vega) filled in with a plain-English meaning for each?</li>
+<li>Can you explain, in one sentence, why “the premium looks cheap” is a red flag rather than a bargain?</li>
+</ul>
+</section>
+<section class="slide" id="slide-lesson-14-premium-options-income-strategies" data-title="Lesson 14 — Premium: Options Income Strategies" aria-roledescription="slide" aria-label="Lesson 14 — Premium: Options Income Strategies">
+<h2 id="lesson-14-premium-options-income-strategies">Lesson 14 — Premium: Options Income Strategies</h2>
+<blockquote>
+<p><strong>Premium lesson.</strong> A deeper look at using options to generate income, with the disciplines that keep it safe.</p>
+</blockquote>
+<p><strong>Learning goal:</strong> Understand how to combine options strategies to generate income responsibly.</p>
+<p><strong>Why this matters.</strong> You need to see the wheel as a repeatable, defined-risk cycle rather than “extra income,” because the discipline of only running it on stocks you’d genuinely want to own is what keeps this strategy in the “stock-like risk” category instead of something worse.</p>
+<p><strong>Risk label: stock-like risk at every step (never naked).</strong></p>
+<p><strong>Plain-English explanation.</strong> Many investors use options primarily for <strong>income</strong> — collecting premium by selling options in controlled, defined ways. Done carefully, this can add steady cash flow; done carelessly, it can blow up an account. The key is to use only strategies with managed risk.</p>
+<p>The two foundational income strategies you’ve learned combine into a well-known approach. The <strong>wheel strategy</strong> cycles between them: sell a <strong>cash-secured put</strong> on a stock you’d like to own; if assigned, you now own the shares; then sell a <strong>covered call</strong> against those shares for more income; if the call is assigned, your shares are sold and you start over by selling another cash-secured put. Around and around, collecting premium at each step, on a stock you’re comfortable owning.</p>
+<p>Disciplines that keep income strategies safe: only use stocks you genuinely want to own; choose strikes you’d be content to transact at; keep the cash or shares truly set aside (never naked); size positions so assignment is affordable; and accept that income strategies cap your upside and still carry the stock’s downside. Premium income is real, but it’s compensation for taking on defined risk and giving up some upside — not free money.</p>
+<p><strong>Important terms explained simply.</strong></p>
+<ul>
+<li><strong>Income strategy:</strong> selling options in controlled ways to collect premium.</li>
+<li><strong>The wheel:</strong> cycling cash-secured puts → assignment → covered calls → assignment → repeat.</li>
+<li><strong>Assignment:</strong> being obligated to buy (put) or sell (call) when exercised.</li>
+<li><strong>Capped upside / retained downside:</strong> the trade-off for collecting premium.</li>
+</ul>
+<p><strong>Practical example (worked) — the wheel on CoffeeCo.</strong> An investor likes CoffeeCo trading at $52 and runs the wheel. Step 1: sell a $50 cash-secured put for $1.50 ($150 income), reserving $5,000. CoffeeCo dips and they’re assigned, buying 100 shares at $50 (effective $48.50). Step 2: now owning shares, they sell a $55 covered call for $1.20 ($120 income). CoffeeCo rises and the call is assigned, selling their shares at $55 — they keep the $5/share gain plus both premiums. Step 3: with cash again, they sell another cash-secured put and repeat. Across the cycle they collected premium repeatedly, all on a stock they were happy to own, with defined obligations at each step.</p>
+<p><strong>Decision scenario.</strong> You’re running the wheel on CoffeeCo and get assigned shares at $50. CoffeeCo then drops to $38 on bad news, and you no longer feel confident in the company’s prospects. Do you: A. Sell a covered call at $55 anyway, following the wheel mechanically regardless of your changed view. B. Reassess — the wheel’s safety depends on genuinely wanting to hold the stock at every step; if your view on CoffeeCo has actually changed, that’s a signal to reconsider the position itself, not just mechanically continue the cycle. <em>B. The wheel is a process, not a guarantee — it only stays “stock-like risk” if you’d still choose to own the stock at each checkpoint.</em></p>
+<p><strong>Mini exercise.</strong> In the wheel strategy, what do you sell <em>after</em> being assigned shares from a cash-secured put? <em>Answer:</em> a <strong>covered call</strong> against those shares.</p>
+<p><strong>Common mistakes.</strong></p>
+<ul>
+<li>Running income strategies on stocks you don’t want to own.</li>
+<li>Reaching for high premiums via naked or oversized positions.</li>
+<li>Forgetting that premium income comes with capped upside and real downside.</li>
+</ul>
+<p><strong>Red flag.</strong> Continuing to mechanically run the wheel on a stock after your fundamental view of the company has soured.</p>
+<p><strong>One mistake that costs money.</strong> Sizing the wheel’s cash-secured put too large relative to the portfolio, so that assignment during a downturn ties up an outsized share of available capital in a single falling stock.</p>
+<p><strong>Before you continue.</strong> Sketch out a full wheel cycle on CoffeeCo with your own chosen strikes and premiums, labeling each step’s risk.</p>
+<p><strong>Key takeaways.</strong> Options income strategies (like the wheel — cash-secured puts then covered calls) collect premium through defined-risk steps on stocks you’d happily own. Discipline — right stocks, right strikes, reserved cash/shares, sensible sizing — keeps it safe. Premium is compensation for risk and capped upside, not free money.</p>
+<p><strong>Suggested simulator idea.</strong> A wheel simulator: step through selling a put, assignment, selling a call, and assignment on CoffeeCo, tallying premium income and showing outcomes across stock paths.</p>
+<p><strong>Next lesson preview.</strong> Finally, fitting options sensibly into an overall portfolio.</p>
+</section>
+<section class="slide" id="slide-lesson-15-premium-options-portfolio-design" data-title="Lesson 15 — Premium: Options Portfolio Design" aria-roledescription="slide" aria-label="Lesson 15 — Premium: Options Portfolio Design">
+<h2 id="lesson-15-premium-options-portfolio-design">Lesson 15 — Premium: Options Portfolio Design</h2>
+<blockquote>
+<p><strong>Premium lesson.</strong> Integrating options into a broader portfolio with clear roles and strict risk limits.</p>
+</blockquote>
+<p><strong>Learning goal:</strong> Design a disciplined framework for using options as one controlled component of a portfolio.</p>
+<p><strong>Why this matters.</strong> You need role-based design because a portfolio where every options position has a labeled job (hedge, income, or a strictly capped speculation sleeve) is one where you can always explain why each trade exists — and one where none of it can quietly grow into the whole portfolio’s fate.</p>
+<p><strong>Plain-English explanation.</strong> Options should serve clear roles within a portfolio, never become the whole thing. Good design starts by defining <em>why</em> you’re using options at all, then strictly limiting how much risk they carry.</p>
+<p><strong>Assign roles.</strong> Decide the job each options use performs: <strong>hedging</strong> (protective puts to insure holdings against specific risks), <strong>income</strong> (covered calls and cash-secured puts on core holdings), and a small, optional <strong>speculation</strong> sleeve (defined-risk trades like spreads for directional views). Each role has different risk, so treat them separately.</p>
+<p><strong>Set strict limits.</strong> Cap the share of your portfolio exposed to options risk, especially the speculative sleeve (often a small single-digit percentage). Use <strong>defined-risk strategies</strong> as the default and avoid naked selling. Size each position so its maximum loss is a small, affordable fraction of the whole. Keep enough cash and core holdings that options activity never jeopardizes your financial foundation.</p>
+<p><strong>Maintain with rules.</strong> Decide in advance when to roll, close, or let positions expire; track assignments and their effect on your holdings; manage time decay and volatility deliberately; and review the whole options book regularly against its intended roles. As always, the disciplined investor who treats options as precise tools within firm limits fares far better than one who treats them as lottery tickets. For many investors, the right amount of options exposure is small — or none — and that’s a perfectly valid conclusion.</p>
+<p><strong>Important terms explained simply.</strong></p>
+<ul>
+<li><strong>Role-based design:</strong> using options for defined jobs (hedge, income, small speculation).</li>
+<li><strong>Risk budget:</strong> the limited share of the portfolio exposed to options risk.</li>
+<li><strong>Defined-risk default:</strong> preferring capped-loss strategies over open-ended ones.</li>
+<li><strong>Review cadence:</strong> regularly checking the options book against its purpose.</li>
+</ul>
+<p><strong>Practical example (worked).</strong> An investor designs their options use around CoffeeCo and other core holdings: (1) Hedging — they occasionally buy protective puts on their largest holding ahead of major risks, treating the premium as insurance. (2) Income — they run covered calls on a few core positions and cash-secured puts on stocks they want to add, collecting steady premium. (3) Speculation — they cap directional bets (always defined-risk spreads, never naked) at 3% of the portfolio. Each position’s maximum loss is small and known; naked selling is banned; and they review the whole book monthly against these roles.</p>
+<p><strong>Decision scenario.</strong> Your speculative options sleeve, capped at 3% of your portfolio, has grown to 9% after a string of winning spread trades. Do you: A. Let it ride, since it grew from genuine trading skill, not carelessness. B. Trim it back toward the 3% target, since the whole point of a risk budget is that it applies regardless of how the gains happened — the same discipline used for concentration limits in every other asset class in this Learning Hub. <em>B. A cap that only applies when you’re losing isn’t a real cap — this lesson’s role-based design assumes the limit holds in both directions.</em></p>
+<p><strong>Mini exercise.</strong> Why cap the speculative options sleeve at a small percentage of the portfolio? <em>Answer:</em> so that even a <strong>total loss</strong> on those defined-risk trades can’t damage your overall financial foundation.</p>
+<p><strong>Common mistakes.</strong></p>
+<ul>
+<li>Letting speculative options grow into an outsized, portfolio-threatening share.</li>
+<li>Using undefined-risk (naked) strategies in a supposedly controlled plan.</li>
+<li>Reviewing trades only when they go wrong instead of on a regular cadence.</li>
+</ul>
+<p><strong>Red flag.</strong> A speculative options sleeve that has grown well beyond its original cap, with no rebalancing rule ever triggered.</p>
+<p><strong>One mistake that costs money.</strong> Treating a winning streak in the speculative sleeve as license to abandon the original risk budget instead of rebalancing back to it.</p>
+<p><strong>Before you continue.</strong> Write your own three-role options plan (hedge, income, speculation) with a specific percentage cap for the speculative sleeve.</p>
+<p><strong>Key takeaways.</strong> Design options use by role (hedge, income, small defined-risk speculation), within a strict risk budget, defaulting to defined-risk strategies and banning naked selling. Size every position’s max loss small, protect your core, and review regularly. Often, modest or zero options exposure is the right answer.</p>
+<p><strong>Suggested simulator idea.</strong> A portfolio-allocation tool: set the share of a portfolio in hedging, income, and speculative options, and show the combined risk with a warning if the speculative sleeve grows too large.</p>
+<p><strong>Next lesson preview.</strong> Two further premium lessons round out this path: using options to manage the <em>timing</em> of your taxes (Lesson 17), then a practical case study on using options to access US-domiciled ETFs from the EU (Lesson 18).</p>
+</section>
+<section class="slide" id="slide-lesson-17-premium-tax-optimization-with-options" data-title="Lesson 17 — Premium: Tax Optimization with Options" aria-roledescription="slide" aria-label="Lesson 17 — Premium: Tax Optimization with Options">
+<h2 id="lesson-17-premium-tax-optimization-with-options">Lesson 17 — Premium: Tax Optimization with Options</h2>
+<blockquote>
+<p><strong>Premium lesson.</strong> How options shift <em>when</em> and <em>how</em> gains are taxed — and the limits of using them to plan around taxes.</p>
+</blockquote>
+<p><strong>Learning goal:</strong> Understand how options affect the timing and character of taxable gains, and how that can be used for responsible tax planning.</p>
+<p><strong>Why this matters.</strong> You need to know these mechanics exist even if you never use them, because choosing a covered call’s strike without realizing it can interrupt a stock’s holding period is exactly the kind of costly surprise this premium lesson exists to prevent.</p>
+<p><strong>Plain-English explanation.</strong> Options don’t just create profit or loss — they change <strong>when</strong> a gain or loss is recognized and <strong>how</strong> it’s characterized for tax purposes, on top of the trade’s economics. Three levers matter most. <strong>Timing:</strong> letting an option expire, get exercised, or get rolled in a different tax year shifts when the related income or gain falls, which can matter if it pushes you into (or out of) a higher tax bracket in a given year. <strong>Holding period:</strong> in many tax systems, selling a call against a stock you already own can interrupt the clock that determines whether a gain is “long-term” — particularly if the call is deep in the money — so strike choice on an otherwise-ordinary covered call can have real tax consequences. <strong>Loss timing and anti-abuse rules:</strong> most tax systems have some version of rules (often called “wash sale” or “straddle” rules) that defer or disallow a loss if you sell a position at a loss while keeping equivalent exposure open through an option — you can’t manufacture a tax loss while staying economically exposed.</p>
+<p>A common, <em>legitimate</em> application: rather than selling a large, concentrated stock position outright and recognizing the full gain in one year, an investor can use a <strong>collar</strong> (a protective put plus a covered call, from Lessons 9 and 11) to lock in a value range while deferring the actual sale — sometimes into a year where the tax impact is more favorable. Tax-advantaged accounts, where available, can also shelter options premium and gains from current-year taxation entirely, which is often the single biggest lever of all.</p>
+<p>The crucial caveat: the specific rules — what counts as income vs. capital gain, how holding periods work, which anti-abuse rules apply, and what’s even legal — vary enormously by country, and often by account type within the same country. This lesson teaches the <em>concepts</em> so you know what questions to ask; it is not tax advice for any specific jurisdiction.</p>
+<p><strong>Important terms explained simply.</strong></p>
+<ul>
+<li><strong>Holding period interruption:</strong> selling certain calls (especially deep in-the-money) against a long-held stock can suspend or reset the clock used to determine long-term vs. short-term tax treatment.</li>
+<li><strong>Tax-loss harvesting:</strong> deliberately realizing a loss to offset gains elsewhere, while avoiding rules that disallow losses on positions with maintained, equivalent exposure.</li>
+<li><strong>Wash sale / straddle rules:</strong> common anti-abuse rules (forms exist in many countries) that defer or disallow a loss if you hold an offsetting position in the same underlying.</li>
+<li><strong>Collar:</strong> a protective put plus a covered call, often used to lock in a value range while deferring an outright sale.</li>
+</ul>
+<p><strong>Practical example.</strong> An investor has held CoffeeCo for 11 months with a large unrealized gain, one month short of qualifying for more favorable long-term treatment in their tax system. Selling an out-of-the-money covered call against it generally does not interrupt that qualifying clock, letting them collect a little income while they wait out the final month. Selling a deep in-the-money call instead could, in some tax systems, suspend the clock — and if CoffeeCo is then called away early, the investor might be surprised to find the gain taxed as if it were short-term after all, simply because of which strike they chose.</p>
+<p><strong>Decision scenario.</strong> You’re one month away from long-term treatment on a large CoffeeCo gain and want some income while you wait. Do you sell a deep in-the-money call or a modestly out-of-the-money call? A. The deep in-the-money call, since it collects more premium. B. The out-of-the-money call, since a deep ITM call risks interrupting the holding-period clock you’re specifically trying to protect for one more month. <em>B. The extra premium from a deep ITM call isn’t worth risking the exact tax treatment you’re one month away from securing.</em></p>
+<p><strong>Mini exercise.</strong> True or false: in many tax systems, selling a deep in-the-money covered call against a long-held stock can interrupt the long-term holding-period clock. <em>Answer:</em> <strong>True</strong> — moneyness matters not just for the trade, but for how the gain is later taxed.</p>
+<p><strong>Common mistakes.</strong></p>
+<ul>
+<li>Assuming options income or gains are taxed the same way across different countries or account types.</li>
+<li>Trying to manufacture a tax loss while keeping equivalent exposure open, and running into wash-sale- or straddle-style rules.</li>
+<li>Choosing a covered call’s strike without realizing it could interrupt a stock’s holding period.</li>
+<li>Letting tax considerations override sound trade selection, instead of treating them as a secondary refinement.</li>
+</ul>
+<p><strong>Red flag.</strong> Making a specific options choice purely to “manufacture” a tax outcome, without checking whether an anti-abuse rule in your jurisdiction would disallow it.</p>
+<p><strong>One mistake that costs money.</strong> Selling a deep in-the-money covered call near a holding-period milestone, unknowingly resetting the clock and converting an expected long-term gain into a short-term one.</p>
+<p><strong>Before you continue.</strong> Note in your own file: “Before selling any covered call near a holding-period milestone, check moneyness and confirm with a tax professional in my jurisdiction.”</p>
+<p><strong>Key takeaways.</strong> Options can shift when a gain or loss is recognized and how it’s characterized, through timing, holding-period effects, and loss-harvesting mechanics — but anti-abuse rules limit purely artificial maneuvers, and the exact rules differ sharply by country and account. Use options to refine the timing of trades you’d make anyway, and get jurisdiction-specific advice from a qualified tax professional before relying on any of this.</p>
+<p><strong>Suggested simulator idea.</strong> A holding-period tracker: pick a stock’s purchase date and a covered call’s strike/moneyness, and show whether a simplified holding-period clock would be interrupted under the model.</p>
+<p><strong>Next lesson preview.</strong> Next, a concrete case study applying options to a different practical problem: accessing US-domiciled ETFs from the EU.</p>
+</section>
+<section class="slide" id="slide-lesson-18-premium-accessing-us-etfs-and-shares-via-options-in-the-eu" data-title="Lesson 18 — Premium: Accessing US ETFs and Shares via Options in the EU" aria-roledescription="slide" aria-label="Lesson 18 — Premium: Accessing US ETFs and Shares via Options in the EU">
+<h2 id="lesson-18-premium-accessing-us-etfs-and-shares-via-options-in-the-eu">Lesson 18 — Premium: Accessing US ETFs and Shares via Options in the EU</h2>
+<blockquote>
+<p><strong>Premium lesson.</strong> Why many US-domiciled ETFs are blocked for EU retail investors, and how options provide a legal — if cumbersome — pathway to exposure.</p>
+</blockquote>
+<p><strong>Learning goal:</strong> Understand why EU retail investors are often blocked from directly buying US-domiciled ETFs, and how options can serve as a route to exposure.</p>
+<p><strong>Why this matters.</strong> You need to understand this workaround’s real costs — capital intensity, lumpy sizing, broker-policy dependence — because it’s tempting to treat it as a clean substitute for a blocked ETF when it’s really a specialized, advanced technique with meaningful trade-offs.</p>
+<p><strong>Plain-English explanation.</strong> Under EU rules (the <strong>PRIIPs</strong> regulation), most “packaged” investment products sold to retail investors must come with a standardized <strong>Key Information Document (KID)</strong> covering risks, costs, and performance scenarios. Most US ETF providers don’t produce a PRIIPs KID — their primary market is the US, where it isn’t required, and producing one just for EU retail demand often isn’t worth it to them. As a result, EU brokers are legally required to block retail clients from directly <em>purchasing</em> many popular US-listed ETFs. Individual US stocks aren’t affected the same way, since PRIIPs targets packaged products, not plain shares.</p>
+<p>The key detail: this restriction blocks <strong>purchase orders</strong> for these ETFs — it does not prohibit owning them. Some EU investors use a strategy built on Lesson 10’s cash-secured put: sell a cash-secured put on the US ETF. If the price falls below your strike by expiration, you may be <strong>assigned</strong> and receive 100 shares per contract — arriving through option assignment rather than a manually placed buy order. Because many brokers’ order-blocking systems are built around stopping new purchase orders for non-PRIIPs products, shares received via assignment can, in practice, fall outside that block — though this depends entirely on the specific broker’s policy, and policies can change at any time.</p>
+<p>This is <strong>not</strong> a clean substitute for simply buying the ETF. Shares arrive in blocks of 100 (one contract), you need close to the full cash value of 100 shares reserved as collateral, assignment isn’t guaranteed to happen when (or if) you want it, and most brokers will let you <em>sell</em> the resulting shares later (selling is generally unrestricted) while still blocking you from buying more directly. For most long-term investors, the simpler, intentionally designed alternative is a <strong>UCITS ETF</strong> — a EU-domiciled fund that already provides a PRIIPs KID and tracks the same or a similar index — without any of this complexity.</p>
+<p><strong>Important terms explained simply.</strong></p>
+<ul>
+<li><strong>PRIIPs / KID:</strong> the EU rule requiring a standardized Key Information Document before a packaged product can be sold to retail investors; most US ETF issuers don’t produce one.</li>
+<li><strong>Assignment-based access:</strong> receiving shares through option assignment rather than through a directly placed purchase order.</li>
+<li><strong>UCITS ETF:</strong> an EU-domiciled, PRIIPs-compliant fund, often the simplest alternative to a blocked US ETF.</li>
+<li><strong>Broker policy dependency:</strong> whether this pathway works depends entirely on a specific broker’s rules and systems, which can change without notice.</li>
+</ul>
+<p><strong>Practical example.</strong> An EU-based investor wants exposure to a popular US-listed Nasdaq-100 ETF that their broker blocks from direct purchase. They sell a cash-secured put at a strike near the current price, reserving the full cash needed for 100 shares (Lesson 10’s mechanics). The ETF dips below the strike by expiration and they’re assigned: 100 shares appear in their account through assignment, not a blocked buy order. They now hold the position via this options-driven pathway, with the same ongoing decisions (hold, write a covered call, or sell) as any other shareholder. If they’d rather avoid the cash tie-up and assignment uncertainty, a EU-domiciled UCITS ETF tracking the same index is available to buy directly, any time, in any size.</p>
+<p><strong>Decision scenario.</strong> An EU-based friend with $8,000 to invest wants exposure to a blocked US ETF and is considering the cash-secured-put pathway, which would require reserving nearly the full $8,000+ for a single 100-share block. Is this the simplest option for them? A. Yes — since it’s the only way to access the specific ETF at all. B. Probably not — a EU-domiciled UCITS ETF tracking the same or a similar index is likely available for direct purchase in any size, without tying up nearly all their capital in one all-or-nothing block-of-100 position with uncertain assignment timing. <em>B. This lesson is explicit that the options pathway is a niche, capital-intensive workaround, not the default recommendation — the UCITS alternative usually serves most long-term investors better.</em></p>
+<p><strong>Mini exercise.</strong> Why might selling a cash-secured put succeed at acquiring shares when a direct purchase order for the same ETF is blocked? <em>Answer:</em> because the shares arrive through <strong>option assignment</strong>, not a manually placed purchase order for the restricted product — though this depends entirely on broker policy and isn’t guaranteed.</p>
+<p><strong>Common mistakes.</strong></p>
+<ul>
+<li>Assuming this pathway is guaranteed to work at any broker, or that policy won’t change.</li>
+<li>Underestimating the cash required (roughly 100 × strike price per contract) and the lumpy, all-or-nothing block-of-100 sizing.</li>
+<li>Treating this as a simple substitute for a UCITS ETF rather than a complex, capital-intensive workaround.</li>
+<li>Overlooking that the tax treatment of the premium collected and any later share sale can differ from simply buying the ETF outright.</li>
+</ul>
+<p><strong>Red flag.</strong> Recommending this pathway as a default strategy rather than a niche workaround for a specific, already-considered UCITS alternative.</p>
+<p><strong>One mistake that costs money.</strong> Tying up nearly all available capital in a single cash-secured put to chase one blocked ETF, when a UCITS equivalent was available for direct, flexible purchase the whole time.</p>
+<p><strong>Before you continue.</strong> Before considering this pathway for any real blocked ETF, first check whether a UCITS-domiciled equivalent already solves the problem directly.</p>
+<p><strong>Key takeaways.</strong> PRIIPs/KID rules block direct retail purchases of many US-domiciled ETFs in the EU, but the restriction targets purchase orders, not ownership. Selling cash-secured puts can provide exposure via assignment instead of a direct purchase, but it’s capital-intensive, entirely dependent on broker policy, and not a clean substitute for a PRIIPs-compliant UCITS ETF — which remains the simpler route for most long-term investors. Treat this as a niche, advanced technique, not a default plan, and confirm current rules with your broker and a qualified advisor before relying on it.</p>
+<p><strong>Suggested simulator idea.</strong> A “blocked ETF” pathway comparison tool: set out buying a UCITS ETF directly vs. selling a cash-secured put on the US-listed equivalent, showing cash required, assignment odds, and time to reach full exposure.</p>
+</section>
+<section class="slide" id="slide-final-challenge-choose-a-strategy-and-explain-payoff-max-loss-and-breakeven" data-title="Final Challenge — Choose a Strategy and Explain Payoff, Max Loss, and Breakeven" aria-roledescription="slide" aria-label="Final Challenge — Choose a Strategy and Explain Payoff, Max Loss, and Breakeven">
+<h2 id="final-challenge-choose-a-strategy-and-explain-payoff-max-loss-and-breakeven">Final Challenge — Choose a Strategy and Explain Payoff, Max Loss, and Breakeven</h2>
+<p>Time to apply everything on a fresh scenario, entirely on your own.</p>
+<p><strong>The scenario.</strong> CoffeeCo trades at $50. You have a moderately bullish view over the next 60 days — you think it’s more likely than not to drift up to around $55-58 — but you specifically want <strong>defined risk</strong>, since this is a meaningful position size for you.</p>
+<p><strong>Your task.</strong> Choose one strategy from this path (a long call, a covered call, a cash-secured put, a bull call spread, or another combination), and explain: its risk label, its maximum loss, its maximum gain (if capped), its breakeven price, and why it fits a “moderately bullish, defined risk, 60-day” view better than the alternatives. Write your own answer before reading the guided one.</p>
+<p><strong>A guided answer (compare after you’ve written your own):</strong> A <strong>bull call spread</strong> fits this scenario particularly well. Buy the $50 call and sell the $58 call (both 60-day expiration) for a net cost of, say, $2.50 ($250 per contract). <strong>Risk label:</strong> defined risk. <strong>Maximum loss:</strong> $250 (the net premium paid) if CoffeeCo stays at or below $50. <strong>Maximum gain:</strong> ($58 − $50) − $2.50 = $5.50/share ($550), reached if CoffeeCo is at or above $58 at expiration. <strong>Breakeven:</strong> $50 + $2.50 = $52.50. This matches the scenario closely: the $58 short strike sits right at the top of the expected $55-58 range, so little expected upside is sacrificed for the lower cost and defined risk; a plain long $50 call would cost more upfront and carry the same 100%-of-premium max loss without the cost reduction; a covered call doesn’t fit at all here since it requires already owning 100 shares and expresses a different (already-own-the-stock) situation; a cash-secured put expresses a “willing to buy on a dip” view, not a “want to profit if it rises” view. The bull call spread is the strategy in this path built specifically for “moderately bullish, defined risk, specific time window.”</p>
+</section>
+<section class="slide" id="slide-youve-completed-the-options-path" data-title="You’ve Completed the Options Path" aria-roledescription="slide" aria-label="You’ve Completed the Options Path">
+<h2 id="youve-completed-the-options-path">You’ve Completed the Options Path</h2>
+<p>You now understand what options are, how calls and puts work, the meaning of premium, strike, expiration, intrinsic and time value, the Greeks, the major strategies (covered calls, cash-secured puts, protective puts, spreads), how to manage risk and design options into a portfolio, and — in the final two premium lessons — how options interact with tax timing and with EU access rules for US-domiciled ETFs. You used CoffeeCo at $50 as a consistent underlying throughout, built a complete Greeks Dashboard, labeled every strategy’s risk category, and closed the path by choosing and defending your own strategy in the Final Challenge.</p>
+<p><strong>Badges you’ve earned on this path:</strong> Options Payoff Reader · Greeks Dashboard Reader · Time-Decay Watcher · Strategy Risk-Labeler · Breakeven Calculator · Wheel Strategist (premium).</p>
+<p>Practice with the companion <a href="simulator.html"><strong>Options Payoff Simulator</strong></a> to see how different positions profit and lose across a range of stock prices.</p>
+<p><a class="lc-sim-cta" href="simulator.html">Open the Options Payoff Simulator →</a></p>
+<p><em>Reminder: This is educational content, not financial, tax, or legal advice. Options are advanced instruments. Buying options can lose 100% of the premium, and selling some options can cause very large losses. Tax rules and broker policies vary by country and change over time. Consider your own situation carefully and, if needed, consult a qualified professional before acting on anything in Lessons 17 or 18.</em></p>
+</section>
+</div>
+</main>
+<nav class="lc-nav" aria-label="Previous and next lesson"><div class="lc-nav-inner">
+  <button type="button" class="lc-btn prev">← Previous</button>
+  <span class="lc-hint">Use ← → keys or swipe</span>
+  <button type="button" class="lc-btn next">Next →</button>
+</div></nav>
+<script>
+(function () {
+  var track = document.querySelector('.lc-track');
+  var slides = Array.prototype.slice.call(track.querySelectorAll('.slide'));
+  var n = slides.length;
+  var dotsWrap = document.querySelector('.lc-dots');
+  var jump = document.querySelector('.lc-jump');
+  var bar = document.querySelector('.lc-progress > span');
+  var count = document.querySelector('.lc-count');
+  var prev = document.querySelector('.lc-btn.prev');
+  var next = document.querySelector('.lc-btn.next');
+  var key = 'lc:' + location.pathname;
+  var cur = 0, seen = 0;
+  try { seen = parseInt(localStorage.getItem(key + ':max') || '0', 10) || 0; } catch (e) {}
+
+  slides.forEach(function (s, i) {
+    var t = s.getAttribute('data-title');
+    var d = document.createElement('button');
+    d.className = 'lc-dot'; d.type = 'button';
+    d.setAttribute('aria-label', 'Go to ' + t); d.title = t;
+    d.addEventListener('click', function () { go(i); });
+    dotsWrap.appendChild(d);
+    var o = document.createElement('option'); o.value = i; o.textContent = t; jump.appendChild(o);
+  });
+  var dots = dotsWrap.children;
+
+  function short(t) { return t.length > 34 ? t.slice(0, 32) + '…' : t; }
+
+  function go(i, opts) {
+    i = Math.max(0, Math.min(n - 1, i));
+    cur = i; if (i > seen) seen = i;
+    track.style.transform = 'translateX(' + (-100 * i) + '%)';
+    slides.forEach(function (s, k) {
+      s.classList.toggle('active', k === i);
+      s.setAttribute('aria-hidden', k === i ? 'false' : 'true');
+      if (k === i) s.removeAttribute('inert'); else s.setAttribute('inert', '');
+    });
+    for (var k = 0; k < dots.length; k++) {
+      dots[k].classList.toggle('active', k === i);
+      dots[k].classList.toggle('done', k <= seen && k !== i);
+      dots[k].setAttribute('aria-current', k === i ? 'step' : 'false');
+    }
+    jump.value = i;
+    bar.style.width = (n > 1 ? (i / (n - 1)) * 100 : 100) + '%';
+    count.textContent = (i + 1) + ' / ' + n;
+    prev.disabled = i === 0; next.disabled = i === n - 1;
+    prev.textContent = i > 0 ? '← ' + short(slides[i - 1].getAttribute('data-title')) : '← Previous';
+    next.textContent = i < n - 1 ? short(slides[i + 1].getAttribute('data-title')) + ' →' : 'Finished ✓';
+    try { localStorage.setItem(key, i); localStorage.setItem(key + ':max', seen); } catch (e) {}
+    if (history.replaceState) history.replaceState(null, '', '#' + (i + 1));
+    if (!(opts && opts.noScroll)) window.scrollTo({ top: 0, behavior: 'auto' });
+  }
+
+  prev.addEventListener('click', function () { go(cur - 1); });
+  next.addEventListener('click', function () { go(cur + 1); });
+  jump.addEventListener('change', function () { go(parseInt(jump.value, 10)); });
+
+  document.addEventListener('keydown', function (e) {
+    var t = e.target.tagName;
+    if (t === 'INPUT' || t === 'TEXTAREA' || t === 'SELECT' || e.altKey || e.ctrlKey || e.metaKey) return;
+    if (e.key === 'ArrowRight') { e.preventDefault(); go(cur + 1); }
+    else if (e.key === 'ArrowLeft') { e.preventDefault(); go(cur - 1); }
+    else if (e.key === 'Home' && e.shiftKey) { go(0); }
+    else if (e.key === 'End' && e.shiftKey) { go(n - 1); }
+  });
+
+  // Swipe (ignored inside horizontally scrollable tables and when mostly vertical)
+  var sx = 0, sy = 0, tracking = false;
+  track.addEventListener('touchstart', function (e) {
+    if (e.touches.length !== 1) { tracking = false; return; }
+    var el = e.target.closest ? e.target.closest('table') : null;
+    tracking = !(el && el.scrollWidth > el.clientWidth);
+    sx = e.touches[0].clientX; sy = e.touches[0].clientY;
+  }, { passive: true });
+  track.addEventListener('touchend', function (e) {
+    if (!tracking) return; tracking = false;
+    var dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy;
+    if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.5) go(cur + (dx < 0 ? 1 : -1));
+  }, { passive: true });
+
+  // In-page links (e.g. "see Lesson 6") jump to the right slide
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href^="#"]');
+    if (!a) return;
+    var target = document.getElementById(decodeURIComponent(a.getAttribute('href').slice(1)));
+    var s = target && target.closest('.slide');
+    if (s) { e.preventDefault(); go(slides.indexOf(s)); if (target !== s) target.scrollIntoView(); }
+  });
+
+  // Start: URL hash > saved position > first slide
+  var start = 0;
+  var h = decodeURIComponent(location.hash.slice(1));
+  var hs = h && document.getElementById(h);
+  if (/^\d+$/.test(h)) start = parseInt(h, 10) - 1;
+  else if (hs && hs.closest('.slide')) start = slides.indexOf(hs.closest('.slide'));
+  else { try { start = parseInt(localStorage.getItem(key) || '0', 10) || 0; } catch (e) {} }
+  go(start, { noScroll: true });
+})();
+</script></body>
+</html>

@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!--fw:head-->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Infleqtion (INFQ): Fair Price Valuation. Independent Fair Value Analysis · Current price $14.09 (2026-09-21) · Base fair value $3.14 · Confidence 38/100">
+<meta property="og:title" content="INFQ Fair Price Analysis">
+<meta property="og:description" content="Infleqtion (INFQ): Fair Price Valuation. Independent Fair Value Analysis · Current price $14.09 (2026-09-21) · Base fair value $3.14 · Confidence 38/100">
+<meta property="og:image" content="https://edbilous.github.io/finaware-site/assets/img/og-image.png">
+<meta property="og:type" content="website">
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<!--/fw:head--><title>INFQ Fair Price Analysis</title>
+<style>
+  :root {
+    --navy:#12213b; --navy2:#1c3358; --ink:#1a1f2b; --muted:#5b6472;
+    --red:#c0392b; --red-bg:#fdecea; --yellow:#a9740a; --yellow-bg:#fff6df;
+    --green:#1e7e46; --green-bg:#e9f8ef; --blue:#1a5fb4; --blue-bg:#eaf2fd;
+    --card-bd:#e2e5ea; --page-bg:#fbfbfc;
+  }
+  * { box-sizing: border-box; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; color: var(--ink); background: var(--page-bg); margin:0; line-height:1.55; }
+  main { max-width: 980px; margin: 0 auto; padding: 32px 24px 80px; }
+  header.hero { background: linear-gradient(135deg, var(--navy), var(--navy2)); color:#fff; padding: 36px 32px; border-radius: 14px; margin-bottom: 28px; }
+  header.hero h1 { margin:0 0 6px; font-size: 26px; line-height:1.2; border:0; padding:0; color:#fff; }
+  header.hero p { margin:4px 0 0; opacity:.86; font-size:14px; }
+  header.hero strong { color:#fff; }
+  .badge { display:inline-block; padding:4px 12px; border-radius:999px; font-weight:700; font-size:13px; letter-spacing:.02em; }
+  .badge.expensive { background:#fff; color:var(--red); }
+  h1 { font-size: 22px; border-bottom: 3px solid var(--navy); padding-bottom:8px; margin:44px 0 12px; line-height:1.25; }
+  h2 { font-size: 17px; margin:28px 0 8px; }
+  h3 { font-size:17px; margin:28px 0 8px; color:var(--ink); }
+  p { margin: 7px 0; }
+  .bullet { padding-left: 14px; }
+  table { border-collapse: collapse; width:100%; margin: 14px 0 22px; font-size: 14px; background:#fff; }
+  th, td { border: 1px solid var(--card-bd); padding: 8px 10px; text-align: left; vertical-align:top; }
+  th { background:#f1f3f7; font-weight:700; }
+  td:nth-child(n+2), th:nth-child(n+2) { font-variant-numeric: tabular-nums; }
+  pre { background:#f4f6fa; border:1px solid var(--card-bd); border-radius:8px; padding: 14px 16px; overflow-x:auto; font-size:12px; }
+  strong { color: var(--ink); }
+  .callout { border-left: 5px solid var(--navy); background:#f4f6fa; padding: 14px 18px; border-radius:6px; margin: 16px 0; }
+  .takeaway { border-left: 5px solid var(--blue); background: var(--blue-bg); padding: 10px 16px; border-radius:6px; margin:8px 0 18px; font-size:14px; }
+  .takeaway b { color: var(--blue); }
+  .summary-grid { display:grid; grid-template-columns: repeat(4, 1fr); gap:10px; margin:14px 0 20px; }
+  .metric { background:#fff; border:1px solid var(--card-bd); border-radius:10px; padding:12px; }
+  .metric .label { color:var(--muted); font-size:12px; font-weight:700; text-transform:uppercase; letter-spacing:.03em; }
+  .metric .value { color:var(--navy); font-size:24px; font-weight:800; margin-top:2px; }
+  .metric.current .value { color:var(--red); }
+  .thermo-track { position:relative; height:54px; background: linear-gradient(90deg,#dff1e2,#fff6df,#fdecea); border-radius:10px; margin: 22px 0 36px; border:1px solid var(--card-bd); }
+  .thermo-mark { position:absolute; top:-22px; transform: translateX(-50%); font-size:12px; font-weight:700; text-align:center; white-space:nowrap; }
+  .thermo-mark .dot { width:10px; height:10px; border-radius:50%; background:var(--navy); margin:0 auto 4px; }
+  .thermo-mark.price { top:-30px; color:var(--red); }
+  .thermo-mark.price .pin { width:18px; height:18px; border-radius:50% 50% 50% 0; background:var(--red); transform:rotate(-45deg); margin:0 auto 5px; }
+  .cards { display:grid; grid-template-columns: repeat(3, 1fr); gap:14px; margin: 16px 0 8px; }
+  .card { border:1px solid var(--card-bd); border-radius:12px; padding:16px; background:#fff; }
+  .card h4 { margin:0 0 6px; font-size:15px; }
+  .card .fv { font-size:26px; font-weight:800; color:var(--navy); margin:4px 0 10px; }
+  .card ul { margin:6px 0; padding-left:18px; font-size:13px; color:var(--muted); }
+  .card p.meaning { font-size:13px; margin-top:8px; }
+  .card.bear { border-top:5px solid var(--red); }
+  .card.base { border-top:5px solid var(--yellow); }
+  .card.bull { border-top:5px solid var(--green); }
+  .gauge-track { display:flex; height:34px; border-radius:8px; overflow:hidden; margin:16px 0; border:1px solid var(--card-bd); }
+  .gauge-seg { flex:1; display:flex; align-items:center; justify-content:center; font-size:12px; font-weight:700; color:#fff; }
+  .gauge-seg.none { background:#8a8f98; }
+  .gauge-seg.weak { background:#d9a441; }
+  .gauge-seg.moderate { background:#4c9a5c; }
+  .gauge-seg.strong { background:#1e7e46; }
+  .gauge-current { font-size:13px; font-weight:700; color:var(--red); }
+  .heatmap tbody td:not(:first-child) { text-align:center; }
+  .heat-lo { background:#e9f8ef; } .heat-mid { background:#fff6df; } .heat-hi { background:#fdecea; }
+  .light-row { display:flex; align-items:center; gap:10px; padding:8px 0; border-bottom:1px solid var(--card-bd); background:#fff; }
+  .light { width:16px; height:16px; border-radius:50%; flex:none; }
+  .light.red { background:var(--red); } .light.yellow { background:#d9a441; } .light.green { background:var(--green); }
+  .light-label { font-weight:700; width:170px; flex:none; font-size:14px; }
+  .light-reason { font-size:13px; color:var(--muted); }
+  .risk-neg { color: var(--red); font-weight:700; }
+  .risk-pos { color: var(--green); font-weight:700; }
+  code { background:#eef2f7; padding:1px 4px; border-radius:4px; }
+  @page {
+    size: A4;
+    margin: 13mm 12mm 17mm 12mm;
+  }
+  @media print {
+    body { background:#fff; }
+    main { padding: 0; }
+    header.hero { background: var(--navy) !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .card, .callout, .takeaway, table, pre { break-inside: avoid; }
+    h1 { break-after: avoid; }
+  }
+</style>
+</head>
+<body>
+<!--fw:chrome--><script src="../../assets/js/chrome.js" data-root="../../" data-ctx="{&quot;section&quot;: &quot;companies&quot;, &quot;crumbs&quot;: [[&quot;Home&quot;, &quot;index.html&quot;], [&quot;Company Analysis&quot;, &quot;companies/index.html&quot;], [&quot;INFQ&quot;, &quot;companies/infq/index.html&quot;], [&quot;Fair Price Valuation&quot;, null]], &quot;top&quot;: [[&quot;All companies&quot;, &quot;companies/index.html&quot;]], &quot;bottom&quot;: [], &quot;subnav&quot;: [[&quot;Full Analysis&quot;, &quot;companies/infq/full-analysis.html&quot;, false], [&quot;Fair Price&quot;, &quot;companies/infq/fair-price.html&quot;, true]], &quot;rule&quot;: null}"></script><!--/fw:chrome--><main>
+<header class="hero">
+  <span class="badge expensive">EXPENSIVE - no margin of safety</span>
+  <h1>Infleqtion, Inc. (NYSE: INFQ)</h1>
+  <p>Independent Fair Value Analysis · Current price $14.09 (2026-09-21) · Base fair value $3.14 · Confidence 38/100</p>
+  <p>Produced by a 5-agent research and valuation flow using upstream Agent 1-4 data. No analyst price targets used. Not investment advice.</p>
+</header>
+<h1>Ordinary Investor Summary</h1>
+<h2>1. Final view</h2>
+<p>Infleqtion, Inc. appears <strong>EXPENSIVE</strong> at the current price of <strong>$14.09</strong>.</p>
+<h2>2. Fair value range</h2>
+<div class="summary-grid">
+  <div class="metric"><div class="label">Bear Case</div><div class="value">$1.70</div></div>
+  <div class="metric"><div class="label">Base Case</div><div class="value">$3.14</div></div>
+  <div class="metric"><div class="label">Bull Case</div><div class="value">$5.93</div></div>
+  <div class="metric current"><div class="label">Current Price</div><div class="value">$14.09</div></div>
+</div>
+<h2>3. Simple interpretation</h2>
+<p>INFQ&#x27;s current price sits above this analysis&#x27;s bull-case fair value. That means today&#x27;s price already assumes a much stronger future than the base forecast supports. The base-case margin of safety is <strong>-77.7%</strong>, so there is no cushion at the current price. This does not mean the technology has no value. It means the stock price is far ahead of the cash-flow evidence available today.</p>
+<h2>4. Main reason to buy</h2>
+<p>The strongest upside argument is INFQ&#x27;s large cash and securities balance of <strong>$581,738K</strong>, no reported debt, and exposure to real quantum-technology policy demand. That cash gives the company time to turn government-funded programs and commercial opportunities into larger revenue.</p>
+<h2>5. Main reason to avoid</h2>
+<p>The strongest risk is that the business is still early and loss-making. H1 2026 revenue was small, losses were large, customer concentration was high, and Q2 positive free cash flow appears driven by working-capital timing rather than recurring earning power.</p>
+<h2>6. What must improve for the bull case</h2>
+<p class='bullet'>• Revenue must grow from the FY2026 base forecast of about <strong>$45.1 million</strong> toward the bull-case <strong>$269.0 million</strong> by 2030.</p>
+<p class='bullet'>• Gross margin must rise toward <strong>58%</strong> by 2030.</p>
+<p class='bullet'>• The company must diversify away from heavy government and largest-customer concentration.</p>
+<p class='bullet'>• Positive free cash flow must come from operations, not temporary accrued-liability timing.</p>
+<p class='bullet'>• Equity awards, warrants, and other dilution must not outrun business value creation.</p>
+<h2>7. What would break the thesis</h2>
+<p class='bullet'>• Government program delays or customer losses that keep revenue below the base forecast.</p>
+<p class='bullet'>• Gross margin failing to improve as commercial adoption rises.</p>
+<p class='bullet'>• Cash burn staying high enough to shrink the balance-sheet cushion quickly.</p>
+<p class='bullet'>• Larger-than-expected dilution from options, warrants, or future financing.</p>
+<p class='bullet'>• Export controls, government-contract limits, or compliance issues slowing international or defense-related revenue.</p>
+<h2>8. Price-zone decision map</h2>
+<p class='bullet'>• <strong>Below bear value ($1.70 and under):</strong> potentially attractive if risks are stable.</p>
+<p class='bullet'>• <strong>Bear to base value ($1.70-$3.14):</strong> reasonable value zone.</p>
+<p class='bullet'>• <strong>Base to bull value ($3.14-$5.93):</strong> fair-value zone with limited margin of safety.</p>
+<p class='bullet'>• <strong>Above bull value (above $5.93):</strong> expensive unless bull-case assumptions become more likely.</p>
+<div class="callout"><strong>Current price ($14.09) falls ABOVE BULL VALUE - the expensive zone.</strong></div>
+<h2>9. Confidence</h2>
+<p><strong>Confidence score: 38 out of 100.</strong></p>
+<p>This score is not higher because WACC, or the required yearly return used to convert future cash into today&#x27;s value, depends on proxy beta and equity-risk-premium assumptions. INFQ also has only two post-combination quarters, a short public-company history, high customer concentration, and extreme peer multiples. The conclusion is still clear: the current price is well above the model&#x27;s fair-value range.</p>
+<h1>Key Terms In Plain English</h1>
+<p class='bullet'>• <strong>WACC (Weighted Average Cost of Capital)</strong> = WACC (Weighted Average Cost of Capital) = the minimum yearly return the company needs to earn to satisfy both shareholders and lenders - its hurdle rate, used to convert future cash into today&#x27;s dollars. A higher WACC lowers fair value; a lower WACC raises fair value.</p>
+<p class='bullet'>• <strong>DCF (Discounted Cash Flow)</strong> = A DCF estimates what a business is worth today by adding up future cash and reducing those dollars for time and risk.</p>
+<p class='bullet'>• <strong>UFCF (Unlevered Free Cash Flow)</strong> = UFCF is cash from the business before debt financing. It lets investors value the operating company before deciding how cash, debt, and other claims affect shareholders.</p>
+<p class='bullet'>• <strong>EBITDA</strong> = EBITDA is profit before interest, taxes, depreciation, and amortization. For INFQ and most peers, it is currently negative or not useful as a valuation base.</p>
+<p class='bullet'>• <strong>Enterprise Value (EV)</strong> = Enterprise Value is the value of the operating business before adding excess cash or subtracting debt-like claims.</p>
+<p class='bullet'>• <strong>Terminal value</strong> = Terminal value is the estimated value of the business after the explicit forecast period. It is a large part of most early-stage valuations.</p>
+<p class='bullet'>• <strong>Peer / comparable multiple</strong> = A peer multiple compares a company with similar public companies. Here it is only a capped cross-check because quantum peer multiples are extreme.</p>
+<p class='bullet'>• <strong>Margin of safety</strong> = Margin of safety is the cushion between price and estimated value. A negative result means the stock is above base fair value.</p>
+<p class='bullet'>• <strong>ROE and DuPont decomposition</strong> = ROE measures profit earned on shareholder capital. DuPont breaks ROE into margin, asset turnover, and leverage so investors can see what drives returns.</p>
+<p class='bullet'>• <strong>Triangulation</strong> = Triangulation combines several valuation methods instead of relying on one model.</p>
+<p class='bullet'>• <strong>Quality score</strong> = The quality score summarizes business strength on a 0-100 scale. INFQ scored 44/100, which requires a valuation discount in this workflow.</p>
+<h1>Investor Infographics</h1>
+<h3>A. Fair-value thermometer / price-zone bar</h3>
+<div class="thermo-track">
+  <div class="thermo-mark" style="left:0%"><div class="dot"></div>$0</div>
+  <div class="thermo-mark" style="left:12%"><div class="dot"></div>Bear $1.70</div>
+  <div class="thermo-mark" style="left:22%"><div class="dot"></div>Base $3.14</div>
+  <div class="thermo-mark" style="left:42%"><div class="dot"></div>Bull $5.93</div>
+  <div class="thermo-mark price" style="left:100%"><div class="pin"></div>Price $14.09</div>
+</div>
+<div class="takeaway"><b>Investor takeaway:</b> At $14.09, INFQ trades above this report&#x27;s bull-case fair value of $5.93.</div>
+<h3>B. Scenario comparison cards</h3>
+<div class="cards">
+  <div class="card bear"><h4>Bear</h4><div class="fv">$1.70</div><ul><li>2030 revenue: $66.5M</li><li>2030 operating margin: -85.0%</li><li>2030 UFCF: -$58.5M</li></ul><p class="meaning">Slow conversion and continuing losses.</p></div>
+  <div class="card base"><h4>Base</h4><div class="fv">$3.14</div><ul><li>2030 revenue: $172.5M</li><li>2030 operating margin: 5.0%</li><li>2030 UFCF: -$4.4M</li></ul><p class="meaning">Growth improves, but free cash flow stays slightly negative.</p></div>
+  <div class="card bull"><h4>Bull</h4><div class="fv">$5.93</div><ul><li>2030 revenue: $269.0M</li><li>2030 operating margin: 18.0%</li><li>2030 UFCF: $19.4M</li></ul><p class="meaning">Faster scale and positive 2030 UFCF.</p></div>
+</div>
+<div class="takeaway"><b>Investor takeaway:</b> The bull case still sits below today&#x27;s price.</div>
+<h3>C. Margin-of-safety gauge</h3>
+<p>Formula: <strong>(Base fair value - Current price) / Current price</strong></p>
+<div class="gauge-track">
+  <div class="gauge-seg none">NONE</div><div class="gauge-seg weak">WEAK</div><div class="gauge-seg moderate">MODERATE</div><div class="gauge-seg strong">STRONG</div>
+</div>
+<p class="gauge-current">Current reading: -77.7% -> classified NONE</p>
+<div class="takeaway"><b>Investor takeaway:</b> The margin of safety is <strong>-77.7%</strong>, so the current price offers no cushion versus base value.</div>
+<h3>D. Valuation-method contribution chart</h3>
+<table><thead><tr><th>Scenario</th><th>DCF value</th><th>DCF weight</th><th>Peer cross-check</th><th>Peer weight</th><th>Pre-adjustment blend</th><th>Quality/DuPont factor</th><th>Final value</th></tr></thead><tbody><tr><td>Bear</td><td>$1.78</td><td>80%</td><td>$2.82</td><td>20%</td><td>$1.99</td><td>0.8536</td><td>$1.70</td></tr><tr><td>Base</td><td>$3.73</td><td>80%</td><td>$3.51</td><td>20%</td><td>$3.68</td><td>0.8536</td><td>$3.14</td></tr><tr><td>Bull</td><td>$7.50</td><td>80%</td><td>$4.70</td><td>20%</td><td>$6.94</td><td>0.8536</td><td>$5.93</td></tr></tbody></table>
+<p><strong>Investor takeaway:</strong> The DCF carries 80% of the valuation. Peer valuation is capped at 20% because the peer median EV/Sales multiple is extreme.</p>
+<h3>E. Sensitivity heatmap - final base-case fair value/share</h3>
+<table class="heatmap"><thead><tr><th>WACC down / terminal EV/Sales across</th><th>4.0x</th><th>7.0x</th><th>10.0x</th><th>12.0x</th></tr></thead><tbody><tr><td>13.00%</td><td class="heat-lo">$2.60</td><td class="heat-mid">$3.33</td><td class="heat-mid">$4.06</td><td class="heat-hi">$4.54</td></tr><tr><td>16.01% (base WACC)</td><td class="heat-lo">$2.51</td><td class="heat-mid">$3.14</td><td class="heat-mid">$3.78</td><td class="heat-hi">$4.21</td></tr><tr><td>19.00%</td><td class="heat-lo">$2.42</td><td class="heat-lo">$2.99</td><td class="heat-mid">$3.55</td><td class="heat-mid">$3.92</td></tr><tr><td>22.00%</td><td class="heat-lo">$2.36</td><td class="heat-lo">$2.85</td><td class="heat-mid">$3.35</td><td class="heat-mid">$3.68</td></tr></tbody></table>
+<div class="takeaway"><b>Investor takeaway:</b> Even the high end of this table remains below the current market price.</div>
+<h3>F. Key-risk impact map</h3>
+<table><thead><tr><th>Risk</th><th>Main valuation effect</th><th>Direction / investor meaning</th></tr></thead><tbody><tr><td>Short public-company history</td><td>Confidence / WACC</td><td><span class="risk-neg">Negative</span> - the forecast needs a larger error cushion.</td></tr><tr><td>Operating losses exceed revenue</td><td>Margin / cash burn</td><td><span class="risk-neg">Negative</span> - cash can fund losses instead of growing shareholder value.</td></tr><tr><td>Customer and government concentration</td><td>Revenue</td><td><span class="risk-neg">Negative</span> - one delayed program can move the forecast.</td></tr><tr><td>Q2 cash-flow timing</td><td>UFCF</td><td><span class="risk-neg">Negative</span> - positive Q2 FCF should not be annualized.</td></tr><tr><td>Debt-like and contingent claims</td><td>Liabilities / dilution</td><td><span class="risk-neg">Negative</span> - leases, contingent obligations, and possible shares reduce common-share value.</td></tr><tr><td>Export controls and regulation</td><td>Revenue / WACC</td><td><span class="risk-neg">Negative</span> - compliance can slow growth or raise costs.</td></tr><tr><td>Large cash and securities balance</td><td>Liquidity / runway</td><td><span class="risk-pos">Positive</span> - the cash cushion gives the business time to scale.</td></tr></tbody></table>
+<div class="takeaway"><b>Investor takeaway:</b> The biggest risks reduce either growth, margins, confidence, or the value left for each share.</div>
+<h3>G. Bear/base/bull assumption bridge</h3>
+<table><thead><tr><th>Assumption</th><th>Bear</th><th>Base</th><th>Bull</th></tr></thead><tbody><tr><td>2030 revenue</td><td>$66,500K</td><td>$172,500K</td><td>$269,000K</td></tr><tr><td>2030 gross margin</td><td>30.0%</td><td>50.0%</td><td>58.0%</td></tr><tr><td>2030 operating margin</td><td>-85.0%</td><td>5.0%</td><td>18.0%</td></tr><tr><td>2030 UFCF</td><td>$-58,525K</td><td>$-4,375K</td><td>$19,420K</td></tr><tr><td>Terminal EV/Sales</td><td>4.0x</td><td>7.0x</td><td>12.0x</td></tr></tbody></table>
+<div class="takeaway"><b>Investor takeaway:</b> The bull case requires much stronger revenue and margin progress than the base case.</div>
+<h3>H. What is WACC, and how is it built?</h3>
+<p>WACC (Weighted Average Cost of Capital) = the minimum yearly return the company needs to earn to satisfy both shareholders and lenders - its hurdle rate, used to convert future cash into today&#x27;s dollars. A higher WACC lowers fair value; a lower WACC raises fair value.</p>
+<table>
+<tr><th>Building block</th><th>Value</th></tr>
+<tr><td>Risk-free rate</td><td>5.01%</td></tr>
+<tr><td>Beta proxy</td><td>2.00</td></tr>
+<tr><td>Equity risk premium proxy</td><td>5.50%</td></tr>
+<tr><td>Cost of equity</td><td>16.01%</td></tr>
+<tr><td>Debt weight</td><td>0.0%</td></tr>
+<tr><td><strong>WACC used</strong></td><td><strong>16.01%</strong></td></tr>
+<tr><td>Confidence</td><td>LOW</td></tr>
+</table>
+<div class="takeaway"><b>Investor takeaway:</b> The WACC is high and low-confidence because INFQ is early-stage and the beta, market-risk premium, and debt-cost inputs are proxies.</div>
+<h3>I. Quality scorecard (traffic lights)</h3>
+<div class="light-row"><div class="light red"></div><div class="light-label">Profitability</div><div class="light-reason">Losses are still much larger than revenue despite recent revenue growth.</div></div>
+<div class="light-row"><div class="light yellow"></div><div class="light-label">Cash Conversion</div><div class="light-reason">H1 cash burn was modest versus GAAP loss, but Q2 positive FCF appears working-capital driven.</div></div>
+<div class="light-row"><div class="light green"></div><div class="light-label">Balance Sheet</div><div class="light-reason">Cash and securities of $581.738 million and no reported debt create a strong near-term runway.</div></div>
+<div class="light-row"><div class="light yellow"></div><div class="light-label">Capital Allocation</div><div class="light-reason">SBC, warrants/options and unproven returns on SPAC cash create dilution and discipline questions.</div></div>
+<div class="light-row"><div class="light yellow"></div><div class="light-label">Legal/regulatory risk</div><div class="light-reason">Export controls, government contracting, classified/protected data and radioactive-material regulation matter.</div></div>
+<div class="light-row"><div class="light yellow"></div><div class="light-label">Asset Quality</div><div class="light-reason">Assets are mostly liquid cash/securities, but operating asset productivity and customer diversification are unproven.</div></div>
+<div class="light-row"><div class="light red"></div><div class="light-label">Overall (44/100)</div><div class="light-reason">Liquidity is strong, but profitability, concentration, restatement/control history and short public-company history require a valuation discount.</div></div>
+<div class="takeaway"><b>Investor takeaway:</b> INFQ&#x27;s overall light is RED, so this report applies a quality discount.</div>
+<h3>J. How does this company&#x27;s price compare to peers?</h3>
+<table><thead><tr><th>Company</th><th>EV/Sales</th><th>Used in clean median</th></tr></thead><tbody><tr><td>IonQ, Inc. (IONQ)</td><td>90.34x</td><td>Yes</td></tr><tr><td>Rigetti Computing, Inc. (RGTI)</td><td>696.58x</td><td>Yes</td></tr><tr><td>D-Wave Quantum Inc. (QBTS)</td><td>247.69x</td><td>Yes</td></tr><tr><td>Quantum Computing Inc. (QUBT)</td><td>MISSING</td><td>No</td></tr><tr><td>Arqit Quantum Inc. (ARQQ)</td><td>674.39x</td><td>No</td></tr><tr><td>Clean peer median</td><td>247.69x</td><td>Context only</td></tr><tr><td>INFQ current EV/FY2026E sales</td><td>56.95x</td><td>Market snapshot</td></tr><tr><td>Applied base peer cross-check</td><td>8.00x</td><td>Used in valuation</td></tr></tbody></table>
+<div class="takeaway"><b>Investor takeaway:</b> INFQ already trades at a very high revenue multiple, so this report uses a much lower peer cross-check than the raw quantum-peer median.</div>
+<h3>K. What makes up the estimated liability deduction?</h3>
+<table><thead><tr><th>Component</th><th>Amount</th><th>Treatment</th></tr></thead><tbody><tr><td>Operating lease liabilities</td><td>$14,527K</td><td>Base-case debt-like deduction</td></tr><tr><td>Accrued contingent obligation</td><td>$3,288K</td><td>Base-case debt-like deduction</td></tr><tr><td>SiNoptiq contingent cash</td><td>$1,500K</td><td>Downside-only sensitivity; not probable per company</td></tr><tr><td>Potential IRS interest/penalties</td><td>Unquantified</td><td>Unquantified; qualitative risk only</td></tr></tbody></table>
+<div class="takeaway"><b>Investor takeaway:</b> Operating leases are the largest quantified deduction; unquantified items are flagged as risk instead of invented as debt.</div>
+<h1>Technical Appendix</h1>
+<h2>1. DCF model and UFCF forecast</h2>
+<p>Unlevered Free Cash Flow (UFCF) = EBIT x (1 - Tax Rate) + D&amp;A - CapEx - Change in Net Working Capital. This report uses UFCF, not levered FCF. Q2 2026 positive FCF is not treated as recurring because Agent 2 and Agent 3 linked it mainly to accrued-liability timing.</p>
+<table><thead><tr><th>Scenario</th><th>2026 UFCF</th><th>2027 UFCF</th><th>2028 UFCF</th><th>2029 UFCF</th><th>2030 UFCF</th></tr></thead><tbody><tr><td>Bear</td><td>$-68,400K</td><td>$-70,920K</td><td>$-69,405K</td><td>$-65,080K</td><td>$-58,525K</td></tr><tr><td>Base</td><td>$-67,395K</td><td>$-63,290K</td><td>$-51,316K</td><td>$-28,424K</td><td>$-4,375K</td></tr><tr><td>Bull</td><td>$-59,375K</td><td>$-58,300K</td><td>$-43,600K</td><td>$-13,400K</td><td>$19,420K</td></tr></tbody></table>
+<h2>2. WACC calculation</h2>
+<table><thead><tr><th>Input</th><th>Value</th><th>Source / status</th></tr></thead><tbody><tr><td>Risk-free rate</td><td>5.01%</td><td>Agent 1, 10-year Treasury, 2026-09-18; release date 2026-09-21</td></tr><tr><td>Beta</td><td>2.00</td><td>PROXY_ASSUMPTION - not provided upstream</td></tr><tr><td>Equity risk premium</td><td>5.50%</td><td>PROXY_ASSUMPTION - not provided upstream</td></tr><tr><td>Cost of equity</td><td>16.01%</td><td>Risk-free rate + beta x ERP</td></tr><tr><td>Pre-tax cost of debt</td><td>10.00%</td><td>PROXY_ASSUMPTION; no debt or bond yield provided</td></tr><tr><td>Debt weight</td><td>0.0%</td><td>No reported debt at 2026-06-30</td></tr><tr><td>WACC</td><td>16.01%</td><td>LOW confidence</td></tr></tbody></table>
+<h2>3. Terminal value methods</h2>
+<p>The primary terminal method is EV/Sales. A Gordon-growth terminal value is not used for the headline because base-case 2030 UFCF remains negative.</p>
+<table><thead><tr><th>Scenario</th><th>2030 revenue</th><th>Terminal EV/Sales</th><th>Terminal value</th><th>PV of terminal value</th></tr></thead><tbody><tr><td>Bear</td><td>$66,500K</td><td>4.0x</td><td>$266,000K</td><td>$126,591K</td></tr><tr><td>Base</td><td>$172,500K</td><td>7.0x</td><td>$1,207,500K</td><td>$574,659K</td></tr><tr><td>Bull</td><td>$269,000K</td><td>12.0x</td><td>$3,228,000K</td><td>$1,536,231K</td></tr></tbody></table>
+<h2>4. Enterprise-to-equity bridge</h2>
+<table><thead><tr><th>Bridge item</th><th>Bear</th><th>Base</th><th>Bull</th></tr></thead><tbody><tr><td>DCF enterprise value</td><td>$-93,302K</td><td>$418,895K</td><td>$1,415,649K</td></tr><tr><td>Plus: cash and securities</td><td>$581,738K</td><td>$581,738K</td><td>$581,738K</td></tr><tr><td>Less: reported debt</td><td>$0K</td><td>$0K</td><td>$0K</td></tr><tr><td>Less: operating lease liabilities</td><td>$14,527K</td><td>$14,527K</td><td>$14,527K</td></tr><tr><td>Less: accrued contingent obligation</td><td>$3,288K</td><td>$3,288K</td><td>$3,288K</td></tr><tr><td>Equity value</td><td>$470,621K</td><td>$982,818K</td><td>$1,979,572K</td></tr><tr><td>Diluted shares used</td><td>263,779.282K</td><td>263,779.282K</td><td>263,779.282K</td></tr><tr><td>DCF-only value/share</td><td>$1.78</td><td>$3.73</td><td>$7.50</td></tr></tbody></table>
+<p>The diluted share scenario equals 225.357 million cover-page shares plus 38.422 million potentially dilutive securities. The bridge deducts leases and the accrued contingent obligation once and does not separately deduct all reported liabilities.</p>
+<h2>5. Peer multiple valuation</h2>
+<table><thead><tr><th>Scenario</th><th>FY2026E revenue</th><th>Applied EV/Sales</th><th>Implied EV</th><th>Implied value/share</th></tr></thead><tbody><tr><td>Bear</td><td>$45,100K</td><td>4.0x</td><td>$180,400K</td><td>$2.82</td></tr><tr><td>Base</td><td>$45,100K</td><td>8.0x</td><td>$360,800K</td><td>$3.51</td></tr><tr><td>Bull</td><td>$45,100K</td><td>15.0x</td><td>$676,500K</td><td>$4.70</td></tr></tbody></table>
+<p>Peer valuation is capped at 20%. Agent 4&#x27;s clean peer EV/Sales median is 247.69x, but applying it mechanically would overwhelm the analysis and ignore INFQ&#x27;s 44/100 quality score.</p>
+<h2>6. Quality and DuPont adjustments</h2>
+<p>Quality adjustment: <strong>-12.0%</strong>. Agent 3&#x27;s quality score is <strong>44/100</strong>, in the discount-required band. DuPont adjustment: <strong>-3.0%</strong> because return metrics are distorted by the reverse recapitalization and current returns are still loss-driven.</p>
+<h2>7. Triangulation table</h2>
+<table><thead><tr><th>Scenario</th><th>DCF value</th><th>DCF weight</th><th>Peer value</th><th>Peer weight</th><th>Blended before adjustment</th><th>Quality/DuPont factor</th><th>Final fair value/share</th></tr></thead><tbody><tr><td>Bear</td><td>$1.78</td><td>80%</td><td>$2.82</td><td>20%</td><td>$1.99</td><td>0.8536</td><td>$1.70</td></tr><tr><td>Base</td><td>$3.73</td><td>80%</td><td>$3.51</td><td>20%</td><td>$3.68</td><td>0.8536</td><td>$3.14</td></tr><tr><td>Bull</td><td>$7.50</td><td>80%</td><td>$4.70</td><td>20%</td><td>$6.94</td><td>0.8536</td><td>$5.93</td></tr></tbody></table>
+<h2>8. Sensitivity analysis</h2>
+<table><thead><tr><th>WACC down / terminal EV/Sales across</th><th>4.0x</th><th>7.0x</th><th>10.0x</th><th>12.0x</th></tr></thead><tbody><tr><td>13.00%</td><td>$2.60</td><td>$3.33</td><td>$4.06</td><td>$4.54</td></tr><tr><td>16.01% (base WACC)</td><td>$2.51</td><td>$3.14</td><td>$3.78</td><td>$4.21</td></tr><tr><td>19.00%</td><td>$2.42</td><td>$2.99</td><td>$3.55</td><td>$3.92</td></tr><tr><td>22.00%</td><td>$2.36</td><td>$2.85</td><td>$3.35</td><td>$3.68</td></tr></tbody></table>
+<h2>9. Source register and data-quality warnings</h2>
+<p class='bullet'>• Agent 2 filing count: <strong>1 annual 10-K output and 5 quarterly 10-Q outputs used</strong>. Folder caveat: annual input was in <code>INFQ/10-K_output</code> (singular); quarterly inputs were in <code>INFQ/10-Q_outputs</code>.</p>
+<p class='bullet'>• Current market price: Agent 1 StockAnalysis market snapshot, 2026-09-21, $14.09.</p>
+<p class='bullet'>• Current 10-year Treasury: Agent 1 Federal Reserve H.15, 2026-09-18; release date 2026-09-21, 5.01%.</p>
+<p class='bullet'>• No analyst price targets, analyst ratings, recommendations, or consensus fair values were used.</p>
+<p class='bullet'>• Main data weaknesses: proxy WACC components; two post-combination quarters; restatement/error-correction caveats; government/customer concentration; extreme loss-making peer multiples; Q2 FCF timing; unquantified IRS exposure.</p>
+<p><em>This report is independent valuation analysis for informational use, not investment advice or a solicitation to buy or sell any security.</em></p>
+</main></body></html>

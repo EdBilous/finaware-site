@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<!--fw:head-->
+<meta name="description" content="Weekly Financial Markets Report Overall Market Score 50/100 (neutral-to-cautious, down from last week&#x27;s 53) — Macro 54, Liquidity 57, Risk 65, Sentiment…">
+<meta property="og:title" content="Weekly Financial Markets Report - July 13-19, 2026">
+<meta property="og:description" content="Weekly Financial Markets Report Overall Market Score 50/100 (neutral-to-cautious, down from last week&#x27;s 53) — Macro 54, Liquidity 57, Risk 65, Sentiment…">
+<meta property="og:image" content="https://edbilous.github.io/finaware-site/assets/img/og-image.png">
+<meta property="og:type" content="website">
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<!--/fw:head--><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Weekly Financial Markets Report - July 13-19, 2026</title>
+<style>
+:root{
+  --bg:#f5f6f8; --card:#ffffff; --fg:#1a1d23; --muted:#5b6270; --border:#e1e4ea; --track:#e7e9ef;
+  --accent:#2657d6; --accent2:#7c3aed; --green:#1f9d55; --red:#d64545; --amber:#e0a51c;
+  --nav-bg:#101425; --nav-fg:#e8eaf0;
+}
+[data-theme="dark"]{
+  --bg:#0f1117; --card:#171a24; --fg:#e7e9ee; --muted:#9aa1b1; --border:#2a2e3c; --track:#242838;
+  --accent:#5b8bff; --accent2:#a78bfa; --green:#3ecf7e; --red:#ff6b6b; --amber:#f4c04a;
+  --nav-bg:#0a0c14; --nav-fg:#e8eaf0;
+}
+*{box-sizing:border-box;}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--fg);line-height:1.5;}
+a{color:var(--accent);text-decoration:none;}
+#progress-bar{position:fixed;top:0;left:0;height:4px;background:linear-gradient(90deg,var(--accent),var(--accent2));width:0%;z-index:1000;transition:width .1s;}
+nav.sticky{position:sticky;top:0;z-index:900;background:var(--nav-bg);color:var(--nav-fg);padding:10px 14px;display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center;font-size:12.5px;box-shadow:0 2px 8px rgba(0,0,0,.25);}
+nav.sticky a{color:var(--nav-fg);opacity:.8;padding:4px 6px;border-radius:4px;white-space:nowrap;}
+nav.sticky a:hover{opacity:1;background:rgba(255,255,255,.08);}
+nav.sticky .brand{font-weight:700;margin-right:10px;color:#fff;}
+#theme-toggle{margin-left:auto;background:var(--accent);border:none;color:#fff;padding:6px 12px;border-radius:16px;cursor:pointer;font-size:12px;}
+main{max-width:1180px;margin:0 auto;padding:0 18px 60px;}
+section{padding:36px 0;border-bottom:1px solid var(--border);}
+section:last-child{border-bottom:none;}
+h1{font-size:30px;margin:0 0 6px;}
+h2{font-size:22px;margin:0 0 14px;padding-top:6px;}
+h2 .num{color:var(--accent);margin-right:8px;}
+h3{font-size:15px;margin:18px 0 8px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;}
+p{margin:8px 0;}
+.subtle{color:var(--muted);font-size:14px;}
+.card{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:16px;}
+.grid{display:grid;gap:14px;}
+.grid-6{grid-template-columns:repeat(auto-fit,minmax(150px,1fr));}
+.grid-4{grid-template-columns:repeat(auto-fit,minmax(220px,1fr));}
+.grid-3{grid-template-columns:repeat(auto-fit,minmax(280px,1fr));}
+.grid-2{grid-template-columns:repeat(auto-fit,minmax(380px,1fr));}
+svg.viz{display:block;}
+table{width:100%;border-collapse:collapse;font-size:13.5px;margin:10px 0;}
+th,td{text-align:left;padding:7px 10px;border-bottom:1px solid var(--border);}
+th{color:var(--muted);font-weight:600;font-size:12px;text-transform:uppercase;}
+tr:hover td{background:rgba(127,127,127,.06);}
+.tag{display:inline-block;padding:2px 9px;border-radius:12px;font-size:11px;font-weight:600;}
+.tag.green{background:rgba(31,157,85,.15);color:var(--green);}
+.tag.red{background:rgba(214,69,69,.15);color:var(--red);}
+.callout{border-left:4px solid var(--accent);background:rgba(38,87,214,.06);padding:10px 14px;border-radius:0 8px 8px 0;margin:10px 0;}
+.callout.why{border-color:var(--accent2);background:rgba(124,58,237,.06);}
+.callout.counter{border-color:var(--amber);background:rgba(224,165,28,.08);}
+.callout b{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.04em;margin-bottom:4px;color:var(--muted);}
+.sources{font-size:12px;color:var(--muted);margin-top:8px;}
+.heat-cell{border-radius:6px;padding:10px;color:#fff;font-size:12.5px;font-weight:600;display:flex;flex-direction:column;justify-content:space-between;min-height:64px;}
+.tree-box{border-radius:4px;color:#fff;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:600;text-align:center;padding:4px;}
+.badge-score{font-size:34px;font-weight:800;}
+.legend-dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px;}
+[title]{cursor:help;border-bottom:1px dotted var(--muted);}
+.toc-list{columns:2;gap:24px;}
+.toc-list li{margin-bottom:6px;break-inside:avoid;}
+footer{padding:24px 18px;text-align:center;color:var(--muted);font-size:12px;}
+@media (max-width:640px){.toc-list{columns:1;}}
+@media print{
+  nav.sticky, #progress-bar, #theme-toggle, .no-print{display:none !important;}
+  body{background:#fff;color:#000;}
+  section{page-break-inside:avoid;border-bottom:1px solid #ccc;}
+  a{color:#000;text-decoration:underline;}
+  .card{border:1px solid #999;}
+}
+</style>
+</head>
+<body>
+<!--fw:chrome--><script src="../../assets/js/chrome.js" data-root="../../" data-ctx="{&quot;section&quot;: &quot;news&quot;, &quot;crumbs&quot;: [[&quot;Home&quot;, &quot;index.html&quot;], [&quot;Financial News&quot;, &quot;news/index.html&quot;], [&quot;Paid weekly&quot;, &quot;news/index.html#paid&quot;], [&quot;13 July 2026&quot;, null]], &quot;top&quot;: [[&quot;This week in Market Overview&quot;, &quot;market/index.html#week-2026-07-13&quot;]], &quot;bottom&quot;: [[&quot;Newer&quot;, &quot;news/paid/2026-07-20.html&quot;], [&quot;Older&quot;, &quot;news/paid/2026-07-06.html&quot;]], &quot;subnav&quot;: [], &quot;rule&quot;: null}"></script><!--/fw:chrome--><div id="progress-bar"></div>
+<nav class="sticky">
+  <span class="brand">WEEKLY MARKETS REPORT</span>
+  <a href="#cover">Cover</a><a href="#toc">Table</a><a href="#exec">Executive</a><a href="#global">Global</a><a href="#heatmap">Top</a><a href="#macro">Macroeconomic</a><a href="#monetary">Monetary</a><a href="#regime">Market</a><a href="#sector">Sector</a><a href="#rotation">Sector</a><a href="#breadth">Breadth</a><a href="#cross">Cross-Asset</a><a href="#theme">Theme</a><a href="#timeline">Timeline</a><a href="#earnings">Earnings</a><a href="#deepdive">Deep Dive</a><a href="#risk">Risk</a><a href="#scenarios">Scenarios</a><a href="#watchlist">Watchlist</a><a href="#calendar">Economic</a><a href="#sources">Sources</a><a href="#disclaimer">Disclaimer</a>
+  <button id="theme-toggle" onclick="toggleTheme()">Dark / Light</button>
+</nav>
+<main>
+<section id="cover">
+  <h1>Weekly Financial Markets Report</h1>
+  <p class="subtle">Week of July 13-19, 2026 &nbsp;|&nbsp; Prepared July 19, 2026 &nbsp;|&nbsp; AI Multi-Agent Financial Research Pipeline (Agents 0-7)</p>
+  <div class="card" style="margin-top:16px;">
+    <h3 style="margin-top:0;">Headline</h3>
+    <p style="font-size:17px;">Markets absorbed a genuine tug-of-war between record-breaking Q2 bank earnings, a sharp June inflation cooldown, and an escalating US-Iran conflict that pushed oil up more than 14%, drove the VIX up 12%, and triggered a severe semiconductor-sector reversal.</p>
+    <div class="grid grid-6" style="margin-top:14px;">
+      <div><div class="subtle">Final Market Regime</div><div class="badge-score" style="color:var(--amber);">50</div></div>
+      <div><div class="subtle">S&amp;P 500</div><div class="badge-score">7,458</div></div>
+      <div><div class="subtle">VIX</div><div class="badge-score" style="color:var(--amber);">18.8</div></div>
+      <div><div class="subtle">10Y Yield</div><div class="badge-score">4.55%</div></div>
+      <div><div class="subtle">Liquidity Score</div><div class="badge-score" style="color:var(--amber);">57</div></div>
+      <div><div class="subtle">Fed Funds</div><div class="badge-score" style="font-size:22px;">3.50-3.75%</div></div>
+    </div>
+  </div>
+</section><section id="toc"><h2><span class="num">2.</span>Table of Contents</h2><ol class="toc-list"><li><a href="#cover">Cover</a></li><li><a href="#toc">Table of Contents</a></li><li><a href="#exec">Executive Dashboard</a></li><li><a href="#global">Global Market Dashboard</a></li><li><a href="#heatmap">Top Gainers / Losers Heatmap</a></li><li><a href="#macro">Macroeconomic Overview</a></li><li><a href="#monetary">Monetary Overview</a></li><li><a href="#regime">Market Regime</a></li><li><a href="#sector">Sector Overview</a></li><li><a href="#rotation">Sector Rotation</a></li><li><a href="#breadth">Breadth & Sentiment</a></li><li><a href="#cross">Cross-Asset Relationships</a></li><li><a href="#theme">Theme of the Week</a></li><li><a href="#timeline">Timeline</a></li><li><a href="#earnings">Earnings</a></li><li><a href="#deepdive">Deep Dive</a></li><li><a href="#risk">Risk Dashboard</a></li><li><a href="#scenarios">Scenarios</a></li><li><a href="#watchlist">Watchlist</a></li><li><a href="#calendar">Economic Calendar</a></li><li><a href="#sources">Sources</a></li><li><a href="#disclaimer">Disclaimer</a></li></ol></section><section id="exec">
+  <h2><span class="num">3.</span>Executive Dashboard</h2>
+  <div class="grid grid-6"><div class="card"><svg viewBox="0 0 220 140" width="100%" height="140" class="viz" data-viz-id="g-overall">
+  <path d="M 14.0,109.2 A 96.0,96.0 0 0,1 206.0,109.2" fill="none" stroke="var(--track)" stroke-width="16" stroke-linecap="round"/>
+  <path d="M 14.0,109.2 A 96.0,96.0 0 0,1 110.0,13.2" fill="none" stroke="#e0a51c" stroke-width="16" stroke-linecap="round"/>
+  <text x="110.0" y="95.2" text-anchor="middle" font-size="30" font-weight="800" fill="#e0a51c">50</text>
+  <text x="110.0" y="119.2" text-anchor="middle" font-size="11" fill="var(--muted)">Overall Market</text>
+</svg></div><div class="card"><svg viewBox="0 0 220 140" width="100%" height="140" class="viz" data-viz-id="g-macro">
+  <path d="M 14.0,109.2 A 96.0,96.0 0 0,1 206.0,109.2" fill="none" stroke="var(--track)" stroke-width="16" stroke-linecap="round"/>
+  <path d="M 14.0,109.2 A 96.0,96.0 0 1,1 122.0,14.0" fill="none" stroke="#e0a51c" stroke-width="16" stroke-linecap="round"/>
+  <text x="110.0" y="95.2" text-anchor="middle" font-size="30" font-weight="800" fill="#e0a51c">54</text>
+  <text x="110.0" y="119.2" text-anchor="middle" font-size="11" fill="var(--muted)">Macro Score</text>
+</svg></div><div class="card"><svg viewBox="0 0 220 140" width="100%" height="140" class="viz" data-viz-id="g-liquidity">
+  <path d="M 14.0,109.2 A 96.0,96.0 0 0,1 206.0,109.2" fill="none" stroke="var(--track)" stroke-width="16" stroke-linecap="round"/>
+  <path d="M 14.0,109.2 A 96.0,96.0 0 1,1 130.9,15.5" fill="none" stroke="#e0a51c" stroke-width="16" stroke-linecap="round"/>
+  <text x="110.0" y="95.2" text-anchor="middle" font-size="30" font-weight="800" fill="#e0a51c">57</text>
+  <text x="110.0" y="119.2" text-anchor="middle" font-size="11" fill="var(--muted)">Liquidity Score</text>
+</svg></div><div class="card"><svg viewBox="0 0 220 140" width="100%" height="140" class="viz" data-viz-id="g-risk">
+  <path d="M 14.0,109.2 A 96.0,96.0 0 0,1 206.0,109.2" fill="none" stroke="var(--track)" stroke-width="16" stroke-linecap="round"/>
+  <path d="M 14.0,109.2 A 96.0,96.0 0 1,1 153.6,23.7" fill="none" stroke="#d64545" stroke-width="16" stroke-linecap="round"/>
+  <text x="110.0" y="95.2" text-anchor="middle" font-size="30" font-weight="800" fill="#d64545">65</text>
+  <text x="110.0" y="119.2" text-anchor="middle" font-size="11" fill="var(--muted)">Risk Score</text>
+</svg></div><div class="card"><svg viewBox="0 0 220 140" width="100%" height="140" class="viz" data-viz-id="g-sentiment">
+  <path d="M 14.0,109.2 A 96.0,96.0 0 0,1 206.0,109.2" fill="none" stroke="var(--track)" stroke-width="16" stroke-linecap="round"/>
+  <path d="M 14.0,109.2 A 96.0,96.0 0 0,1 95.0,14.4" fill="none" stroke="#e0a51c" stroke-width="16" stroke-linecap="round"/>
+  <text x="110.0" y="95.2" text-anchor="middle" font-size="30" font-weight="800" fill="#e0a51c">45</text>
+  <text x="110.0" y="119.2" text-anchor="middle" font-size="11" fill="var(--muted)">Sentiment Score</text>
+</svg></div><div class="card"><svg viewBox="0 0 220 140" width="100%" height="140" class="viz" data-viz-id="g-regime">
+  <path d="M 14.0,109.2 A 96.0,96.0 0 0,1 206.0,109.2" fill="none" stroke="var(--track)" stroke-width="16" stroke-linecap="round"/>
+  <path d="M 14.0,109.2 A 96.0,96.0 0 0,1 110.0,13.2" fill="none" stroke="#e0a51c" stroke-width="16" stroke-linecap="round"/>
+  <text x="110.0" y="95.2" text-anchor="middle" font-size="30" font-weight="800" fill="#e0a51c">50</text>
+  <text x="110.0" y="119.2" text-anchor="middle" font-size="11" fill="var(--muted)">Final Regime</text>
+</svg></div></div>
+  <div class="callout"><b>Key Takeaway</b>Overall Market Score 50/100 (neutral-to-cautious, down from last week's 53) &mdash; Macro 54, Liquidity 57, Risk 65, Sentiment 45.</div>
+  <div class="callout why"><b>Why It Matters</b>This dashboard frames every other section below &mdash; the drop from 53 argues for slightly more defensive positioning and closer risk monitoring than last week.</div>
+  <div class="callout counter"><b>Counter Thesis</b>A purely earnings-based observer would score conditions higher, not lower &mdash; record bank profits and a UnitedHealth guidance raise are genuine positives a price/volatility-weighted score can understate.</div>
+  <div class="sources">Sources: Agent 5 strategy_dashboard.json; Agents 1-4 reports.</div>
+</section><section id="global">
+  <h2><span class="num">4.</span>Global Market Dashboard</h2>
+  <div class="grid grid-2">
+    <div class="card"><h3 style="margin-top:0;">Major Indices &mdash; 1-Day Change (2026-07-17)</h3><svg viewBox="0 0 520 186" width="100%" height="186" class="viz" data-viz-id="bar-indices"><text x="102.0" y="34.75" text-anchor="end" font-size="10.5" fill="var(--fg)">S&P 500</text><rect x="166.9" y="17.9" width="147.3" height="25.7" rx="3" fill="#d64545"/><text x="160.9" y="34.75" text-anchor="end" font-size="10.5" fill="var(--muted)">-1.01%</text><text x="102.0" y="76.25" text-anchor="end" font-size="10.5" fill="var(--fg)">Dow</text><rect x="201.9" y="59.4" width="112.3" height="25.7" rx="3" fill="#d64545"/><text x="195.9" y="76.25" text-anchor="end" font-size="10.5" fill="var(--muted)">-0.77%</text><text x="102.0" y="117.75" text-anchor="end" font-size="10.5" fill="var(--fg)">Nasdaq</text><rect x="110.0" y="100.9" width="204.2" height="25.7" rx="3" fill="#d64545"/><text x="116.0" y="117.75" text-anchor="start" font-size="10.5" fill="#fff">-1.4%</text><text x="102.0" y="159.25" text-anchor="end" font-size="10.5" fill="var(--fg)">Russell 2000</text><rect x="252.9" y="142.4" width="61.2" height="25.7" rx="3" fill="#d64545"/><text x="246.9" y="159.25" text-anchor="end" font-size="10.5" fill="var(--muted)">-0.42%</text></svg></div>
+    <div class="card"><h3 style="margin-top:0;">Rates &amp; Cross-Asset Snapshot</h3>
+      <table><tr><th>Metric</th><th>Value</th></tr>
+      <tr><td>US 10Y Treasury</td><td>4.55%</td></tr><tr><td>DXY Dollar Index</td><td>100.76</td></tr>
+      <tr><td>WTI Crude</td><td>$82.47/bbl <span class="tag red">+14% wk</span></td></tr>
+      <tr><td>Brent Crude</td><td>$88.09/bbl <span class="tag red">+14% wk</span></td></tr>
+      <tr><td>VIX</td><td>18.77 <span class="tag red">+12.2%</span></td></tr></table>
+    </div>
+  </div>
+  <div class="callout"><b>Key Takeaway</b>U.S. equities pulled back from recent levels (S&amp;P 500 7,457.69 -1.01%) while the VIX jumped 12.19% to 18.77 as a semiconductor rout and Iran-conflict escalation weighed on risk appetite.</div>
+  <div class="callout why"><b>Why It Matters</b>A broad-based decline across all four major indices marks a clear shift from last week's calm tape &mdash; consistent with the elevated risk score in Section 17.</div>
+  <div class="callout counter"><b>Counter Thesis</b>The week began with a mid-week rally (breadth reached 68.6% above 200dma by Jul 16) before the Thu/Fri reversal &mdash; not a one-directional sell week, and VIX at 18.77 remains below genuine stress levels (25-30).</div>
+  <div class="sources">Sources: Yahoo Finance; Washington Post; CNBC; Agent 0 market_data.json.</div>
+</section><section id="heatmap">
+  <h2><span class="num">5.</span>Top Gainers / Losers Heatmap</h2>
+  <div class="grid grid-6"><div class="heat-cell" style="background:rgba(31,157,85,0.90)" title="Travelers: +9%"><span>TRV</span><span>+9%</span></div><div class="heat-cell" style="background:rgba(31,157,85,0.49)" title="UnitedHealth: +2.62%"><span>UNH</span><span>+2.62%</span></div><div class="heat-cell" style="background:rgba(31,157,85,0.46)" title="Walmart: +2.1%"><span>WMT</span><span>+2.1%</span></div><div class="heat-cell" style="background:rgba(214,69,69,0.79)" title="Netflix: -7.3%"><span>NFLX</span><span>-7.3%</span></div><div class="heat-cell" style="background:rgba(214,69,69,0.60)" title="Caterpillar: -4.4%"><span>CAT</span><span>-4.4%</span></div><div class="heat-cell" style="background:rgba(214,69,69,0.56)" title="Nvidia: -3.78%"><span>NVDA</span><span>-3.78%</span></div><div class="heat-cell" style="background:rgba(214,69,69,0.52)" title="Goldman Sachs: -3.15%"><span>GS</span><span>-3.15%</span></div></div>
+  <div class="callout"><b>Key Takeaway</b>Travelers (+9.0%) and UnitedHealth (+2.62%) led gainers on earnings beats; Netflix (-7.3%) led losers on soft guidance despite an in-line quarter.</div>
+  <div class="callout why"><b>Why It Matters</b>Even a week with genuinely excellent bank/insurer earnings produced net-negative single-stock action for some beat-and-raise names (Goldman) on profit-taking and sector-wide chip-rout pressure.</div>
+  <div class="callout counter"><b>Counter Thesis</b>Netflix's drop was guidance-driven, not the quarter itself (revenue +13.4% YoY); Nvidia/Goldman declines are plausibly beta to the broader selloff rather than company-specific weakness.</div>
+  <div class="sources">Sources: The Motley Fool / CNBC market wrap, 2026-07-17; Agent 4 equity_report.md.</div>
+</section><section id="macro">
+  <h2><span class="num">6.</span>Macroeconomic Overview</h2>
+  <div class="grid grid-2">
+    <div class="card"><h3 style="margin-top:0;">Inflation Trend (YoY)</h3><div class="viz" data-viz-id="line-inflation-legend"><div style="margin-bottom:4px;"><span style="display:inline-flex;align-items:center;gap:4px;margin-right:12px;font-size:11px;"><span class="legend-dot" style="background:#2657d6"></span>CPI YoY</span><span style="display:inline-flex;align-items:center;gap:4px;margin-right:12px;font-size:11px;"><span class="legend-dot" style="background:#d64545"></span>PPI YoY</span></div><svg viewBox="0 0 520 220" width="100%" height="220" class="viz" data-viz-id="line-inflation"><line x1="42" y1="16" x2="506" y2="16" stroke="var(--border)" stroke-width="1"/><line x1="42" y1="104.0" x2="506" y2="104.0" stroke="var(--border)" stroke-width="1"/><line x1="42" y1="192" x2="506" y2="192" stroke="var(--border)" stroke-width="1"/><polyline points="42.0,137.5 506.0,166.9" fill="none" stroke="#2657d6" stroke-width="2.5"/><circle cx="42.0" cy="137.5" r="3.5" fill="#2657d6"/><circle cx="506.0" cy="166.9" r="3.5" fill="#2657d6"/><polyline points="42.0,41.1 506.0,83.0" fill="none" stroke="#d64545" stroke-width="2.5"/><circle cx="42.0" cy="41.1" r="3.5" fill="#d64545"/><circle cx="506.0" cy="83.0" r="3.5" fill="#d64545"/><text x="42.0" y="214" text-anchor="middle" font-size="10" fill="var(--muted)">May 2026</text><text x="506.0" y="214" text-anchor="middle" font-size="10" fill="var(--muted)">June 2026</text></svg></div></div>
+    <div class="card"><h3 style="margin-top:0;">GDPNow Q2 2026 Nowcast Path (%)</h3><svg viewBox="0 0 520 220" width="100%" height="220" class="viz" data-viz-id="waterfall-gdpnow"><line x1="20" y1="169.7" x2="500" y2="169.7" stroke="var(--border)" stroke-width="1" stroke-dasharray="3,3"/><rect x="44.0" y="73.0" width="72.0" height="96.7" fill="#1f9d55" rx="2"/><text x="80.0" y="210" text-anchor="middle" font-size="9.5" fill="var(--muted)">Jul 1</text><text x="80.0" y="69.0" text-anchor="middle" font-size="9.5" fill="var(--fg)">+1.2</text><rect x="164.0" y="56.9" width="72.0" height="16.1" fill="#1f9d55" rx="2"/><text x="200.0" y="210" text-anchor="middle" font-size="9.5" fill="var(--muted)">Jul 7</text><text x="200.0" y="52.9" text-anchor="middle" font-size="9.5" fill="var(--fg)">+1.4</text><rect x="284.0" y="56.9" width="72.0" height="8.1" fill="#d64545" rx="2"/><text x="320.0" y="210" text-anchor="middle" font-size="9.5" fill="var(--muted)">Jul 8</text><text x="320.0" y="52.9" text-anchor="middle" font-size="9.5" fill="var(--fg)">+1.3</text><rect x="404.0" y="34.3" width="72.0" height="30.6" fill="#1f9d55" rx="2"/><text x="440.0" y="210" text-anchor="middle" font-size="9.5" fill="var(--muted)">Jul 17</text><text x="440.0" y="30.3" text-anchor="middle" font-size="9.5" fill="var(--fg)">+1.68</text></svg></div>
+  </div>
+  <table><tr><th>Indicator</th><th>Current</th><th>Previous</th><th>Consensus</th></tr>
+  <tr><td>GDP (Q2 GDPNow)</td><td>1.68%</td><td>1.3%</td><td>n/a</td></tr>
+  <tr><td>CPI YoY</td><td>3.5%</td><td>4.2%</td><td>3.8%</td></tr>
+  <tr><td>PPI YoY</td><td>5.5%</td><td>6.5%</td><td>beat</td></tr>
+  <tr><td>Retail Sales MoM</td><td>0.2%</td><td>0.9%</td><td>n/a</td></tr>
+  <tr><td>Housing Starts (SAAR)</td><td>1.427M</td><td>1.199M</td><td>1.310M</td></tr>
+  <tr><td>UMich Sentiment (prelim)</td><td>54.4</td><td>~49.5</td><td>51.0</td></tr>
+  <tr><td>Philly Fed Manufacturing</td><td>41.4</td><td>10.3</td><td>13</td></tr>
+  <tr><td>Initial Claims</td><td>208k</td><td>216k</td><td>n/a</td></tr>
+  <tr><td>Nonfarm Payrolls (June, carried fwd)</td><td>+57k</td><td>+129k</td><td>+115k</td></tr>
+  </table>
+  <div class="callout"><b>Key Takeaway</b>June CPI fell 0.4% MoM (largest drop since Apr 2020, YoY to 3.5%), PPI fell 0.3%, housing starts jumped 19%, and Philly Fed hit its best level since Nov 2021.</div>
+  <div class="callout why"><b>Why It Matters</b>This looks like the soft landing markets hoped for, but nearly all of June's relief was energy-driven &mdash; this same week Brent/WTI surged &gt;14% on the Iran conflict, making a July reversal likely right as the Fed meets Jul 28-29.</div>
+  <div class="callout counter"><b>Counter Thesis</b>Core measures were stable (core CPI flat MoM at 2.6% YoY) &mdash; the Fed increasingly looks through energy swings, and if Strait of Hormuz tensions de-escalate quickly, this week's favorable mix could hold up better than expected.</div>
+  <div class="sources">Sources: BLS; U.S. Census Bureau; Federal Reserve; University of Michigan; Atlanta Fed. Full detail: Agent 1 macro_report.json.</div>
+</section><section id="monetary">
+  <h2><span class="num">7.</span>Monetary Overview</h2>
+  <div class="grid grid-2">
+    <div class="card"><h3 style="margin-top:0;">Central Bank Policy Rates</h3><svg viewBox="0 0 520 186" width="100%" height="186" class="viz" data-viz-id="bar-cb"><text x="102.0" y="34.75" text-anchor="end" font-size="10.5" fill="var(--fg)">Fed (upper)</text><rect x="183.7" y="17.9" width="276.3" height="25.7" rx="3" fill="#1f9d55"/><text x="466.0" y="34.75" text-anchor="start" font-size="10.5" fill="var(--muted)">+3.75%</text><text x="102.0" y="76.25" text-anchor="end" font-size="10.5" fill="var(--fg)">ECB Deposit</text><rect x="183.7" y="59.4" width="165.8" height="25.7" rx="3" fill="#1f9d55"/><text x="355.5" y="76.25" text-anchor="start" font-size="10.5" fill="var(--muted)">+2.25%</text><text x="102.0" y="117.75" text-anchor="end" font-size="10.5" fill="var(--fg)">BoE</text><rect x="183.7" y="100.9" width="276.3" height="25.7" rx="3" fill="#1f9d55"/><text x="466.0" y="117.75" text-anchor="start" font-size="10.5" fill="var(--muted)">+3.75%</text><text x="102.0" y="159.25" text-anchor="end" font-size="10.5" fill="var(--fg)">BoJ</text><rect x="183.7" y="142.4" width="73.7" height="25.7" rx="3" fill="#1f9d55"/><text x="263.4" y="159.25" text-anchor="start" font-size="10.5" fill="var(--muted)">+1%</text></svg></div>
+    <div class="card"><h3 style="margin-top:0;">Global Rates Map (illustrative)</h3><svg viewBox="0 0 400 180" width="100%" height="180" class="viz" data-viz-id="world-map">
+  <ellipse cx="90" cy="70" rx="70" ry="38" fill="rgba(38,87,214,.12)"/><ellipse cx="210" cy="60" rx="45" ry="30" fill="rgba(124,58,237,.12)"/><ellipse cx="320" cy="80" rx="50" ry="34" fill="rgba(214,69,69,.12)"/>
+  <circle cx="85" cy="65" r="7" fill="#2657d6"/><text x="97" y="69" font-size="11" fill="currentColor">US Fed 3.50-3.75%</text><circle cx="205" cy="50" r="7" fill="#7c3aed"/><text x="217" y="54" font-size="11" fill="currentColor">ECB 2.25%</text><circle cx="230" cy="45" r="7" fill="#e0a51c"/><text x="242" y="49" font-size="11" fill="currentColor">BoE 3.75%</text><circle cx="330" cy="75" r="7" fill="#d64545"/><text x="342" y="79" font-size="11" fill="currentColor">BoJ 1.00%</text>
+  <text x="10" y="170" font-size="9" fill="#9aa1b1">Illustrative positioning only, not a precise geographic map</text>
+</svg></div>
+  </div>
+  <div class="grid grid-2">
+    <div class="card"><h3 style="margin-top:0;">Credit Spreads (bps)</h3><svg viewBox="0 0 520 144" width="100%" height="144" class="viz" data-viz-id="bar-credit"><text x="102.0" y="34.75" text-anchor="end" font-size="10.5" fill="var(--fg)">IG OAS (bps)</text><rect x="110.7" y="17.9" width="57.0" height="25.7" rx="3" fill="#1f9d55"/><text x="173.7" y="34.75" text-anchor="start" font-size="10.5" fill="var(--muted)">+80</text><text x="102.0" y="76.25" text-anchor="end" font-size="10.5" fill="var(--fg)">HY OAS (bps)</text><rect x="110.7" y="59.4" width="192.5" height="25.7" rx="3" fill="#1f9d55"/><text x="309.2" y="76.25" text-anchor="start" font-size="10.5" fill="var(--muted)">+270</text><text x="102.0" y="117.75" text-anchor="end" font-size="10.5" fill="var(--fg)">HY 20yr Avg (bps)</text><rect x="110.7" y="100.9" width="349.3" height="25.7" rx="3" fill="#1f9d55"/><text x="466.0" y="117.75" text-anchor="start" font-size="10.5" fill="var(--muted)">+490</text></svg></div>
+    <div class="card"><h3 style="margin-top:0;">Fed Liquidity Flow (illustrative, not to scale)</h3><svg viewBox="0 0 420 200" width="100%" height="200" class="viz" data-viz-id="sankey">
+  <rect x="10" y="80" width="110" height="40" fill="#2657d6" rx="4"/><text x="65" y="104" font-size="10.5" fill="#fff" text-anchor="middle">Fed Assets ~$6.72T</text>
+  <path d="M120,90 C200,90 200,40 280,40" stroke="#7c3aed" stroke-width="14" fill="none" opacity=".55"/>
+  <path d="M120,110 C200,110 200,100 280,100" stroke="#e0a51c" stroke-width="10" fill="none" opacity=".55"/>
+  <path d="M120,118 C200,118 200,150 280,150" stroke="#d64545" stroke-width="6" fill="none" opacity=".55"/>
+  <rect x="280" y="20" width="130" height="40" fill="#7c3aed" rx="4"/><text x="345" y="44" font-size="10.5" fill="#fff" text-anchor="middle">Bank Reserves</text>
+  <rect x="280" y="82" width="130" height="36" fill="#e0a51c" rx="4"/><text x="345" y="104" font-size="10.5" fill="#fff" text-anchor="middle">TGA ~$823B</text>
+  <rect x="280" y="132" width="130" height="34" fill="#d64545" rx="4"/><text x="345" y="153" font-size="10.5" fill="#fff" text-anchor="middle">ON RRP ~$95B</text>
+  <text x="10" y="190" font-size="9" fill="#9aa1b1">Illustrative liquidity flow, not to scale</text>
+</svg></div>
+  </div>
+  <div class="callout"><b>Key Takeaway</b>No central bank moved rates this week; CME FedWatch odds for a July hike swung 18%&rarr;46.5%&rarr;~90% hold within two weeks. Liquidity Score: 57/100 (essentially unchanged).</div>
+  <div class="callout why"><b>Why It Matters</b>The SOFR-IORB spread narrowed to -2bp from -12bp &mdash; a subtle sign of marginally less loose money-market conditions, with the ON RRP buffer still depleted and the TGA actively rebuilding ($822.51B).</div>
+  <div class="callout counter"><b>Counter Thesis</b>Credit markets remain entirely unbothered &mdash; HY OAS tightened to 270bp from 275bp despite the equity volatility &mdash; and continued M2 expansion is a more reliable 'liquidity is fine' signal than one week's spread reading.</div>
+  <div class="sources">Sources: Federal Reserve; ECB; BoJ; U.S. Treasury; ICE BofA/FRED; CME FedWatch. Full detail: Agent 2 monetary_report.md.</div>
+</section><section id="regime">
+  <h2><span class="num">8.</span>Market Regime</h2>
+  <div class="grid grid-2">
+    <div class="card"><h3 style="margin-top:0;">Regime Components (Radar)</h3><svg viewBox="0 0 340 300" width="100%" height="300" class="viz" data-viz-id="radar-regime"><polygon points="170.0,124.0 145.3,142.0 154.7,171.0 185.3,171.0 194.7,142.0" fill="none" stroke="var(--border)" stroke-width="1"/><polygon points="170.0,98.0 120.5,133.9 139.4,192.1 200.6,192.1 219.5,133.9" fill="none" stroke="var(--border)" stroke-width="1"/><polygon points="170.0,72.0 95.8,125.9 124.2,213.1 215.8,213.1 244.2,125.9" fill="none" stroke="var(--border)" stroke-width="1"/><polygon points="170.0,46.0 71.1,117.9 108.9,234.1 231.1,234.1 268.9,117.9" fill="none" stroke="var(--border)" stroke-width="1"/><line x1="170.0" y1="150" x2="170.0" y2="46.0" stroke="var(--border)" stroke-width="1"/><line x1="170.0" y1="150" x2="71.1" y2="117.9" stroke="var(--border)" stroke-width="1"/><line x1="170.0" y1="150" x2="108.9" y2="234.1" stroke="var(--border)" stroke-width="1"/><line x1="170.0" y1="150" x2="231.1" y2="234.1" stroke="var(--border)" stroke-width="1"/><line x1="170.0" y1="150" x2="268.9" y2="117.9" stroke="var(--border)" stroke-width="1"/><polygon points="170.0,87.6 115.6,132.3 138.2,193.8 203.6,196.3 201.7,139.7" fill="rgba(38,87,214,.28)" stroke="#2657d6" stroke-width="2"/><circle cx="170.0" cy="87.6" r="3.5" fill="#2657d6"/><circle cx="115.6" cy="132.3" r="3.5" fill="#2657d6"/><circle cx="138.2" cy="193.8" r="3.5" fill="#2657d6"/><circle cx="203.6" cy="196.3" r="3.5" fill="#2657d6"/><circle cx="201.7" cy="139.7" r="3.5" fill="#2657d6"/><text x="170.0" y="27.3" text-anchor="middle" font-size="10.5" fill="var(--fg)">Market Health</text><text x="53.3" y="112.1" text-anchor="end" font-size="10.5" fill="var(--fg)">Breadth</text><text x="97.9" y="249.3" text-anchor="end" font-size="10.5" fill="var(--fg)">Momentum</text><text x="242.1" y="249.3" text-anchor="start" font-size="10.5" fill="var(--fg)">Volatility (calm)</text><text x="286.7" y="112.1" text-anchor="start" font-size="10.5" fill="var(--fg)">Risk (inv.)</text></svg></div>
+    <div class="card"><h3 style="margin-top:0;">Volatility Gauge (calm read)</h3><svg viewBox="0 0 220 140" width="100%" height="140" class="viz" data-viz-id="g-vol">
+  <path d="M 14.0,109.2 A 96.0,96.0 0 0,1 206.0,109.2" fill="none" stroke="var(--track)" stroke-width="16" stroke-linecap="round"/>
+  <path d="M 14.0,109.2 A 96.0,96.0 0 1,1 125.0,14.4" fill="none" stroke="#e0a51c" stroke-width="16" stroke-linecap="round"/>
+  <text x="110.0" y="95.2" text-anchor="middle" font-size="30" font-weight="800" fill="#e0a51c">55</text>
+  <text x="110.0" y="119.2" text-anchor="middle" font-size="11" fill="var(--muted)">Volatility (calm)</text>
+</svg></div>
+  </div>
+  <div class="callout"><b>Key Takeaway</b>Market Health 60, Breadth 55, Momentum 52, Volatility 55, Risk 68 &rarr; Overall Market Regime 51/100, down from 57 last week.</div>
+  <div class="callout why"><b>Why It Matters</b>A market that swung from a strong mid-week Technology rebound (+3.43%) to a severe weekly decline (-5.5%) in the same sector indicates a genuinely bifurcated, event-driven tape.</div>
+  <div class="callout counter"><b>Counter Thesis</b>Bulls can point to blowout Q2 bank earnings and credit spreads unmoved by the volatility as evidence this is a sector-specific correction and geopolitical scare, not a broad regime change.</div>
+  <div class="sources">Sources: Agent 3 market_regime.json. <em>Note: Section 3's 50/100 is Agent 5's merged score across all agents.</em></div>
+</section><section id="sector">
+  <h2><span class="num">9.</span>Sector Overview</h2>
+  <h3 style="margin-top:0;">Sector Heatmap (weekly return)</h3>
+  <div class="grid grid-6"><div class="heat-cell" style="background:rgba(31,157,85,0.82)" title="Energy: +4.7%"><span>Energy</span><span>+4.7%</span></div><div class="heat-cell" style="background:rgba(31,157,85,0.55)" title="Real Estate: +2.2%"><span>Real Estate</span><span>+2.2%</span></div><div class="heat-cell" style="background:rgba(31,157,85,0.45)" title="Cons. Staples: +1.27%"><span>Cons. Staples</span><span>+1.27%</span></div><div class="heat-cell" style="background:rgba(31,157,85,0.37)" title="Financials: +0.5%"><span>Financials</span><span>+0.5%</span></div><div class="heat-cell" style="background:rgba(214,69,69,0.37)" title="Cons. Discretionary: -0.5%"><span>Cons. Discretionary</span><span>-0.5%</span></div><div class="heat-cell" style="background:rgba(214,69,69,0.43)" title="Industrials: -1%"><span>Industrials</span><span>-1%</span></div><div class="heat-cell" style="background:rgba(214,69,69,0.48)" title="Materials: -1.5%"><span>Materials</span><span>-1.5%</span></div><div class="heat-cell" style="background:rgba(214,69,69,0.51)" title="Health Care: -1.8%"><span>Health Care</span><span>-1.8%</span></div><div class="heat-cell" style="background:rgba(214,69,69,0.53)" title="Utilities: -2%"><span>Utilities</span><span>-2%</span></div><div class="heat-cell" style="background:rgba(214,69,69,0.58)" title="Comm. Services: -2.5%"><span>Comm. Services</span><span>-2.5%</span></div><div class="heat-cell" style="background:rgba(214,69,69,0.90)" title="Technology: -5.5%"><span>Technology</span><span>-5.5%</span></div></div>
+  <h3>Sector Treemap</h3>
+  <div style="display:flex;flex-wrap:wrap;gap:4px;height:200px;"><div class="tree-box" style="flex:20.03 1 20.03%;background:rgba(31,157,85,0.83);" title="Energy: +4.7%">Energy<br>+4.7%</div><div class="tree-box" style="flex:9.37 1 9.37%;background:rgba(31,157,85,0.63);" title="Real Estate: +2.2%">Real Estate<br>+2.2%</div><div class="tree-box" style="flex:5.41 1 5.41%;background:rgba(31,157,85,0.55);" title="Cons. Staples: +1.27%">Cons. Staples<br>+1.27%</div><div class="tree-box" style="flex:2.13 1 2.13%;background:rgba(31,157,85,0.49);" title="Financials: +0.5%">Financials<br>+0.5%</div><div class="tree-box" style="flex:2.13 1 2.13%;background:rgba(214,69,69,0.49);" title="Cons. Discretionary: -0.5%">Cons. Discretionary<br>-0.5%</div><div class="tree-box" style="flex:4.26 1 4.26%;background:rgba(214,69,69,0.53);" title="Industrials: -1%">Industrials<br>-1%</div><div class="tree-box" style="flex:6.39 1 6.39%;background:rgba(214,69,69,0.57);" title="Materials: -1.5%">Materials<br>-1.5%</div><div class="tree-box" style="flex:7.67 1 7.67%;background:rgba(214,69,69,0.60);" title="Health Care: -1.8%">Health Care<br>-1.8%</div><div class="tree-box" style="flex:8.52 1 8.52%;background:rgba(214,69,69,0.61);" title="Utilities: -2%">Utilities<br>-2%</div><div class="tree-box" style="flex:10.65 1 10.65%;background:rgba(214,69,69,0.65);" title="Comm. Services: -2.5%">Comm. Services<br>-2.5%</div><div class="tree-box" style="flex:23.43 1 23.43%;background:rgba(214,69,69,0.90);" title="Technology: -5.5%">Technology<br>-5.5%</div></div>
+  <div class="callout"><b>Key Takeaway</b>Energy (+4.7%) led all sectors on the oil shock; Technology (-5.5%) was the worst performer on the semiconductor rout.</div>
+  <div class="callout why"><b>Why It Matters</b>This is a clean, single-catalyst rotation (the Iran conflict/oil shock) rather than a gradual breadth deterioration.</div>
+  <div class="callout counter"><b>Counter Thesis</b>Only Energy and Technology's weekly returns are independently confirmed (Agent 0 sector.json); other sectors shown are estimated for illustration and should be treated as directional, not precise.</div>
+  <div class="sources">Sources: Quantlake sector rotation tracker; market recaps; Agent 0 sector.json.</div>
+</section><section id="rotation">
+  <h2><span class="num">10.</span>Sector Rotation (Relative Rotation Graph)</h2>
+  <div class="card"><svg viewBox="0 0 520 380" width="100%" height="380" class="viz" data-viz-id="rrg"><rect x="260.0" y="40" width="220.0" height="150.0" fill="rgba(31,157,85,.10)"/><rect x="40" y="40" width="220.0" height="150.0" fill="rgba(224,165,28,.10)"/><rect x="260.0" y="190.0" width="220.0" height="150.0" fill="rgba(214,69,69,.10)"/><rect x="40" y="190.0" width="220.0" height="150.0" fill="rgba(38,87,214,.10)"/><line x1="40" y1="190.0" x2="480" y2="190.0" stroke="var(--border)"/><line x1="260.0" y1="40" x2="260.0" y2="340" stroke="var(--border)"/><text x="476" y="54" text-anchor="end" font-size="10" fill="var(--muted)">LEADING</text><text x="44" y="54" font-size="10" fill="var(--muted)">IMPROVING</text><text x="476" y="334" text-anchor="end" font-size="10" fill="var(--muted)">WEAKENING</text><text x="44" y="334" font-size="10" fill="var(--muted)">LAGGING</text><circle cx="452.5" cy="80.0" r="9" fill="#1f9d55" stroke="#fff" stroke-width="1.5"/><text x="464.5" y="84.0" font-size="10.5" fill="var(--fg)">Energy</text><circle cx="328.8" cy="107.5" r="9" fill="#e0a51c" stroke="#fff" stroke-width="1.5"/><text x="340.8" y="111.5" font-size="10.5" fill="var(--fg)">Real Estate</text><circle cx="301.2" cy="135.0" r="9" fill="#e0a51c" stroke="#fff" stroke-width="1.5"/><text x="313.2" y="139.0" font-size="10.5" fill="var(--fg)">Health Care</text><circle cx="287.5" cy="341.2" r="9" fill="#d64545" stroke="#fff" stroke-width="1.5"/><text x="299.5" y="345.2" font-size="10.5" fill="var(--fg)">Technology</text><circle cx="150.0" cy="258.8" r="9" fill="#2657d6" stroke="#fff" stroke-width="1.5"/><text x="162.0" y="262.8" font-size="10.5" fill="var(--fg)">Industrials</text><circle cx="177.5" cy="245.0" r="9" fill="#2657d6" stroke="#fff" stroke-width="1.5"/><text x="189.5" y="249.0" font-size="10.5" fill="var(--fg)">Materials</text></svg></div>
+  <div class="callout"><b>Key Takeaway</b>Energy drove the sharpest upside rotation into Leading; Technology shows a textbook Leading-to-Weakening rotation given its mid-week-to-Friday reversal.</div>
+  <div class="callout why"><b>Why It Matters</b>The rotation this week is explainable almost entirely by one exogenous shock rather than a gradual, structural shift in the economic-cycle narrative.</div>
+  <div class="callout counter"><b>Counter Thesis</b>RRG snapshots this week showed inconsistent leader sets across sources &mdash; a genuinely fast-rotating, event-driven tape; treat quadrant positioning as directional, not exact.</div>
+  <div class="sources">Sources: Quantlake; StockCharts.com 'Best Five Sectors'; Agent 3 market_regime.json.</div>
+</section><section id="breadth">
+  <h2><span class="num">11.</span>Breadth &amp; Sentiment</h2>
+  <div class="grid grid-3">
+    <div class="card"><h3 style="margin-top:0;">Breadth (% above 200DMA)</h3><svg viewBox="0 0 520 61" width="100%" height="61" class="viz" data-viz-id="bar-breadth"><text x="102.0" y="34.75" text-anchor="end" font-size="10.5" fill="var(--fg)">Above 200DMA</text><rect x="115.0" y="17.9" width="345.0" height="25.7" rx="3" fill="#1f9d55"/><text x="466.0" y="34.75" text-anchor="start" font-size="10.5" fill="var(--muted)">+68.6</text></svg></div>
+    <div class="card"><h3 style="margin-top:0;">AAII Bullish Sentiment</h3><div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;" class="viz" data-viz-id="donut-aaii"><svg viewBox="0 0 240 220" width="240" height="220"><path d="M 120.0,112.8 L 120.0,16.8 A 96.0,96.0 0 0,1 150.2,203.9 Z" fill="#1f9d55" opacity="0.92"/><path d="M 120.0,112.8 L 150.2,203.9 A 96.0,96.0 0 1,1 120.0,16.8 Z" fill="#9aa1b1" opacity="0.92"/><circle cx="120.0" cy="112.8" r="59.5" fill="var(--card)"/></svg><div><div style="display:flex;align-items:center;gap:5px;font-size:11px;margin:2px 0;"><span class="legend-dot" style="background:#1f9d55;"></span>Bullish: 44.9%</div><div style="display:flex;align-items:center;gap:5px;font-size:11px;margin:2px 0;"><span class="legend-dot" style="background:#9aa1b1;"></span>Other: 55.1%</div></div></div></div>
+    <div class="card"><h3 style="margin-top:0;">Fear &amp; Greed</h3><svg viewBox="0 0 220 140" width="100%" height="140" class="viz" data-viz-id="g-feargreed">
+  <path d="M 14.0,109.2 A 96.0,96.0 0 0,1 206.0,109.2" fill="none" stroke="var(--track)" stroke-width="16" stroke-linecap="round"/>
+  <path d="M 14.0,109.2 A 96.0,96.0 0 0,1 71.9,21.1" fill="none" stroke="#d64545" stroke-width="16" stroke-linecap="round"/>
+  <text x="110.0" y="95.2" text-anchor="middle" font-size="30" font-weight="800" fill="#d64545">37</text>
+  <text x="110.0" y="119.2" text-anchor="middle" font-size="11" fill="var(--muted)">Fear & Greed</text>
+</svg></div>
+  </div>
+  <div class="card"><h3 style="margin-top:0;">Put/Call Ratio Trend (rising = more hedging)</h3><div class="viz" data-viz-id="line-putcall-legend"><div style="margin-bottom:4px;"><span style="display:inline-flex;align-items:center;gap:4px;margin-right:12px;font-size:11px;"><span class="legend-dot" style="background:#d64545"></span>Put/Call Ratio</span></div><svg viewBox="0 0 520 220" width="100%" height="220" class="viz" data-viz-id="line-putcall"><line x1="42" y1="16" x2="506" y2="16" stroke="var(--border)" stroke-width="1"/><line x1="42" y1="104.0" x2="506" y2="104.0" stroke="var(--border)" stroke-width="1"/><line x1="42" y1="192" x2="506" y2="192" stroke="var(--border)" stroke-width="1"/><polyline points="42.0,166.9 274.0,127.6 506.0,41.1" fill="none" stroke="#d64545" stroke-width="2.5"/><circle cx="42.0" cy="166.9" r="3.5" fill="#d64545"/><circle cx="274.0" cy="127.6" r="3.5" fill="#d64545"/><circle cx="506.0" cy="41.1" r="3.5" fill="#d64545"/><text x="42.0" y="214" text-anchor="middle" font-size="10" fill="var(--muted)">Jul 9</text><text x="274.0" y="214" text-anchor="middle" font-size="10" fill="var(--muted)">Jul 14</text><text x="506.0" y="214" text-anchor="middle" font-size="10" fill="var(--muted)">Jul 17</text></svg></div></div>
+  <div class="callout"><b>Key Takeaway</b>Breadth improved sharply mid-week (68.6% above 200dma, highest since Feb) while AAII bullish nearly doubled to 44.9% even as CNN Fear &amp; Greed fell into 'Fear' (37) and put/call climbed 0.57&rarr;0.73.</div>
+  <div class="callout why"><b>Why It Matters</b>This divergence &mdash; survey optimism rising while options positioning and a real-time gauge turn cautious &mdash; likely reflects the AAII survey predating the worst of the Jul 16-17 reversal.</div>
+  <div class="callout counter"><b>Counter Thesis</b>Improving breadth (68.6% above 200dma) is, on its own, a genuinely bullish technical signal that argues against reading too much into one volatile week.</div>
+  <div class="sources">Sources: MacroMicro; Seeking Alpha; AAII; CNN Business; CBOE; Agent 0 breadth.json, sentiment.json.</div>
+</section><section id="cross">
+  <h2><span class="num">12.</span>Cross-Asset Relationships</h2>
+  <div class="grid grid-2">
+    <div class="card"><h3 style="margin-top:0;">Correlation Matrix (qualitative estimate)</h3><div style="overflow-x:auto;"><table style="font-size:11px;"><tr><th></th><th>S&P 500</th><th>10Y Yield</th><th>DXY</th><th>Gold</th><th>Bitcoin</th><th>Oil</th></tr><tr><th>S&P 500</th><td style="background:rgba(38,87,214,1.0);color:#fff;text-align:center;" title="Qualitative estimate">1.00</td><td style="background:rgba(38,87,214,0.2);color:inherit;text-align:center;" title="Qualitative estimate">0.20</td><td style="background:rgba(214,69,69,0.1);color:inherit;text-align:center;" title="Qualitative estimate">-0.10</td><td style="background:rgba(38,87,214,0.05);color:inherit;text-align:center;" title="Qualitative estimate">0.05</td><td style="background:rgba(38,87,214,0.3);color:inherit;text-align:center;" title="Qualitative estimate">0.30</td><td style="background:rgba(214,69,69,0.35);color:inherit;text-align:center;" title="Qualitative estimate">-0.35</td></tr><tr><th>10Y Yield</th><td style="background:rgba(38,87,214,0.2);color:inherit;text-align:center;" title="Qualitative estimate">0.20</td><td style="background:rgba(38,87,214,1.0);color:#fff;text-align:center;" title="Qualitative estimate">1.00</td><td style="background:rgba(38,87,214,0.2);color:inherit;text-align:center;" title="Qualitative estimate">0.20</td><td style="background:rgba(214,69,69,0.25);color:inherit;text-align:center;" title="Qualitative estimate">-0.25</td><td style="background:rgba(38,87,214,0.1);color:inherit;text-align:center;" title="Qualitative estimate">0.10</td><td style="background:rgba(38,87,214,0.25);color:inherit;text-align:center;" title="Qualitative estimate">0.25</td></tr><tr><th>DXY</th><td style="background:rgba(214,69,69,0.1);color:inherit;text-align:center;" title="Qualitative estimate">-0.10</td><td style="background:rgba(38,87,214,0.2);color:inherit;text-align:center;" title="Qualitative estimate">0.20</td><td style="background:rgba(38,87,214,1.0);color:#fff;text-align:center;" title="Qualitative estimate">1.00</td><td style="background:rgba(214,69,69,0.35);color:inherit;text-align:center;" title="Qualitative estimate">-0.35</td><td style="background:rgba(214,69,69,0.1);color:inherit;text-align:center;" title="Qualitative estimate">-0.10</td><td style="background:rgba(214,69,69,0.05);color:inherit;text-align:center;" title="Qualitative estimate">-0.05</td></tr><tr><th>Gold</th><td style="background:rgba(38,87,214,0.05);color:inherit;text-align:center;" title="Qualitative estimate">0.05</td><td style="background:rgba(214,69,69,0.25);color:inherit;text-align:center;" title="Qualitative estimate">-0.25</td><td style="background:rgba(214,69,69,0.35);color:inherit;text-align:center;" title="Qualitative estimate">-0.35</td><td style="background:rgba(38,87,214,1.0);color:#fff;text-align:center;" title="Qualitative estimate">1.00</td><td style="background:rgba(38,87,214,0.2);color:inherit;text-align:center;" title="Qualitative estimate">0.20</td><td style="background:rgba(38,87,214,0.2);color:inherit;text-align:center;" title="Qualitative estimate">0.20</td></tr><tr><th>Bitcoin</th><td style="background:rgba(38,87,214,0.3);color:inherit;text-align:center;" title="Qualitative estimate">0.30</td><td style="background:rgba(38,87,214,0.1);color:inherit;text-align:center;" title="Qualitative estimate">0.10</td><td style="background:rgba(214,69,69,0.1);color:inherit;text-align:center;" title="Qualitative estimate">-0.10</td><td style="background:rgba(38,87,214,0.2);color:inherit;text-align:center;" title="Qualitative estimate">0.20</td><td style="background:rgba(38,87,214,1.0);color:#fff;text-align:center;" title="Qualitative estimate">1.00</td><td style="background:rgba(214,69,69,0.15);color:inherit;text-align:center;" title="Qualitative estimate">-0.15</td></tr><tr><th>Oil</th><td style="background:rgba(214,69,69,0.35);color:inherit;text-align:center;" title="Qualitative estimate">-0.35</td><td style="background:rgba(38,87,214,0.25);color:inherit;text-align:center;" title="Qualitative estimate">0.25</td><td style="background:rgba(214,69,69,0.05);color:inherit;text-align:center;" title="Qualitative estimate">-0.05</td><td style="background:rgba(38,87,214,0.2);color:inherit;text-align:center;" title="Qualitative estimate">0.20</td><td style="background:rgba(214,69,69,0.15);color:inherit;text-align:center;" title="Qualitative estimate">-0.15</td><td style="background:rgba(38,87,214,1.0);color:#fff;text-align:center;" title="Qualitative estimate">1.00</td></tr></table></div><p class="subtle" style="margin-top:6px;">Qualitative analyst estimate based on Agent 3 cross-asset commentary, not a computed statistical correlation.</p></div>
+    <div class="card"><h3 style="margin-top:0;">Cross-Asset Bubble (weekly change)</h3><svg viewBox="0 0 520 240" width="100%" height="240" class="viz" data-viz-id="bubble-cross"><line x1="40" y1="115.2" x2="480" y2="115.2" stroke="var(--border)" stroke-dasharray="3,3"/><circle cx="84.0" cy="120.7" r="16.9" fill="#2657d6" opacity="0.75"/><text x="84.0" y="124.7" text-anchor="middle" font-size="9" fill="#fff" font-weight="700">-1.01%</text><text x="84.0" y="232" text-anchor="middle" font-size="10" fill="var(--muted)">S&P 500</text><circle cx="172.0" cy="126.2" r="17.7" fill="#e0a51c" opacity="0.75"/><text x="172.0" y="130.2" text-anchor="middle" font-size="9" fill="#fff" font-weight="700">-2%</text><text x="172.0" y="232" text-anchor="middle" font-size="10" fill="var(--muted)">Bitcoin</text><circle cx="260.0" cy="38.4" r="28.0" fill="#1f9d55" opacity="0.75"/><text x="260.0" y="42.4" text-anchor="middle" font-size="9" fill="#fff" font-weight="700">+14%</text><text x="260.0" y="232" text-anchor="middle" font-size="10" fill="var(--muted)">Brent</text><circle cx="348.0" cy="116.2" r="16.2" fill="#7c3aed" opacity="0.75"/><text x="348.0" y="120.2" text-anchor="middle" font-size="9" fill="#fff" font-weight="700">-0.18%</text><text x="348.0" y="232" text-anchor="middle" font-size="10" fill="var(--muted)">DXY</text><circle cx="436.0" cy="113.0" r="16.3" fill="#d64545" opacity="0.75"/><text x="436.0" y="117.0" text-anchor="middle" font-size="9" fill="#fff" font-weight="700">+0.4%</text><text x="436.0" y="232" text-anchor="middle" font-size="10" fill="var(--muted)">Gold</text></svg></div>
+  </div>
+  <div class="callout"><b>Key Takeaway</b>Oil (Brent +14% weekly) directly drove Energy-sector outperformance; Bitcoin/Ethereum pulled back alongside equities (BTC ~$63,130, ETH ~$1,832) &mdash; a reversal of the crypto-decoupling theme flagged last week.</div>
+  <div class="callout why"><b>Why It Matters</b>Crypto moving in the same direction as equities this week suggests correlated risk-off behavior during acute geopolitical stress rather than a diversification benefit.</div>
+  <div class="callout counter"><b>Counter Thesis</b>The 10Y yield actually eased slightly (4.55%, -1bp) even as equities sold off &mdash; a small data point suggesting bonds provided at least some ballast this week.</div>
+  <div class="sources">Sources: Yahoo Finance; Fortune; CoinGecko; TradingEconomics; Agent 3 market_regime.json, Agent 0 cross_asset.json.</div>
+</section><section id="theme">
+  <h2><span class="num">13.</span>Theme of the Week</h2>
+  <div class="card"><h3 style="margin-top:0;">Earnings Strength Meets a Live Energy Shock</h3>
+  <p>Excellent Q2 corporate results (record bank profits, UnitedHealth and Travelers blowouts, June inflation cooling) collided this week with an escalating US-Iran conflict that pushed oil up &gt;14%, drove the VIX up 12%, and triggered a severe semiconductor-sector reversal.</p></div>
+  <div class="callout"><b>Key Takeaway</b>A 50/100 Overall Market Score means the outcome distribution is genuinely wide, reflecting real tension between strong fundamentals and a live geopolitical shock.</div>
+  <div class="callout why"><b>Why It Matters</b>This theme should govern how every other section is read &mdash; the range of near-term outcomes has widened because of a live, unresolved conflict.</div>
+  <div class="callout counter"><b>Counter Thesis</b>Markets have absorbed prior Iran-related oil shocks this year without lasting damage &mdash; this week's reaction, while sharp, is not yet outside the range of prior, contained episodes.</div>
+  <div class="sources">Sources: Synthesis of Agents 1-5.</div>
+</section><section id="timeline">
+  <h2><span class="num">14.</span>Timeline</h2>
+  <div class="card" style="overflow-x:auto;"><div style="display:flex;min-width:1040px;position:relative;padding:40px 10px;" class="viz" data-viz-id="timeline-viz">
+  <div style="position:absolute;top:60px;left:0;right:0;height:3px;background:var(--border);"></div><div style="flex:1;text-align:center;position:relative;">
+  <div style="width:14px;height:14px;border-radius:50%;background:#2657d6;margin:53px auto 0;position:relative;z-index:2;"></div>
+  <div style="font-size:11px;font-weight:700;margin-top:6px;">07-13</div>
+  <div style="font-size:9.5px;color:var(--muted);padding:0 4px;max-width:130px;margin:0 auto;">Iran conflict escalates; Hormuz blockade reinstated</div>
+</div><div style="flex:1;text-align:center;position:relative;">
+  <div style="width:14px;height:14px;border-radius:50%;background:#d64545;margin:53px auto 0;position:relative;z-index:2;"></div>
+  <div style="font-size:11px;font-weight:700;margin-top:6px;">07-14</div>
+  <div style="font-size:9.5px;color:var(--muted);padding:0 4px;max-width:130px;margin:0 auto;">Bank earnings begin; CPI cools to 3.5%</div>
+</div><div style="flex:1;text-align:center;position:relative;">
+  <div style="width:14px;height:14px;border-radius:50%;background:#2657d6;margin:53px auto 0;position:relative;z-index:2;"></div>
+  <div style="font-size:11px;font-weight:700;margin-top:6px;">07-15</div>
+  <div style="font-size:9.5px;color:var(--muted);padding:0 4px;max-width:130px;margin:0 auto;">PPI falls 0.3% MoM</div>
+</div><div style="flex:1;text-align:center;position:relative;">
+  <div style="width:14px;height:14px;border-radius:50%;background:#2657d6;margin:53px auto 0;position:relative;z-index:2;"></div>
+  <div style="font-size:11px;font-weight:700;margin-top:6px;">07-16</div>
+  <div style="font-size:9.5px;color:var(--muted);padding:0 4px;max-width:130px;margin:0 auto;">Netflix -7.3%; UNH +2.62%; breadth 68.6%</div>
+</div><div style="flex:1;text-align:center;position:relative;">
+  <div style="width:14px;height:14px;border-radius:50%;background:#d64545;margin:53px auto 0;position:relative;z-index:2;"></div>
+  <div style="font-size:11px;font-weight:700;margin-top:6px;">07-17</div>
+  <div style="font-size:9.5px;color:var(--muted);padding:0 4px;max-width:130px;margin:0 auto;">Philly Fed 41.4; VIX +12.2%</div>
+</div><div style="flex:1;text-align:center;position:relative;">
+  <div style="width:14px;height:14px;border-radius:50%;background:#2657d6;margin:53px auto 0;position:relative;z-index:2;"></div>
+  <div style="font-size:11px;font-weight:700;margin-top:6px;">07-22</div>
+  <div style="font-size:9.5px;color:var(--muted);padding:0 4px;max-width:130px;margin:0 auto;">Tesla earnings (fwd)</div>
+</div><div style="flex:1;text-align:center;position:relative;">
+  <div style="width:14px;height:14px;border-radius:50%;background:#2657d6;margin:53px auto 0;position:relative;z-index:2;"></div>
+  <div style="font-size:11px;font-weight:700;margin-top:6px;">07-23</div>
+  <div style="font-size:9.5px;color:var(--muted);padding:0 4px;max-width:130px;margin:0 auto;">ECB decision (fwd)</div>
+</div><div style="flex:1;text-align:center;position:relative;">
+  <div style="width:14px;height:14px;border-radius:50%;background:#d64545;margin:53px auto 0;position:relative;z-index:2;"></div>
+  <div style="font-size:11px;font-weight:700;margin-top:6px;">07-29</div>
+  <div style="font-size:9.5px;color:var(--muted);padding:0 4px;max-width:130px;margin:0 auto;">FOMC decision (fwd)</div>
+</div>
+</div></div>
+  <div class="callout"><b>Key Takeaway</b>The week was bookended by two Iran-conflict-driven selloffs (Monday and Thursday/Friday) with a strong earnings-driven rally in between.</div>
+  <div class="callout why"><b>Why It Matters</b>Sequencing matters for interpreting the breadth and sentiment data &mdash; the 'improved breadth' reading (Jul 16) predates the worst of the late-week reversal.</div>
+  <div class="callout counter"><b>Counter Thesis</b>A single week's sequencing is not predictive of next week's direction.</div>
+  <div class="sources">Sources: CNBC; TheStreet; Agent 0-4 synthesis.</div>
+</section><section id="earnings">
+  <h2><span class="num">15.</span>Earnings</h2>
+  <table><tr><th>Company</th><th>Result</th></tr>
+  <tr><td>JPMorgan Chase</td><td>Record $21.2B net income; every business line at record revenue</td></tr>
+  <tr><td>Wells Fargo</td><td>EPS $2.00 vs $1.72 expected</td></tr>
+  <tr><td>UnitedHealth Group</td><td>Adjusted EPS $6.38 vs $4.08 YoY; raised FY26 guidance</td></tr>
+  <tr><td>Travelers</td><td>Net income $2.208B vs $1.509B YoY</td></tr>
+  <tr><td>Netflix</td><td>Revenue $12.56B (+13.4% YoY); soft Q3 outlook sent stock -7.3%</td></tr>
+  </table>
+  <div class="callout"><b>Key Takeaway</b>Q2 2026 earnings delivered $49B combined bank profit (+39% YoY), plus blowout quarters from UnitedHealth and Travelers, while Netflix's in-line quarter was overshadowed by soft guidance.</div>
+  <div class="callout why"><b>Why It Matters</b>This is the first genuine test of Q2 corporate health, and results have been broadly excellent outside forward-guidance-sensitive names.</div>
+  <div class="callout counter"><b>Counter Thesis</b>Technology/semiconductor earnings (Intel, Tesla) next week will be the real test of whether this week's chip-sector selloff is a fundamentals-driven reset.</div>
+  <div class="sources">Sources: CNBC; SEC EDGAR; S&amp;P Global; Agent 4 equity_report.md.</div>
+</section><section id="deepdive">
+  <h2><span class="num">16.</span>Deep Dive: Iran/Strait of Hormuz Conflict as the Week's Dominant Catalyst</h2>
+  <div class="card"><svg viewBox="0 0 520 150" width="100%" height="150" class="viz" data-viz-id="flow-deepdive"><rect x="20.0" y="30" width="80.0" height="70" rx="6" fill="#2657d6" opacity="0.85"/><text x="60.0" y="52" text-anchor="middle" font-size="10.5" font-weight="700" fill="#fff">Trigger</text><text x="60.0" y="75" text-anchor="middle" font-size="9" fill="#fff">Hormuz blockade + 20% fee threat</text><line x1="100.0" y1="65" x2="120.0" y2="65" stroke="var(--muted)" stroke-width="2" marker-end="url(#arrow)"/><rect x="120.0" y="30" width="80.0" height="70" rx="6" fill="#7c3aed" opacity="0.85"/><text x="160.0" y="52" text-anchor="middle" font-size="10.5" font-weight="700" fill="#fff">Commodity</text><text x="160.0" y="75" text-anchor="middle" font-size="9" fill="#fff">Brent/WTI +14% on the week</text><line x1="200.0" y1="65" x2="220.0" y2="65" stroke="var(--muted)" stroke-width="2" marker-end="url(#arrow)"/><rect x="220.0" y="30" width="80.0" height="70" rx="6" fill="#2657d6" opacity="0.85"/><text x="260.0" y="52" text-anchor="middle" font-size="10.5" font-weight="700" fill="#fff">Equity Split</text><text x="260.0" y="75" text-anchor="middle" font-size="9" fill="#fff">Energy +4.7% vs Tech -5.5%</text><line x1="300.0" y1="65" x2="320.0" y2="65" stroke="var(--muted)" stroke-width="2" marker-end="url(#arrow)"/><rect x="320.0" y="30" width="80.0" height="70" rx="6" fill="#7c3aed" opacity="0.85"/><text x="360.0" y="52" text-anchor="middle" font-size="10.5" font-weight="700" fill="#fff">Policy</text><text x="360.0" y="75" text-anchor="middle" font-size="9" fill="#fff">FedWatch odds whipsaw</text><line x1="400.0" y1="65" x2="420.0" y2="65" stroke="var(--muted)" stroke-width="2" marker-end="url(#arrow)"/><rect x="420.0" y="30" width="80.0" height="70" rx="6" fill="#2657d6" opacity="0.85"/><text x="460.0" y="52" text-anchor="middle" font-size="10.5" font-weight="700" fill="#fff">Volatility</text><text x="460.0" y="75" text-anchor="middle" font-size="9" fill="#fff">VIX +12.2%; put/call up</text><defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="var(--muted)"/></marker></defs></svg></div>
+  <div class="callout"><b>Key Takeaway</b>One geopolitical event explains nearly every major cross-asset move this week: oil +14%, Energy leadership, the FedWatch whipsaw, the VIX spike, and crypto's pullback.</div>
+  <div class="callout why"><b>Why It Matters</b>Single-catalyst weeks are harder to model forward &mdash; the entire strategy dashboard hinges on how this conflict evolves before the Jul 28-29 FOMC.</div>
+  <div class="callout counter"><b>Counter Thesis</b>Markets have shown resilience to prior Iran-related oil shocks this year (an analogue to the 2019 Abqaiq/Khurais attack) without lasting damage.</div>
+  <div class="sources">Sources: TheStreet; CNBC; HDFCSky; Agent 0 cross_asset.json; Agent 3 market_regime.json.</div>
+</section><section id="risk">
+  <h2><span class="num">17.</span>Risk Dashboard</h2>
+  <div class="card"><svg viewBox="0 0 520 269" width="100%" height="269" class="viz" data-viz-id="bar-risk"><text x="102.0" y="34.75" text-anchor="end" font-size="10.5" fill="var(--fg)">Geopolitical Energy Shock</text><rect x="114.3" y="17.9" width="345.7" height="25.7" rx="3" fill="#1f9d55"/><text x="466.0" y="34.75" text-anchor="start" font-size="10.5" fill="var(--muted)">+80</text><text x="102.0" y="76.25" text-anchor="end" font-size="10.5" fill="var(--fg)">Inflation Reversal Risk</text><rect x="114.3" y="59.4" width="324.1" height="25.7" rx="3" fill="#1f9d55"/><text x="444.4" y="76.25" text-anchor="start" font-size="10.5" fill="var(--muted)">+75</text><text x="102.0" y="117.75" text-anchor="end" font-size="10.5" fill="var(--fg)">Semiconductor Correction</text><rect x="114.3" y="100.9" width="302.5" height="25.7" rx="3" fill="#1f9d55"/><text x="422.8" y="117.75" text-anchor="start" font-size="10.5" fill="var(--muted)">+70</text><text x="102.0" y="159.25" text-anchor="end" font-size="10.5" fill="var(--fg)">FedWatch/Policy Uncertainty</text><rect x="114.3" y="142.4" width="280.9" height="25.7" rx="3" fill="#1f9d55"/><text x="401.2" y="159.25" text-anchor="start" font-size="10.5" fill="var(--muted)">+65</text><text x="102.0" y="200.75" text-anchor="end" font-size="10.5" fill="var(--fg)">SOFR-IORB Tightness</text><rect x="114.3" y="183.9" width="237.7" height="25.7" rx="3" fill="#1f9d55"/><text x="358.0" y="200.75" text-anchor="start" font-size="10.5" fill="var(--muted)">+55</text><text x="102.0" y="242.25" text-anchor="end" font-size="10.5" fill="var(--fg)">Credit Spread Fragility</text><rect x="114.3" y="225.4" width="194.4" height="25.7" rx="3" fill="#1f9d55"/><text x="314.8" y="242.25" text-anchor="start" font-size="10.5" fill="var(--muted)">+45</text></svg></div>
+  <div class="callout"><b>Key Takeaway</b>The top risk is the live, escalating US-Iran/Strait of Hormuz conflict (80/100), followed by the risk of a July inflation reversal (75) and a genuine semiconductor correction (70).</div>
+  <div class="callout why"><b>Why It Matters</b>Unlike last week's subtle, beneath-the-surface risks, this week's top risks are overt and price-visible.</div>
+  <div class="callout counter"><b>Counter Thesis</b>Credit-spread fragility remains comparatively low (270bp HY OAS, tighter than last week) &mdash; the market's most reliable stress gauge has not moved.</div>
+  <div class="sources">Sources: Agent 1-3 synthesis; Agent 5 strategy_dashboard.json.</div>
+</section><section id="scenarios">
+  <h2><span class="num">18.</span>Scenarios</h2>
+  <div class="card"><div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;" class="viz" data-viz-id="donut-scenarios"><svg viewBox="0 0 240 220" width="240" height="220"><path d="M 120.0,112.8 L 120.0,16.8 A 96.0,96.0 0 0,1 216.0,112.8 Z" fill="#1f9d55" opacity="0.92"/><path d="M 120.0,112.8 L 216.0,112.8 A 96.0,96.0 0 0,1 28.7,142.5 Z" fill="#e0a51c" opacity="0.92"/><path d="M 120.0,112.8 L 28.7,142.5 A 96.0,96.0 0 0,1 120.0,16.8 Z" fill="#d64545" opacity="0.92"/><circle cx="120.0" cy="112.8" r="59.5" fill="var(--card)"/></svg><div><div style="display:flex;align-items:center;gap:5px;font-size:11px;margin:2px 0;"><span class="legend-dot" style="background:#1f9d55;"></span>Bull: 25%</div><div style="display:flex;align-items:center;gap:5px;font-size:11px;margin:2px 0;"><span class="legend-dot" style="background:#e0a51c;"></span>Base: 45%</div><div style="display:flex;align-items:center;gap:5px;font-size:11px;margin:2px 0;"><span class="legend-dot" style="background:#d64545;"></span>Bear: 30%</div></div></div></div>
+  <table><tr><th>Scenario</th><th>Probability</th><th>Portfolio Stance</th></tr>
+  <tr><td>Bull &mdash; Energy Shock Fades</td><td>25%</td><td>Selectively add earnings winners; dip-buy quality chip leaders</td></tr>
+  <tr><td>Base &mdash; Choppy Stalemate</td><td>45%</td><td>Neutral weight; favor Financials/Healthcare/Energy; maintain hedges</td></tr>
+  <tr><td>Bear &mdash; Energy Shock Escalates</td><td>30%</td><td>Raise cash; add convexity; rotate to Energy/defensives</td></tr>
+  </table>
+  <div class="callout"><b>Key Takeaway</b>Bull 25%, Base 45%, Bear 30% &mdash; the bear case rose 5 points from last week as the conflict became the dominant, price-visible risk.</div>
+  <div class="callout why"><b>Why It Matters</b>These probabilities directly translate to portfolio stances &mdash; the rising bear-case weight argues for incrementally more hedging.</div>
+  <div class="callout counter"><b>Counter Thesis</b>Scenario probabilities are analyst judgment, not a statistical model &mdash; a skeptic could weight the bull case higher given credit markets' complete lack of stress.</div>
+  <div class="sources">Sources: Agent 5 strategy_dashboard.json.</div>
+  <p class="subtle">Probability sum check: 100% (verified).</p>
+</section><section id="watchlist">
+  <h2><span class="num">19.</span>Watchlist</h2>
+  <table><tr><th>Date</th><th>Name/Event</th></tr>
+  <tr><td>2026-07-22</td><td>Tesla earnings (after close)</td></tr>
+  <tr><td>2026-07-20 to 24</td><td>Intel, T-Mobile US, Verizon Communications</td></tr>
+  <tr><td>2026-07-23</td><td>ECB rate decision</td></tr>
+  <tr><td>2026-07-28/29</td><td>FOMC meeting</td></tr>
+  </table>
+  <div class="callout"><b>Key Takeaway</b>Tesla (Jul 22) is the key earnings catalyst next week; the ECB (Jul 23) and FOMC (Jul 28-29) are the key macro catalysts.</div>
+  <div class="callout why"><b>Why It Matters</b>Intel's report will be a direct read on whether this week's chip-sector selloff reflects a fundamentals reset or a sentiment overshoot.</div>
+  <div class="callout counter"><b>Counter Thesis</b>A single earnings report or rate decision rarely resolves a multi-week macro theme on its own.</div>
+  <div class="sources">Sources: CNBC; Wall Street Horizon; Agent 4 equity_report.md.</div>
+</section><section id="calendar">
+  <h2><span class="num">20.</span>Economic Calendar</h2>
+  <table><tr><th>Date</th><th>Release</th></tr>
+  <tr><td>2026-07-23</td><td>ECB rate decision</td></tr>
+  <tr><td>2026-07-24</td><td>New Residential Sales (June)</td></tr>
+  <tr><td>2026-07-27</td><td>Advance Durable Goods Orders (June)</td></tr>
+  <tr><td>2026-07-28/29</td><td>FOMC meeting and decision</td></tr>
+  <tr><td>2026-08-04</td><td>JOLTS (June)</td></tr>
+  </table>
+  <div class="callout"><b>Key Takeaway</b>New Residential Sales (Jul 24), Durable Goods Orders (Jul 27), and the FOMC decision (Jul 29) are the next major scheduled releases.</div>
+  <div class="callout why"><b>Why It Matters</b>July CPI/PPI (due mid-August, not in this window) is the single most important upcoming data point given this week's flagged inflation-reversal risk.</div>
+  <div class="callout counter"><b>Counter Thesis</b>None of these releases individually will resolve the broader macro tension; each is one data point in an evolving picture.</div>
+  <div class="sources">Sources: U.S. Census Bureau; Federal Reserve; Agent 0 calendar.json.</div>
+</section><section id="sources">
+  <h2><span class="num">21.</span>Sources</h2>
+  <ul>
+    <li>U.S. Bureau of Labor Statistics (CPI, PPI, Employment Situation)</li>
+    <li>U.S. Census Bureau (Retail Sales, New Residential Construction)</li>
+    <li>Federal Reserve (FOMC, G.17, H.4.1, H.10)</li>
+    <li>Federal Reserve Banks of Atlanta, Philadelphia, New York</li>
+    <li>University of Michigan (Surveys of Consumers)</li>
+    <li>European Central Bank, Bank of Japan, Bank of England</li>
+    <li>ICE BofA / FRED (credit spreads)</li>
+    <li>CME Group (FedWatch Tool)</li>
+    <li>Yahoo Finance, TradingEconomics, CNBC, The Motley Fool, Washington Post</li>
+    <li>AAII, CNN Business (Fear &amp; Greed Index), CBOE (put/call ratio)</li>
+    <li>CoinGecko (crypto data)</li>
+    <li>SEC EDGAR</li>
+    <li>24/7 Wall St., AnaChart (analyst ratings)</li>
+    <li>Agents 0-5 Intermediate datasets (this report's primary sourcing chain)</li>
+  </ul>
+</section><section id="disclaimer">
+  <h2><span class="num">22.</span>Disclaimer</h2>
+  <p class="subtle">This report is generated by an AI multi-agent research pipeline for informational purposes only. It does not constitute investment, legal, or financial advice. All scores (Liquidity Score, Market Regime, Risk Score, Sentiment Score, Overall Market Score) are analyst-constructed composites based on judgment calibrated against publicly available data &mdash; they are not official third-party benchmarks or outputs of a formal quantitative model. Scenario probabilities reflect analyst assessment, not statistical forecasts. Data marked with lower confidence or "unverified" throughout the underlying Intermediate datasets should be treated accordingly. Past performance and current conditions do not guarantee future results. Consult a qualified financial advisor before making investment decisions.</p>
+</section>
+</main>
+<footer>AI Multi-Agent Financial Research Pipeline &mdash; Week of July 13-19, 2026 &mdash; For informational purposes only.</footer>
+<script>
+document.addEventListener('scroll', function(){
+  var h = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+  var p = h > 0 ? (window.scrollY / h) * 100 : 0;
+  var bar = document.getElementById('progress-bar');
+  if (bar) bar.style.width = p + '%';
+});
+function toggleTheme(){
+  var html = document.documentElement;
+  html.setAttribute('data-theme', html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+}
+</script></body>
+</html>

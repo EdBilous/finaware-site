@@ -1,0 +1,112 @@
+[
+ {
+  "id": "01-foundation",
+  "rulebook_id": "foundation",
+  "title": "My Foundation",
+  "posts": "Post 0",
+  "theme": "Family budget: income, expenses and what you can actually invest.",
+  "number": 1,
+  "bonus": false,
+  "lesson": "literacy/01-foundation/lesson.html",
+  "simulator": "literacy/01-foundation/simulator.html"
+ },
+ {
+  "id": "02-discipline",
+  "rulebook_id": "discipline",
+  "title": "My Starting Discipline",
+  "posts": "Posts 1–2",
+  "theme": "The inflation gap, why waiting costs money, and the commitment to start.",
+  "number": 2,
+  "bonus": false,
+  "lesson": "literacy/02-discipline/lesson.html",
+  "simulator": "literacy/02-discipline/simulator.html"
+ },
+ {
+  "id": "03-identity",
+  "rulebook_id": "identity",
+  "title": "My Investor Identity",
+  "posts": "Posts 3–14",
+  "theme": "Seven investing principles and your profile: goals, horizon, risk, behaviour.",
+  "number": 3,
+  "bonus": false,
+  "lesson": "literacy/03-identity/lesson.html",
+  "simulator": "literacy/03-identity/simulator.html"
+ },
+ {
+  "id": "04-asset-rules",
+  "rulebook_id": "asset_rules",
+  "title": "My Asset Rules",
+  "posts": "Post 15",
+  "theme": "How to tell a valuable asset from a bad one.",
+  "number": 4,
+  "bonus": false,
+  "lesson": "literacy/04-asset-rules/lesson.html",
+  "simulator": "literacy/04-asset-rules/simulator.html"
+ },
+ {
+  "id": "05-never-do",
+  "rulebook_id": "never_do",
+  "title": "What I Will Never Do",
+  "posts": "Posts 16–23",
+  "theme": "The seven ways money gets lost, named and ruled out.",
+  "number": 5,
+  "bonus": false,
+  "lesson": "literacy/05-never-do/lesson.html",
+  "simulator": "literacy/05-never-do/simulator.html"
+ },
+ {
+  "id": "06-crash-protocol",
+  "rulebook_id": "crash_protocol",
+  "title": "My Crash Protocol",
+  "posts": "Posts 24–31",
+  "theme": "Actions decided in advance for −10%, −20%, −35% and worse.",
+  "number": 6,
+  "bonus": false,
+  "lesson": "literacy/06-crash-protocol/lesson.html",
+  "simulator": "literacy/06-crash-protocol/simulator.html"
+ },
+ {
+  "id": "07-emotional-guardrails",
+  "rulebook_id": "emotional_guardrails",
+  "title": "My Emotional Guardrails",
+  "posts": "Posts 32–38",
+  "theme": "Catching fear, greed, panic and overconfidence in yourself.",
+  "number": 7,
+  "bonus": false,
+  "lesson": "literacy/07-emotional-guardrails/lesson.html",
+  "simulator": "literacy/07-emotional-guardrails/simulator.html"
+ },
+ {
+  "id": "08-portfolio",
+  "rulebook_id": "portfolio",
+  "title": "My Portfolio Construction",
+  "posts": "Posts 39–50",
+  "theme": "Volatility, diversification and how the pieces fit together.",
+  "number": 8,
+  "bonus": false,
+  "lesson": "literacy/08-portfolio/lesson.html",
+  "simulator": null
+ },
+ {
+  "id": "09-declaration",
+  "rulebook_id": "declaration",
+  "title": "My Investment Declaration",
+  "posts": "Posts 51–54",
+  "theme": "The signed summary of everything above.",
+  "number": 9,
+  "bonus": false,
+  "lesson": "literacy/09-declaration/lesson.html",
+  "simulator": "literacy/09-declaration/simulator.html"
+ },
+ {
+  "id": "10-constitution",
+  "rulebook_id": null,
+  "title": "Investor Constitution",
+  "posts": "Posts 51–54 · Appendix B",
+  "theme": "Bonus chapter: the long-form rules behind the declaration.",
+  "number": null,
+  "bonus": true,
+  "lesson": "literacy/10-constitution/lesson.html",
+  "simulator": "literacy/10-constitution/simulator.html"
+ }
+]

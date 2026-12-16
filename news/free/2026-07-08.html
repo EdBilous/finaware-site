@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Daily brief, 8 July 2026 | Finaware</title>
+<meta charset="utf-8">
+<!--fw:head-->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Ceasefire collapses — oil surges, stocks slide. The Iran ceasefire collapsed; oil surged over 5%. The Dow fell 577 points as war fears returned. Fed…">
+<meta property="og:title" content="Daily brief, 8 July 2026 | Finaware">
+<meta property="og:description" content="Ceasefire collapses — oil surges, stocks slide. The Iran ceasefire collapsed; oil surged over 5%. The Dow fell 577 points as war fears returned. Fed…">
+<meta property="og:image" content="https://edbilous.github.io/finaware-site/assets/img/og-image.png">
+<meta property="og:type" content="website">
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<!--/fw:head--><style>
+@page { size: 1280px 720px; margin: 0; }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: "DejaVu Sans", sans-serif; color: #FFFFFF; }
+.slide {
+  width: 1280px; height: 720px;
+  background: #0E1A2B;
+  page-break-after: always;
+  position: relative;
+  padding: 60px 80px;
+  overflow: hidden;
+}
+.slide:last-child { page-break-after: avoid; }
+.footer-l { position: absolute; bottom: 28px; left: 80px; font-size: 14px; color: #5A6B7E; }
+.footer-r { position: absolute; bottom: 28px; right: 80px; font-size: 14px; color: #5A6B7E; }
+.kicker { font-size: 16px; letter-spacing: 4px; color: #F5A623; font-weight: bold; margin-bottom: 16px; }
+.headline { font-size: 40px; font-weight: bold; line-height: 1.15; margin-bottom: 14px; }
+.rule { width: 90px; height: 4px; background: #F5A623; margin-bottom: 26px; }
+.body { font-size: 22px; line-height: 1.55; color: #D7DEE6; max-width: 1040px; }
+.why { margin-top: 30px; border-left: 5px solid #F5A623; background: rgba(245,166,35,0.08); padding: 18px 26px; max-width: 1040px; }
+.why .wlabel { font-size: 14px; letter-spacing: 3px; color: #F5A623; font-weight: bold; margin-bottom: 7px; }
+.why .wtext { font-size: 21px; line-height: 1.4; color: #FFFFFF; }
+.pos { color: #2ECC71; } .neg { color: #E74C3C; }
+.gray { color: #9AA8B8; }
+
+/* Cover */
+.cover { padding-top: 150px; }
+.cover .brand { font-size: 20px; letter-spacing: 6px; color: #F5A623; font-weight: bold; margin-bottom: 26px; }
+.cover h1 { font-size: 78px; font-weight: bold; line-height: 1.05; margin-bottom: 24px; }
+.cover .date { font-size: 26px; color: #9AA8B8; margin-bottom: 44px; }
+.cover .mood { font-size: 30px; color: #FFFFFF; border-left: 6px solid #F5A623; padding-left: 22px; line-height: 1.3; }
+
+/* Dashboard */
+.grid { display: flex; flex-wrap: wrap; gap: 18px; margin-top: 8px; }
+.card { width: 258px; background: #16273C; border-radius: 12px; padding: 20px 22px; }
+.card .aname { font-size: 16px; color: #9AA8B8; margin-bottom: 10px; }
+.card .aval { font-size: 29px; font-weight: bold; margin-bottom: 8px; }
+.card .achg { font-size: 19px; font-weight: bold; }
+.dash-summary { margin-top: 28px; font-size: 23px; color: #FFFFFF; }
+.dash-note { margin-top: 10px; font-size: 15px; color: #5A6B7E; max-width: 1080px; }
+
+/* Number of the day */
+.num-wrap { display: flex; flex-direction: column; align-items: center; justify-content: center; height: 540px; text-align: center; }
+.num-wrap .bignum { font-size: 200px; font-weight: bold; color: #E74C3C; line-height: 1; }
+.num-wrap .numctx { font-size: 28px; color: #D7DEE6; margin-top: 30px; max-width: 900px; line-height: 1.4; }
+
+/* Spotlight */
+.spot-wrap { display: flex; margin-top: 26px; }
+.spot-left { width: 440px; padding-top: 16px; }
+.spot-left .ticker { font-size: 74px; font-weight: bold; line-height: 1; }
+.spot-left .move { font-size: 56px; font-weight: bold; margin-top: 14px; }
+.spot-left .price { font-size: 22px; color: #9AA8B8; margin-top: 12px; }
+.spot-right { flex: 1; padding-left: 50px; padding-top: 10px; }
+
+/* Winners & Losers */
+.wl-wrap { display: flex; gap: 40px; margin-top: 14px; }
+.wl-col { flex: 1; }
+.wl-head { font-size: 18px; letter-spacing: 3px; font-weight: bold; margin-bottom: 16px; }
+.wl-item { background: #16273C; border-radius: 10px; padding: 16px 20px; margin-bottom: 14px; }
+.wl-row { display: flex; justify-content: space-between; align-items: baseline; }
+.wl-tkr { font-size: 24px; font-weight: bold; }
+.wl-pct { font-size: 20px; font-weight: bold; }
+.wl-rsn { font-size: 17px; color: #9AA8B8; margin-top: 5px; }
+
+/* Macro inset */
+.inset { margin-top: 28px; background: #16273C; border-radius: 12px; padding: 22px 28px; max-width: 1040px; }
+.inset .ilabel { font-size: 14px; letter-spacing: 3px; color: #F5A623; font-weight: bold; margin-bottom: 8px; }
+.inset .itext { font-size: 21px; line-height: 1.5; color: #D7DEE6; }
+.macro-callout { margin-top: 24px; font-size: 30px; font-weight: bold; color: #F5A623; }
+
+/* Sector bars */
+.sec-wrap { margin-top: 10px; }
+.sec-take { margin-top: 26px; font-size: 22px; color: #FFFFFF; }
+.sec-note { margin-top: 8px; font-size: 14px; color: #5A6B7E; }
+
+/* Watch list */
+.watch-row { display: flex; align-items: center; margin-top: 22px; }
+.chip { width: 150px; text-align: center; background: rgba(245,166,35,0.15); color: #F5A623; font-weight: bold; font-size: 16px; border-radius: 20px; padding: 9px 0; margin-right: 30px; }
+.watch-text { font-size: 23px; color: #FFFFFF; }
+
+/* Takeaways */
+.take { display: flex; margin-top: 30px; align-items: flex-start; }
+.tnum { font-size: 44px; font-weight: bold; color: #F5A623; width: 80px; }
+.ttext { font-size: 25px; line-height: 1.4; padding-top: 8px; max-width: 950px; }
+.disclaimer { position: absolute; bottom: 62px; left: 80px; font-size: 16px; color: #5A6B7E; }
+</style>
+</head>
+<body>
+<!--fw:chrome--><script src="../../assets/js/chrome.js" data-root="../../" data-ctx="{&quot;section&quot;: &quot;news&quot;, &quot;crumbs&quot;: [[&quot;Home&quot;, &quot;index.html&quot;], [&quot;Financial News&quot;, &quot;news/index.html&quot;], [&quot;Free briefs&quot;, &quot;news/index.html#free&quot;], [&quot;8 July 2026&quot;, null]], &quot;top&quot;: [], &quot;bottom&quot;: [[&quot;Newer&quot;, &quot;news/free/2026-07-09.html&quot;], [&quot;Older&quot;, &quot;news/free/2026-07-07.html&quot;]], &quot;subnav&quot;: [], &quot;rule&quot;: null}"></script><!--/fw:chrome-->
+<!-- SLIDE 1: COVER -->
+<div class="slide cover">
+  <div class="brand">OPTIVUS · DAILY</div>
+  <h1>Daily Market Brief</h1>
+  <div class="date">Wednesday, July 8, 2026</div>
+  <div class="mood">Ceasefire collapses —<br>oil surges, stocks slide.</div>
+  <div class="footer-l">Daily Market Brief · July 8, 2026</div>
+  <div class="footer-r">1/15</div>
+</div>
+
+<!-- SLIDE 2: DASHBOARD -->
+<div class="slide">
+  <div class="kicker">MARKET DASHBOARD</div>
+  <div class="headline">The day in numbers</div>
+  <div class="rule"></div>
+  <div class="grid">
+    <div class="card"><div class="aname">Dow Jones</div><div class="aval">52,348</div><div class="achg neg">▼ −1.09%</div></div>
+    <div class="card"><div class="aname">S&amp;P 500</div><div class="aval">7,483</div><div class="achg neg">▼ −0.28%</div></div>
+    <div class="card"><div class="aname">Nasdaq</div><div class="aval">25,871</div><div class="achg pos">▲ +0.2%</div></div>
+    <div class="card"><div class="aname">Brent oil</div><div class="aval">$78.19</div><div class="achg pos">▲ +5.4%</div></div>
+    <div class="card"><div class="aname">WTI oil</div><div class="aval">$73.52</div><div class="achg pos">▲ +4.4%</div></div>
+    <div class="card"><div class="aname">Gold</div><div class="aval">~$4,200</div><div class="achg pos">▲ safe haven</div></div>
+    <div class="card"><div class="aname">Bitcoin</div><div class="aval">~$61,000</div><div class="achg gray">≈ steady</div></div>
+  </div>
+  <div class="dash-summary">War fears returned as the Iran ceasefire broke down; oil jumped and the Dow fell.</div>
+  <div class="dash-note">A geopolitical shock. Gold and bitcoin are approximate for today; the 10Y is carried.</div>
+  <div class="footer-l">Daily Market Brief · July 8, 2026</div>
+  <div class="footer-r">2/15</div>
+</div>
+
+<!-- SLIDE 3: STORY OF THE DAY -->
+<div class="slide">
+  <div class="kicker">STORY OF THE DAY</div>
+  <div class="headline">War fears return</div>
+  <div class="rule"></div>
+  <div class="body">The calm shattered. President Trump declared the fragile US–Iran ceasefire effectively over as both sides traded fresh strikes across the Middle East, hinting more could come tonight. Oil, which had fallen all the way back to pre-war levels, surged over 5% in a day. Stocks slid — the Dow tumbled 577 points. Just like that, the crisis that dominated early summer is back on the table.</div>
+  <div class="why"><div class="wlabel">WHY IT MATTERS</div><div class="wtext">A flare-up in oil means higher fuel and inflation — and fresh uncertainty for markets.</div></div>
+  <div class="footer-l">Daily Market Brief · July 8, 2026</div>
+  <div class="footer-r">3/15</div>
+</div>
+
+<!-- SLIDE 4: NUMBER OF THE DAY -->
+<div class="slide">
+  <div class="kicker">NUMBER OF THE DAY</div>
+  <div class="num-wrap">
+    <div class="bignum">−577</div>
+    <div class="numctx">Points the Dow lost — its sharpest drop in weeks — as the Iran ceasefire collapsed and oil prices surged.</div>
+  </div>
+  <div class="footer-l">Daily Market Brief · July 8, 2026</div>
+  <div class="footer-r">4/15</div>
+</div>
+
+<!-- SLIDE 5: STORY 2 -->
+<div class="slide">
+  <div class="kicker">STORY #2</div>
+  <div class="headline">The Fed is split</div>
+  <div class="rule"></div>
+  <div class="body">Notes from the Federal Reserve's last meeting, released today, revealed a committee divided on what to do next. Officials held interest rates steady, but they don't agree on the path ahead: some think rates should come down by year-end, while others believe they should go up to fight inflation. With no clear consensus, the Fed's next move is genuinely up in the air.</div>
+  <div class="why"><div class="wlabel">WHY IT MATTERS</div><div class="wtext">A divided Fed means more uncertainty — and bigger market swings around each data point.</div></div>
+  <div class="footer-l">Daily Market Brief · July 8, 2026</div>
+  <div class="footer-r">5/15</div>
+</div>
+
+<!-- SLIDE 6: STORY 3 -->
+<div class="slide">
+  <div class="kicker">STORY #3</div>
+  <div class="headline">A split market, and a dash for safety</div>
+  <div class="rule"></div>
+  <div class="body">The pain wasn't spread evenly. The Dow, packed with industrial and energy-sensitive names, fell hard, while the tech-heavy Nasdaq actually edged higher. Investors sought safety: gold firmed and energy stocks jumped alongside oil. Airlines and travel companies, squeezed by pricier fuel, were among the day's biggest losers. Where you were invested made all the difference.</div>
+  <div class="why"><div class="wlabel">WHY IT MATTERS</div><div class="wtext">In a shock, a spread-out portfolio cushions the blow better than any single bet.</div></div>
+  <div class="footer-l">Daily Market Brief · July 8, 2026</div>
+  <div class="footer-r">6/15</div>
+</div>
+
+<!-- SLIDE 7: SPOTLIGHT -->
+<div class="slide">
+  <div class="kicker">COMMODITY SPOTLIGHT</div>
+  <div class="headline">Brent crude</div>
+  <div class="rule"></div>
+  <div class="spot-wrap">
+    <div class="spot-left">
+      <div class="ticker">Brent</div>
+      <div class="move pos">+5.4%</div>
+      <div class="price">oil — the war premium returns</div>
+    </div>
+    <div class="spot-right">
+      <div class="body">The day's real story was oil. Brent crude, the global benchmark, jumped 5.4% to $78 a barrel after the ceasefire's collapse revived fears about Middle East supply and the vital Strait of Hormuz shipping lane. Over the past month, oil had quietly given back every penny of its wartime spike. In a single session, much of that "war premium" came rushing back.</div>
+    </div>
+  </div>
+  <div class="footer-l">Daily Market Brief · July 8, 2026</div>
+  <div class="footer-r">7/15</div>
+</div>
+
+<!-- SLIDE 8: WINNERS & LOSERS -->
+<div class="slide">
+  <div class="kicker">WINNERS &amp; LOSERS</div>
+  <div class="headline">Who moved today</div>
+  <div class="rule"></div>
+  <div class="wl-wrap">
+    <div class="wl-col">
+      <div class="wl-head pos">▲ GAINERS</div>
+      <div class="wl-item"><div class="wl-row"><div class="wl-tkr">Energy</div><div class="wl-pct pos">Higher</div></div><div class="wl-rsn">Oil surged</div></div>
+      <div class="wl-item"><div class="wl-row"><div class="wl-tkr">Gold</div><div class="wl-pct pos">Higher</div></div><div class="wl-rsn">Safe-haven bid</div></div>
+      <div class="wl-item"><div class="wl-row"><div class="wl-tkr">Defense</div><div class="wl-pct pos">Higher</div></div><div class="wl-rsn">Geopolitical risk</div></div>
+    </div>
+    <div class="wl-col">
+      <div class="wl-head neg">▼ LOSERS</div>
+      <div class="wl-item"><div class="wl-row"><div class="wl-tkr">Airlines</div><div class="wl-pct neg">Lower</div></div><div class="wl-rsn">Higher fuel costs</div></div>
+      <div class="wl-item"><div class="wl-row"><div class="wl-tkr">Dow cyclicals</div><div class="wl-pct neg">Lower</div></div><div class="wl-rsn">Growth worries</div></div>
+      <div class="wl-item"><div class="wl-row"><div class="wl-tkr">Travel</div><div class="wl-pct neg">Lower</div></div><div class="wl-rsn">Squeezed by oil</div></div>
+    </div>
+  </div>
+  <div class="sec-note" style="margin-top:18px;">Oil and index moves sourced; sector/single-name moves are directional.</div>
+  <div class="footer-l">Daily Market Brief · July 8, 2026</div>
+  <div class="footer-r">8/15</div>
+</div>
+
+<!-- SLIDE 9: MACRO CORNER -->
+<div class="slide">
+  <div class="kicker">MACRO CORNER</div>
+  <div class="headline">Why war spooks the Fed</div>
+  <div class="rule"></div>
+  <div class="body">A war-driven jump in oil is exactly what the Federal Reserve dreads. Pricier crude pushes up the cost of nearly everything, reigniting inflation — right as officials were debating whether to cut rates. Today's split meeting notes plus surging oil pull the Fed in two directions at once.</div>
+  <div class="inset"><div class="ilabel">THINK OF IT THIS WAY</div><div class="itext">It's like trying to cool a room while someone keeps opening the oven — every time oil jumps, the Fed's job of taming inflation gets harder.</div></div>
+  <div class="macro-callout">Brent oil +5.4% as the ceasefire broke down</div>
+  <div class="footer-l">Daily Market Brief · July 8, 2026</div>
+  <div class="footer-r">9/15</div>
+</div>
+
+<!-- SLIDE 10: CHART OF THE DAY -->
+<div class="slide">
+  <div class="kicker">CHART OF THE DAY</div>
+  <div class="headline">Oil up, stocks down</div>
+  <div class="rule"></div>
+  <svg width="1060" height="400" viewBox="0 0 1060 400">
+    <!-- zero axis at y=190; scale 30px per 1% -->
+    <line x1="60" y1="190" x2="1020" y2="190" stroke="#3D5A80" stroke-width="2"/>
+    <text x="48" y="196" fill="#9AA8B8" font-size="15" text-anchor="end">0%</text>
+    <line x1="60" y1="40" x2="1020" y2="40" stroke="#1E2F45" stroke-width="1"/>
+    <text x="48" y="46" fill="#5A6B7E" font-size="13" text-anchor="end">+5%</text>
+    <line x1="60" y1="265" x2="1020" y2="265" stroke="#1E2F45" stroke-width="1"/>
+    <text x="48" y="271" fill="#5A6B7E" font-size="13" text-anchor="end">-2.5%</text>
+
+    <!-- Brent +5.4 -> h162, top y=28 (amber hero) -->
+    <rect x="120" y="28" width="100" height="162" rx="5" fill="#F5A623"/>
+    <text x="170" y="16" fill="#F5A623" font-size="19" font-weight="bold" text-anchor="middle">+5.4%</text>
+    <text x="170" y="214" fill="#F5A623" font-size="18" font-weight="bold" text-anchor="middle">Brent</text>
+    <!-- WTI +4.4 -> h132, top y=58 -->
+    <rect x="290" y="58" width="100" height="132" rx="5" fill="#2ECC71"/>
+    <text x="340" y="46" fill="#2ECC71" font-size="19" font-weight="bold" text-anchor="middle">+4.4%</text>
+    <text x="340" y="214" fill="#D7DEE6" font-size="18" font-weight="bold" text-anchor="middle">WTI</text>
+    <!-- Nasdaq +0.2 -> h6, top y=184 -->
+    <rect x="460" y="184" width="100" height="6" rx="3" fill="#2ECC71"/>
+    <text x="510" y="172" fill="#2ECC71" font-size="19" font-weight="bold" text-anchor="middle">+0.2%</text>
+    <text x="510" y="214" fill="#D7DEE6" font-size="18" font-weight="bold" text-anchor="middle">Nasdaq</text>
+    <!-- S&P -0.28 -> h8, bottom y=198 -->
+    <rect x="630" y="190" width="100" height="8" rx="3" fill="#E74C3C"/>
+    <text x="680" y="178" fill="#D7DEE6" font-size="18" font-weight="bold" text-anchor="middle">S&amp;P 500</text>
+    <text x="680" y="222" fill="#E74C3C" font-size="19" font-weight="bold" text-anchor="middle">−0.28%</text>
+    <!-- Dow -1.09 -> h33, bottom y=223 -->
+    <rect x="800" y="190" width="100" height="33" rx="5" fill="#E74C3C"/>
+    <text x="850" y="178" fill="#D7DEE6" font-size="18" font-weight="bold" text-anchor="middle">Dow</text>
+    <text x="850" y="247" fill="#E74C3C" font-size="19" font-weight="bold" text-anchor="middle">−1.09%</text>
+  </svg>
+  <div class="body" style="margin-top:14px; font-size:21px;">Crude surged on war fears while the oil-sensitive Dow led stocks lower. <span class="gray">(single-session % move)</span></div>
+  <div class="footer-l">Daily Market Brief · July 8, 2026</div>
+  <div class="footer-r">10/15</div>
+</div>
+
+<!-- SLIDE 11: SECTOR PULSE -->
+<div class="slide">
+  <div class="kicker">SECTOR PULSE</div>
+  <div class="headline">Best and worst sectors</div>
+  <div class="rule"></div>
+  <div class="sec-wrap">
+    <svg width="1060" height="330" viewBox="0 0 1060 330">
+      <line x1="530" y1="14" x2="530" y2="316" stroke="#3D5A80" stroke-width="2"/>
+      <!-- Best (right, green) -->
+      <text x="512" y="44" fill="#D7DEE6" font-size="20" text-anchor="end">Energy</text>
+      <rect x="530" y="22" width="160" height="34" rx="6" fill="#2ECC71"/>
+      <text x="702" y="44" fill="#2ECC71" font-size="19" font-weight="bold">Oil surged</text>
+      <text x="512" y="94" fill="#D7DEE6" font-size="20" text-anchor="end">Utilities</text>
+      <rect x="530" y="72" width="110" height="34" rx="6" fill="#2ECC71"/>
+      <text x="652" y="94" fill="#2ECC71" font-size="19" font-weight="bold">Defensive</text>
+      <text x="512" y="144" fill="#D7DEE6" font-size="20" text-anchor="end">Materials</text>
+      <rect x="530" y="122" width="85" height="34" rx="6" fill="#2ECC71"/>
+      <text x="627" y="144" fill="#2ECC71" font-size="19" font-weight="bold">Higher</text>
+      <!-- Worst (left, red) -->
+      <text x="548" y="194" fill="#D7DEE6" font-size="20">Industrials</text>
+      <rect x="370" y="172" width="160" height="34" rx="6" fill="#E74C3C"/>
+      <text x="358" y="194" fill="#E74C3C" font-size="19" font-weight="bold" text-anchor="end">Airlines hit</text>
+      <text x="548" y="244" fill="#D7DEE6" font-size="20">Consumer Disc.</text>
+      <rect x="400" y="222" width="130" height="34" rx="6" fill="#E74C3C"/>
+      <text x="388" y="244" fill="#E74C3C" font-size="19" font-weight="bold" text-anchor="end">Travel</text>
+      <text x="548" y="294" fill="#D7DEE6" font-size="20">Financials</text>
+      <rect x="450" y="272" width="80" height="34" rx="6" fill="#E74C3C"/>
+      <text x="438" y="294" fill="#E74C3C" font-size="19" font-weight="bold" text-anchor="end">Lower</text>
+    </svg>
+  </div>
+  <div class="sec-take">Energy and safe havens rose; anything sensitive to fuel or growth fell.</div>
+  <div class="sec-note">Directional estimates, not confirmed closing figures.</div>
+  <div class="footer-l">Daily Market Brief · July 8, 2026</div>
+  <div class="footer-r">11/15</div>
+</div>
+
+<!-- SLIDE 12: GLOBAL SNAPSHOT -->
+<div class="slide">
+  <div class="kicker">GLOBAL SNAPSHOT</div>
+  <div class="headline">The war premium returns</div>
+  <div class="rule"></div>
+  <div class="body">For a month, the US–Iran deal had calmed markets and erased oil's price spike. Today that reversed. The ceasefire's collapse revived fears over Middle East supply and the Strait of Hormuz — the lane carrying a fifth of the world's oil. Brent jumped back above $78. It's a stark reminder of how fast geopolitics can reprice energy, and the inflation that follows, all over the world.</div>
+  <div class="why"><div class="wlabel">WHY IT MATTERS</div><div class="wtext">When the Middle East flares up, fuel and inflation risks rise everywhere at once.</div></div>
+  <div class="footer-l">Daily Market Brief · July 8, 2026</div>
+  <div class="footer-r">12/15</div>
+</div>
+
+<!-- SLIDE 13: CRYPTO & COMMODITIES -->
+<div class="slide">
+  <div class="kicker">CRYPTO &amp; COMMODITIES</div>
+  <div class="headline">Oil roars back</div>
+  <div class="rule"></div>
+  <div class="grid">
+    <div class="card"><div class="aname">Brent oil</div><div class="aval">$78.19</div><div class="achg pos">▲ +5.4%</div></div>
+    <div class="card"><div class="aname">WTI oil</div><div class="aval">$73.52</div><div class="achg pos">▲ +4.4%</div></div>
+    <div class="card"><div class="aname">Gold</div><div class="aval">~$4,200</div><div class="achg pos">▲ safe haven</div></div>
+    <div class="card"><div class="aname">Bitcoin</div><div class="aval">~$61,000</div><div class="achg gray">≈ steady</div></div>
+  </div>
+  <div class="dash-summary">Oil posted its biggest jump in weeks as war fears returned; gold firmed on safe-haven demand.</div>
+  <div class="dash-note">Oil per today's settle; gold and bitcoin are approximate for today.</div>
+  <div class="footer-l">Daily Market Brief · July 8, 2026</div>
+  <div class="footer-r">13/15</div>
+</div>
+
+<!-- SLIDE 14: WHAT TO WATCH TOMORROW -->
+<div class="slide">
+  <div class="kicker">WHAT TO WATCH TOMORROW</div>
+  <div class="headline">On the calendar</div>
+  <div class="rule"></div>
+  <div class="watch-row"><div class="chip">Thu 8:30am</div><div class="watch-text">Weekly jobless claims</div></div>
+  <div class="watch-row"><div class="chip">Thu</div><div class="watch-text">Middle East: do the strikes continue?</div></div>
+  <div class="watch-row"><div class="chip">Soon</div><div class="watch-text">Q2 earnings season begins</div></div>
+  <div class="watch-row"><div class="chip">Key</div><div class="watch-text">How high does oil go?</div></div>
+  <div class="footer-l">Daily Market Brief · July 8, 2026</div>
+  <div class="footer-r">14/15</div>
+</div>
+
+<!-- SLIDE 15: TAKEAWAYS -->
+<div class="slide" style="page-break-after: auto;">
+  <div class="kicker">KEY TAKEAWAYS</div>
+  <div class="headline">Three things to remember</div>
+  <div class="rule"></div>
+  <div class="take"><div class="tnum">01</div><div class="ttext">The Iran ceasefire collapsed; oil surged over 5%.</div></div>
+  <div class="take"><div class="tnum">02</div><div class="ttext">The Dow fell 577 points as war fears returned.</div></div>
+  <div class="take"><div class="tnum">03</div><div class="ttext">Fed minutes showed officials split on rate cuts vs hikes.</div></div>
+  <div class="disclaimer">Not financial advice. For information only.</div>
+  <div class="footer-l">Daily Market Brief · July 8, 2026</div>
+  <div class="footer-r">15/15</div>
+</div></body>
+</html>

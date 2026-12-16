@@ -1,0 +1,1431 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<!--fw:head-->
+<meta name="description" content="Financial literacy course: nine chapters, simulators and your own Money Rulebook.">
+<meta property="og:title" content="Volatility &amp; the Portfolio — Interactive Paid Series">
+<meta property="og:description" content="Financial literacy course: nine chapters, simulators and your own Money Rulebook.">
+<meta property="og:image" content="https://edbilous.github.io/finaware-site/assets/img/og-image.png">
+<meta property="og:type" content="website">
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<!--/fw:head--><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Volatility &amp; the Portfolio — Interactive Paid Series</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;650;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f3f6f8;--surface:#fff;--surface2:#f8fbfa;--ink:#17242f;--muted:#657486;--line:#dfe7e5;--accent:#176b57;--accent2:#2f86a6;--good:#24865f;--warn:#d79822;--shadow:0 14px 40px rgba(23,36,47,.08);--radius:22px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.65}button,a{font:inherit}button{cursor:pointer}.topbar{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.9);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}.topbar-inner{max-width:1440px;margin:auto;padding:12px 22px;display:flex;align-items:center;gap:18px}.brand{display:flex;align-items:center;gap:10px;min-width:max-content}.brand-mark{width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,var(--accent),var(--accent2));display:grid;place-items:center;color:white;font-weight:900}.brand b{display:block}.brand small{display:block;color:var(--muted);font-size:.75rem}.progress-wrap{flex:1}.progress-meta{display:flex;justify-content:space-between;color:var(--muted);font-size:.78rem;margin-bottom:5px}.progress-track{height:8px;border-radius:999px;background:#e7eeec;overflow:hidden}.progress-fill{height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--accent2));transition:.3s}.top-actions{display:flex;gap:8px}.icon-btn{border:1px solid var(--line);background:white;border-radius:11px;padding:9px 12px;color:var(--ink)}.mobile-menu{display:none}.layout{max-width:1440px;margin:auto;display:grid;grid-template-columns:300px minmax(0,850px);gap:32px;padding:28px 22px 72px;justify-content:center}aside{position:sticky;top:90px;height:calc(100vh - 112px);overflow:auto}.series-card{background:linear-gradient(145deg,#123f36,#176b57);color:white;border-radius:var(--radius);padding:22px;box-shadow:var(--shadow);margin-bottom:14px}.series-card h1{font-size:1.55rem;line-height:1.15;margin:8px 0}.series-card p{font-size:.9rem;opacity:.86;margin:0}.lesson-nav{display:grid;gap:7px}.lesson-link{width:100%;display:grid;grid-template-columns:34px 1fr 22px;gap:10px;align-items:center;text-align:left;padding:11px;border:1px solid transparent;border-radius:14px;background:transparent;color:var(--ink)}.lesson-link:hover,.lesson-link.active{background:white;border-color:var(--line);box-shadow:0 6px 20px rgba(23,36,47,.05)}.lesson-num{width:32px;height:32px;border-radius:10px;background:#e7efed;display:grid;place-items:center;font-weight:800;color:var(--accent)}.lesson-link.active .lesson-num{background:var(--accent);color:white}.lesson-link b{display:block;font-size:.84rem;line-height:1.25}.lesson-link small{color:var(--muted)}.check{opacity:0;color:var(--good);font-weight:900}.lesson-link.done .check{opacity:1}main{min-width:0}.hero{background:var(--surface);border:1px solid var(--line);border-radius:28px;padding:34px;box-shadow:var(--shadow);margin-bottom:24px;position:relative;overflow:hidden}.hero:after{content:"";position:absolute;width:230px;height:230px;border-radius:50%;background:linear-gradient(135deg,rgba(23,107,87,.15),rgba(47,134,166,.08));right:-70px;top:-95px}.hero .kicker,.eyebrow{text-transform:uppercase;letter-spacing:.12em;color:var(--accent);font-weight:800;font-size:.74rem}.hero h2{font-size:clamp(2rem,4vw,3.3rem);line-height:1.06;margin:10px 0 14px;max-width:650px}.hero p{color:var(--muted);max-width:650px;font-size:1.03rem}.hero-grid{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}.metric{background:var(--surface2);border:1px solid var(--line);border-radius:14px;padding:10px 14px;font-size:.88rem}.metric b{color:var(--accent)}.lesson{scroll-margin-top:92px;margin:0 0 28px}.lesson-head{display:flex;justify-content:space-between;gap:18px;align-items:end;margin:0 4px 12px}.lesson-head h2{font-size:1.75rem;line-height:1.18;margin:4px 0}.complete-btn{border:1px solid var(--line);background:white;color:var(--accent);border-radius:12px;padding:10px 13px;font-weight:750;white-space:nowrap}.complete-btn.done{background:#e5f4ed;border-color:#b9ddcd}.reading-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:30px;box-shadow:var(--shadow)}.reading-card>section.card{padding:0;margin:0;border:0;box-shadow:none;background:transparent}.reading-card h1{display:none}.reading-card p{margin:.72rem 0}.reading-card strong{color:var(--accent)}.sim-shell{margin-top:14px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow)}.sim-title{display:flex;justify-content:space-between;align-items:center;padding:15px 20px;background:linear-gradient(90deg,#eaf4f1,#eff6f8);border-bottom:1px solid var(--line);font-weight:800;color:var(--accent)}.sim-title small{font-weight:500;color:var(--muted)}.sim-frame{display:block;width:100%;height:420px;border:0;background:white}.lesson-actions{display:flex;justify-content:space-between;gap:12px;margin-top:14px}.primary,.secondary{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;border-radius:13px;padding:12px 18px;font-weight:800}.primary{border:0;background:var(--accent);color:white}.primary:hover{background:#115846}.secondary{border:1px solid var(--line);background:white;color:var(--ink)}.secondary:disabled{opacity:.4;cursor:not-allowed}.launch{margin-left:auto}.footer-note{text-align:center;color:var(--muted);font-size:.82rem;padding:8px 20px 40px}body.focus aside,body.focus .hero{display:none}body.focus .layout{grid-template-columns:minmax(0,850px)}
+@media(max-width:980px){.layout{grid-template-columns:1fr;padding-top:18px}aside{display:none;position:fixed;z-index:40;inset:65px 12px 12px;background:var(--bg);height:auto;padding:14px;border-radius:18px;box-shadow:var(--shadow)}body.menu-open aside{display:block}.mobile-menu{display:block}.top-actions .focus-btn{display:none}.lesson-head{align-items:flex-start}}
+@media(max-width:620px){.topbar-inner{padding:10px 12px}.brand small{display:none}.progress-meta span:first-child{display:none}.layout{padding:14px 12px 56px}.hero{padding:24px 20px;border-radius:20px}.reading-card{padding:21px 18px}.lesson-head{display:block}.complete-btn{margin-top:8px}.sim-title{display:block}.sim-title small{display:block;margin-top:2px}.lesson-actions{display:grid;grid-template-columns:1fr 1fr}.lesson-actions .launch{grid-column:1/-1}}
+</style>
+<style>
+/* Refocused reading experience */
+.reading-card{background:transparent!important;box-shadow:none!important;border:0!important;padding:0!important}
+.reading-card>.card{background:transparent!important;box-shadow:none!important;border:0!important;padding:0!important}
+.lesson-reading{max-width:760px;margin:0 auto}
+.lesson-reading .lesson-title-card{background:linear-gradient(145deg,#ffffff,#f4faf7);border:1px solid var(--line);border-radius:28px;padding:clamp(24px,5vw,48px);box-shadow:var(--shadow);margin-bottom:22px;position:relative;overflow:hidden}
+.lesson-reading .lesson-title-card:after{content:"";position:absolute;width:180px;height:180px;border-radius:50%;right:-70px;top:-85px;background:linear-gradient(135deg,rgba(23,107,87,.15),rgba(47,134,166,.12))}
+.lesson-reading h1{font-size:clamp(2rem,5vw,3.3rem);line-height:1.06;letter-spacing:-.035em;margin:.15em 0 .35em;max-width:680px;position:relative;z-index:1}
+.read-time{display:inline-flex;align-items:center;gap:7px;color:var(--muted);font-size:.82rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;margin:0!important}
+.read-time:before{content:"◷";font-size:1rem;color:var(--accent)}
+.read-stage{margin:18px 0;border-radius:22px;padding:clamp(20px,4vw,32px);border:1px solid var(--line);background:#fff;box-shadow:0 8px 28px rgba(23,36,47,.055)}
+.read-stage h2{display:flex;align-items:center;gap:10px;font-size:1.05rem;text-transform:uppercase;letter-spacing:.07em;margin:0 0 14px;color:var(--accent)}
+.read-stage h2 .stage-num{width:28px;height:28px;border-radius:9px;display:grid;place-items:center;background:var(--accent);color:#fff;font-size:.75rem;flex:0 0 auto}
+.read-stage p{font-size:1.03rem;line-height:1.75;margin:.8rem 0;max-width:68ch;color:var(--ink)}
+.stage-hook{background:linear-gradient(145deg,#eef8f4,#fff);border-color:#cce4dc}
+.stage-hook .lead{font-size:clamp(1.18rem,2.5vw,1.42rem);line-height:1.58;font-weight:650;color:var(--ink);margin:0}
+.stage-problem{background:#fff9ef;border-color:#eddcb8}
+.stage-problem h2{color:#a66a08}.stage-problem h2 .stage-num{background:#c88716}
+.stage-deep{padding:0;overflow:hidden}
+.stage-deep summary{list-style:none;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:22px 26px;cursor:pointer;font-weight:800;color:var(--ink)}
+.stage-deep summary::-webkit-details-marker{display:none}
+.stage-deep summary:after{content:"＋";width:34px;height:34px;display:grid;place-items:center;border-radius:10px;background:#edf4f2;color:var(--accent);font-size:1.25rem;transition:.2s}
+.stage-deep[open] summary:after{content:"–";transform:rotate(180deg)}
+.stage-deep .deep-inner{padding:0 26px 26px;border-top:1px solid var(--line)}
+.stage-deep .deep-inner p:first-child{margin-top:22px}
+.stage-takeaway{background:linear-gradient(135deg,#176b57,#205b73);color:#fff;border:0}
+.stage-takeaway h2,.stage-takeaway p{color:#fff}.stage-takeaway h2 .stage-num{background:rgba(255,255,255,.18)}
+.stage-takeaway p{font-size:1.16rem;font-weight:650}
+.stage-action{background:#f4f8ff;border-color:#d9e4f4}
+.stage-action h2{color:#34648d}.stage-action h2 .stage-num{background:#3c719e}
+.action-list{display:grid;gap:10px;margin:8px 0 0;padding:0;list-style:none}
+.action-list li{position:relative;padding:13px 14px 13px 44px;background:#fff;border:1px solid #dce6f1;border-radius:14px;line-height:1.55}
+.action-list li:before{content:"✓";position:absolute;left:14px;top:13px;width:22px;height:22px;border-radius:7px;background:#e5f1ec;color:var(--accent);display:grid;place-items:center;font-weight:900}
+.stage-bridge{background:transparent;border:1px dashed #bccbc7;box-shadow:none;padding:18px 22px}
+.stage-bridge h2{font-size:.82rem;margin-bottom:8px;color:var(--muted)}
+.stage-bridge h2 .stage-num{background:#dfe9e6;color:var(--accent)}
+.stage-bridge p{margin:0;color:var(--ink);font-size:.95rem}
+.focus-quote{border-left:4px solid var(--accent);padding:4px 0 4px 18px;font-weight:700;color:#25483f}
+.lesson-reading .micro-pause{display:flex;align-items:center;gap:10px;margin:18px 0;color:var(--muted);font-size:.85rem;font-weight:700}
+.lesson-reading .micro-pause:before,.lesson-reading .micro-pause:after{content:"";height:1px;background:var(--line);flex:1}
+@media(max-width:700px){.lesson-reading .lesson-title-card{border-radius:22px;padding:24px 20px}.read-stage{border-radius:18px;padding:20px}.stage-deep summary{padding:18px 20px}.stage-deep .deep-inner{padding:0 20px 20px}.read-stage p{font-size:1rem;line-height:1.68}}
+</style>
+<style>
+.selfcheck{margin-top:14px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+padding:24px 26px;box-shadow:var(--shadow)}
+.selfcheck>h3{margin:0 0 4px;font-size:1.05rem;color:var(--accent);display:flex;align-items:center;gap:8px}
+.selfcheck .sc-sub{color:var(--muted);font-size:.85rem;margin:0 0 14px}
+.q{border-top:1px solid var(--line);padding:16px 0}
+.q:first-of-type{border-top:0;padding-top:4px}
+.q .qt{font-weight:750;margin:0 0 10px}
+.opt{display:block;width:100%;text-align:left;border:1px solid var(--line);background:#fff;border-radius:12px;
+padding:11px 14px;margin:7px 0;font:inherit;color:var(--ink);cursor:pointer;transition:.15s}
+.opt:hover{border-color:var(--accent)}
+.opt.correct{background:#e6f4ec;border-color:#8ecdb2;color:#15503f;font-weight:700}
+.opt.wrong{background:#fbe9e7;border-color:#f0c4bd;color:#a5352a}
+.opt.dim{opacity:.5}
+.explain{display:none;margin-top:8px;font-size:.9rem;color:var(--muted);border-left:3px solid var(--accent);
+padding:6px 0 6px 14px}
+.explain.show{display:block}
+.paid-badge{display:inline-block;background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;
+font-size:.62rem;font-weight:900;letter-spacing:.1em;padding:3px 8px;border-radius:6px;vertical-align:middle;margin-left:8px}
+.final-hero{background:linear-gradient(145deg,#123f36,#176b57);color:#fff;border-radius:28px;padding:34px;
+box-shadow:var(--shadow);margin:36px 0 16px}
+.final-hero .eyebrow{color:#bfe6d8}
+.final-hero h2{font-size:clamp(1.8rem,3.5vw,2.6rem);margin:8px 0 10px}
+.final-hero p{opacity:.9;max-width:640px}
+</style>
+</head><body>
+<!--fw:chrome--><script src="../../assets/js/chrome.js" data-root="../../" data-ctx="{&quot;section&quot;: &quot;literacy&quot;, &quot;crumbs&quot;: [[&quot;Home&quot;, &quot;index.html&quot;], [&quot;Financial Literacy&quot;, &quot;literacy/index.html&quot;], [&quot;Chapter 8: My Portfolio Construction&quot;, null], [&quot;Lesson&quot;, null]], &quot;top&quot;: [[&quot;Open My Money Rulebook&quot;, &quot;literacy/rulebook.html&quot;]], &quot;bottom&quot;: [[&quot;Previous: My Emotional Guardrails&quot;, &quot;literacy/07-emotional-guardrails/lesson.html&quot;], [&quot;Next: My Investment Declaration&quot;, &quot;literacy/09-declaration/lesson.html&quot;]], &quot;subnav&quot;: [], &quot;rule&quot;: {&quot;id&quot;: &quot;portfolio&quot;, &quot;title&quot;: &quot;My Portfolio Construction&quot;}}"></script><!--/fw:chrome--><header class="topbar"><div class="topbar-inner">
+  <div class="brand"><div class="brand-mark">SP</div>
+    <div><b>SPYder</b><small>Volatility &amp; the Portfolio</small></div></div>
+  <div class="progress-wrap">
+    <div class="progress-meta"><span id="progressText">0 of 12 complete</span><span>Paid series</span></div>
+    <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+  </div>
+  <div class="top-actions">
+    <button class="icon-btn mobile-menu" onclick="document.body.classList.toggle('menu-open')">☰</button>
+    <button class="icon-btn focus-btn" onclick="document.body.classList.toggle('focus')">Focus</button>
+    <button class="icon-btn" onclick="resetProgress()">Reset</button>
+  </div>
+</div></header>
+<div class="layout">
+  <aside>
+    <div class="series-card"><span class="eyebrow" style="color:#bfe6d8">Paid · 12 posts + capstone</span>
+      <h1>Volatility &amp; the Portfolio</h1><p>A 12-part engineering course on living with a market that never stands still.</p></div>
+    <div class="lesson-nav"><button class="lesson-link" data-target="lesson-1"><span class="lesson-num">1</span><span><b>Volatility is the life of the market</b><small>Part I · Volatility</small></span><span class="check">✓</span></button><button class="lesson-link" data-target="lesson-2"><span class="lesson-num">2</span><span><b>VIX — the pulse of fear and greed</b><small>Part I · Volatility</small></span><span class="check">✓</span></button><button class="lesson-link" data-target="lesson-3"><span class="lesson-num">3</span><span><b>Sharpe &amp; Sortino — return per unit of risk</b><small>Part I · Volatility</small></span><span class="check">✓</span></button><button class="lesson-link" data-target="lesson-4"><span class="lesson-num">4</span><span><b>SPLV/SPHB and bonds — reading risk-on vs risk-off</b><small>Part I · Volatility</small></span><span class="check">✓</span></button><button class="lesson-link" data-target="lesson-5"><span class="lesson-num">5</span><span><b>Investing vs speculating — and the SPYder</b><small>Part I · Volatility</small></span><span class="check">✓</span></button><button class="lesson-link" data-target="lesson-6"><span class="lesson-num">6</span><span><b>Build a portfolio, don't collect one</b><small>Part II · Architecture</small></span><span class="check">✓</span></button><button class="lesson-link" data-target="lesson-7"><span class="lesson-num">7</span><span><b>The two-tier model and the lower bound y</b><small>Part II · Architecture</small></span><span class="check">✓</span></button><button class="lesson-link" data-target="lesson-8"><span class="lesson-num">8</span><span><b>The upper bound x — and does a solution exist?</b><small>Part II · Architecture</small></span><span class="check">✓</span></button><button class="lesson-link" data-target="lesson-9"><span class="lesson-num">9</span><span><b>The defensive sleeve — widening the corridor</b><small>Part II · Architecture</small></span><span class="check">✓</span></button><button class="lesson-link" data-target="lesson-10"><span class="lesson-num">10</span><span><b>Nine steps, Mark, and the gyroscope</b><small>Part II · Architecture</small></span><span class="check">✓</span></button><button class="lesson-link" data-target="lesson-11"><span class="lesson-num">11</span><span><b>The Investment Constitution</b><small>Part III · Constitution</small></span><span class="check">✓</span></button><button class="lesson-link" data-target="lesson-12"><span class="lesson-num">12</span><span><b>Colour classes, position sizing &amp; the Passport</b><small>Part III · Constitution</small></span><span class="check">✓</span></button><button class="lesson-link" data-target="final-sim"><span class="lesson-num">★</span><span><b>The SPYder Portfolio Architect</b><small>Capstone simulator</small></span><span class="check">✓</span></button></div>
+  </aside>
+  <main>
+    <div class="hero"><span class="kicker">Paid series · 12 posts</span><h2>Volatility &amp; the Portfolio</h2><p>A 12-part engineering course on living with a market that never stands still. Each post carries a self-check and a hands-on simulator; the capstone at the end runs the entire protocol end to end.</p><div class="hero-grid"><div class="metric"><b>12</b> posts</div><div class="metric"><b>12</b> simulators</div><div class="metric"><b>+1</b> capstone</div><div class="metric"><b>3</b> parts: volatility · architecture · constitution</div></div></div>
+    <section class="lesson" id="lesson-1" data-lesson="1"><div class="lesson-head"><div><span class="eyebrow">Part I · Volatility · The nature of volatility</span><h2>Volatility is the life of the market<span class="paid-badge">PAID</span></h2></div><button class="complete-btn" onclick="toggleComplete(1)">Mark complete</button></div><div class="reading-card"><div class="lesson-reading"><div class="lesson-title-card"><span class="eyebrow">Post 1 · Part I · Volatility</span><h1>Volatility is the life of the market</h1><p class="read-time">6 min read</p></div><section class="read-stage stage-hook"><p class="lead">A flat price line should frighten you exactly the way a flat cardiogram does. No swings, no life. A calm market is a dead market.</p></section><section class="read-stage stage-problem"><h2><span class="stage-num">?</span>The problem</h2><p>Most investors treat volatility as the enemy — the thing that steals their sleep and eats their capital. So they hide from it, and in hiding they miss the one thing that actually pays: the ability to buy quality at a discount while everyone else panics. The contrarian rule — buy fear, sell greed — works about 95% of the time. The other 5% is where the overconfident are destroyed.</p></section><section class="read-stage"><h2><span class="stage-num">1</span>The core</h2><p>Volatility is not an anomaly. It is the normal state of a living market, the way breathing is the normal state of a living organism. Investors who understand this hold an edge over those who flinch at every red number on the screen. While beginners panic, the experienced use the swings as a tool.</p><p>There are two distinct kinds of volatility, and confusing them is expensive. Realized volatility is what already happened — how much price actually moved over a past window. It is a historical number you can compute exactly, and it says nothing about the future. Implied volatility (IV) is the market's expectation of future swings, baked into option prices. The gap between the two is an entire industry: if the market prices 25% and reality delivers 15%, option sellers win; if it prices 15% and reality delivers 35%, buyers win.</p><p>Volatility breeds volatility. Long quiet periods always give way to violent ones, and vice versa. This is the 'trap of silence' in action: when the market behaves calmly for a long time, investors relax, take on more risk, and accumulate hidden tension — like supercooled water. One click, and a phase transition tears through everything.</p></section><details class="read-stage stage-deep"><summary>The Odyssey rule: tie yourself to the mast</summary><div class="deep-inner"><p>In rare, sometimes very rare, moments the contrarian rule fails. A black swan lands — an event absent from the historical data that no model predicted. Sentiment does not recover as the contrarians expected; each new wave of selling triggers more selling, pulling in even the steadiest hands. Only after the storm has swallowed its last victim does it suddenly go calm.</p><p>The mirror image is euphoria. Prices soar in an exponential haze — dot-com 1999, crypto 2017 and 2021, AI stocks 2023–2025 — and the sweet-voiced sirens sing: 'Buy! Everyone's buying! You're falling behind!' Remember Odysseus: he had himself tied to the mast and his sailors' ears filled with wax. He heard the song and strained toward it, but physically could not jump. When the market is euphoric, you must not trust yourself. Your present self is a victim of the sirens; act on the plan you wrote when you were sane — the Investment Constitution of Post 11.</p></div></details><section class="read-stage stage-takeaway"><h2><span class="stage-num">★</span>Takeaway</h2><p>Volatility is neither friend nor enemy. It is a property of a living market, like weather is a property of a living atmosphere. Your job is not to abolish it — you can't — but to learn to live with it.</p></section><section class="read-stage stage-action"><h2><span class="stage-num">✓</span>Put it to work</h2><ul class="action-list"><li>Stop reading red numbers as danger; read a suspiciously flat market as danger instead.</li><li>Learn to separate realized volatility (the past, measurable) from implied volatility (the market's expectation).</li><li>Treat long calm stretches as the build-up of hidden tension, not as safety.</li></ul></section><section class="read-stage stage-bridge"><h2><span class="stage-num">→</span>Where this leads</h2><p>If volatility is the market's pulse, we need an instrument to read it. That instrument is the VIX.</p></section></div></div><div class="selfcheck"><h3>✓ Self-check</h3><p class="sc-sub">Answer, then click to reveal. Progress is not gated on this.</p><div class="q"><p class="qt">What does a persistently flat price line most likely signal?</p><button class="opt" data-correct="0" onclick="checkOpt(this)">A healthy, safe market</button><button class="opt" data-correct="1" onclick="checkOpt(this)">A dead market with hidden tension building</button><button class="opt" data-correct="0" onclick="checkOpt(this)">Guaranteed future returns</button><div class="explain">A flat line is like a flat cardiogram — no swings, no life. Long calm accumulates hidden risk (the trap of silence).</div></div><div class="q"><p class="qt">The market prices implied volatility at 15%, but realized volatility turns out to be 35%. Who profits?</p><button class="opt" data-correct="0" onclick="checkOpt(this)">Option sellers</button><button class="opt" data-correct="1" onclick="checkOpt(this)">Option buyers</button><button class="opt" data-correct="0" onclick="checkOpt(this)">Nobody — it cancels out</button><div class="explain">Buyers paid for cheap protection (15%) and got much bigger moves (35%). When realized exceeds implied, buyers win.</div></div></div><div class="sim-shell"><div class="sim-title">Vol-seller vs vol-buyer <small>Set implied vs realized and see who gets paid</small></div><iframe class="sim-frame" srcdoc="&lt;!doctype html&gt;&lt;html&gt;&lt;head&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width,initial-scale=1&quot;&gt;&lt;style&gt;
+:root{--bg:#f5f7fa;--card:#fff;--ink:#1f2d3d;--muted:#637085;--line:#e2e8f0;
+--accent:#176b57;--accent2:#2f86a6;--good:#24865f;--warn:#d79822;--bad:#c0392b;}
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter,-apple-system,BlinkMacSystemFont,&quot;Segoe UI&quot;,Roboto,Arial,sans-serif;
+background:var(--bg);color:var(--ink);line-height:1.5;padding:18px}
+.wrap{max-width:720px;margin:0 auto}
+h3{margin:0 0 4px;font-size:1.05rem}
+.sub{color:var(--muted);font-size:.85rem;margin:0 0 16px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:14px;
+box-shadow:0 6px 18px rgba(23,36,47,.05)}
+label{display:block;font-size:.82rem;font-weight:700;color:var(--muted);margin:0 0 6px}
+.row{display:flex;gap:14px;flex-wrap:wrap}
+.row&gt;div{flex:1;min-width:150px}
+input[type=range]{width:100%;accent-color:var(--accent)}
+input[type=number],select{width:100%;padding:9px 10px;border:1px solid var(--line);border-radius:10px;
+font:inherit;color:var(--ink);background:#fff}
+.val{font-weight:800;color:var(--accent)}
+.big{font-size:2rem;font-weight:900;line-height:1.1}
+.chip{display:inline-block;padding:5px 11px;border-radius:999px;font-size:.8rem;font-weight:800}
+.bar{height:26px;border-radius:8px;background:#eef2f4;overflow:hidden;display:flex}
+.bar&gt;span{display:flex;align-items:center;justify-content:center;color:#fff;font-size:.75rem;font-weight:800;
+white-space:nowrap;transition:.3s}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.card{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:14px}
+.card h4{margin:0 0 6px;font-size:.9rem}
+.muted{color:var(--muted);font-size:.85rem}
+.result{border-radius:12px;padding:16px;font-weight:700;margin-top:6px}
+.ok{background:#e6f4ec;color:#176b57;border:1px solid #b9ddcd}
+.no{background:#fbe9e7;color:#c0392b;border:1px solid #f0c4bd}
+.warnbox{background:#fff8ec;color:#a66a08;border:1px solid #eddcb8}
+button.tog{border:1px solid var(--line);background:#fff;border-radius:10px;padding:9px 12px;font-weight:700;
+cursor:pointer;color:var(--ink)}
+button.tog.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+button.tog.off{background:#fbe9e7;color:#c0392b;border-color:#f0c4bd}
+.quad{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.quad button{padding:14px 10px;border:1px solid var(--line);background:#fff;border-radius:12px;cursor:pointer;
+text-align:left;font:inherit}
+.quad button.sel{border-color:var(--accent);box-shadow:0 0 0 2px rgba(23,107,87,.2)}
+.quad small{display:block;color:var(--muted);font-size:.72rem;margin-top:3px}
+table{width:100%;border-collapse:collapse;font-size:.85rem}
+td,th{padding:7px 6px;border-bottom:1px solid var(--line);text-align:left}
+th{color:var(--muted);font-weight:700}
+.pill{font-weight:800;font-size:.78rem;padding:3px 9px;border-radius:999px}
+svg{max-width:100%}
+&lt;/style&gt;&lt;/head&gt;&lt;body&gt;&lt;div class=&quot;wrap&quot;&gt;
+&lt;h3&gt;Vol-seller vs vol-buyer&lt;/h3&gt;
+&lt;p class=&quot;sub&quot;&gt;The gap between what the market &lt;em&gt;expects&lt;/em&gt; and what &lt;em&gt;happens&lt;/em&gt; is where money changes hands.&lt;/p&gt;
+&lt;div class=&quot;panel&quot;&gt;
+  &lt;div class=&quot;row&quot;&gt;
+    &lt;div&gt;&lt;label&gt;Implied volatility (market&#x27;s expectation) — &lt;span class=&quot;val&quot; id=&quot;ivL&quot;&gt;25%&lt;/span&gt;&lt;/label&gt;
+      &lt;input type=&quot;range&quot; id=&quot;iv&quot; min=&quot;5&quot; max=&quot;60&quot; value=&quot;25&quot;&gt;&lt;/div&gt;
+    &lt;div&gt;&lt;label&gt;Realized volatility (what actually happened) — &lt;span class=&quot;val&quot; id=&quot;rvL&quot;&gt;15%&lt;/span&gt;&lt;/label&gt;
+      &lt;input type=&quot;range&quot; id=&quot;rv&quot; min=&quot;5&quot; max=&quot;60&quot; value=&quot;15&quot;&gt;&lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+&lt;div class=&quot;panel&quot;&gt;
+  &lt;div class=&quot;big&quot; id=&quot;verdict&quot;&gt;—&lt;/div&gt;
+  &lt;p class=&quot;muted&quot; id=&quot;detail&quot;&gt;&lt;/p&gt;
+  &lt;div class=&quot;bar&quot; style=&quot;margin-top:8px&quot;&gt;
+    &lt;span id=&quot;sellSeg&quot; style=&quot;background:var(--accent)&quot;&gt;sellers&lt;/span&gt;
+    &lt;span id=&quot;buySeg&quot; style=&quot;background:var(--accent2)&quot;&gt;buyers&lt;/span&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+&lt;script&gt;
+window.render=function(){
+ var iv=+document.getElementById(&#x27;iv&#x27;).value, rv=+document.getElementById(&#x27;rv&#x27;).value;
+ document.getElementById(&#x27;ivL&#x27;).textContent=iv+&#x27;%&#x27;;
+ document.getElementById(&#x27;rvL&#x27;).textContent=rv+&#x27;%&#x27;;
+ var edge=iv-rv;
+ var v=document.getElementById(&#x27;verdict&#x27;), d=document.getElementById(&#x27;detail&#x27;);
+ if(edge&gt;0.5){v.textContent=&#x27;Option SELLERS win&#x27;;v.style.color=&#x27;var(--accent)&#x27;;
+   d.textContent=&#x27;The market priced &#x27;+iv+&#x27;% but reality delivered only &#x27;+rv+&#x27;%. Sellers collected premium for volatility that never came (&#x27;+edge+&#x27; pts of edge).&#x27;;}
+ else if(edge&lt;-0.5){v.textContent=&#x27;Option BUYERS win&#x27;;v.style.color=&#x27;var(--accent2)&#x27;;
+   d.textContent=&#x27;The market priced &#x27;+iv+&#x27;% but reality delivered &#x27;+rv+&#x27;%. Buyers paid cheap and got big moves (&#x27;+(-edge)+&#x27; pts of edge).&#x27;;}
+ else{v.textContent=&#x27;A wash&#x27;;v.style.color=&#x27;var(--muted)&#x27;;
+   d.textContent=&#x27;Implied and realized are nearly equal — no meaningful edge to either side.&#x27;;}
+ var total=Math.max(1,Math.abs(edge));
+ var sell = edge&gt;0 ? 60+Math.min(35,edge*2) : 40-Math.min(35,(-edge)*2);
+ document.getElementById(&#x27;sellSeg&#x27;).style.width=sell+&#x27;%&#x27;;
+ document.getElementById(&#x27;buySeg&#x27;).style.width=(100-sell)+&#x27;%&#x27;;
+};
+&lt;/script&gt;
+&lt;/div&gt;&lt;script&gt;
+function report(){try{parent.postMessage({type:&#x27;simHeight&#x27;,h:document.body.scrollHeight},&#x27;*&#x27;);}catch(e){}}
+document.addEventListener(&#x27;input&#x27;,()=&gt;{if(window.render)render();report();});
+document.addEventListener(&#x27;change&#x27;,()=&gt;{if(window.render)render();report();});
+document.addEventListener(&#x27;click&#x27;,()=&gt;setTimeout(()=&gt;{report();},60));
+window.addEventListener(&#x27;load&#x27;,()=&gt;{if(window.render)render();report();setTimeout(report,300);});
+if(window.ResizeObserver){new ResizeObserver(report).observe(document.body);}
+&lt;/script&gt;&lt;/body&gt;&lt;/html&gt;" loading="lazy"></iframe></div></section><section class="lesson" id="lesson-2" data-lesson="2"><div class="lesson-head"><div><span class="eyebrow">Part I · Volatility · Reading the fear index</span><h2>VIX — the pulse of fear and greed<span class="paid-badge">PAID</span></h2></div><button class="complete-btn" onclick="toggleComplete(2)">Mark complete</button></div><div class="reading-card"><div class="lesson-reading"><div class="lesson-title-card"><span class="eyebrow">Post 2 · Part I · Volatility</span><h1>VIX — the pulse of fear and greed</h1><p class="read-time">5 min read</p></div><section class="read-stage stage-hook"><p class="lead">A doctor can read a patient's condition from a pulse. An investor can read the market's condition from the VIX.</p></section><section class="read-stage stage-problem"><h2><span class="stage-num">?</span>The problem</h2><p>Everyone calls the VIX the 'fear index', but few know how to use it. Used as a crystal ball it will ruin you; used as a thermometer it gives priceless context about the mood of the crowd.</p></section><section class="read-stage"><h2><span class="stage-num">1</span>The core</h2><p>The VIX measures the market's expectation of S&amp;P 500 swings over the next 30 days, derived from option prices. The more expensive protective puts become, the higher the VIX climbs. Three ranges are worth memorising.</p><p>Low VIX (below 15–17): the market is calm and investors are confident. Protection is cheap — which makes this the good time to buy it, precisely because nobody expects trouble. Low VIX is a symptom of the trap of silence.</p><p>High VIX (above 25–30): panic or deep uncertainty. Protective options are expensive, but stocks are cheap because everyone wants to sell. This is the contrarian's moment. Extreme VIX (above 40–50) marks market stress that has historically coincided with bottoms: VIX 50 in October 2008, VIX 82 in March 2020, VIX 35–40 during the April 2025 tariff war. Each 'extreme fear' reading was, in hindsight, an excellent buying point.</p></section><details class="read-stage stage-deep"><summary>The one limitation you must never forget</summary><div class="deep-inner"><p>The VIX shows current expectations — it does not predict the future. The market can stay volatile far longer than you can stay solvent. Keynes's warning applies directly: 'Markets can remain irrational longer than you can remain solvent.'</p><p>So the VIX is useful as a sentiment indicator that gives you context about the crowd — not as a standalone trigger. Professionals use it as one variable among several. It tells you when to be more cautious or more aggressive; it does not tell you exactly what to do.</p></div></details><section class="read-stage stage-takeaway"><h2><span class="stage-num">★</span>Takeaway</h2><p>The VIX is a pulse, not a prophecy. It tells you the temperature of the crowd — read it as context, never as a single signal to act on.</p></section><section class="read-stage stage-action"><h2><span class="stage-num">✓</span>Put it to work</h2><ul class="action-list"><li>Memorise the three zones: calm (&lt;17), panic (25–30), stress (&gt;40).</li><li>Buy protection when it's cheap (low VIX), not after fear has spiked the price.</li><li>Treat extreme VIX as a hint to look for bargains, not as a guaranteed bottom.</li></ul></section><section class="read-stage stage-bridge"><h2><span class="stage-num">→</span>Where this leads</h2><p>The VIX tells you how much risk the market fears. But how do you judge whether a strategy is actually being paid for the risk it takes? Enter Sharpe and Sortino.</p></section></div></div><div class="selfcheck"><h3>✓ Self-check</h3><p class="sc-sub">Answer, then click to reveal. Progress is not gated on this.</p><div class="q"><p class="qt">When is the best time to buy protective options cheaply?</p><button class="opt" data-correct="0" onclick="checkOpt(this)">When VIX is above 40 (extreme fear)</button><button class="opt" data-correct="1" onclick="checkOpt(this)">When VIX is below 17 (calm)</button><button class="opt" data-correct="0" onclick="checkOpt(this)">It never matters</button><div class="explain">Protection is cheapest when nobody expects trouble — low VIX. Once fear spikes, protection is expensive.</div></div><div class="q"><p class="qt">What is the correct way to treat an extreme VIX reading (e.g. 50+)?</p><button class="opt" data-correct="0" onclick="checkOpt(this)">A guaranteed market bottom — go all in</button><button class="opt" data-correct="1" onclick="checkOpt(this)">Context suggesting bargains may exist, used with other signals</button><button class="opt" data-correct="0" onclick="checkOpt(this)">A signal to sell everything</button><div class="explain">Extreme VIX has often coincided with bottoms, but it is not a crystal ball. Use it as one variable among several.</div></div></div><div class="sim-shell"><div class="sim-title">VIX gauge <small>Drag the fear dial and read the regime</small></div><iframe class="sim-frame" srcdoc="&lt;!doctype html&gt;&lt;html&gt;&lt;head&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width,initial-scale=1&quot;&gt;&lt;style&gt;
+:root{--bg:#f5f7fa;--card:#fff;--ink:#1f2d3d;--muted:#637085;--line:#e2e8f0;
+--accent:#176b57;--accent2:#2f86a6;--good:#24865f;--warn:#d79822;--bad:#c0392b;}
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter,-apple-system,BlinkMacSystemFont,&quot;Segoe UI&quot;,Roboto,Arial,sans-serif;
+background:var(--bg);color:var(--ink);line-height:1.5;padding:18px}
+.wrap{max-width:720px;margin:0 auto}
+h3{margin:0 0 4px;font-size:1.05rem}
+.sub{color:var(--muted);font-size:.85rem;margin:0 0 16px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:14px;
+box-shadow:0 6px 18px rgba(23,36,47,.05)}
+label{display:block;font-size:.82rem;font-weight:700;color:var(--muted);margin:0 0 6px}
+.row{display:flex;gap:14px;flex-wrap:wrap}
+.row&gt;div{flex:1;min-width:150px}
+input[type=range]{width:100%;accent-color:var(--accent)}
+input[type=number],select{width:100%;padding:9px 10px;border:1px solid var(--line);border-radius:10px;
+font:inherit;color:var(--ink);background:#fff}
+.val{font-weight:800;color:var(--accent)}
+.big{font-size:2rem;font-weight:900;line-height:1.1}
+.chip{display:inline-block;padding:5px 11px;border-radius:999px;font-size:.8rem;font-weight:800}
+.bar{height:26px;border-radius:8px;background:#eef2f4;overflow:hidden;display:flex}
+.bar&gt;span{display:flex;align-items:center;justify-content:center;color:#fff;font-size:.75rem;font-weight:800;
+white-space:nowrap;transition:.3s}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.card{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:14px}
+.card h4{margin:0 0 6px;font-size:.9rem}
+.muted{color:var(--muted);font-size:.85rem}
+.result{border-radius:12px;padding:16px;font-weight:700;margin-top:6px}
+.ok{background:#e6f4ec;color:#176b57;border:1px solid #b9ddcd}
+.no{background:#fbe9e7;color:#c0392b;border:1px solid #f0c4bd}
+.warnbox{background:#fff8ec;color:#a66a08;border:1px solid #eddcb8}
+button.tog{border:1px solid var(--line);background:#fff;border-radius:10px;padding:9px 12px;font-weight:700;
+cursor:pointer;color:var(--ink)}
+button.tog.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+button.tog.off{background:#fbe9e7;color:#c0392b;border-color:#f0c4bd}
+.quad{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.quad button{padding:14px 10px;border:1px solid var(--line);background:#fff;border-radius:12px;cursor:pointer;
+text-align:left;font:inherit}
+.quad button.sel{border-color:var(--accent);box-shadow:0 0 0 2px rgba(23,107,87,.2)}
+.quad small{display:block;color:var(--muted);font-size:.72rem;margin-top:3px}
+table{width:100%;border-collapse:collapse;font-size:.85rem}
+td,th{padding:7px 6px;border-bottom:1px solid var(--line);text-align:left}
+th{color:var(--muted);font-weight:700}
+.pill{font-weight:800;font-size:.78rem;padding:3px 9px;border-radius:999px}
+svg{max-width:100%}
+&lt;/style&gt;&lt;/head&gt;&lt;body&gt;&lt;div class=&quot;wrap&quot;&gt;
+&lt;h3&gt;VIX gauge — the pulse of the market&lt;/h3&gt;
+&lt;p class=&quot;sub&quot;&gt;Drag the fear dial. Read the regime, the historical analog and the posture it suggests.&lt;/p&gt;
+&lt;div class=&quot;panel&quot; style=&quot;text-align:center&quot;&gt;
+  &lt;svg viewBox=&quot;0 0 300 165&quot; width=&quot;300&quot; height=&quot;165&quot;&gt;
+    &lt;path d=&quot;M30 150 A120 120 0 0 1 270 150&quot; fill=&quot;none&quot; stroke=&quot;#eef2f4&quot; stroke-width=&quot;18&quot; stroke-linecap=&quot;round&quot;/&gt;
+    &lt;path id=&quot;arc&quot; d=&quot;&quot; fill=&quot;none&quot; stroke=&quot;var(--accent)&quot; stroke-width=&quot;18&quot; stroke-linecap=&quot;round&quot;/&gt;
+    &lt;line id=&quot;needle&quot; x1=&quot;150&quot; y1=&quot;150&quot; x2=&quot;150&quot; y2=&quot;45&quot; stroke=&quot;#1f2d3d&quot; stroke-width=&quot;3&quot;/&gt;
+    &lt;circle cx=&quot;150&quot; cy=&quot;150&quot; r=&quot;6&quot; fill=&quot;#1f2d3d&quot;/&gt;
+  &lt;/svg&gt;
+  &lt;div&gt;&lt;span class=&quot;big&quot; id=&quot;vixVal&quot;&gt;20&lt;/span&gt; &lt;span class=&quot;muted&quot;&gt;VIX&lt;/span&gt;&lt;/div&gt;
+  &lt;div style=&quot;margin:8px 0&quot;&gt;&lt;span class=&quot;chip&quot; id=&quot;zone&quot;&gt;—&lt;/span&gt;&lt;/div&gt;
+  &lt;input type=&quot;range&quot; id=&quot;vix&quot; min=&quot;8&quot; max=&quot;82&quot; value=&quot;20&quot; style=&quot;max-width:400px&quot;&gt;
+&lt;/div&gt;
+&lt;div class=&quot;panel&quot;&gt;
+  &lt;p class=&quot;muted&quot;&gt;&lt;b&gt;Analog:&lt;/b&gt; &lt;span id=&quot;analog&quot;&gt;&lt;/span&gt;&lt;/p&gt;
+  &lt;p class=&quot;muted&quot;&gt;&lt;b&gt;Posture:&lt;/b&gt; &lt;span id=&quot;posture&quot;&gt;&lt;/span&gt;&lt;/p&gt;
+&lt;/div&gt;
+&lt;script&gt;
+window.render=function(){
+ var v=+document.getElementById(&#x27;vix&#x27;).value;
+ document.getElementById(&#x27;vixVal&#x27;).textContent=v;
+ document.getElementById(&#x27;vix&#x27;).value=v;
+ var frac=(v-8)/(82-8), ang=Math.PI*(1-frac);
+ var cx=150,cy=150,r=120;
+ var x=cx+r*Math.cos(ang), y=cy-r*Math.sin(ang);
+ document.getElementById(&#x27;needle&#x27;).setAttribute(&#x27;x2&#x27;,cx+95*Math.cos(ang));
+ document.getElementById(&#x27;needle&#x27;).setAttribute(&#x27;y2&#x27;,cy-95*Math.sin(ang));
+ var large=frac&gt;0.5?1:0;
+ document.getElementById(&#x27;arc&#x27;).setAttribute(&#x27;d&#x27;,&#x27;M30 150 A120 120 0 &#x27;+large+&#x27; 1 &#x27;+x+&#x27; &#x27;+y);
+ var z=document.getElementById(&#x27;zone&#x27;), a=document.getElementById(&#x27;analog&#x27;), p=document.getElementById(&#x27;posture&#x27;);
+ var col;
+ if(v&lt;17){col=&#x27;#24865f&#x27;;z.textContent=&#x27;CALM (&lt;17)&#x27;;a.textContent=&#x27;The quiet 2017 / low-vol stretches. Confidence is high — the trap of silence.&#x27;;p.textContent=&#x27;Protection is cheap. Good time to BUY hedges, precisely because nobody expects trouble.&#x27;;}
+ else if(v&lt;25){col=&#x27;#3c719e&#x27;;z.textContent=&#x27;NORMAL (17–25)&#x27;;a.textContent=&#x27;Ordinary two-way markets.&#x27;;p.textContent=&#x27;Stay on plan. No extreme signal in either direction.&#x27;;}
+ else if(v&lt;40){col=&#x27;#d79822&#x27;;z.textContent=&#x27;HIGH — panic (25–40)&#x27;;a.textContent=&#x27;April 2025 tariff war (35–40).&#x27;;p.textContent=&#x27;Hedges are expensive but stocks are cheap. The contrarian starts looking for bargains.&#x27;;}
+ else{col=&#x27;#c0392b&#x27;;z.textContent=&#x27;EXTREME stress (40+)&#x27;;a.textContent=&#x27;Oct 2008 (50) · Mar 2020 (82).&#x27;;p.textContent=&#x27;Historically near bottoms. Aggressive buyers have been rewarded — but it is context, not a crystal ball.&#x27;;}
+ z.style.background=col+&#x27;22&#x27;;z.style.color=col;
+ document.getElementById(&#x27;arc&#x27;).setAttribute(&#x27;stroke&#x27;,col);
+};
+&lt;/script&gt;
+&lt;/div&gt;&lt;script&gt;
+function report(){try{parent.postMessage({type:&#x27;simHeight&#x27;,h:document.body.scrollHeight},&#x27;*&#x27;);}catch(e){}}
+document.addEventListener(&#x27;input&#x27;,()=&gt;{if(window.render)render();report();});
+document.addEventListener(&#x27;change&#x27;,()=&gt;{if(window.render)render();report();});
+document.addEventListener(&#x27;click&#x27;,()=&gt;setTimeout(()=&gt;{report();},60));
+window.addEventListener(&#x27;load&#x27;,()=&gt;{if(window.render)render();report();setTimeout(report,300);});
+if(window.ResizeObserver){new ResizeObserver(report).observe(document.body);}
+&lt;/script&gt;&lt;/body&gt;&lt;/html&gt;" loading="lazy"></iframe></div></section><section class="lesson" id="lesson-3" data-lesson="3"><div class="lesson-head"><div><span class="eyebrow">Part I · Volatility · Risk-adjusted return</span><h2>Sharpe &amp; Sortino — return per unit of risk<span class="paid-badge">PAID</span></h2></div><button class="complete-btn" onclick="toggleComplete(3)">Mark complete</button></div><div class="reading-card"><div class="lesson-reading"><div class="lesson-title-card"><span class="eyebrow">Post 3 · Part I · Volatility</span><h1>Sharpe &amp; Sortino — return per unit of risk</h1><p class="read-time">7 min read</p></div><section class="read-stage stage-hook"><p class="lead">One strategy returns 15% a year with wild account swings. Another returns 10% with almost none. Which is better? Absolute return is only half the picture.</p></section><section class="read-stage stage-problem"><h2><span class="stage-num">?</span>The problem</h2><p>Judging a portfolio by return alone is like judging a car by top speed alone, ignoring how much fuel it burns. To compare strategies by efficiency you need risk-adjusted ratios — Sharpe and Sortino.</p></section><section class="read-stage"><h2><span class="stage-num">1</span>The core</h2><p>The Sharpe ratio (William Sharpe, 1966) asks: how much return above the risk-free rate does an investor earn per unit of risk taken? In plain terms — how efficiently a strategy converts volatility into profit. Rough anchors: below 0.5 is weak; around 1.0 is respectable, comparable to good funds; above 1.5 is excellent; above 2.0 over a long horizon is almost unreal and usually signals a short measurement window or hidden risk. The S&amp;P 500's long-run Sharpe is roughly 0.5–0.6 — so even a passive index is already a decent risk-adjusted strategy.</p><p>But Sharpe has a flaw that makes it unfair: it punishes all volatility, including upside. If your portfolio jumps 30% in a month — good news for you — Sharpe counts that as increased volatility and lowers the score. A too-good week worsens the rating. That is absurd, and it is why Frank Sortino proposed the Sortino ratio in the 1980s: count only downside deviation. A sharp rise is not punished, because it does not disturb the investor's sleep; a sharp fall is, because falling is the true source of pain and ruin.</p><p>Compare like with like — Sharpe to Sharpe, Sortino to Sortino. Sortino values run higher than Sharpe for the same strategy because the good swings no longer count. Sortino above 1.5 is good; above 2.0 is excellent.</p></section><details class="read-stage stage-deep"><summary>Worked example: Portfolio A vs Portfolio B</summary><div class="deep-inner"><p>Portfolio A: 12% return, ±25% volatility — aggressive, lots of growth stocks. Portfolio B: 9% return, ±12% volatility — balanced, more bonds and cash. On absolute return, A wins. But the simplified Sharpe (return / volatility) gives A = 12/25 = 0.48 and B = 9/12 = 0.75. B is more efficient — and 0.75 beats the historical SPY (0.5–0.6), while A's 0.48 is worse than a passive index.</p><p>Which is better for a specific investor depends on capacity and willingness to bear risk. A young investor with a long horizon and steel nerves can choose A. A retiree living off the portfolio must choose B — they will not survive a −30% drawdown without selling at the bottom.</p><p>Two limits: these are historical metrics (a Sharpe of 2.0 can still lose 40% next year if conditions change) and they need long windows — 3–5 years minimum, ideally 10 that include both a bull and a bear market.</p></div></details><section class="read-stage stage-takeaway"><h2><span class="stage-num">★</span>Takeaway</h2><p>Never measure a portfolio by return alone. Return without risk is half the truth — add Sharpe or Sortino and you see the whole picture.</p></section><section class="read-stage stage-action"><h2><span class="stage-num">✓</span>Put it to work</h2><ul class="action-list"><li>When comparing two strategies, compute at least the simple Sharpe (return / volatility).</li><li>Prefer Sortino when the strategy has positive asymmetry, so upside isn't penalised.</li><li>Ignore any Sharpe computed over less than 3 years — it's noise, not skill.</li></ul></section><section class="read-stage stage-bridge"><h2><span class="stage-num">→</span>Where this leads</h2><p>Knowing how efficient a portfolio is one thing; knowing which market regime you're in is another. The SPLV/SPHB ratio reads the regime.</p></section></div></div><div class="selfcheck"><h3>✓ Self-check</h3><p class="sc-sub">Answer, then click to reveal. Progress is not gated on this.</p><div class="q"><p class="qt">Why did the Sortino ratio need to be invented?</p><button class="opt" data-correct="0" onclick="checkOpt(this)">Sharpe was too generous</button><button class="opt" data-correct="1" onclick="checkOpt(this)">Sharpe unfairly punishes upside volatility too</button><button class="opt" data-correct="0" onclick="checkOpt(this)">Sortino is easier to compute</button><div class="explain">Sharpe penalises all volatility, including good upside swings. Sortino counts only downside deviation, the risk that actually hurts.</div></div><div class="q"><p class="qt">Portfolio A: 12% / ±25%. Portfolio B: 9% / ±12%. Which has the higher simple Sharpe?</p><button class="opt" data-correct="0" onclick="checkOpt(this)">Portfolio A (0.48)</button><button class="opt" data-correct="1" onclick="checkOpt(this)">Portfolio B (0.75)</button><button class="opt" data-correct="0" onclick="checkOpt(this)">They are equal</button><div class="explain">A = 12/25 = 0.48; B = 9/12 = 0.75. B converts risk into return more efficiently, even with lower absolute return.</div></div></div><div class="sim-shell"><div class="sim-title">Sharpe / Sortino calculator <small>Pit two portfolios against each other</small></div><iframe class="sim-frame" srcdoc="&lt;!doctype html&gt;&lt;html&gt;&lt;head&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width,initial-scale=1&quot;&gt;&lt;style&gt;
+:root{--bg:#f5f7fa;--card:#fff;--ink:#1f2d3d;--muted:#637085;--line:#e2e8f0;
+--accent:#176b57;--accent2:#2f86a6;--good:#24865f;--warn:#d79822;--bad:#c0392b;}
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter,-apple-system,BlinkMacSystemFont,&quot;Segoe UI&quot;,Roboto,Arial,sans-serif;
+background:var(--bg);color:var(--ink);line-height:1.5;padding:18px}
+.wrap{max-width:720px;margin:0 auto}
+h3{margin:0 0 4px;font-size:1.05rem}
+.sub{color:var(--muted);font-size:.85rem;margin:0 0 16px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:14px;
+box-shadow:0 6px 18px rgba(23,36,47,.05)}
+label{display:block;font-size:.82rem;font-weight:700;color:var(--muted);margin:0 0 6px}
+.row{display:flex;gap:14px;flex-wrap:wrap}
+.row&gt;div{flex:1;min-width:150px}
+input[type=range]{width:100%;accent-color:var(--accent)}
+input[type=number],select{width:100%;padding:9px 10px;border:1px solid var(--line);border-radius:10px;
+font:inherit;color:var(--ink);background:#fff}
+.val{font-weight:800;color:var(--accent)}
+.big{font-size:2rem;font-weight:900;line-height:1.1}
+.chip{display:inline-block;padding:5px 11px;border-radius:999px;font-size:.8rem;font-weight:800}
+.bar{height:26px;border-radius:8px;background:#eef2f4;overflow:hidden;display:flex}
+.bar&gt;span{display:flex;align-items:center;justify-content:center;color:#fff;font-size:.75rem;font-weight:800;
+white-space:nowrap;transition:.3s}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.card{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:14px}
+.card h4{margin:0 0 6px;font-size:.9rem}
+.muted{color:var(--muted);font-size:.85rem}
+.result{border-radius:12px;padding:16px;font-weight:700;margin-top:6px}
+.ok{background:#e6f4ec;color:#176b57;border:1px solid #b9ddcd}
+.no{background:#fbe9e7;color:#c0392b;border:1px solid #f0c4bd}
+.warnbox{background:#fff8ec;color:#a66a08;border:1px solid #eddcb8}
+button.tog{border:1px solid var(--line);background:#fff;border-radius:10px;padding:9px 12px;font-weight:700;
+cursor:pointer;color:var(--ink)}
+button.tog.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+button.tog.off{background:#fbe9e7;color:#c0392b;border-color:#f0c4bd}
+.quad{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.quad button{padding:14px 10px;border:1px solid var(--line);background:#fff;border-radius:12px;cursor:pointer;
+text-align:left;font:inherit}
+.quad button.sel{border-color:var(--accent);box-shadow:0 0 0 2px rgba(23,107,87,.2)}
+.quad small{display:block;color:var(--muted);font-size:.72rem;margin-top:3px}
+table{width:100%;border-collapse:collapse;font-size:.85rem}
+td,th{padding:7px 6px;border-bottom:1px solid var(--line);text-align:left}
+th{color:var(--muted);font-weight:700}
+.pill{font-weight:800;font-size:.78rem;padding:3px 9px;border-radius:999px}
+svg{max-width:100%}
+&lt;/style&gt;&lt;/head&gt;&lt;body&gt;&lt;div class=&quot;wrap&quot;&gt;
+&lt;h3&gt;Sharpe / Sortino calculator&lt;/h3&gt;
+&lt;p class=&quot;sub&quot;&gt;Two portfolios enter. The one that converts risk into return most efficiently wins.&lt;/p&gt;
+&lt;div class=&quot;grid2&quot;&gt;
+  &lt;div class=&quot;panel&quot;&gt;&lt;h4&gt;Portfolio A&lt;/h4&gt;
+    &lt;label&gt;Return %&lt;/label&gt;&lt;input type=&quot;number&quot; id=&quot;ra&quot; value=&quot;12&quot;&gt;
+    &lt;label style=&quot;margin-top:8px&quot;&gt;Total volatility %&lt;/label&gt;&lt;input type=&quot;number&quot; id=&quot;va&quot; value=&quot;25&quot;&gt;
+    &lt;label style=&quot;margin-top:8px&quot;&gt;Downside volatility %&lt;/label&gt;&lt;input type=&quot;number&quot; id=&quot;da&quot; value=&quot;20&quot;&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;panel&quot;&gt;&lt;h4&gt;Portfolio B&lt;/h4&gt;
+    &lt;label&gt;Return %&lt;/label&gt;&lt;input type=&quot;number&quot; id=&quot;rb&quot; value=&quot;9&quot;&gt;
+    &lt;label style=&quot;margin-top:8px&quot;&gt;Total volatility %&lt;/label&gt;&lt;input type=&quot;number&quot; id=&quot;vb&quot; value=&quot;12&quot;&gt;
+    &lt;label style=&quot;margin-top:8px&quot;&gt;Downside volatility %&lt;/label&gt;&lt;input type=&quot;number&quot; id=&quot;db&quot; value=&quot;9&quot;&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+&lt;div class=&quot;panel&quot;&gt;
+  &lt;table&gt;
+    &lt;tr&gt;&lt;th&gt;&lt;/th&gt;&lt;th&gt;Sharpe (ret/vol)&lt;/th&gt;&lt;th&gt;Sortino (ret/downside)&lt;/th&gt;&lt;/tr&gt;
+    &lt;tr&gt;&lt;td&gt;&lt;b&gt;Portfolio A&lt;/b&gt;&lt;/td&gt;&lt;td id=&quot;sa&quot;&gt;—&lt;/td&gt;&lt;td id=&quot;soa&quot;&gt;—&lt;/td&gt;&lt;/tr&gt;
+    &lt;tr&gt;&lt;td&gt;&lt;b&gt;Portfolio B&lt;/b&gt;&lt;/td&gt;&lt;td id=&quot;sb&quot;&gt;—&lt;/td&gt;&lt;td id=&quot;sob&quot;&gt;—&lt;/td&gt;&lt;/tr&gt;
+  &lt;/table&gt;
+  &lt;div class=&quot;result ok&quot; id=&quot;win&quot; style=&quot;margin-top:12px&quot;&gt;—&lt;/div&gt;
+  &lt;p class=&quot;muted&quot; style=&quot;margin-top:8px&quot;&gt;Anchor: SPY&#x27;s long-run Sharpe ≈ 0.5–0.6. Below 0.5 weak · ~1.0 solid · &amp;gt;1.5 excellent.&lt;/p&gt;
+&lt;/div&gt;
+&lt;script&gt;
+function n(id){return +document.getElementById(id).value||0;}
+window.render=function(){
+ var sa=n(&#x27;ra&#x27;)/Math.max(0.01,n(&#x27;va&#x27;)), sb=n(&#x27;rb&#x27;)/Math.max(0.01,n(&#x27;vb&#x27;));
+ var soa=n(&#x27;ra&#x27;)/Math.max(0.01,n(&#x27;da&#x27;)), sob=n(&#x27;rb&#x27;)/Math.max(0.01,n(&#x27;db&#x27;));
+ document.getElementById(&#x27;sa&#x27;).textContent=sa.toFixed(2);
+ document.getElementById(&#x27;sb&#x27;).textContent=sb.toFixed(2);
+ document.getElementById(&#x27;soa&#x27;).textContent=soa.toFixed(2);
+ document.getElementById(&#x27;sob&#x27;).textContent=sob.toFixed(2);
+ var w=document.getElementById(&#x27;win&#x27;);
+ var shWin = sa&gt;sb?&#x27;A&#x27;:(sb&gt;sa?&#x27;B&#x27;:&#x27;tie&#x27;);
+ var txt=&#x27;On Sharpe, Portfolio &#x27;+(shWin===&#x27;tie&#x27;?&#x27;A = B&#x27;:shWin)+&#x27; is more efficient&#x27;;
+ txt+=&#x27; (&#x27;+sa.toFixed(2)+&#x27; vs &#x27;+sb.toFixed(2)+&#x27;). &#x27;;
+ txt+=&#x27;Higher absolute return: Portfolio &#x27;+(n(&#x27;ra&#x27;)&gt;n(&#x27;rb&#x27;)?&#x27;A&#x27;:&#x27;B&#x27;)+&#x27;. &#x27;;
+ txt+=&#x27;Risk-adjusted efficiency ≠ raw return — that is the whole point.&#x27;;
+ w.textContent=txt;
+};
+&lt;/script&gt;
+&lt;/div&gt;&lt;script&gt;
+function report(){try{parent.postMessage({type:&#x27;simHeight&#x27;,h:document.body.scrollHeight},&#x27;*&#x27;);}catch(e){}}
+document.addEventListener(&#x27;input&#x27;,()=&gt;{if(window.render)render();report();});
+document.addEventListener(&#x27;change&#x27;,()=&gt;{if(window.render)render();report();});
+document.addEventListener(&#x27;click&#x27;,()=&gt;setTimeout(()=&gt;{report();},60));
+window.addEventListener(&#x27;load&#x27;,()=&gt;{if(window.render)render();report();setTimeout(report,300);});
+if(window.ResizeObserver){new ResizeObserver(report).observe(document.body);}
+&lt;/script&gt;&lt;/body&gt;&lt;/html&gt;" loading="lazy"></iframe></div></section><section class="lesson" id="lesson-4" data-lesson="4"><div class="lesson-head"><div><span class="eyebrow">Part I · Volatility · Regime &amp; inter-market analysis</span><h2>SPLV/SPHB and bonds — reading risk-on vs risk-off<span class="paid-badge">PAID</span></h2></div><button class="complete-btn" onclick="toggleComplete(4)">Mark complete</button></div><div class="reading-card"><div class="lesson-reading"><div class="lesson-title-card"><span class="eyebrow">Post 4 · Part I · Volatility</span><h1>SPLV/SPHB and bonds — reading risk-on vs risk-off</h1><p class="read-time">7 min read</p></div><section class="read-stage stage-hook"><p class="lead">Two mirror-image ETFs, divided by the price of one, form one of the cleanest regime indicators on the market — and it moves in step with fear.</p></section><section class="read-stage stage-problem"><h2><span class="stage-num">?</span>The problem</h2><p>You can't pick individual winners reliably, but you can read which way money is flowing. That flow — risk-on versus risk-off — is legible in the spread between low-volatility and high-beta stocks, and in the bond market.</p></section><section class="read-stage"><h2><span class="stage-num">1</span>The core</h2><p>Beta measures a stock's sensitivity to the market. Beta above 1.0 amplifies market moves both ways; below 1.0 dampens them. High beta = aggression and risk; low beta = stability and defence. Two ETFs group S&amp;P 500 names by this: SPLV (Invesco S&amp;P 500 Low Volatility) holds the 100 calmest names — PepsiCo, McDonald's, Coca-Cola, J&amp;J — stable businesses people buy in any cycle. SPHB (Invesco S&amp;P 500 High Beta) holds the 100 highest-beta names — the growth companies that fly when the market believes and fall hardest when it fears.</p><p>The SPLV/SPHB ratio is the regime dial. When it rises, low-vol is beating high-beta — money is fleeing aggressive assets for defensive ones. That is risk-off, and the ratio rises together with the VIX because both reflect fear. When it falls, high-beta is winning — money is chasing growth. That is risk-on, a standard bull market. In a bull market, buy high beta or sell puts on high-beta names to profit from both rising prices and falling volatility.</p><p>The ratio also connects to the bond market via TLT (20+ year Treasuries), the barometer of the defensive regime. If you expect TLT to rise, it usually means falling rates, an approaching recession, and money leaving even defensive stocks for bonds. When growth resumes the logic reverses: TLT falls, SPLV/SPHB rises, and investors sell 'safe' bonds to buy 'risky' growth. Catching that regime shift is one of the most profitable trades that exists — and one of the hardest to see, because it first looks like an ordinary bounce.</p></section><details class="read-stage stage-deep"><summary>When the old average stops being relevant</summary><div class="deep-inner"><p>Before 2020 the SPLV/SPHB spread was pendulum-like — it wandered but reverted to a mean. Then the market made a massive bet on tech, SPHB rose structurally against SPLV, and the old mean stopped mattering. Anyone who bet on 'reversion to the historical average' in 2021 lost money.</p><p>When bond yields are attractive, competition for the investor's capital intensifies. In 2010–2021 bonds paid near zero and there was no alternative to stocks (TINA). In 2022–2026 bonds returned to normal yields and now compete for attention again. Deciding between stocks and bonds requires not one indicator but a combination — the inter-market thinking that separates the professional from the amateur.</p></div></details><section class="read-stage stage-takeaway"><h2><span class="stage-num">★</span>Takeaway</h2><p>A rising SPLV/SPHB ratio means risk-off (fear, defence); a falling ratio means risk-on (greed, growth). Combine it with VIX and TLT — never rely on one indicator alone.</p></section><section class="read-stage stage-action"><h2><span class="stage-num">✓</span>Put it to work</h2><ul class="action-list"><li>Track SPLV/SPHB direction as a risk-on / risk-off dial alongside the VIX.</li><li>Watch TLT as the defensive barometer — rising TLT warns of recession expectations.</li><li>Never bet on 'reversion to the mean' without checking whether a structural shift broke the old mean.</li></ul></section><section class="read-stage stage-bridge"><h2><span class="stage-num">→</span>Where this leads</h2><p>Reading the regime is tactical. But where do tactics belong in a portfolio at all? That question splits your capital into two very different halves.</p></section></div></div><div class="selfcheck"><h3>✓ Self-check</h3><p class="sc-sub">Answer, then click to reveal. Progress is not gated on this.</p><div class="q"><p class="qt">The SPLV/SPHB ratio is rising sharply alongside the VIX. What regime is this?</p><button class="opt" data-correct="0" onclick="checkOpt(this)">Risk-on — money chasing growth</button><button class="opt" data-correct="1" onclick="checkOpt(this)">Risk-off — money fleeing to defensive assets</button><button class="opt" data-correct="0" onclick="checkOpt(this)">A neutral, trendless market</button><div class="explain">Rising SPLV/SPHB means low-vol is beating high-beta — money is fleeing risk. Rising with VIX confirms fear (risk-off).</div></div><div class="q"><p class="qt">Why did betting on SPLV/SPHB 'reverting to its historical average' fail after 2020?</p><button class="opt" data-correct="0" onclick="checkOpt(this)">The ETFs were discontinued</button><button class="opt" data-correct="1" onclick="checkOpt(this)">A structural bet on tech shifted the mean permanently</button><button class="opt" data-correct="0" onclick="checkOpt(this)">Interest rates went to zero</button><div class="explain">A massive structural bet on tech pushed SPHB up against SPLV, so the old pendulum mean stopped being relevant.</div></div></div><div class="sim-shell"><div class="sim-title">Risk-on / risk-off dial <small>Combine SPLV/SPHB, VIX and TLT into a regime read</small></div><iframe class="sim-frame" srcdoc="&lt;!doctype html&gt;&lt;html&gt;&lt;head&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width,initial-scale=1&quot;&gt;&lt;style&gt;
+:root{--bg:#f5f7fa;--card:#fff;--ink:#1f2d3d;--muted:#637085;--line:#e2e8f0;
+--accent:#176b57;--accent2:#2f86a6;--good:#24865f;--warn:#d79822;--bad:#c0392b;}
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter,-apple-system,BlinkMacSystemFont,&quot;Segoe UI&quot;,Roboto,Arial,sans-serif;
+background:var(--bg);color:var(--ink);line-height:1.5;padding:18px}
+.wrap{max-width:720px;margin:0 auto}
+h3{margin:0 0 4px;font-size:1.05rem}
+.sub{color:var(--muted);font-size:.85rem;margin:0 0 16px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:14px;
+box-shadow:0 6px 18px rgba(23,36,47,.05)}
+label{display:block;font-size:.82rem;font-weight:700;color:var(--muted);margin:0 0 6px}
+.row{display:flex;gap:14px;flex-wrap:wrap}
+.row&gt;div{flex:1;min-width:150px}
+input[type=range]{width:100%;accent-color:var(--accent)}
+input[type=number],select{width:100%;padding:9px 10px;border:1px solid var(--line);border-radius:10px;
+font:inherit;color:var(--ink);background:#fff}
+.val{font-weight:800;color:var(--accent)}
+.big{font-size:2rem;font-weight:900;line-height:1.1}
+.chip{display:inline-block;padding:5px 11px;border-radius:999px;font-size:.8rem;font-weight:800}
+.bar{height:26px;border-radius:8px;background:#eef2f4;overflow:hidden;display:flex}
+.bar&gt;span{display:flex;align-items:center;justify-content:center;color:#fff;font-size:.75rem;font-weight:800;
+white-space:nowrap;transition:.3s}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.card{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:14px}
+.card h4{margin:0 0 6px;font-size:.9rem}
+.muted{color:var(--muted);font-size:.85rem}
+.result{border-radius:12px;padding:16px;font-weight:700;margin-top:6px}
+.ok{background:#e6f4ec;color:#176b57;border:1px solid #b9ddcd}
+.no{background:#fbe9e7;color:#c0392b;border:1px solid #f0c4bd}
+.warnbox{background:#fff8ec;color:#a66a08;border:1px solid #eddcb8}
+button.tog{border:1px solid var(--line);background:#fff;border-radius:10px;padding:9px 12px;font-weight:700;
+cursor:pointer;color:var(--ink)}
+button.tog.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+button.tog.off{background:#fbe9e7;color:#c0392b;border-color:#f0c4bd}
+.quad{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.quad button{padding:14px 10px;border:1px solid var(--line);background:#fff;border-radius:12px;cursor:pointer;
+text-align:left;font:inherit}
+.quad button.sel{border-color:var(--accent);box-shadow:0 0 0 2px rgba(23,107,87,.2)}
+.quad small{display:block;color:var(--muted);font-size:.72rem;margin-top:3px}
+table{width:100%;border-collapse:collapse;font-size:.85rem}
+td,th{padding:7px 6px;border-bottom:1px solid var(--line);text-align:left}
+th{color:var(--muted);font-weight:700}
+.pill{font-weight:800;font-size:.78rem;padding:3px 9px;border-radius:999px}
+svg{max-width:100%}
+&lt;/style&gt;&lt;/head&gt;&lt;body&gt;&lt;div class=&quot;wrap&quot;&gt;
+&lt;h3&gt;Risk-on / risk-off dial&lt;/h3&gt;
+&lt;p class=&quot;sub&quot;&gt;Three signals, one read. Set them and see where the money is flowing.&lt;/p&gt;
+&lt;div class=&quot;panel&quot;&gt;
+  &lt;div class=&quot;row&quot;&gt;
+   &lt;div&gt;&lt;label&gt;SPLV / SPHB ratio&lt;/label&gt;
+     &lt;select id=&quot;ratio&quot;&gt;&lt;option value=&quot;1&quot;&gt;Rising (low-vol beating high-beta)&lt;/option&gt;&lt;option value=&quot;-1&quot;&gt;Falling (high-beta beating low-vol)&lt;/option&gt;&lt;/select&gt;&lt;/div&gt;
+   &lt;div&gt;&lt;label&gt;VIX&lt;/label&gt;
+     &lt;select id=&quot;vix&quot;&gt;&lt;option value=&quot;1&quot;&gt;High / rising&lt;/option&gt;&lt;option value=&quot;-1&quot;&gt;Low / falling&lt;/option&gt;&lt;/select&gt;&lt;/div&gt;
+   &lt;div&gt;&lt;label&gt;TLT (long bonds)&lt;/label&gt;
+     &lt;select id=&quot;tlt&quot;&gt;&lt;option value=&quot;1&quot;&gt;Rising (flight to safety)&lt;/option&gt;&lt;option value=&quot;-1&quot;&gt;Falling (risk appetite)&lt;/option&gt;&lt;/select&gt;&lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+&lt;div class=&quot;panel&quot;&gt;
+  &lt;div class=&quot;big&quot; id=&quot;regime&quot;&gt;—&lt;/div&gt;
+  &lt;p class=&quot;muted&quot; id=&quot;explain&quot;&gt;&lt;/p&gt;
+  &lt;div class=&quot;card&quot; style=&quot;margin-top:8px&quot;&gt;&lt;b&gt;Suggested tilt:&lt;/b&gt; &lt;span id=&quot;tilt&quot;&gt;&lt;/span&gt;&lt;/div&gt;
+&lt;/div&gt;
+&lt;script&gt;
+window.render=function(){
+ var s=+document.getElementById(&#x27;ratio&#x27;).value, v=+document.getElementById(&#x27;vix&#x27;).value, t=+document.getElementById(&#x27;tlt&#x27;).value;
+ var score=s+v+t; // +ve =&gt; risk-off
+ var r=document.getElementById(&#x27;regime&#x27;), e=document.getElementById(&#x27;explain&#x27;), ti=document.getElementById(&#x27;tilt&#x27;);
+ if(score&gt;=2){r.textContent=&#x27;RISK-OFF&#x27;;r.style.color=&#x27;#c0392b&#x27;;
+   e.textContent=&#x27;Defensive assets are winning and fear is elevated. Money is fleeing aggressive growth for safety.&#x27;;
+   ti.textContent=&#x27;Favour low-vol (SPLV) &amp; quality; consider puts on high-beta names; raise defensive weight gradually.&#x27;;}
+ else if(score&lt;=-2){r.textContent=&#x27;RISK-ON&#x27;;r.style.color=&#x27;var(--accent)&#x27;;
+   e.textContent=&#x27;High-beta is leading, fear is low — a standard bull market chasing growth.&#x27;;
+   ti.textContent=&#x27;Favour high beta (SPHB); selling puts on high-beta profits from rising price AND falling volatility.&#x27;;}
+ else{r.textContent=&#x27;MIXED / transitional&#x27;;r.style.color=&#x27;var(--warn)&#x27;;
+   e.textContent=&#x27;Signals disagree — often the fog before a regime shift, which first looks like an ordinary bounce.&#x27;;
+   ti.textContent=&#x27;Stay balanced. Wait for the three signals to align before committing to a direction.&#x27;;}
+};
+&lt;/script&gt;
+&lt;/div&gt;&lt;script&gt;
+function report(){try{parent.postMessage({type:&#x27;simHeight&#x27;,h:document.body.scrollHeight},&#x27;*&#x27;);}catch(e){}}
+document.addEventListener(&#x27;input&#x27;,()=&gt;{if(window.render)render();report();});
+document.addEventListener(&#x27;change&#x27;,()=&gt;{if(window.render)render();report();});
+document.addEventListener(&#x27;click&#x27;,()=&gt;setTimeout(()=&gt;{report();},60));
+window.addEventListener(&#x27;load&#x27;,()=&gt;{if(window.render)render();report();setTimeout(report,300);});
+if(window.ResizeObserver){new ResizeObserver(report).observe(document.body);}
+&lt;/script&gt;&lt;/body&gt;&lt;/html&gt;" loading="lazy"></iframe></div></section><section class="lesson" id="lesson-5" data-lesson="5"><div class="lesson-head"><div><span class="eyebrow">Part I · Volatility · Two portfolios in one</span><h2>Investing vs speculating — and the SPYder<span class="paid-badge">PAID</span></h2></div><button class="complete-btn" onclick="toggleComplete(5)">Mark complete</button></div><div class="reading-card"><div class="lesson-reading"><div class="lesson-title-card"><span class="eyebrow">Post 5 · Part I · Volatility</span><h1>Investing vs speculating — and the SPYder</h1><p class="read-time">7 min read</p></div><section class="read-stage stage-hook"><p class="lead">Life suggests building your portfolio from two parts: a speculative sleeve that is emotional, wild and creative, and an investment core that is conscious, long-term and boring.</p></section><section class="read-stage stage-problem"><h2><span class="stage-num">?</span>The problem</h2><p>These two activities demand different temperaments and different rules. Mix them in your head and you'll speculate with money that should be compounding, or freeze money that should be hunting opportunities.</p></section><section class="read-stage"><h2><span class="stage-num">1</span>The core</h2><p>The speculative part is where you can buy NVIDIA after a 5x run, short overvalued names, play the SPLV/SPHB spread, test new ideas. Its rule: not losing is already good (stop-losses help), and getting lucky feeds both your self-esteem and your bank account. Give it 10–20% of the portfolio — more is dangerous, less is boring if you enjoy the process. Crucially, this sleeve can also just be liquidity: even with no desire to speculate, keep ~20% in cash or short Treasuries. That money survives a long bear market and, more importantly, lets you buy hard dips when fear is maximal and prices minimal.</p><p>The investment core is conscious, long-term and dull. It is the engine that actually carries the return of the whole capital over the long haul, but it demands inhuman patience: index funds (SPY, QQQ), dividend aristocrats, monopolist compounders, gold, long-term Treasuries. These are positions you do not touch for years, even when you desperately want to.</p><p>The split depends on age and wealth. The young and the not-yet-rich lean speculative — they want excitement, learning, and to get rich fast. A simple rule for them: park half of any windfall speculative gains into the boring core. The old sit almost entirely in the core; the Forbes list mostly invests in their own businesses (90–99%). 'Grown-up children' find their personal balance — 70/30, 50/50, 30/70.</p></section><details class="read-stage stage-deep"><summary>The SPYder, the pendulum, and the ETF curse</summary><div class="deep-inner"><p>A balanced portfolio that combines long-term investing with tactical speculation can be called a SPYder — after the ETF SPY and the spider that waits patiently in ambush. It marries the passive index with the patient hunter. Different activities need different temperaments: the long-term investor is a patient strategist whose weapon is time; the short-term speculator is a nimble tactician whose weapon is speed. These types rarely coexist in one person — play to your strengths.</p><p>The pendulum is the best metaphor for volatility: it does not stop in the centre, it flies past equilibrium. The harder it is pushed one way, the further it swings the other — which is why euphoria gives way to panic of equal force, not to calm. And beware the ETF curse: Morningstar found the gap between ETF returns and the returns investors actually earn is huge, because people add money after gains and pull it after drops. The tool isn't bad — a hammer builds in a carpenter's hand and destroys in a drunk's. The difference is not in the hammer.</p></div></details><section class="read-stage stage-takeaway"><h2><span class="stage-num">★</span>Takeaway</h2><p>Split your portfolio deliberately: a small speculative / liquidity sleeve (10–20%) and a large boring core. Be a SPYder — passive index plus patient ambush — and never let real-time ETF access trigger your worst instincts.</p></section><section class="read-stage stage-action"><h2><span class="stage-num">✓</span>Put it to work</h2><ul class="action-list"><li>Cap the speculative sleeve at 10–20% of capital; hold ~20% liquidity for buying dips.</li><li>Move half of any speculative windfall into the boring core.</li><li>Match your activity to your temperament: patient strategist or nimble tactician, not both.</li></ul></section><section class="read-stage stage-bridge"><h2><span class="stage-num">→</span>Where this leads</h2><p>We've split the portfolio conceptually. But a split is not a blueprint. Part II turns concept into engineering — starting with how to build instead of collect.</p></section></div></div><div class="selfcheck"><h3>✓ Self-check</h3><p class="sc-sub">Answer, then click to reveal. Progress is not gated on this.</p><div class="q"><p class="qt">What is the recommended maximum size of the speculative sleeve?</p><button class="opt" data-correct="0" onclick="checkOpt(this)">50% of the portfolio</button><button class="opt" data-correct="1" onclick="checkOpt(this)">10–20% of the portfolio</button><button class="opt" data-correct="0" onclick="checkOpt(this)">As much as you like when confident</button><div class="explain">10–20% is the ceiling. More is dangerous; the boring core is what carries long-run return.</div></div><div class="q"><p class="qt">What is a 'SPYder' investor?</p><button class="opt" data-correct="0" onclick="checkOpt(this)">Someone who only day-trades</button><button class="opt" data-correct="1" onclick="checkOpt(this)">Someone combining a passive index core with patient, tactical opportunism</button><button class="opt" data-correct="0" onclick="checkOpt(this)">Someone who only holds gold</button><div class="explain">SPYder = SPY (passive index) + spider (patient ambush). It marries long-term investing with disciplined tactical speculation.</div></div></div><div class="sim-shell"><div class="sim-title">Speculative-sleeve allocator <small>Age, wealth and regime → your two-part split</small></div><iframe class="sim-frame" srcdoc="&lt;!doctype html&gt;&lt;html&gt;&lt;head&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width,initial-scale=1&quot;&gt;&lt;style&gt;
+:root{--bg:#f5f7fa;--card:#fff;--ink:#1f2d3d;--muted:#637085;--line:#e2e8f0;
+--accent:#176b57;--accent2:#2f86a6;--good:#24865f;--warn:#d79822;--bad:#c0392b;}
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter,-apple-system,BlinkMacSystemFont,&quot;Segoe UI&quot;,Roboto,Arial,sans-serif;
+background:var(--bg);color:var(--ink);line-height:1.5;padding:18px}
+.wrap{max-width:720px;margin:0 auto}
+h3{margin:0 0 4px;font-size:1.05rem}
+.sub{color:var(--muted);font-size:.85rem;margin:0 0 16px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:14px;
+box-shadow:0 6px 18px rgba(23,36,47,.05)}
+label{display:block;font-size:.82rem;font-weight:700;color:var(--muted);margin:0 0 6px}
+.row{display:flex;gap:14px;flex-wrap:wrap}
+.row&gt;div{flex:1;min-width:150px}
+input[type=range]{width:100%;accent-color:var(--accent)}
+input[type=number],select{width:100%;padding:9px 10px;border:1px solid var(--line);border-radius:10px;
+font:inherit;color:var(--ink);background:#fff}
+.val{font-weight:800;color:var(--accent)}
+.big{font-size:2rem;font-weight:900;line-height:1.1}
+.chip{display:inline-block;padding:5px 11px;border-radius:999px;font-size:.8rem;font-weight:800}
+.bar{height:26px;border-radius:8px;background:#eef2f4;overflow:hidden;display:flex}
+.bar&gt;span{display:flex;align-items:center;justify-content:center;color:#fff;font-size:.75rem;font-weight:800;
+white-space:nowrap;transition:.3s}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.card{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:14px}
+.card h4{margin:0 0 6px;font-size:.9rem}
+.muted{color:var(--muted);font-size:.85rem}
+.result{border-radius:12px;padding:16px;font-weight:700;margin-top:6px}
+.ok{background:#e6f4ec;color:#176b57;border:1px solid #b9ddcd}
+.no{background:#fbe9e7;color:#c0392b;border:1px solid #f0c4bd}
+.warnbox{background:#fff8ec;color:#a66a08;border:1px solid #eddcb8}
+button.tog{border:1px solid var(--line);background:#fff;border-radius:10px;padding:9px 12px;font-weight:700;
+cursor:pointer;color:var(--ink)}
+button.tog.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+button.tog.off{background:#fbe9e7;color:#c0392b;border-color:#f0c4bd}
+.quad{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.quad button{padding:14px 10px;border:1px solid var(--line);background:#fff;border-radius:12px;cursor:pointer;
+text-align:left;font:inherit}
+.quad button.sel{border-color:var(--accent);box-shadow:0 0 0 2px rgba(23,107,87,.2)}
+.quad small{display:block;color:var(--muted);font-size:.72rem;margin-top:3px}
+table{width:100%;border-collapse:collapse;font-size:.85rem}
+td,th{padding:7px 6px;border-bottom:1px solid var(--line);text-align:left}
+th{color:var(--muted);font-weight:700}
+.pill{font-weight:800;font-size:.78rem;padding:3px 9px;border-radius:999px}
+svg{max-width:100%}
+&lt;/style&gt;&lt;/head&gt;&lt;body&gt;&lt;div class=&quot;wrap&quot;&gt;
+&lt;h3&gt;Speculative-sleeve allocator&lt;/h3&gt;
+&lt;p class=&quot;sub&quot;&gt;Your split between the wild sleeve and the boring core depends on age, wealth and the market.&lt;/p&gt;
+&lt;div class=&quot;panel&quot;&gt;
+ &lt;div class=&quot;row&quot;&gt;
+  &lt;div&gt;&lt;label&gt;Life stage&lt;/label&gt;&lt;select id=&quot;age&quot;&gt;
+    &lt;option value=&quot;y&quot;&gt;Young — learning, wants excitement&lt;/option&gt;
+    &lt;option value=&quot;a&quot; selected&gt;Grown-up — building the balance&lt;/option&gt;
+    &lt;option value=&quot;o&quot;&gt;Older — living off capital&lt;/option&gt;&lt;/select&gt;&lt;/div&gt;
+  &lt;div&gt;&lt;label&gt;Wealth&lt;/label&gt;&lt;select id=&quot;w&quot;&gt;
+    &lt;option value=&quot;b&quot;&gt;Still building&lt;/option&gt;
+    &lt;option value=&quot;c&quot; selected&gt;Comfortable&lt;/option&gt;
+    &lt;option value=&quot;r&quot;&gt;Wealthy&lt;/option&gt;&lt;/select&gt;&lt;/div&gt;
+  &lt;div&gt;&lt;label&gt;Market&lt;/label&gt;&lt;select id=&quot;m&quot;&gt;
+    &lt;option value=&quot;boom&quot;&gt;Booming&lt;/option&gt;
+    &lt;option value=&quot;norm&quot; selected&gt;Normal bull&lt;/option&gt;
+    &lt;option value=&quot;crisis&quot;&gt;Crisis&lt;/option&gt;&lt;/select&gt;&lt;/div&gt;
+ &lt;/div&gt;
+&lt;/div&gt;
+&lt;div class=&quot;panel&quot;&gt;
+  &lt;div class=&quot;bar&quot; style=&quot;height:34px&quot;&gt;
+    &lt;span id=&quot;spec&quot; style=&quot;background:var(--accent2)&quot;&gt;spec&lt;/span&gt;
+    &lt;span id=&quot;core&quot; style=&quot;background:var(--accent)&quot;&gt;core&lt;/span&gt;
+  &lt;/div&gt;
+  &lt;p class=&quot;muted&quot; id=&quot;note&quot; style=&quot;margin-top:10px&quot;&gt;&lt;/p&gt;
+&lt;/div&gt;
+&lt;script&gt;
+window.render=function(){
+ var age=document.getElementById(&#x27;age&#x27;).value, w=document.getElementById(&#x27;w&#x27;).value, m=document.getElementById(&#x27;m&#x27;).value;
+ var spec=15;
+ if(age===&#x27;y&#x27;)spec+=8; if(age===&#x27;o&#x27;)spec-=10;
+ if(w===&#x27;b&#x27;)spec+=6; if(w===&#x27;r&#x27;)spec-=8;
+ if(m===&#x27;boom&#x27;)spec+=4; if(m===&#x27;crisis&#x27;)spec+=2; // crisis: keep sleeve but as cash
+ spec=Math.max(2,Math.min(25,spec));
+ var core=100-spec;
+ document.getElementById(&#x27;spec&#x27;).style.width=spec+&#x27;%&#x27;;
+ document.getElementById(&#x27;spec&#x27;).textContent=&#x27;Speculative &#x27;+spec+&#x27;%&#x27;;
+ document.getElementById(&#x27;core&#x27;).style.width=core+&#x27;%&#x27;;
+ document.getElementById(&#x27;core&#x27;).textContent=&#x27;Boring core &#x27;+core+&#x27;%&#x27;;
+ var n=document.getElementById(&#x27;note&#x27;);
+ var msg=&#x27;Cap the speculative sleeve near &#x27;+spec+&#x27;%. &#x27;;
+ if(m===&#x27;crisis&#x27;)msg+=&#x27;In a crisis, hold this sleeve mostly as CASH — dry powder to buy hard dips when fear is maximal. &#x27;;
+ if(m===&#x27;boom&#x27;)msg+=&#x27;In a boom, opportunities are clearer, so a slightly larger sleeve is defensible. &#x27;;
+ if(age===&#x27;y&#x27;)msg+=&#x27;Young: park half of any windfall gains into the core. &#x27;;
+ if(age===&#x27;o&#x27;)msg+=&#x27;Older: the core does the work; keep speculation tiny. &#x27;;
+ msg+=&#x27;Everything else is the boring core (SPY/QQQ, compounders, gold, long bonds).&#x27;;
+ n.textContent=msg;
+};
+&lt;/script&gt;
+&lt;/div&gt;&lt;script&gt;
+function report(){try{parent.postMessage({type:&#x27;simHeight&#x27;,h:document.body.scrollHeight},&#x27;*&#x27;);}catch(e){}}
+document.addEventListener(&#x27;input&#x27;,()=&gt;{if(window.render)render();report();});
+document.addEventListener(&#x27;change&#x27;,()=&gt;{if(window.render)render();report();});
+document.addEventListener(&#x27;click&#x27;,()=&gt;setTimeout(()=&gt;{report();},60));
+window.addEventListener(&#x27;load&#x27;,()=&gt;{if(window.render)render();report();setTimeout(report,300);});
+if(window.ResizeObserver){new ResizeObserver(report).observe(document.body);}
+&lt;/script&gt;&lt;/body&gt;&lt;/html&gt;" loading="lazy"></iframe></div></section><section class="lesson" id="lesson-6" data-lesson="6"><div class="lesson-head"><div><span class="eyebrow">Part II · Architecture · The engineering mindset</span><h2>Build a portfolio, don't collect one<span class="paid-badge">PAID</span></h2></div><button class="complete-btn" onclick="toggleComplete(6)">Mark complete</button></div><div class="reading-card"><div class="lesson-reading"><div class="lesson-title-card"><span class="eyebrow">Post 6 · Part II · Architecture</span><h1>Build a portfolio, don't collect one</h1><p class="read-time">6 min read</p></div><section class="read-stage stage-hook"><p class="lead">Most people assemble a portfolio like a stamp collection: an article here, a friend's tip there, a convincing YouTube video, a business-lunch futures bet. A year later there are thirty positions, half duplicating each other. That is not a portfolio — it's a shopaholic's wardrobe.</p></section><section class="read-stage stage-problem"><h2><span class="stage-num">?</span>The problem</h2><p>An architect designing a house does not start with the wallpaper colour. They start with the foundation, load-bearing walls and roof. Portfolios have the same three levels — and reversing their order is a main reason most private investors get mediocre results.</p></section><section class="read-stage"><h2><span class="stage-num">1</span>The core</h2><p>Level 1 — Foundation (protection). The top priority: shield capital from critical drawdowns and from your own emotions. Here you answer the hard questions — what drawdown will I actually survive without panic-selling? How many years can I avoid selling risky assets if a crisis drags on? What liquidity must stay untouchable even in the worst case? Without honest answers, everything else is a house of cards.</p><p>Level 2 — Load-bearing walls (allocation). The strategic split between asset classes: stocks, bonds, gold, cash. This decision determines 80–90% of the long-run result. It is the main strength or main weakness of your plan — and where most investors err, copying someone else's allocation or picking proportions 'intuitively'.</p><p>Level 3 — Decor (instrument selection). The specific ETFs and tickers: VOO vs SPY, 10-year vs 20-year Treasuries. This determines only 10–20% of the result — yet it's where everyone spends 90% of their thinking, because picking a ticker is fun, fast and visual, while computing an allowable drawdown is dull, slow and demands self-analysis. The classic paradox: the less important the decision, the more attention it gets.</p></section><details class="read-stage stage-deep"><summary>First survive, then grow — the portfolio's mission</summary><div class="deep-inner"><p>Before any formula, state the portfolio's mission in one sentence you can return to whenever you're tempted to break the rules: 'Secure the highest achievable long-term real growth of capital without destroying capital, liquidity or freedom of action — neither through market shocks nor through the owner's own behaviour — across a wide range of economic scenarios.' Shorter: first survive, then grow.</p><p>This mirrors the natural laws of the market: Law 1 is survival, Law 2 is growth, and growth is subordinate to survival, not the other way round. A portfolio returning 15% a year but losing 60% once a decade is a bad portfolio — that −60% will almost certainly force a sale at the bottom. 'Good' and 'bad' are not absolute: the same portfolio can be excellent for a 30-year-old developer and catastrophic for a 70-year-old retiree. That is why architecture is designed individually, never copied.</p></div></details><section class="read-stage stage-takeaway"><h2><span class="stage-num">★</span>Takeaway</h2><p>A portfolio is built on the owner's constraints, not on a favourite asset. First choose the allowable drawdown; only then choose assets that won't exceed it. The reverse order is the road to catastrophe.</p></section><section class="read-stage stage-action"><h2><span class="stage-num">✓</span>Put it to work</h2><ul class="action-list"><li>Decide the three levels in order: foundation → walls → decor. Never start with the ticker.</li><li>Write your portfolio's mission in one sentence and keep it visible.</li><li>Spend your effort where it matters: allocation (80–90% of result), not instrument choice (10–20%).</li></ul></section><section class="read-stage stage-bridge"><h2><span class="stage-num">→</span>Where this leads</h2><p>The mission is set. Now the core machinery: the two-tier model and the corridor of allowable stock exposure — starting with its lower bound.</p></section></div></div><div class="selfcheck"><h3>✓ Self-check</h3><p class="sc-sub">Answer, then click to reveal. Progress is not gated on this.</p><div class="q"><p class="qt">Which decision determines 80–90% of a portfolio's long-run result?</p><button class="opt" data-correct="0" onclick="checkOpt(this)">Choosing VOO vs SPY (instrument selection)</button><button class="opt" data-correct="1" onclick="checkOpt(this)">Strategic asset allocation (the load-bearing walls)</button><button class="opt" data-correct="0" onclick="checkOpt(this)">Timing individual trades</button><div class="explain">Allocation across asset classes drives 80–90% of results; instrument selection is only 10–20%, though it gets most of the attention.</div></div><div class="q"><p class="qt">What should you choose first when designing a portfolio?</p><button class="opt" data-correct="0" onclick="checkOpt(this)">Your favourite stock</button><button class="opt" data-correct="1" onclick="checkOpt(this)">The maximum drawdown you can actually survive</button><button class="opt" data-correct="0" onclick="checkOpt(this)">The highest-returning asset</button><div class="explain">Build on constraints: first the allowable drawdown, then assets that respect it. Starting from a favourite asset invites catastrophe.</div></div></div><div class="sim-shell"><div class="sim-title">Build-order impact <small>See how attention vs impact are inverted</small></div><iframe class="sim-frame" srcdoc="&lt;!doctype html&gt;&lt;html&gt;&lt;head&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width,initial-scale=1&quot;&gt;&lt;style&gt;
+:root{--bg:#f5f7fa;--card:#fff;--ink:#1f2d3d;--muted:#637085;--line:#e2e8f0;
+--accent:#176b57;--accent2:#2f86a6;--good:#24865f;--warn:#d79822;--bad:#c0392b;}
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter,-apple-system,BlinkMacSystemFont,&quot;Segoe UI&quot;,Roboto,Arial,sans-serif;
+background:var(--bg);color:var(--ink);line-height:1.5;padding:18px}
+.wrap{max-width:720px;margin:0 auto}
+h3{margin:0 0 4px;font-size:1.05rem}
+.sub{color:var(--muted);font-size:.85rem;margin:0 0 16px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:14px;
+box-shadow:0 6px 18px rgba(23,36,47,.05)}
+label{display:block;font-size:.82rem;font-weight:700;color:var(--muted);margin:0 0 6px}
+.row{display:flex;gap:14px;flex-wrap:wrap}
+.row&gt;div{flex:1;min-width:150px}
+input[type=range]{width:100%;accent-color:var(--accent)}
+input[type=number],select{width:100%;padding:9px 10px;border:1px solid var(--line);border-radius:10px;
+font:inherit;color:var(--ink);background:#fff}
+.val{font-weight:800;color:var(--accent)}
+.big{font-size:2rem;font-weight:900;line-height:1.1}
+.chip{display:inline-block;padding:5px 11px;border-radius:999px;font-size:.8rem;font-weight:800}
+.bar{height:26px;border-radius:8px;background:#eef2f4;overflow:hidden;display:flex}
+.bar&gt;span{display:flex;align-items:center;justify-content:center;color:#fff;font-size:.75rem;font-weight:800;
+white-space:nowrap;transition:.3s}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.card{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:14px}
+.card h4{margin:0 0 6px;font-size:.9rem}
+.muted{color:var(--muted);font-size:.85rem}
+.result{border-radius:12px;padding:16px;font-weight:700;margin-top:6px}
+.ok{background:#e6f4ec;color:#176b57;border:1px solid #b9ddcd}
+.no{background:#fbe9e7;color:#c0392b;border:1px solid #f0c4bd}
+.warnbox{background:#fff8ec;color:#a66a08;border:1px solid #eddcb8}
+button.tog{border:1px solid var(--line);background:#fff;border-radius:10px;padding:9px 12px;font-weight:700;
+cursor:pointer;color:var(--ink)}
+button.tog.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+button.tog.off{background:#fbe9e7;color:#c0392b;border-color:#f0c4bd}
+.quad{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.quad button{padding:14px 10px;border:1px solid var(--line);background:#fff;border-radius:12px;cursor:pointer;
+text-align:left;font:inherit}
+.quad button.sel{border-color:var(--accent);box-shadow:0 0 0 2px rgba(23,107,87,.2)}
+.quad small{display:block;color:var(--muted);font-size:.72rem;margin-top:3px}
+table{width:100%;border-collapse:collapse;font-size:.85rem}
+td,th{padding:7px 6px;border-bottom:1px solid var(--line);text-align:left}
+th{color:var(--muted);font-weight:700}
+.pill{font-weight:800;font-size:.78rem;padding:3px 9px;border-radius:999px}
+svg{max-width:100%}
+&lt;/style&gt;&lt;/head&gt;&lt;body&gt;&lt;div class=&quot;wrap&quot;&gt;
+&lt;h3&gt;Attention vs impact&lt;/h3&gt;
+&lt;p class=&quot;sub&quot;&gt;Spend 100 attention points across the three levels. Watch how much of the result you actually capture.&lt;/p&gt;
+&lt;div class=&quot;panel&quot;&gt;
+ &lt;div&gt;&lt;label&gt;Foundation — protection (true impact: enabling)&lt;/label&gt;
+   &lt;input type=&quot;range&quot; id=&quot;f&quot; min=&quot;0&quot; max=&quot;100&quot; value=&quot;10&quot;&gt;&lt;span class=&quot;muted&quot; id=&quot;fL&quot;&gt;10 pts&lt;/span&gt;&lt;/div&gt;
+ &lt;div style=&quot;margin-top:10px&quot;&gt;&lt;label&gt;Allocation — the load-bearing walls (true impact: 85%)&lt;/label&gt;
+   &lt;input type=&quot;range&quot; id=&quot;a&quot; min=&quot;0&quot; max=&quot;100&quot; value=&quot;10&quot;&gt;&lt;span class=&quot;muted&quot; id=&quot;aL&quot;&gt;10 pts&lt;/span&gt;&lt;/div&gt;
+ &lt;div style=&quot;margin-top:10px&quot;&gt;&lt;label&gt;Decor — instrument selection (true impact: 15%)&lt;/label&gt;
+   &lt;input type=&quot;range&quot; id=&quot;d&quot; min=&quot;0&quot; max=&quot;100&quot; value=&quot;80&quot;&gt;&lt;span class=&quot;muted&quot; id=&quot;dL&quot;&gt;80 pts&lt;/span&gt;&lt;/div&gt;
+&lt;/div&gt;
+&lt;div class=&quot;panel&quot;&gt;
+  &lt;div class=&quot;muted&quot;&gt;Total spent: &lt;span id=&quot;tot&quot; class=&quot;val&quot;&gt;&lt;/span&gt; / 100&lt;/div&gt;
+  &lt;div class=&quot;bar&quot; style=&quot;margin-top:10px;height:28px&quot;&gt;&lt;span id=&quot;qual&quot; style=&quot;background:var(--accent)&quot;&gt;&lt;/span&gt;&lt;/div&gt;
+  &lt;div class=&quot;result&quot; id=&quot;msg&quot; style=&quot;margin-top:10px&quot;&gt;&lt;/div&gt;
+&lt;/div&gt;
+&lt;script&gt;
+window.render=function(){
+ var f=+document.getElementById(&#x27;f&#x27;).value,a=+document.getElementById(&#x27;a&#x27;).value,d=+document.getElementById(&#x27;d&#x27;).value;
+ document.getElementById(&#x27;fL&#x27;).textContent=f+&#x27; pts&#x27;;
+ document.getElementById(&#x27;aL&#x27;).textContent=a+&#x27; pts&#x27;;
+ document.getElementById(&#x27;dL&#x27;).textContent=d+&#x27; pts&#x27;;
+ var tot=f+a+d; document.getElementById(&#x27;tot&#x27;).textContent=tot;
+ // capture: allocation carries 85% of outcome, decor 15%, foundation gates the whole thing
+ var alloc=Math.min(1,a/60), decor=Math.min(1,d/40), found=Math.min(1,f/15);
+ var capture=Math.round((0.85*alloc+0.15*decor)*100*(0.4+0.6*found));
+ capture=Math.max(0,Math.min(100,capture));
+ var q=document.getElementById(&#x27;qual&#x27;); q.style.width=capture+&#x27;%&#x27;; q.textContent=capture+&#x27;% of result captured&#x27;;
+ var msg=document.getElementById(&#x27;msg&#x27;);
+ if(a&lt;f+d &amp;&amp; d&gt;a){msg.className=&#x27;result no&#x27;;msg.textContent=&#x27;Collector mode: most attention on decor (tickers) and little on allocation. This is the shopaholic\&#x27;s wardrobe — the less important decision got the most attention.&#x27;;}
+ else if(found&lt;0.6){msg.className=&#x27;result warnbox&#x27;;msg.textContent=&#x27;Weak foundation. Without an honest drawdown limit, even good allocation sits on a house of cards — outcome is capped.&#x27;;}
+ else{msg.className=&#x27;result ok&#x27;;msg.textContent=&#x27;Architect mode: attention concentrated where impact lives (allocation), on a solid foundation. This is how you capture the result.&#x27;;}
+};
+&lt;/script&gt;
+&lt;/div&gt;&lt;script&gt;
+function report(){try{parent.postMessage({type:&#x27;simHeight&#x27;,h:document.body.scrollHeight},&#x27;*&#x27;);}catch(e){}}
+document.addEventListener(&#x27;input&#x27;,()=&gt;{if(window.render)render();report();});
+document.addEventListener(&#x27;change&#x27;,()=&gt;{if(window.render)render();report();});
+document.addEventListener(&#x27;click&#x27;,()=&gt;setTimeout(()=&gt;{report();},60));
+window.addEventListener(&#x27;load&#x27;,()=&gt;{if(window.render)render();report();setTimeout(report,300);});
+if(window.ResizeObserver){new ResizeObserver(report).observe(document.body);}
+&lt;/script&gt;&lt;/body&gt;&lt;/html&gt;" loading="lazy"></iframe></div></section><section class="lesson" id="lesson-7" data-lesson="7"><div class="lesson-head"><div><span class="eyebrow">Part II · Architecture · The corridor y ≤ a ≤ x</span><h2>The two-tier model and the lower bound y<span class="paid-badge">PAID</span></h2></div><button class="complete-btn" onclick="toggleComplete(7)">Mark complete</button></div><div class="reading-card"><div class="lesson-reading"><div class="lesson-title-card"><span class="eyebrow">Post 7 · Part II · Architecture</span><h1>The two-tier model and the lower bound y</h1><p class="read-time">6 min read</p></div><section class="read-stage stage-hook"><p class="lead">The simplest and most effective way to think about a portfolio is a two-tier model: Investments and Liquidity. Let a be the investment share; then (1 − a) is liquidity. The whole question is: what value of a is acceptable for this specific investor?</p></section><section class="read-stage stage-problem"><h2><span class="stage-num">?</span>The problem</h2><p>The answer is not a single number but a range: y ≤ a ≤ x, where y is the minimum investment share below which the portfolio can't reach its goal, and x is the maximum above which it risks not surviving. This post computes the floor, y.</p></section><section class="read-stage"><h2><span class="stage-num">1</span>The core</h2><p>Investments are mostly stocks (plus long bonds, gold, crypto — the growth engine). Liquidity is everything defensive: short Treasuries and cash — the survival system that lets you avoid selling investments at the worst moment. Without stocks the portfolio doesn't outpace inflation; without liquidity, the attack eventually becomes a catastrophe.</p><p>If the portfolio is all liquidity, it grows slower than inflation. So how much stock is the minimum to hit a target real return? The formula: y = (z − µD) / (µE − µD), where z is the target real return (e.g. CPI + 3% means z = 3%), µE is the expected real return of investments (historically ~7%), and µD is the expected real return of the liquid part.</p><p>Base case: z = 3%, µE = 7%, µD = 0% → y = 3/7 ≈ 43%. You need at least 43% in stocks or the portfolio mathematically can't reach the goal. Now the interesting change: let liquidity earn 1.5% real (via bond coupons and cash interest in a high-rate world). Then y = (3 − 1.5)/(7 − 1.5) = 1.5/5.5 ≈ 27%. Raising liquidity's yield from 0% to 1.5% freed 16 percentage points from the obligation to be in stocks.</p></section><details class="read-stage stage-deep"><summary>The first lever — why high rates changed everything</summary><div class="deep-inner"><p>Liquidity yield is the first lever for widening the corridor. The harder the liquid sleeve works (within reason, without becoming another risky asset), the less stock is needed to reach the goal — and therefore the lower the portfolio's volatility and the bigger its safety margin.</p><p>This is why the high-rate era (2022–2026) changed portfolio architecture: when cash and short bonds again paid a normal yield, investors could hold fewer stocks without losing target return — a structural improvement absent in the zero-rate era of 2010–2021. High rates also cut both ways: they let you take more risk if you choose, giving investors more options in either direction.</p></div></details><section class="read-stage stage-takeaway"><h2><span class="stage-num">★</span>Takeaway</h2><p>The lower bound y = (z − µD)/(µE − µD) is the minimum stock share to reach your goal. A higher-yielding liquid sleeve lowers y and frees up portfolio space — the first lever for widening your corridor.</p></section><section class="read-stage stage-action"><h2><span class="stage-num">✓</span>Put it to work</h2><ul class="action-list"><li>Compute your floor: y = (target − liquidity yield) / (stock return − liquidity yield).</li><li>Put idle liquidity to work in short Treasuries / money-market to lower y.</li><li>Remember: cash and bonds now paying real yield is a structural gift — use it.</li></ul></section><section class="read-stage stage-bridge"><h2><span class="stage-num">→</span>Where this leads</h2><p>We have the floor. The ceiling is harder — and it's the single most important number in portfolio architecture. Next: the upper bound x.</p></section></div></div><div class="selfcheck"><h3>✓ Self-check</h3><p class="sc-sub">Answer, then click to reveal. Progress is not gated on this.</p><div class="q"><p class="qt">In the two-tier model, what does the liquid sleeve primarily provide?</p><button class="opt" data-correct="0" onclick="checkOpt(this)">The main source of growth</button><button class="opt" data-correct="1" onclick="checkOpt(this)">Survival — the ability not to sell investments at the worst moment</button><button class="opt" data-correct="0" onclick="checkOpt(this)">Guaranteed high returns</button><div class="explain">Liquidity is the survival system. Stocks are the growth engine; liquidity lets you avoid forced selling in a crisis.</div></div><div class="q"><p class="qt">Target z = 3%, stock return µE = 7%, liquidity yield µD = 1.5%. What is the minimum stock share y?</p><button class="opt" data-correct="0" onclick="checkOpt(this)">About 43%</button><button class="opt" data-correct="1" onclick="checkOpt(this)">About 27%</button><button class="opt" data-correct="0" onclick="checkOpt(this)">About 50%</button><div class="explain">y = (3 − 1.5)/(7 − 1.5) = 1.5/5.5 ≈ 27%. Raising liquidity yield from 0 to 1.5% cut the floor from 43% to 27%.</div></div></div><div class="sim-shell"><div class="sim-title">Lower-bound (y) calculator <small>Move the sliders, watch the floor drop</small></div><iframe class="sim-frame" srcdoc="&lt;!doctype html&gt;&lt;html&gt;&lt;head&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width,initial-scale=1&quot;&gt;&lt;style&gt;
+:root{--bg:#f5f7fa;--card:#fff;--ink:#1f2d3d;--muted:#637085;--line:#e2e8f0;
+--accent:#176b57;--accent2:#2f86a6;--good:#24865f;--warn:#d79822;--bad:#c0392b;}
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter,-apple-system,BlinkMacSystemFont,&quot;Segoe UI&quot;,Roboto,Arial,sans-serif;
+background:var(--bg);color:var(--ink);line-height:1.5;padding:18px}
+.wrap{max-width:720px;margin:0 auto}
+h3{margin:0 0 4px;font-size:1.05rem}
+.sub{color:var(--muted);font-size:.85rem;margin:0 0 16px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:14px;
+box-shadow:0 6px 18px rgba(23,36,47,.05)}
+label{display:block;font-size:.82rem;font-weight:700;color:var(--muted);margin:0 0 6px}
+.row{display:flex;gap:14px;flex-wrap:wrap}
+.row&gt;div{flex:1;min-width:150px}
+input[type=range]{width:100%;accent-color:var(--accent)}
+input[type=number],select{width:100%;padding:9px 10px;border:1px solid var(--line);border-radius:10px;
+font:inherit;color:var(--ink);background:#fff}
+.val{font-weight:800;color:var(--accent)}
+.big{font-size:2rem;font-weight:900;line-height:1.1}
+.chip{display:inline-block;padding:5px 11px;border-radius:999px;font-size:.8rem;font-weight:800}
+.bar{height:26px;border-radius:8px;background:#eef2f4;overflow:hidden;display:flex}
+.bar&gt;span{display:flex;align-items:center;justify-content:center;color:#fff;font-size:.75rem;font-weight:800;
+white-space:nowrap;transition:.3s}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.card{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:14px}
+.card h4{margin:0 0 6px;font-size:.9rem}
+.muted{color:var(--muted);font-size:.85rem}
+.result{border-radius:12px;padding:16px;font-weight:700;margin-top:6px}
+.ok{background:#e6f4ec;color:#176b57;border:1px solid #b9ddcd}
+.no{background:#fbe9e7;color:#c0392b;border:1px solid #f0c4bd}
+.warnbox{background:#fff8ec;color:#a66a08;border:1px solid #eddcb8}
+button.tog{border:1px solid var(--line);background:#fff;border-radius:10px;padding:9px 12px;font-weight:700;
+cursor:pointer;color:var(--ink)}
+button.tog.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+button.tog.off{background:#fbe9e7;color:#c0392b;border-color:#f0c4bd}
+.quad{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.quad button{padding:14px 10px;border:1px solid var(--line);background:#fff;border-radius:12px;cursor:pointer;
+text-align:left;font:inherit}
+.quad button.sel{border-color:var(--accent);box-shadow:0 0 0 2px rgba(23,107,87,.2)}
+.quad small{display:block;color:var(--muted);font-size:.72rem;margin-top:3px}
+table{width:100%;border-collapse:collapse;font-size:.85rem}
+td,th{padding:7px 6px;border-bottom:1px solid var(--line);text-align:left}
+th{color:var(--muted);font-weight:700}
+.pill{font-weight:800;font-size:.78rem;padding:3px 9px;border-radius:999px}
+svg{max-width:100%}
+&lt;/style&gt;&lt;/head&gt;&lt;body&gt;&lt;div class=&quot;wrap&quot;&gt;
+&lt;h3&gt;Lower-bound (y) calculator&lt;/h3&gt;
+&lt;p class=&quot;sub&quot;&gt;The minimum stock share to reach your goal: y = (z − µD) / (µE − µD).&lt;/p&gt;
+&lt;div class=&quot;panel&quot;&gt;
+ &lt;div&gt;&lt;label&gt;Target real return z — &lt;span class=&quot;val&quot; id=&quot;zL&quot;&gt;3.0%&lt;/span&gt;&lt;/label&gt;
+   &lt;input type=&quot;range&quot; id=&quot;z&quot; min=&quot;0&quot; max=&quot;6&quot; step=&quot;0.5&quot; value=&quot;3&quot;&gt;&lt;/div&gt;
+ &lt;div style=&quot;margin-top:10px&quot;&gt;&lt;label&gt;Expected stock real return µE — &lt;span class=&quot;val&quot; id=&quot;eL&quot;&gt;7.0%&lt;/span&gt;&lt;/label&gt;
+   &lt;input type=&quot;range&quot; id=&quot;e&quot; min=&quot;4&quot; max=&quot;10&quot; step=&quot;0.5&quot; value=&quot;7&quot;&gt;&lt;/div&gt;
+ &lt;div style=&quot;margin-top:10px&quot;&gt;&lt;label&gt;Liquidity real yield µD — &lt;span class=&quot;val&quot; id=&quot;dL&quot;&gt;0.0%&lt;/span&gt;&lt;/label&gt;
+   &lt;input type=&quot;range&quot; id=&quot;d&quot; min=&quot;0&quot; max=&quot;4&quot; step=&quot;0.5&quot; value=&quot;0&quot;&gt;&lt;/div&gt;
+&lt;/div&gt;
+&lt;div class=&quot;panel&quot;&gt;
+  &lt;div class=&quot;big&quot; id=&quot;y&quot;&gt;—&lt;/div&gt;
+  &lt;div class=&quot;muted&quot;&gt;minimum stock share needed&lt;/div&gt;
+  &lt;div class=&quot;bar&quot; style=&quot;margin-top:12px;height:30px&quot;&gt;
+    &lt;span id=&quot;stk&quot; style=&quot;background:var(--accent)&quot;&gt;stocks&lt;/span&gt;
+    &lt;span id=&quot;liq&quot; style=&quot;background:#94a3b8&quot;&gt;liquidity&lt;/span&gt;&lt;/div&gt;
+  &lt;p class=&quot;muted&quot; id=&quot;lever&quot; style=&quot;margin-top:10px&quot;&gt;&lt;/p&gt;
+&lt;/div&gt;
+&lt;script&gt;
+window.render=function(){
+ var z=+document.getElementById(&#x27;z&#x27;).value,e=+document.getElementById(&#x27;e&#x27;).value,d=+document.getElementById(&#x27;d&#x27;).value;
+ document.getElementById(&#x27;zL&#x27;).textContent=z.toFixed(1)+&#x27;%&#x27;;
+ document.getElementById(&#x27;eL&#x27;).textContent=e.toFixed(1)+&#x27;%&#x27;;
+ document.getElementById(&#x27;dL&#x27;).textContent=d.toFixed(1)+&#x27;%&#x27;;
+ var y;
+ if(e&lt;=d){y=null;} else {y=(z-d)/(e-d)*100;}
+ var yEl=document.getElementById(&#x27;y&#x27;);
+ if(y===null||y&gt;100){yEl.textContent=&#x27;no solution&#x27;;yEl.style.color=&#x27;var(--bad)&#x27;;
+   document.getElementById(&#x27;stk&#x27;).style.width=&#x27;100%&#x27;;document.getElementById(&#x27;liq&#x27;).style.width=&#x27;0%&#x27;;}
+ else{y=Math.max(0,y);yEl.textContent=y.toFixed(0)+&#x27;%&#x27;;yEl.style.color=&#x27;var(--accent)&#x27;;
+   document.getElementById(&#x27;stk&#x27;).style.width=y+&#x27;%&#x27;;document.getElementById(&#x27;stk&#x27;).textContent=&#x27;stocks &#x27;+y.toFixed(0)+&#x27;%&#x27;;
+   document.getElementById(&#x27;liq&#x27;).style.width=(100-y)+&#x27;%&#x27;;document.getElementById(&#x27;liq&#x27;).textContent=&#x27;liquidity &#x27;+(100-y).toFixed(0)+&#x27;%&#x27;;}
+ var base=(z)/(e)*100;
+ document.getElementById(&#x27;lever&#x27;).textContent = d&gt;0 &amp;&amp; y!==null ?
+   (&#x27;Liquidity yielding &#x27;+d.toFixed(1)+&#x27;% freed ~&#x27;+Math.max(0,(base-y)).toFixed(0)+&#x27; points from the obligation to be in stocks. That is the first lever for widening the corridor.&#x27;) :
+   &#x27;Set µD above 0% (put liquidity to work) and watch the floor drop — the high-rate era\&#x27;s structural gift.&#x27;;
+};
+&lt;/script&gt;
+&lt;/div&gt;&lt;script&gt;
+function report(){try{parent.postMessage({type:&#x27;simHeight&#x27;,h:document.body.scrollHeight},&#x27;*&#x27;);}catch(e){}}
+document.addEventListener(&#x27;input&#x27;,()=&gt;{if(window.render)render();report();});
+document.addEventListener(&#x27;change&#x27;,()=&gt;{if(window.render)render();report();});
+document.addEventListener(&#x27;click&#x27;,()=&gt;setTimeout(()=&gt;{report();},60));
+window.addEventListener(&#x27;load&#x27;,()=&gt;{if(window.render)render();report();setTimeout(report,300);});
+if(window.ResizeObserver){new ResizeObserver(report).observe(document.body);}
+&lt;/script&gt;&lt;/body&gt;&lt;/html&gt;" loading="lazy"></iframe></div></section><section class="lesson" id="lesson-8" data-lesson="8"><div class="lesson-head"><div><span class="eyebrow">Part II · Architecture · The ceiling and the solution test</span><h2>The upper bound x — and does a solution exist?<span class="paid-badge">PAID</span></h2></div><button class="complete-btn" onclick="toggleComplete(8)">Mark complete</button></div><div class="reading-card"><div class="lesson-reading"><div class="lesson-title-card"><span class="eyebrow">Post 8 · Part II · Architecture</span><h1>The upper bound x — and does a solution exist?</h1><p class="read-time">8 min read</p></div><section class="read-stage stage-hook"><p class="lead">The ceiling x is the hardest number in portfolio architecture. It is the minimum of three constraints — because the portfolio must survive the worst of the three, not the average.</p></section><section class="read-stage stage-problem"><h2><span class="stage-num">?</span>The problem</h2><p>x = min(x_DD, x_LIQ, x_SEQ). The harshest limiter wins. Get this wrong and you hold more stock than you can survive, sell in panic at the bottom, and exit worse off than if you'd never invested.</p></section><section class="read-stage"><h2><span class="stage-num">1</span>The core</h2><p>Constraint 1 — allowable drawdown (x_DD). The maximum drop the owner truly survives without panic-selling. x_DD = (D* − Dd) / (De − Dd), where D* is the allowable portfolio fall, De is the stress drawdown of stocks (~ −50%), Dd the stress drawdown of the liquid part (0% for cash, worse for longer bonds). Example: D* = 20%, De = 50%, Dd = 5% → x_DD = 15/45 ≈ 33%. That's stricter than the naive estimate because we accounted for liquidity itself falling.</p><p>Constraint 2 — liquidity reserve (x_LIQ). If you live off the portfolio you need a reserve for H years of withdrawals without selling stocks. x_LIQ = 1 − H·max(0, v − q)/(U + H·K), with v = withdrawal rate, q = external income, H = coverage horizon, U = usable liquidity share, K = reliable carry. For 4% withdrawals with no external income, x_LIQ ≈ 79% — not binding. But at 8% it's ~58%, and at 12% it's ~37%: the more you withdraw, the tighter liquidity binds.</p><p>Constraint 3 — sequence risk (x_SEQ). The most insidious. Even if average return is fine, a bad sequence of returns in the early withdrawal years can destroy the portfolio before the average shows up. A retiree who started in 2000 hit the dot-com crash, the Great Recession, then 2020 — selling at each bottom to fund living costs. Order matters more than average when you withdraw. It has no simple formula; test it on history, bootstrap samples, and stress scenarios. Rule of thumb: for a 4% retiree, 70% stocks is near the edge, 80% is dangerous, 50% is usually safe.</p></section><details class="read-stage stage-deep"><summary>The main test: does a solution exist?</summary><div class="deep-inner"><p>Combine everything: x = min(x_DD, x_LIQ, x_SEQ). For our typical investor x = min(33%, 79%, 60%) = 33% — drawdown is the binding constraint. Then compare with the floor. Case 1: y ≤ x — a corridor exists and you pick a value inside it (conservative near y, aggressive near x but always with a buffer). Case 2: y &gt; x — the task is unsolvable: the numbers don't add up.</p><p>With µD = 0%, y = 43% &gt; x = 33%: unsolvable. With µD = 1.5%, y = 27% ≤ 33%: a corridor 6 points wide. An unsolvable result is not a failure — it is an extremely valuable finding that forces one of five fixes: lower the target return, raise the allowable drawdown, improve the liquid reserve's yield, cut withdrawals, or add other income sources. Better to learn it on paper than on your own account.</p></div></details><section class="read-stage stage-takeaway"><h2><span class="stage-num">★</span>Takeaway</h2><p>The ceiling x is the minimum of three constraints — drawdown, liquidity, sequence risk. If y &gt; x, the portfolio you want cannot exist; that verdict on paper can save you years and tens of thousands.</p></section><section class="read-stage stage-action"><h2><span class="stage-num">✓</span>Put it to work</h2><ul class="action-list"><li>Compute all three limiters and take the minimum — never the average.</li><li>Identify which constraint binds for your profile; that's your real ceiling.</li><li>If y &gt; x, deploy one of the five fixes rather than overloading on stock.</li></ul></section><section class="read-stage stage-bridge"><h2><span class="stage-num">→</span>Where this leads</h2><p>The corridor depends entirely on how good your liquidity is. So let's engineer the defensive sleeve — the real lever behind the whole design.</p></section></div></div><div class="selfcheck"><h3>✓ Self-check</h3><p class="sc-sub">Answer, then click to reveal. Progress is not gated on this.</p><div class="q"><p class="qt">Why is x the minimum of the three constraints, not the average?</p><button class="opt" data-correct="0" onclick="checkOpt(this)">Because minimums are easier to compute</button><button class="opt" data-correct="1" onclick="checkOpt(this)">Because the portfolio must survive the worst of the three scenarios</button><button class="opt" data-correct="0" onclick="checkOpt(this)">Because sequence risk is always largest</button><div class="explain">Survival requires surviving the harshest limiter, not a blended average. The strictest constraint sets the ceiling.</div></div><div class="q"><p class="qt">You compute y = 43% and x = 33%. What does this mean?</p><button class="opt" data-correct="0" onclick="checkOpt(this)">A wide, comfortable corridor</button><button class="opt" data-correct="1" onclick="checkOpt(this)">The task is unsolvable — no valid portfolio exists as specified</button><button class="opt" data-correct="0" onclick="checkOpt(this)">You should hold exactly 38% stocks</button><div class="explain">y &gt; x means the goal and the risk limit conflict. That's a valuable signal to apply one of the five fixes, not a portfolio.</div></div></div><div class="sim-shell"><div class="sim-title">Corridor solver <small>Compute y, x, and whether a solution exists</small></div><iframe class="sim-frame" srcdoc="&lt;!doctype html&gt;&lt;html&gt;&lt;head&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width,initial-scale=1&quot;&gt;&lt;style&gt;
+:root{--bg:#f5f7fa;--card:#fff;--ink:#1f2d3d;--muted:#637085;--line:#e2e8f0;
+--accent:#176b57;--accent2:#2f86a6;--good:#24865f;--warn:#d79822;--bad:#c0392b;}
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter,-apple-system,BlinkMacSystemFont,&quot;Segoe UI&quot;,Roboto,Arial,sans-serif;
+background:var(--bg);color:var(--ink);line-height:1.5;padding:18px}
+.wrap{max-width:720px;margin:0 auto}
+h3{margin:0 0 4px;font-size:1.05rem}
+.sub{color:var(--muted);font-size:.85rem;margin:0 0 16px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:14px;
+box-shadow:0 6px 18px rgba(23,36,47,.05)}
+label{display:block;font-size:.82rem;font-weight:700;color:var(--muted);margin:0 0 6px}
+.row{display:flex;gap:14px;flex-wrap:wrap}
+.row&gt;div{flex:1;min-width:150px}
+input[type=range]{width:100%;accent-color:var(--accent)}
+input[type=number],select{width:100%;padding:9px 10px;border:1px solid var(--line);border-radius:10px;
+font:inherit;color:var(--ink);background:#fff}
+.val{font-weight:800;color:var(--accent)}
+.big{font-size:2rem;font-weight:900;line-height:1.1}
+.chip{display:inline-block;padding:5px 11px;border-radius:999px;font-size:.8rem;font-weight:800}
+.bar{height:26px;border-radius:8px;background:#eef2f4;overflow:hidden;display:flex}
+.bar&gt;span{display:flex;align-items:center;justify-content:center;color:#fff;font-size:.75rem;font-weight:800;
+white-space:nowrap;transition:.3s}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.card{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:14px}
+.card h4{margin:0 0 6px;font-size:.9rem}
+.muted{color:var(--muted);font-size:.85rem}
+.result{border-radius:12px;padding:16px;font-weight:700;margin-top:6px}
+.ok{background:#e6f4ec;color:#176b57;border:1px solid #b9ddcd}
+.no{background:#fbe9e7;color:#c0392b;border:1px solid #f0c4bd}
+.warnbox{background:#fff8ec;color:#a66a08;border:1px solid #eddcb8}
+button.tog{border:1px solid var(--line);background:#fff;border-radius:10px;padding:9px 12px;font-weight:700;
+cursor:pointer;color:var(--ink)}
+button.tog.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+button.tog.off{background:#fbe9e7;color:#c0392b;border-color:#f0c4bd}
+.quad{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.quad button{padding:14px 10px;border:1px solid var(--line);background:#fff;border-radius:12px;cursor:pointer;
+text-align:left;font:inherit}
+.quad button.sel{border-color:var(--accent);box-shadow:0 0 0 2px rgba(23,107,87,.2)}
+.quad small{display:block;color:var(--muted);font-size:.72rem;margin-top:3px}
+table{width:100%;border-collapse:collapse;font-size:.85rem}
+td,th{padding:7px 6px;border-bottom:1px solid var(--line);text-align:left}
+th{color:var(--muted);font-weight:700}
+.pill{font-weight:800;font-size:.78rem;padding:3px 9px;border-radius:999px}
+svg{max-width:100%}
+&lt;/style&gt;&lt;/head&gt;&lt;body&gt;&lt;div class=&quot;wrap&quot;&gt;
+&lt;h3&gt;Corridor solver&lt;/h3&gt;
+&lt;p class=&quot;sub&quot;&gt;Compute the floor y, the ceiling x = min(x_DD, x_LIQ, x_SEQ), and whether a solution exists.&lt;/p&gt;
+&lt;div class=&quot;grid2&quot;&gt;
+ &lt;div class=&quot;panel&quot;&gt;&lt;h4&gt;Return (floor y)&lt;/h4&gt;
+  &lt;label&gt;Target z %&lt;/label&gt;&lt;input type=&quot;number&quot; id=&quot;z&quot; value=&quot;3&quot; step=&quot;0.5&quot;&gt;
+  &lt;label style=&quot;margin-top:6px&quot;&gt;Stock return µE %&lt;/label&gt;&lt;input type=&quot;number&quot; id=&quot;e&quot; value=&quot;7&quot; step=&quot;0.5&quot;&gt;
+  &lt;label style=&quot;margin-top:6px&quot;&gt;Liquidity yield µD %&lt;/label&gt;&lt;input type=&quot;number&quot; id=&quot;d&quot; value=&quot;1.5&quot; step=&quot;0.5&quot;&gt;
+ &lt;/div&gt;
+ &lt;div class=&quot;panel&quot;&gt;&lt;h4&gt;Drawdown (x_DD)&lt;/h4&gt;
+  &lt;label&gt;Allowable fall D* %&lt;/label&gt;&lt;input type=&quot;number&quot; id=&quot;ds&quot; value=&quot;20&quot;&gt;
+  &lt;label style=&quot;margin-top:6px&quot;&gt;Stock stress De %&lt;/label&gt;&lt;input type=&quot;number&quot; id=&quot;de&quot; value=&quot;50&quot;&gt;
+  &lt;label style=&quot;margin-top:6px&quot;&gt;Liquidity stress Dd %&lt;/label&gt;&lt;input type=&quot;number&quot; id=&quot;dd&quot; value=&quot;5&quot;&gt;
+ &lt;/div&gt;
+ &lt;div class=&quot;panel&quot;&gt;&lt;h4&gt;Liquidity (x_LIQ)&lt;/h4&gt;
+  &lt;label&gt;Withdrawal v %&lt;/label&gt;&lt;input type=&quot;number&quot; id=&quot;v&quot; value=&quot;4&quot;&gt;
+  &lt;label style=&quot;margin-top:6px&quot;&gt;External income q %&lt;/label&gt;&lt;input type=&quot;number&quot; id=&quot;q&quot; value=&quot;0&quot;&gt;
+  &lt;label style=&quot;margin-top:6px&quot;&gt;Horizon H (yrs)&lt;/label&gt;&lt;input type=&quot;number&quot; id=&quot;h&quot; value=&quot;5&quot;&gt;
+  &lt;label style=&quot;margin-top:6px&quot;&gt;Usable U · Carry K %&lt;/label&gt;
+  &lt;div class=&quot;row&quot;&gt;&lt;input type=&quot;number&quot; id=&quot;u&quot; value=&quot;0.8&quot; step=&quot;0.1&quot;&gt;&lt;input type=&quot;number&quot; id=&quot;k&quot; value=&quot;3&quot;&gt;&lt;/div&gt;
+ &lt;/div&gt;
+ &lt;div class=&quot;panel&quot;&gt;&lt;h4&gt;Sequence (x_SEQ)&lt;/h4&gt;
+  &lt;label&gt;Safe stock cap from stress-tests %&lt;/label&gt;&lt;input type=&quot;number&quot; id=&quot;seq&quot; value=&quot;60&quot;&gt;
+  &lt;p class=&quot;muted&quot;&gt;Rule of thumb for a 4% retiree: 70% is the edge, 80% dangerous, 50% safe.&lt;/p&gt;
+ &lt;/div&gt;
+&lt;/div&gt;
+&lt;div class=&quot;panel&quot;&gt;
+ &lt;table&gt;
+  &lt;tr&gt;&lt;th&gt;Floor y&lt;/th&gt;&lt;th&gt;x_DD&lt;/th&gt;&lt;th&gt;x_LIQ&lt;/th&gt;&lt;th&gt;x_SEQ&lt;/th&gt;&lt;th&gt;Ceiling x&lt;/th&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td id=&quot;ry&quot;&gt;—&lt;/td&gt;&lt;td id=&quot;rdd&quot;&gt;—&lt;/td&gt;&lt;td id=&quot;rliq&quot;&gt;—&lt;/td&gt;&lt;td id=&quot;rseq&quot;&gt;—&lt;/td&gt;&lt;td id=&quot;rx&quot;&gt;—&lt;/td&gt;&lt;/tr&gt;
+ &lt;/table&gt;
+ &lt;div class=&quot;result&quot; id=&quot;verdict&quot; style=&quot;margin-top:12px&quot;&gt;—&lt;/div&gt;
+&lt;/div&gt;
+&lt;script&gt;
+function n(id){return +document.getElementById(id).value||0;}
+window.render=function(){
+ var z=n(&#x27;z&#x27;),e=n(&#x27;e&#x27;),d=n(&#x27;d&#x27;);
+ var y=(e&gt;d)?(z-d)/(e-d)*100:999;
+ var xdd=((n(&#x27;de&#x27;)-n(&#x27;dd&#x27;))!==0)?(n(&#x27;ds&#x27;)-n(&#x27;dd&#x27;))/(n(&#x27;de&#x27;)-n(&#x27;dd&#x27;))*100:999;
+ var num=n(&#x27;h&#x27;)*Math.max(0,n(&#x27;v&#x27;)-n(&#x27;q&#x27;));
+ var den=n(&#x27;u&#x27;)+n(&#x27;h&#x27;)*n(&#x27;k&#x27;)/100; // U is fraction, K percent
+ var xliq=(1-num/100/Math.max(0.001,den))*100;
+ var xseq=n(&#x27;seq&#x27;);
+ var x=Math.min(xdd,xliq,xseq);
+ function f(v){return (v&gt;=999)?&#x27;n/a&#x27;:v.toFixed(0)+&#x27;%&#x27;;}
+ document.getElementById(&#x27;ry&#x27;).textContent=(y&gt;=999)?&#x27;no sol&#x27;:y.toFixed(0)+&#x27;%&#x27;;
+ document.getElementById(&#x27;rdd&#x27;).textContent=f(xdd);
+ document.getElementById(&#x27;rliq&#x27;).textContent=f(xliq);
+ document.getElementById(&#x27;rseq&#x27;).textContent=f(xseq);
+ document.getElementById(&#x27;rx&#x27;).innerHTML=&#x27;&lt;b&gt;&#x27;+f(x)+&#x27;&lt;/b&gt;&#x27;;
+ var bind = (x===xdd)?&#x27;drawdown&#x27;:(x===xliq)?&#x27;liquidity&#x27;:&#x27;sequence risk&#x27;;
+ var vd=document.getElementById(&#x27;verdict&#x27;);
+ if(y&gt;=999){vd.className=&#x27;result no&#x27;;vd.textContent=&#x27;Floor unsolvable: stock return must exceed liquidity yield.&#x27;;return;}
+ if(y&lt;=x){vd.className=&#x27;result ok&#x27;;vd.textContent=&#x27;Corridor exists: &#x27;+y.toFixed(0)+&#x27;% ≤ a ≤ &#x27;+x.toFixed(0)+&#x27;% (width &#x27;+(x-y).toFixed(0)+&#x27; pts). Binding ceiling = &#x27;+bind+&#x27;. Pick conservative near &#x27;+y.toFixed(0)+&#x27;%, aggressive near &#x27;+x.toFixed(0)+&#x27;% with a buffer.&#x27;;}
+ else{vd.className=&#x27;result no&#x27;;vd.textContent=&#x27;UNSOLVABLE: y (&#x27;+y.toFixed(0)+&#x27;%) &gt; x (&#x27;+x.toFixed(0)+&#x27;%). Apply one of the five fixes — lower the target, raise allowable drawdown, improve liquidity yield, cut withdrawals, or add income sources.&#x27;;}
+};
+&lt;/script&gt;
+&lt;/div&gt;&lt;script&gt;
+function report(){try{parent.postMessage({type:&#x27;simHeight&#x27;,h:document.body.scrollHeight},&#x27;*&#x27;);}catch(e){}}
+document.addEventListener(&#x27;input&#x27;,()=&gt;{if(window.render)render();report();});
+document.addEventListener(&#x27;change&#x27;,()=&gt;{if(window.render)render();report();});
+document.addEventListener(&#x27;click&#x27;,()=&gt;setTimeout(()=&gt;{report();},60));
+window.addEventListener(&#x27;load&#x27;,()=&gt;{if(window.render)render();report();setTimeout(report,300);});
+if(window.ResizeObserver){new ResizeObserver(report).observe(document.body);}
+&lt;/script&gt;&lt;/body&gt;&lt;/html&gt;" loading="lazy"></iframe></div></section><section class="lesson" id="lesson-9" data-lesson="9"><div class="lesson-head"><div><span class="eyebrow">Part II · Architecture · Cash, bonds, gold &amp; four regimes</span><h2>The defensive sleeve — widening the corridor<span class="paid-badge">PAID</span></h2></div><button class="complete-btn" onclick="toggleComplete(9)">Mark complete</button></div><div class="reading-card"><div class="lesson-reading"><div class="lesson-title-card"><span class="eyebrow">Post 9 · Part II · Architecture</span><h1>The defensive sleeve — widening the corridor</h1><p class="read-time">7 min read</p></div><section class="read-stage stage-hook"><p class="lead">The job of the defensive sleeve is not to 'earn more' and not to 'minimise risk'. Both are wrong answers. Its real job is to widen the corridor [y, x] — your measure of freedom.</p></section><section class="read-stage stage-problem"><h2><span class="stage-num">?</span>The problem</h2><p>Liquidity is not one asset. It's a combination of instruments with different functions, and combining them well is the main lever for getting more room to build the portfolio you actually want.</p></section><section class="read-stage"><h2><span class="stage-num">1</span>The core</h2><p>Cash (money-market funds, deposits, T-bills) is the best immediate liquidity — sellable instantly with no spread loss. In 2026 it yields 3–4% (1–2% real), decent after a decade of zero. But cash barely helps long-term growth: it raises the ceiling x (stable, hold as much as you like) without lowering the floor y (it doesn't move you toward the goal). Growth is the stocks' job.</p><p>Government bonds (long Treasuries) are more complex: they pay a coupon (carry) and, crucially, tend to rise in recessions as stocks fall — a hedge. In 2008 the S&amp;P fell 37% while TLT rose 34%; a 60/40 lost only ~20%. But bonds are a conditional hedge: in the 2022 inflation shock both stocks and TLT fell double digits. So only short Treasuries count as 'Liquidity'; long ones sit in 'Investments'.</p><p>Gold is paradoxical: no carry, no dividend, no growth — it merely preserves purchasing power over history. It barely helps liquidity or growth. But in rare, vital scenarios — strong inflation, monetary distrust, geopolitical crisis — it is the only thing that rises when everything else falls. A 5–15% slice can save the whole structure at the critical moment.</p></section><details class="read-stage stage-deep"><summary>Four macro regimes and the real mission</summary><div class="deep-inner"><p>The economy sits in one of four regimes, set by growth (up/down) and inflation (high/low) — Ray Dalio's framework behind the All Weather Portfolio. Regime 1 (growth + low inflation): stocks shine. Regime 2 (recession + low inflation): long Treasuries win. Regime 3 (growth + high inflation): commodities and gold. Regime 4 (stagflation): gold, TIPS, partly cash — almost everything else suffers. Three defensive assets (cash + bonds + gold) cover all four, which is exactly why the sleeve must be a combination — one asset is never enough.</p><p>The real mission: widen the corridor. Width W = x − y is the investor's freedom. Good defence does two things at once — it lowers y via carry and raises x via hedging and stability. The right question is not 'how much stock do I want?' but 'what composition of defence lets me hold the maximum stock without destroying capital, liquidity and freedom?' Liquidity is primary; investments are the consequence — not the reverse.</p></div></details><section class="read-stage stage-takeaway"><h2><span class="stage-num">★</span>Takeaway</h2><p>The defensive sleeve is a combination — cash for liquidity, bonds for recession hedging, gold for extreme scenarios. Its purpose is to widen the corridor W = x − y, your freedom to manoeuvre.</p></section><section class="read-stage stage-action"><h2><span class="stage-num">✓</span>Put it to work</h2><ul class="action-list"><li>Build defence as a mix (roughly 40–50% cash, 30–40% bonds, 10–20% gold), not a single asset.</li><li>Keep only short Treasuries in 'Liquidity'; move long bonds to 'Investments'.</li><li>Reframe the question: what defence lets me hold the most stock safely?</li></ul></section><section class="read-stage stage-bridge"><h2><span class="stage-num">→</span>Where this leads</h2><p>Theory complete: the corridor, the three defensive functions, the four regimes. Now the operational protocol — nine steps that turn it into a living portfolio.</p></section></div></div><div class="selfcheck"><h3>✓ Self-check</h3><p class="sc-sub">Answer, then click to reveal. Progress is not gated on this.</p><div class="q"><p class="qt">What is the true purpose of the defensive sleeve?</p><button class="opt" data-correct="0" onclick="checkOpt(this)">To maximise income</button><button class="opt" data-correct="1" onclick="checkOpt(this)">To widen the corridor W = x − y (freedom of action)</button><button class="opt" data-correct="0" onclick="checkOpt(this)">To eliminate all risk</button><div class="explain">Good defence lowers y via carry and raises x via hedging — both widen the corridor, the investor's real measure of freedom.</div></div><div class="q"><p class="qt">Which asset is the only reliable riser during strong inflation or geopolitical crisis?</p><button class="opt" data-correct="0" onclick="checkOpt(this)">Long Treasuries</button><button class="opt" data-correct="1" onclick="checkOpt(this)">Gold</button><button class="opt" data-correct="0" onclick="checkOpt(this)">Cash</button><div class="explain">Gold has no carry but rises when paper money is distrusted. A 5–15% slice can rescue the structure in extreme scenarios.</div></div></div><div class="sim-shell"><div class="sim-title">Four macro regimes matrix <small>Pick growth × inflation, see what works</small></div><iframe class="sim-frame" srcdoc="&lt;!doctype html&gt;&lt;html&gt;&lt;head&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width,initial-scale=1&quot;&gt;&lt;style&gt;
+:root{--bg:#f5f7fa;--card:#fff;--ink:#1f2d3d;--muted:#637085;--line:#e2e8f0;
+--accent:#176b57;--accent2:#2f86a6;--good:#24865f;--warn:#d79822;--bad:#c0392b;}
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter,-apple-system,BlinkMacSystemFont,&quot;Segoe UI&quot;,Roboto,Arial,sans-serif;
+background:var(--bg);color:var(--ink);line-height:1.5;padding:18px}
+.wrap{max-width:720px;margin:0 auto}
+h3{margin:0 0 4px;font-size:1.05rem}
+.sub{color:var(--muted);font-size:.85rem;margin:0 0 16px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:14px;
+box-shadow:0 6px 18px rgba(23,36,47,.05)}
+label{display:block;font-size:.82rem;font-weight:700;color:var(--muted);margin:0 0 6px}
+.row{display:flex;gap:14px;flex-wrap:wrap}
+.row&gt;div{flex:1;min-width:150px}
+input[type=range]{width:100%;accent-color:var(--accent)}
+input[type=number],select{width:100%;padding:9px 10px;border:1px solid var(--line);border-radius:10px;
+font:inherit;color:var(--ink);background:#fff}
+.val{font-weight:800;color:var(--accent)}
+.big{font-size:2rem;font-weight:900;line-height:1.1}
+.chip{display:inline-block;padding:5px 11px;border-radius:999px;font-size:.8rem;font-weight:800}
+.bar{height:26px;border-radius:8px;background:#eef2f4;overflow:hidden;display:flex}
+.bar&gt;span{display:flex;align-items:center;justify-content:center;color:#fff;font-size:.75rem;font-weight:800;
+white-space:nowrap;transition:.3s}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.card{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:14px}
+.card h4{margin:0 0 6px;font-size:.9rem}
+.muted{color:var(--muted);font-size:.85rem}
+.result{border-radius:12px;padding:16px;font-weight:700;margin-top:6px}
+.ok{background:#e6f4ec;color:#176b57;border:1px solid #b9ddcd}
+.no{background:#fbe9e7;color:#c0392b;border:1px solid #f0c4bd}
+.warnbox{background:#fff8ec;color:#a66a08;border:1px solid #eddcb8}
+button.tog{border:1px solid var(--line);background:#fff;border-radius:10px;padding:9px 12px;font-weight:700;
+cursor:pointer;color:var(--ink)}
+button.tog.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+button.tog.off{background:#fbe9e7;color:#c0392b;border-color:#f0c4bd}
+.quad{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.quad button{padding:14px 10px;border:1px solid var(--line);background:#fff;border-radius:12px;cursor:pointer;
+text-align:left;font:inherit}
+.quad button.sel{border-color:var(--accent);box-shadow:0 0 0 2px rgba(23,107,87,.2)}
+.quad small{display:block;color:var(--muted);font-size:.72rem;margin-top:3px}
+table{width:100%;border-collapse:collapse;font-size:.85rem}
+td,th{padding:7px 6px;border-bottom:1px solid var(--line);text-align:left}
+th{color:var(--muted);font-weight:700}
+.pill{font-weight:800;font-size:.78rem;padding:3px 9px;border-radius:999px}
+svg{max-width:100%}
+&lt;/style&gt;&lt;/head&gt;&lt;body&gt;&lt;div class=&quot;wrap&quot;&gt;
+&lt;h3&gt;Four macro regimes&lt;/h3&gt;
+&lt;p class=&quot;sub&quot;&gt;Growth × inflation gives four quadrants. Pick one and see what works — and why the sleeve must be a mix.&lt;/p&gt;
+&lt;div class=&quot;panel&quot;&gt;
+ &lt;div class=&quot;quad&quot; id=&quot;quad&quot;&gt;
+   &lt;button data-r=&quot;1&quot;&gt;&lt;b&gt;Growth + Low inflation&lt;/b&gt;&lt;small&gt;2010–2019&lt;/small&gt;&lt;/button&gt;
+   &lt;button data-r=&quot;3&quot;&gt;&lt;b&gt;Growth + High inflation&lt;/b&gt;&lt;small&gt;1970s · 2021–22&lt;/small&gt;&lt;/button&gt;
+   &lt;button data-r=&quot;2&quot;&gt;&lt;b&gt;Recession + Low inflation&lt;/b&gt;&lt;small&gt;2008–09 · early 2020&lt;/small&gt;&lt;/button&gt;
+   &lt;button data-r=&quot;4&quot;&gt;&lt;b&gt;Stagflation&lt;/b&gt;&lt;small&gt;late 1970s&lt;/small&gt;&lt;/button&gt;
+ &lt;/div&gt;
+&lt;/div&gt;
+&lt;div class=&quot;panel&quot;&gt;
+  &lt;div class=&quot;big&quot; id=&quot;rn&quot;&gt;—&lt;/div&gt;
+  &lt;p&gt;&lt;b style=&quot;color:var(--good)&quot;&gt;Works:&lt;/b&gt; &lt;span id=&quot;works&quot;&gt;&lt;/span&gt;&lt;/p&gt;
+  &lt;p&gt;&lt;b style=&quot;color:var(--bad)&quot;&gt;Fails:&lt;/b&gt; &lt;span id=&quot;fails&quot;&gt;&lt;/span&gt;&lt;/p&gt;
+  &lt;p class=&quot;muted&quot; id=&quot;cover&quot;&gt;&lt;/p&gt;
+&lt;/div&gt;
+&lt;script&gt;
+var R={
+ &#x27;1&#x27;:{n:&#x27;Regime 1 — Goldilocks&#x27;,w:&#x27;Stocks (especially growth), mid-grade corporate bonds&#x27;,f:&#x27;Gold, defensive assets&#x27;,c:&#x27;Covered by stocks themselves.&#x27;},
+ &#x27;2&#x27;:{n:&#x27;Regime 2 — Disinflationary recession&#x27;,w:&#x27;Long Treasuries (TLT) — falling rates + flight to safety&#x27;,f:&#x27;Cyclical stocks, commodities&#x27;,c:&#x27;Covered by bonds (and partly cash).&#x27;},
+ &#x27;3&#x27;:{n:&#x27;Regime 3 — Reflation&#x27;,w:&#x27;Commodities, gold, real estate, commodity stocks&#x27;,f:&#x27;Long bonds, fast-growth stocks&#x27;,c:&#x27;Covered by gold.&#x27;},
+ &#x27;4&#x27;:{n:&#x27;Regime 4 — Stagflation&#x27;,w:&#x27;Gold, TIPS, partly cash&#x27;,f:&#x27;Almost everything else — stocks AND ordinary bonds&#x27;,c:&#x27;Covered by gold + cash. The hardest regime.&#x27;}
+};
+window.render=function(){};
+document.getElementById(&#x27;quad&#x27;).addEventListener(&#x27;click&#x27;,function(ev){
+ var b=ev.target.closest(&#x27;button&#x27;); if(!b)return;
+ [].forEach.call(this.children,function(c){c.classList.remove(&#x27;sel&#x27;);}); b.classList.add(&#x27;sel&#x27;);
+ var r=R[b.dataset.r];
+ document.getElementById(&#x27;rn&#x27;).textContent=r.n;
+ document.getElementById(&#x27;works&#x27;).textContent=r.w;
+ document.getElementById(&#x27;fails&#x27;).textContent=r.f;
+ document.getElementById(&#x27;cover&#x27;).textContent=&#x27;Defensive coverage: &#x27;+r.c+&#x27; Three assets (cash + bonds + gold) span all four regimes — one asset is never enough.&#x27;;
+});
+&lt;/script&gt;
+&lt;/div&gt;&lt;script&gt;
+function report(){try{parent.postMessage({type:&#x27;simHeight&#x27;,h:document.body.scrollHeight},&#x27;*&#x27;);}catch(e){}}
+document.addEventListener(&#x27;input&#x27;,()=&gt;{if(window.render)render();report();});
+document.addEventListener(&#x27;change&#x27;,()=&gt;{if(window.render)render();report();});
+document.addEventListener(&#x27;click&#x27;,()=&gt;setTimeout(()=&gt;{report();},60));
+window.addEventListener(&#x27;load&#x27;,()=&gt;{if(window.render)render();report();setTimeout(report,300);});
+if(window.ResizeObserver){new ResizeObserver(report).observe(document.body);}
+&lt;/script&gt;&lt;/body&gt;&lt;/html&gt;" loading="lazy"></iframe></div></section><section class="lesson" id="lesson-10" data-lesson="10"><div class="lesson-head"><div><span class="eyebrow">Part II · Architecture · From theory to a living portfolio</span><h2>Nine steps, Mark, and the gyroscope<span class="paid-badge">PAID</span></h2></div><button class="complete-btn" onclick="toggleComplete(10)">Mark complete</button></div><div class="reading-card"><div class="lesson-reading"><div class="lesson-title-card"><span class="eyebrow">Post 10 · Part II · Architecture</span><h1>Nine steps, Mark, and the gyroscope</h1><p class="read-time">8 min read</p></div><section class="read-stage stage-hook"><p class="lead">You have all the theory. Now the operational protocol: nine steps that turn formulas into a working portfolio, plus how to steer it as markets move — like a gyroscope, not a toggle switch.</p></section><section class="read-stage stage-problem"><h2><span class="stage-num">?</span>The problem</h2><p>A blueprint is not a house. The danger is managing a built portfolio by violent switches — 'all into stocks / all into cash' on the latest news — which destroys discipline and almost always underperforms the plan.</p></section><section class="read-stage"><h2><span class="stage-num">1</span>The core</h2><p>The nine steps: (1) Define owner parameters — target z, allowable drawdown D*, withdrawal rate v, external income q, no-sell horizon H. (2) Fix expected returns and stress parameters per asset class. (3) Choose an initial defensive mix. (4) Compute the lower bound y. (5) Compute the upper bound x = min of the three limiters. (6) Test whether y ≤ x — if not, apply one of the five fixes. (7) Pick the stock share inside the corridor (conservative near y, aggressive near x with a buffer). (8) Set withdrawal rules — spend carry first, then cash, then bonds, then gold, stocks last. (9) Set review cadence — monthly weights, quarterly regime, annual full recompute.</p><p>Worked example — Mark, 45. A business owner with $500k, no withdrawals, a 15+ year horizon, target CPI + 4%, tolerant of −25%. His floor comes to y ≈ 45%, his ceiling to x_DD ≈ 44% — and 45% &gt; 44%, unsolvable by a single point. He lowers the target to CPI + 3.5%, giving y ≈ 36% ≤ 44%: a corridor 8 points wide. He picks a = 40% with a buffer. Final structure: 40% stocks, 30% cash, 18% bonds, 12% gold — ready for all four macro regimes.</p><p>Then the gyroscope. Don't switch violently; make smooth 0.5–2% rebalancing steps that preserve the portfolio's orientation. The macro regime sets the ceiling of exposure you allow; the market regime sets the speed you move toward it. On a bull market, let stocks drift toward the upper bound but never buy above it; on a bear market, drift toward the lower bound without panic-selling; on neutral, hold the middle.</p></section><details class="read-stage stage-deep"><summary>The liquidity-restoration rule — sell the umbrella in sunshine</summary><div class="deep-inner"><p>After a strong stock rally, liquidity gets 'eaten' by drift: if you start 80/20 and stocks rise 50%, the mix becomes 86/14. The liquidity you'll need in the next crisis has quietly shrunk. The restoration rule: after the regime normalises, direct part of the attacking sleeve's profit back into liquidity to return to target — e.g. sell 6% of stocks into cash to restore 80/20.</p><p>This defies intuition — why sell what's rising? Because the portfolio's job is not to maximise profit in good times but to survive the bad. It's the 'sell the umbrella in sunshine' principle: restore liquidity while calm and cheap, not during the next storm when defensive assets have already repriced up on demand.</p></div></details><section class="read-stage stage-takeaway"><h2><span class="stage-num">★</span>Takeaway</h2><p>Run the nine-step protocol to get a blueprint, then steer it like a gyroscope — smooth 0.5–2% steps, macro setting the ceiling and market setting the speed — and restore liquidity in the sunshine.</p></section><section class="read-stage stage-action"><h2><span class="stage-num">✓</span>Put it to work</h2><ul class="action-list"><li>Walk the nine steps in order; don't skip the solvability test at step 6.</li><li>Rebalance in small 0.5–2% steps over weeks, never all-in-one-day switches.</li><li>After a rally, sell a slice of winners back into liquidity to restore your target mix.</li></ul></section><section class="read-stage stage-bridge"><h2><span class="stage-num">→</span>Where this leads</h2><p>The blueprint is built. But a blueprint won't stop your own hand from hitting 'sell everything' in a panic. For that you need a code of law: the Investment Constitution.</p></section></div></div><div class="selfcheck"><h3>✓ Self-check</h3><p class="sc-sub">Answer, then click to reveal. Progress is not gated on this.</p><div class="q"><p class="qt">How should you adjust a built portfolio as regimes change?</p><button class="opt" data-correct="0" onclick="checkOpt(this)">Violent switches based on the latest news</button><button class="opt" data-correct="1" onclick="checkOpt(this)">Smooth 0.5–2% gyroscope-style rebalancing steps</button><button class="opt" data-correct="0" onclick="checkOpt(this)">Never touch it at all</button><div class="explain">The gyroscope makes small, steady adjustments that preserve orientation. Violent switches destroy discipline and underperform.</div></div><div class="q"><p class="qt">After stocks rally and your mix drifts from 80/20 to 86/14, what does the restoration rule say?</p><button class="opt" data-correct="0" onclick="checkOpt(this)">Buy more stocks to keep the momentum</button><button class="opt" data-correct="1" onclick="checkOpt(this)">Sell a slice of winners back into liquidity to restore the target</button><button class="opt" data-correct="0" onclick="checkOpt(this)">Do nothing — drift is fine</button><div class="explain">Restore liquidity in the sunshine. Sell ~6% of stocks into cash to return to 80/20 before the next storm reprices defence.</div></div></div><div class="product-note" style="margin:14px 0;padding:14px 18px;border-radius:14px;background:var(--surface2);border:1px solid var(--line);font-size:.92rem;color:var(--ink)">Not sure which macro regime you're in right now? Check it with our <b>Macro Regime Switcher</b> before you set your gyroscope targets below.</div><div class="sim-shell"><div class="sim-title">Gyroscope rebalancer <small>Macro + market regime → target &amp; step</small></div><iframe class="sim-frame" srcdoc="&lt;!doctype html&gt;&lt;html&gt;&lt;head&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width,initial-scale=1&quot;&gt;&lt;style&gt;
+:root{--bg:#f5f7fa;--card:#fff;--ink:#1f2d3d;--muted:#637085;--line:#e2e8f0;
+--accent:#176b57;--accent2:#2f86a6;--good:#24865f;--warn:#d79822;--bad:#c0392b;}
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter,-apple-system,BlinkMacSystemFont,&quot;Segoe UI&quot;,Roboto,Arial,sans-serif;
+background:var(--bg);color:var(--ink);line-height:1.5;padding:18px}
+.wrap{max-width:720px;margin:0 auto}
+h3{margin:0 0 4px;font-size:1.05rem}
+.sub{color:var(--muted);font-size:.85rem;margin:0 0 16px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:14px;
+box-shadow:0 6px 18px rgba(23,36,47,.05)}
+label{display:block;font-size:.82rem;font-weight:700;color:var(--muted);margin:0 0 6px}
+.row{display:flex;gap:14px;flex-wrap:wrap}
+.row&gt;div{flex:1;min-width:150px}
+input[type=range]{width:100%;accent-color:var(--accent)}
+input[type=number],select{width:100%;padding:9px 10px;border:1px solid var(--line);border-radius:10px;
+font:inherit;color:var(--ink);background:#fff}
+.val{font-weight:800;color:var(--accent)}
+.big{font-size:2rem;font-weight:900;line-height:1.1}
+.chip{display:inline-block;padding:5px 11px;border-radius:999px;font-size:.8rem;font-weight:800}
+.bar{height:26px;border-radius:8px;background:#eef2f4;overflow:hidden;display:flex}
+.bar&gt;span{display:flex;align-items:center;justify-content:center;color:#fff;font-size:.75rem;font-weight:800;
+white-space:nowrap;transition:.3s}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.card{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:14px}
+.card h4{margin:0 0 6px;font-size:.9rem}
+.muted{color:var(--muted);font-size:.85rem}
+.result{border-radius:12px;padding:16px;font-weight:700;margin-top:6px}
+.ok{background:#e6f4ec;color:#176b57;border:1px solid #b9ddcd}
+.no{background:#fbe9e7;color:#c0392b;border:1px solid #f0c4bd}
+.warnbox{background:#fff8ec;color:#a66a08;border:1px solid #eddcb8}
+button.tog{border:1px solid var(--line);background:#fff;border-radius:10px;padding:9px 12px;font-weight:700;
+cursor:pointer;color:var(--ink)}
+button.tog.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+button.tog.off{background:#fbe9e7;color:#c0392b;border-color:#f0c4bd}
+.quad{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.quad button{padding:14px 10px;border:1px solid var(--line);background:#fff;border-radius:12px;cursor:pointer;
+text-align:left;font:inherit}
+.quad button.sel{border-color:var(--accent);box-shadow:0 0 0 2px rgba(23,107,87,.2)}
+.quad small{display:block;color:var(--muted);font-size:.72rem;margin-top:3px}
+table{width:100%;border-collapse:collapse;font-size:.85rem}
+td,th{padding:7px 6px;border-bottom:1px solid var(--line);text-align:left}
+th{color:var(--muted);font-weight:700}
+.pill{font-weight:800;font-size:.78rem;padding:3px 9px;border-radius:999px}
+svg{max-width:100%}
+&lt;/style&gt;&lt;/head&gt;&lt;body&gt;&lt;div class=&quot;wrap&quot;&gt;
+&lt;h3&gt;Gyroscope rebalancer&lt;/h3&gt;
+&lt;p class=&quot;sub&quot;&gt;Macro sets the ceiling of exposure; the market sets the speed you move toward it. No violent switches.&lt;/p&gt;
+&lt;div class=&quot;panel&quot;&gt;
+ &lt;div class=&quot;row&quot;&gt;
+  &lt;div&gt;&lt;label&gt;Macro regime (sets the ceiling)&lt;/label&gt;&lt;select id=&quot;macro&quot;&gt;
+    &lt;option value=&quot;g&quot;&gt;Growth + low inflation → near upper bound&lt;/option&gt;
+    &lt;option value=&quot;n&quot; selected&gt;Neutral → middle&lt;/option&gt;
+    &lt;option value=&quot;r&quot;&gt;Growth + high inflation / recession → near lower bound&lt;/option&gt;&lt;/select&gt;&lt;/div&gt;
+  &lt;div&gt;&lt;label&gt;Market regime (sets the speed)&lt;/label&gt;&lt;select id=&quot;mkt&quot;&gt;
+    &lt;option value=&quot;bull&quot;&gt;Bull — let winners drift up&lt;/option&gt;
+    &lt;option value=&quot;neu&quot; selected&gt;Neutral — hold the middle&lt;/option&gt;
+    &lt;option value=&quot;bear&quot;&gt;Bear — drift down, no panic&lt;/option&gt;&lt;/select&gt;&lt;/div&gt;
+ &lt;/div&gt;
+ &lt;p class=&quot;muted&quot; style=&quot;margin-top:8px&quot;&gt;Corridor for this example: 27% ≤ a ≤ 44%.&lt;/p&gt;
+&lt;/div&gt;
+&lt;div class=&quot;panel&quot;&gt;
+  &lt;div class=&quot;bar&quot; style=&quot;height:30px;position:relative;background:#eef2f4&quot;&gt;
+    &lt;span id=&quot;fill&quot; style=&quot;background:var(--accent);width:35%&quot;&gt;target a&lt;/span&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;big&quot; id=&quot;target&quot; style=&quot;margin-top:10px&quot;&gt;—&lt;/div&gt;
+  &lt;p class=&quot;muted&quot; id=&quot;advice&quot;&gt;&lt;/p&gt;
+  &lt;div class=&quot;card&quot;&gt;&lt;b&gt;Rebalance step:&lt;/b&gt; &lt;span id=&quot;step&quot;&gt;&lt;/span&gt;&lt;/div&gt;
+&lt;/div&gt;
+&lt;script&gt;
+var LO=27,HI=44;
+window.render=function(){
+ var macro=document.getElementById(&#x27;macro&#x27;).value, mkt=document.getElementById(&#x27;mkt&#x27;).value;
+ var ceil = macro===&#x27;g&#x27;?HI : macro===&#x27;r&#x27;?LO+3 : (LO+HI)/2;
+ var target = mkt===&#x27;bull&#x27;?ceil : mkt===&#x27;bear&#x27;?LO : (LO+ceil)/2;
+ target=Math.max(LO,Math.min(HI,target));
+ document.getElementById(&#x27;fill&#x27;).style.width=((target-LO)/(HI-LO)*80+10)+&#x27;%&#x27;;
+ document.getElementById(&#x27;target&#x27;).textContent=&#x27;Target stock share ≈ &#x27;+target.toFixed(0)+&#x27;%&#x27;;
+ var step = mkt===&#x27;neu&#x27;?&#x27;0.5–1% — steady, no rush&#x27; : &#x27;1–2% per pass, spread over weeks&#x27;;
+ document.getElementById(&#x27;step&#x27;).textContent=step;
+ var adv=document.getElementById(&#x27;advice&#x27;);
+ var a = mkt===&#x27;bull&#x27;?&#x27;Let winners drift toward the ceiling — but never buy above it.&#x27; :
+         mkt===&#x27;bear&#x27;?&#x27;Drift to the lower bound: don\&#x27;t panic-sell, gradually trim risk and top up defence.&#x27; :
+         &#x27;Hold the middle of the corridor. No sudden moves.&#x27;;
+ adv.textContent = a + &#x27; Macro &#x27;+(macro===&#x27;g&#x27;?&#x27;(growth+low inflation) lifts the ceiling&#x27;:macro===&#x27;r&#x27;?&#x27;(inflation/recession) pulls the ceiling down&#x27;:&#x27;(neutral) keeps the ceiling mid&#x27;);+&#x27;.&#x27;;
+};
+&lt;/script&gt;
+&lt;/div&gt;&lt;script&gt;
+function report(){try{parent.postMessage({type:&#x27;simHeight&#x27;,h:document.body.scrollHeight},&#x27;*&#x27;);}catch(e){}}
+document.addEventListener(&#x27;input&#x27;,()=&gt;{if(window.render)render();report();});
+document.addEventListener(&#x27;change&#x27;,()=&gt;{if(window.render)render();report();});
+document.addEventListener(&#x27;click&#x27;,()=&gt;setTimeout(()=&gt;{report();},60));
+window.addEventListener(&#x27;load&#x27;,()=&gt;{if(window.render)render();report();setTimeout(report,300);});
+if(window.ResizeObserver){new ResizeObserver(report).observe(document.body);}
+&lt;/script&gt;&lt;/body&gt;&lt;/html&gt;" loading="lazy"></iframe></div></section><section class="lesson" id="lesson-11" data-lesson="11"><div class="lesson-head"><div><span class="eyebrow">Part III · Constitution · The law of the portfolio</span><h2>The Investment Constitution<span class="paid-badge">PAID</span></h2></div><button class="complete-btn" onclick="toggleComplete(11)">Mark complete</button></div><div class="reading-card"><div class="lesson-reading"><div class="lesson-title-card"><span class="eyebrow">Post 11 · Part III · Constitution</span><h1>The Investment Constitution</h1><p class="read-time">8 min read</p></div><section class="read-stage stage-hook"><p class="lead">Every country has a constitution — a basic law above any single official's decision. An investor needs the same: a set of rules that stands above any 'brilliant idea', any fear, any euphoria. If an idea conflicts with a rule, the rule wins. Always.</p></section><section class="read-stage stage-problem"><h2><span class="stage-num">?</span>The problem</h2><p>At the moment of decision you are not the calm person who wrote the plan. When NVIDIA jumps 25% you become a victim of FOMO; when the portfolio falls 20% and the screens turn red you become a victim of panic. The 'smart you' is locked out by the emotional storm.</p></section><section class="read-stage"><h2><span class="stage-num">1</span>The core</h2><p>The Constitution is the voice of your 'smart self', recorded in advance — like the note you leave yourself before a party: don't call your ex, don't buy anything on eBay, don't open a brokerage account. When sober you know what to do; when emotional you forget. Written rules that fire automatically protect you even when memory, rationality and discipline have temporarily switched off. It is not a limit on freedom — it is the protection of freedom.</p><p>The architecture has four levels: Principles → Admission filters → Regimes → Execution &amp; control. Level 1, Principles, are six foundational rules — chief among them Anti-Ruin: no decision may create a situation in which you can be forced to act. No margin call, no cash-flow gap, no forced liquidation by a creditor's or broker's choice. Remember LTCM — the best minds in finance, destroyed not by a wrong strategy but by 25:1 leverage that made forced liquidation possible when Russia defaulted in 1998.</p><p>Level 2, Admission filters, is the QPTA test every trade must pass. Q — Quality: do I understand what I'm buying, well enough to explain it to a five-year-old? P — Price: is it reasonable versus fair value? T — Timing: does the macro regime favour this asset class? A — Allocation: does it fit the architecture without breaking class, sector or single-position limits? One 'no' and the trade is forbidden — not 'delayed', not 'smaller', forbidden. Level 3, Regimes, is a traffic light (macro, market, and per-asset trend) that sets limits automatically. Level 4, Execution, is the daily routine — a trade card filled before the trade, a decision journal, weekly and quarterly reviews.</p></section><details class="read-stage stage-deep"><summary>Alex vs Joe — how the Constitution saves you from yourself</summary><div class="deep-inner"><p>April 2025, the tariff war: the S&amp;P fell ~15% in three weeks, VIX spiked from 15 to 35–40, and the feeds screamed collapse. Two investors, near identical 60/30/10 portfolios. Alex has no Constitution. He knows the theory — 'don't sell at the bottom' — but knowledge means nothing in panic. On 18 April he cracks, sells 70% of his stocks near the low, locks a real loss, then watches the market recover without him. His final damage: −15–20% in a year the market finished up.</p><p>Joe has a Constitution. It says: the Market regime flipped to Bear, so directional heat drops to 3% and new YELLOW buys are forbidden — but GREEN positions (quality businesses with stable cash flows) are not sold automatically; they need a fundamental stop, not tariff noise. So Joe cuts new risk, tightens hedges, and does not touch the core. Two months later the market rebounds and his capital is nearly intact. The difference wasn't intelligence or courage — both read the same books. It was an external rule that held when emotion tried to break it.</p></div></details><section class="read-stage stage-takeaway"><h2><span class="stage-num">★</span>Takeaway</h2><p>The Constitution is the voice of your calm self, recorded before the storm. Its architecture — Principles → QPTA filters → Regimes → Execution — and its Anti-Ruin principle protect you from the only tyrant that truly threatens your portfolio: you, mid-panic.</p></section><section class="read-stage stage-action"><h2><span class="stage-num">✓</span>Put it to work</h2><ul class="action-list"><li>Adopt Anti-Ruin: never create any situation where you can be forced to act (no margin calls).</li><li>Run every trade through QPTA — one 'no' forbids the trade, full stop.</li><li>Fill a trade card before each trade and keep a decision journal for learning.</li></ul></section><section class="read-stage stage-bridge"><h2><span class="stage-num">→</span>Where this leads</h2><p>The Constitution needs concrete numbers: how big can any one position be, and how is that size computed? That's the colour classification and the position-sizing formula.</p></section></div></div><div class="selfcheck"><h3>✓ Self-check</h3><p class="sc-sub">Answer, then click to reveal. Progress is not gated on this.</p><div class="q"><p class="qt">What is the Anti-Ruin principle?</p><button class="opt" data-correct="0" onclick="checkOpt(this)">Try to avoid risk in general</button><button class="opt" data-correct="1" onclick="checkOpt(this)">A categorical ban on creating any situation where you can be forced to act</button><button class="opt" data-correct="0" onclick="checkOpt(this)">Always keep 50% in cash</button><div class="explain">Anti-Ruin is an architectural boundary — no margin call, no forced liquidation. LTCM died by violating it with 25:1 leverage.</div></div><div class="q"><p class="qt">In the QPTA test, what happens if a trade fails even one letter?</p><button class="opt" data-correct="0" onclick="checkOpt(this)">Take a smaller position</button><button class="opt" data-correct="1" onclick="checkOpt(this)">The trade is forbidden — not delayed, not smaller</button><button class="opt" data-correct="0" onclick="checkOpt(this)">Delay it a week</button><div class="explain">One 'no' forbids the trade outright. This hard rule is what separates professional discipline from amateur improvisation.</div></div></div><div class="sim-shell"><div class="sim-title">QPTA admission gate <small>Run a trade through the four filters</small></div><iframe class="sim-frame" srcdoc="&lt;!doctype html&gt;&lt;html&gt;&lt;head&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width,initial-scale=1&quot;&gt;&lt;style&gt;
+:root{--bg:#f5f7fa;--card:#fff;--ink:#1f2d3d;--muted:#637085;--line:#e2e8f0;
+--accent:#176b57;--accent2:#2f86a6;--good:#24865f;--warn:#d79822;--bad:#c0392b;}
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter,-apple-system,BlinkMacSystemFont,&quot;Segoe UI&quot;,Roboto,Arial,sans-serif;
+background:var(--bg);color:var(--ink);line-height:1.5;padding:18px}
+.wrap{max-width:720px;margin:0 auto}
+h3{margin:0 0 4px;font-size:1.05rem}
+.sub{color:var(--muted);font-size:.85rem;margin:0 0 16px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:14px;
+box-shadow:0 6px 18px rgba(23,36,47,.05)}
+label{display:block;font-size:.82rem;font-weight:700;color:var(--muted);margin:0 0 6px}
+.row{display:flex;gap:14px;flex-wrap:wrap}
+.row&gt;div{flex:1;min-width:150px}
+input[type=range]{width:100%;accent-color:var(--accent)}
+input[type=number],select{width:100%;padding:9px 10px;border:1px solid var(--line);border-radius:10px;
+font:inherit;color:var(--ink);background:#fff}
+.val{font-weight:800;color:var(--accent)}
+.big{font-size:2rem;font-weight:900;line-height:1.1}
+.chip{display:inline-block;padding:5px 11px;border-radius:999px;font-size:.8rem;font-weight:800}
+.bar{height:26px;border-radius:8px;background:#eef2f4;overflow:hidden;display:flex}
+.bar&gt;span{display:flex;align-items:center;justify-content:center;color:#fff;font-size:.75rem;font-weight:800;
+white-space:nowrap;transition:.3s}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.card{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:14px}
+.card h4{margin:0 0 6px;font-size:.9rem}
+.muted{color:var(--muted);font-size:.85rem}
+.result{border-radius:12px;padding:16px;font-weight:700;margin-top:6px}
+.ok{background:#e6f4ec;color:#176b57;border:1px solid #b9ddcd}
+.no{background:#fbe9e7;color:#c0392b;border:1px solid #f0c4bd}
+.warnbox{background:#fff8ec;color:#a66a08;border:1px solid #eddcb8}
+button.tog{border:1px solid var(--line);background:#fff;border-radius:10px;padding:9px 12px;font-weight:700;
+cursor:pointer;color:var(--ink)}
+button.tog.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+button.tog.off{background:#fbe9e7;color:#c0392b;border-color:#f0c4bd}
+.quad{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.quad button{padding:14px 10px;border:1px solid var(--line);background:#fff;border-radius:12px;cursor:pointer;
+text-align:left;font:inherit}
+.quad button.sel{border-color:var(--accent);box-shadow:0 0 0 2px rgba(23,107,87,.2)}
+.quad small{display:block;color:var(--muted);font-size:.72rem;margin-top:3px}
+table{width:100%;border-collapse:collapse;font-size:.85rem}
+td,th{padding:7px 6px;border-bottom:1px solid var(--line);text-align:left}
+th{color:var(--muted);font-weight:700}
+.pill{font-weight:800;font-size:.78rem;padding:3px 9px;border-radius:999px}
+svg{max-width:100%}
+&lt;/style&gt;&lt;/head&gt;&lt;body&gt;&lt;div class=&quot;wrap&quot;&gt;
+&lt;h3&gt;QPTA admission gate&lt;/h3&gt;
+&lt;p class=&quot;sub&quot;&gt;Every trade must pass four filters. One &quot;no&quot; and the trade is forbidden — not delayed, not smaller.&lt;/p&gt;
+&lt;div class=&quot;panel&quot;&gt;
+ &lt;table&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Q — Quality&lt;/b&gt;&lt;br&gt;&lt;span class=&quot;muted&quot;&gt;Do I understand the business well enough to explain it to a five-year-old?&lt;/span&gt;&lt;/td&gt;
+      &lt;td&gt;&lt;button class=&quot;tog on&quot; data-k=&quot;q&quot;&gt;Yes&lt;/button&gt;&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;P — Price&lt;/b&gt;&lt;br&gt;&lt;span class=&quot;muted&quot;&gt;Is it reasonable vs fair value?&lt;/span&gt;&lt;/td&gt;
+      &lt;td&gt;&lt;button class=&quot;tog on&quot; data-k=&quot;p&quot;&gt;Yes&lt;/button&gt;&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;T — Timing&lt;/b&gt;&lt;br&gt;&lt;span class=&quot;muted&quot;&gt;Does the macro regime favour this asset class?&lt;/span&gt;&lt;/td&gt;
+      &lt;td&gt;&lt;button class=&quot;tog on&quot; data-k=&quot;t&quot;&gt;Yes&lt;/button&gt;&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;A — Allocation&lt;/b&gt;&lt;br&gt;&lt;span class=&quot;muted&quot;&gt;Does it fit without breaking class/sector/position limits?&lt;/span&gt;&lt;/td&gt;
+      &lt;td&gt;&lt;button class=&quot;tog on&quot; data-k=&quot;a&quot;&gt;Yes&lt;/button&gt;&lt;/td&gt;&lt;/tr&gt;
+ &lt;/table&gt;
+&lt;/div&gt;
+&lt;div class=&quot;panel&quot; style=&quot;text-align:center&quot;&gt;
+  &lt;div class=&quot;big&quot; id=&quot;light&quot;&gt;—&lt;/div&gt;
+  &lt;p class=&quot;muted&quot; id=&quot;why&quot;&gt;&lt;/p&gt;
+&lt;/div&gt;
+&lt;script&gt;
+var st={q:1,p:1,t:1,a:1};
+document.querySelectorAll(&#x27;.tog&#x27;).forEach(function(b){
+ b.addEventListener(&#x27;click&#x27;,function(){
+   st[b.dataset.k]^=1;
+   b.classList.toggle(&#x27;on&#x27;,!!st[b.dataset.k]);
+   b.classList.toggle(&#x27;off&#x27;,!st[b.dataset.k]);
+   b.textContent=st[b.dataset.k]?&#x27;Yes&#x27;:&#x27;No&#x27;;
+   render();
+ });
+});
+window.render=function(){
+ var fails=Object.keys(st).filter(function(k){return !st[k];});
+ var l=document.getElementById(&#x27;light&#x27;), w=document.getElementById(&#x27;why&#x27;);
+ if(fails.length===0){l.textContent=&#x27;✓ TRADE ALLOWED&#x27;;l.style.color=&#x27;var(--good)&#x27;;
+   w.textContent=&#x27;All four filters passed. Proceed to sizing (see Post 12).&#x27;;}
+ else{l.textContent=&#x27;✕ TRADE FORBIDDEN&#x27;;l.style.color=&#x27;var(--bad)&#x27;;
+   w.textContent=&#x27;Failed: &#x27;+fails.map(function(k){return k.toUpperCase();}).join(&#x27;, &#x27;)+&#x27;. One &quot;no&quot; is a full stop — not &quot;smaller&quot;, not &quot;later&quot;.&#x27;;}
+};
+&lt;/script&gt;
+&lt;/div&gt;&lt;script&gt;
+function report(){try{parent.postMessage({type:&#x27;simHeight&#x27;,h:document.body.scrollHeight},&#x27;*&#x27;);}catch(e){}}
+document.addEventListener(&#x27;input&#x27;,()=&gt;{if(window.render)render();report();});
+document.addEventListener(&#x27;change&#x27;,()=&gt;{if(window.render)render();report();});
+document.addEventListener(&#x27;click&#x27;,()=&gt;setTimeout(()=&gt;{report();},60));
+window.addEventListener(&#x27;load&#x27;,()=&gt;{if(window.render)render();report();setTimeout(report,300);});
+if(window.ResizeObserver){new ResizeObserver(report).observe(document.body);}
+&lt;/script&gt;&lt;/body&gt;&lt;/html&gt;" loading="lazy"></iframe></div></section><section class="lesson" id="lesson-12" data-lesson="12"><div class="lesson-head"><div><span class="eyebrow">Part III · Constitution · Turning intuition into discipline</span><h2>Colour classes, position sizing &amp; the Passport<span class="paid-badge">PAID</span></h2></div><button class="complete-btn" onclick="toggleComplete(12)">Mark complete</button></div><div class="reading-card"><div class="lesson-reading"><div class="lesson-title-card"><span class="eyebrow">Post 12 · Part III · Constitution</span><h1>Colour classes, position sizing &amp; the Passport</h1><p class="read-time">8 min read</p></div><section class="read-stage stage-hook"><p class="lead">At the base of the Constitution sits a colour classification — GREEN, YELLOW, ORANGE, RED — that turns 'roughly this much' into a precise number computed by formula.</p></section><section class="read-stage stage-problem"><h2><span class="stage-num">?</span>The problem</h2><p>Without hard per-class rules and a sizing formula, position sizes become mood-driven guesses. And without an Investment Passport — an honest profile of the owner — even the best rules are a driving code with no idea what vehicle you're driving.</p></section><section class="read-stage"><h2><span class="stage-num">1</span>The core</h2><p>GREEN — the core. Compounders: quality businesses with stable cash flows and durable moats. Up to 10% per position; risk controlled not by a stop-loss but by fundamental invalidation (falling ROIC, broken margins, rising debt with falling FCF). You hold these for years, through 30–40% market drawdowns. YELLOW — tactical trades: up to 5% per position, mandatory stop-loss, max 1% of capital risked per idea, no averaging down. ORANGE — asymmetric bets and hedges (bought options, not sold): up to 1% per position, max 0.2% risked, reward:risk at least 3:1. RED — forbidden: naked options, systematic premium selling, margin-dependent positions. RED is banned not for being 'risky' but for being structurally incompatible with survival (Anti-Ruin).</p><p>The position-size formula: Position% = min(class limit, allowed risk / distance to stop). Example — a YELLOW buy at $100, stop at $85 (15% away), 1% risk: min(5%, 1%/15%) = min(5%, 6.67%) = 5%, so the class limit binds. If the stop were at $70 (30% away): min(5%, 1%/30%) = 3.33%, so the risk rule binds. This turns every trade size from 'about this much' into a computed number.</p><p>Before the Constitution comes the Investment Passport — an honest conversation with yourself. What maximum drawdown won't cost you sleep? What do you actually do at −20% (based on 2020, 2022, 2025, not on theory)? What's worse for you — missing a rally or living through a drawdown? A 15% sleep-limit means a more conservative stock share and more hedges. A FOMO-prone profile triggers a 24-hour pause before impulse buys. Passport without Constitution is self-knowledge with no tools; Constitution without Passport is traffic rules with no idea of the car. Both work only together.</p></section><details class="read-stage stage-deep"><summary>Not a prison, an exoskeleton — the chapter's three answers</summary><div class="deep-inner"><p>Investors resist: 'this limits my freedom!' But a country's constitution does not limit citizens — it protects them from arbitrary power. The Investment Constitution protects you from the one tyrant truly dangerous to your portfolio: yourself in a moment of emotional collapse. It is not a prison, it is an exoskeleton — an external frame that lets you make moves impossible without it. Creativity, intuition and idea-generation stay yours; hand only the routine checks to the machine (or, in 2026, to an AI assistant that verifies each decision against the rules).</p><p>The chapter answers one question — how to live with a market that never stands still — in three parts. Understanding (Part I): volatility is a property, not an anomaly; read VIX, Sharpe/Sortino, SPLV/SPHB, the pendulum. Engineering (Part II): build foundation → walls → decor; the corridor y ≤ a ≤ x; a defensive sleeve for all four regimes; the gyroscope. Discipline (Part III): the Constitution as your recorded calm self. As Dalio put it: 'If you're not worried, you need to worry.' Healthy anxiety is the safety mechanism against the overconfidence that has ruined more investors than all bear markets combined.</p></div></details><section class="read-stage stage-takeaway"><h2><span class="stage-num">★</span>Takeaway</h2><p>Colour classes plus Position% = min(class limit, risk / stop distance) turn intuition into discipline; the Passport tells the Constitution what car it's driving. It's not a prison — it's an exoskeleton.</p></section><section class="read-stage stage-action"><h2><span class="stage-num">✓</span>Put it to work</h2><ul class="action-list"><li>Assign every holding a colour (GREEN/YELLOW/ORANGE/RED) with its own limits and risk cap.</li><li>Size every trade by formula: min(class limit, allowed risk / distance to stop).</li><li>Write your Investment Passport honestly — including a 24-hour pause rule if you're FOMO-prone.</li></ul></section><section class="read-stage stage-bridge"><h2><span class="stage-num">→</span>Where this leads</h2><p>That completes the chapter: understanding, engineering and discipline. Now put it all together in the capstone simulator below — the SPYder Portfolio Architect.</p></section></div></div><div class="selfcheck"><h3>✓ Self-check</h3><p class="sc-sub">Answer, then click to reveal. Progress is not gated on this.</p><div class="q"><p class="qt">A YELLOW buy at $100 with a stop at $70 (30% away) and a 1% risk budget. What is the position size?</p><button class="opt" data-correct="0" onclick="checkOpt(this)">5% (class limit binds)</button><button class="opt" data-correct="1" onclick="checkOpt(this)">3.33% (risk rule binds)</button><button class="opt" data-correct="0" onclick="checkOpt(this)">1%</button><div class="explain">min(5%, 1%/30%) = min(5%, 3.33%) = 3.33%. The wide stop makes the risk rule the binding constraint, not the class limit.</div></div><div class="q"><p class="qt">Why are RED-class instruments forbidden outright?</p><button class="opt" data-correct="0" onclick="checkOpt(this)">They are simply too volatile</button><button class="opt" data-correct="1" onclick="checkOpt(this)">They are structurally incompatible with survival (they can force liquidation)</button><button class="opt" data-correct="0" onclick="checkOpt(this)">They have low returns</button><div class="explain">RED (naked options, margin-dependent positions) can trigger forced liquidation — a direct violation of Anti-Ruin, so they're banned.</div></div></div><div class="sim-shell"><div class="sim-title">Position-size calculator <small>Colour, entry, stop, risk → exact size</small></div><iframe class="sim-frame" srcdoc="&lt;!doctype html&gt;&lt;html&gt;&lt;head&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width,initial-scale=1&quot;&gt;&lt;style&gt;
+:root{--bg:#f5f7fa;--card:#fff;--ink:#1f2d3d;--muted:#637085;--line:#e2e8f0;
+--accent:#176b57;--accent2:#2f86a6;--good:#24865f;--warn:#d79822;--bad:#c0392b;}
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter,-apple-system,BlinkMacSystemFont,&quot;Segoe UI&quot;,Roboto,Arial,sans-serif;
+background:var(--bg);color:var(--ink);line-height:1.5;padding:18px}
+.wrap{max-width:720px;margin:0 auto}
+h3{margin:0 0 4px;font-size:1.05rem}
+.sub{color:var(--muted);font-size:.85rem;margin:0 0 16px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:14px;
+box-shadow:0 6px 18px rgba(23,36,47,.05)}
+label{display:block;font-size:.82rem;font-weight:700;color:var(--muted);margin:0 0 6px}
+.row{display:flex;gap:14px;flex-wrap:wrap}
+.row&gt;div{flex:1;min-width:150px}
+input[type=range]{width:100%;accent-color:var(--accent)}
+input[type=number],select{width:100%;padding:9px 10px;border:1px solid var(--line);border-radius:10px;
+font:inherit;color:var(--ink);background:#fff}
+.val{font-weight:800;color:var(--accent)}
+.big{font-size:2rem;font-weight:900;line-height:1.1}
+.chip{display:inline-block;padding:5px 11px;border-radius:999px;font-size:.8rem;font-weight:800}
+.bar{height:26px;border-radius:8px;background:#eef2f4;overflow:hidden;display:flex}
+.bar&gt;span{display:flex;align-items:center;justify-content:center;color:#fff;font-size:.75rem;font-weight:800;
+white-space:nowrap;transition:.3s}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.card{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:14px}
+.card h4{margin:0 0 6px;font-size:.9rem}
+.muted{color:var(--muted);font-size:.85rem}
+.result{border-radius:12px;padding:16px;font-weight:700;margin-top:6px}
+.ok{background:#e6f4ec;color:#176b57;border:1px solid #b9ddcd}
+.no{background:#fbe9e7;color:#c0392b;border:1px solid #f0c4bd}
+.warnbox{background:#fff8ec;color:#a66a08;border:1px solid #eddcb8}
+button.tog{border:1px solid var(--line);background:#fff;border-radius:10px;padding:9px 12px;font-weight:700;
+cursor:pointer;color:var(--ink)}
+button.tog.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+button.tog.off{background:#fbe9e7;color:#c0392b;border-color:#f0c4bd}
+.quad{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.quad button{padding:14px 10px;border:1px solid var(--line);background:#fff;border-radius:12px;cursor:pointer;
+text-align:left;font:inherit}
+.quad button.sel{border-color:var(--accent);box-shadow:0 0 0 2px rgba(23,107,87,.2)}
+.quad small{display:block;color:var(--muted);font-size:.72rem;margin-top:3px}
+table{width:100%;border-collapse:collapse;font-size:.85rem}
+td,th{padding:7px 6px;border-bottom:1px solid var(--line);text-align:left}
+th{color:var(--muted);font-weight:700}
+.pill{font-weight:800;font-size:.78rem;padding:3px 9px;border-radius:999px}
+svg{max-width:100%}
+&lt;/style&gt;&lt;/head&gt;&lt;body&gt;&lt;div class=&quot;wrap&quot;&gt;
+&lt;h3&gt;Position-size calculator&lt;/h3&gt;
+&lt;p class=&quot;sub&quot;&gt;Position% = min(class limit, allowed risk / distance to stop).&lt;/p&gt;
+&lt;div class=&quot;panel&quot;&gt;
+ &lt;div class=&quot;row&quot;&gt;
+  &lt;div&gt;&lt;label&gt;Colour class&lt;/label&gt;&lt;select id=&quot;cls&quot;&gt;
+    &lt;option value=&quot;10&quot;&gt;GREEN — core (limit 10%, no stop)&lt;/option&gt;
+    &lt;option value=&quot;5&quot; selected&gt;YELLOW — tactical (limit 5%, risk 1%)&lt;/option&gt;
+    &lt;option value=&quot;1&quot;&gt;ORANGE — asymmetric (limit 1%, risk 0.2%)&lt;/option&gt;
+    &lt;option value=&quot;0&quot;&gt;RED — forbidden&lt;/option&gt;&lt;/select&gt;&lt;/div&gt;
+  &lt;div&gt;&lt;label&gt;Entry price $&lt;/label&gt;&lt;input type=&quot;number&quot; id=&quot;entry&quot; value=&quot;100&quot;&gt;&lt;/div&gt;
+  &lt;div&gt;&lt;label&gt;Stop price $&lt;/label&gt;&lt;input type=&quot;number&quot; id=&quot;stop&quot; value=&quot;85&quot;&gt;&lt;/div&gt;
+ &lt;/div&gt;
+&lt;/div&gt;
+&lt;div class=&quot;panel&quot;&gt;
+  &lt;div class=&quot;big&quot; id=&quot;size&quot;&gt;—&lt;/div&gt;
+  &lt;div class=&quot;muted&quot;&gt;of portfolio in this position&lt;/div&gt;
+  &lt;div class=&quot;result&quot; id=&quot;msg&quot; style=&quot;margin-top:12px&quot;&gt;&lt;/div&gt;
+&lt;/div&gt;
+&lt;script&gt;
+function n(id){return +document.getElementById(id).value||0;}
+window.render=function(){
+ var cls=+document.getElementById(&#x27;cls&#x27;).value;
+ var risk = cls===5?1 : cls===1?0.2 : cls===10?0:0;
+ var entry=n(&#x27;entry&#x27;), stop=n(&#x27;stop&#x27;);
+ var dist = entry&gt;0? (entry-stop)/entry*100 : 0;
+ var sz, msg, s=document.getElementById(&#x27;size&#x27;), m=document.getElementById(&#x27;msg&#x27;);
+ if(cls===0){s.textContent=&#x27;FORBIDDEN&#x27;;s.style.color=&#x27;var(--bad)&#x27;;
+   m.className=&#x27;result no&#x27;;m.textContent=&#x27;RED instruments (naked options, margin-dependent positions) can force liquidation — banned by Anti-Ruin. No size is permitted.&#x27;;return;}
+ if(cls===10){s.textContent=&#x27;up to 10%&#x27;;s.style.color=&#x27;var(--accent)&#x27;;
+   m.className=&#x27;result ok&#x27;;m.textContent=&#x27;GREEN core positions are capped at 10% and controlled by fundamental invalidation (falling ROIC, broken margins), not a price stop. Held for years.&#x27;;return;}
+ if(dist&lt;=0){s.textContent=&#x27;—&#x27;;s.style.color=&#x27;var(--muted)&#x27;;
+   m.className=&#x27;result warnbox&#x27;;m.textContent=&#x27;Stop must be below entry for a long position.&#x27;;return;}
+ var byRisk=risk/dist*100;
+ sz=Math.min(cls,byRisk);
+ s.textContent=sz.toFixed(2)+&#x27;%&#x27;;s.style.color=&#x27;var(--accent)&#x27;;
+ var bind = sz===cls?&#x27;the class limit (&#x27;+cls+&#x27;%)&#x27;:&#x27;the risk rule (&#x27;+risk+&#x27;% ÷ &#x27;+dist.toFixed(0)+&#x27;% stop)&#x27;;
+ m.className=&#x27;result ok&#x27;;
+ m.textContent=&#x27;min(&#x27;+cls+&#x27;%, &#x27;+risk+&#x27;%/&#x27;+dist.toFixed(0)+&#x27;%) = min(&#x27;+cls+&#x27;%, &#x27;+byRisk.toFixed(2)+&#x27;%) = &#x27;+sz.toFixed(2)+&#x27;%. Binding: &#x27;+bind+&#x27;. No averaging down if the stop is hit.&#x27;;
+};
+&lt;/script&gt;
+&lt;/div&gt;&lt;script&gt;
+function report(){try{parent.postMessage({type:&#x27;simHeight&#x27;,h:document.body.scrollHeight},&#x27;*&#x27;);}catch(e){}}
+document.addEventListener(&#x27;input&#x27;,()=&gt;{if(window.render)render();report();});
+document.addEventListener(&#x27;change&#x27;,()=&gt;{if(window.render)render();report();});
+document.addEventListener(&#x27;click&#x27;,()=&gt;setTimeout(()=&gt;{report();},60));
+window.addEventListener(&#x27;load&#x27;,()=&gt;{if(window.render)render();report();setTimeout(report,300);});
+if(window.ResizeObserver){new ResizeObserver(report).observe(document.body);}
+&lt;/script&gt;&lt;/body&gt;&lt;/html&gt;" loading="lazy"></iframe></div></section>
+    <section class="lesson" id="final-sim" data-lesson="13"><div class="final-hero"><span class="eyebrow">Capstone</span><h2>The SPYder Portfolio Architect</h2><p>Capstone simulator — run the full protocol end to end. It fuses every post — the corridor, the defensive sleeve, the four regimes and the constitution — into one working tool.</p></div><div class="sim-shell"><div class="sim-title">The SPYder Portfolio Architect <small>run the full protocol</small></div><iframe class="sim-frame" style="height:900px" srcdoc="&lt;!doctype html&gt;&lt;html&gt;&lt;head&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width,initial-scale=1&quot;&gt;&lt;style&gt;
+:root{--bg:#f5f7fa;--card:#fff;--ink:#1f2d3d;--muted:#637085;--line:#e2e8f0;
+--accent:#176b57;--accent2:#2f86a6;--good:#24865f;--warn:#d79822;--bad:#c0392b;}
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter,-apple-system,BlinkMacSystemFont,&quot;Segoe UI&quot;,Roboto,Arial,sans-serif;
+background:var(--bg);color:var(--ink);line-height:1.5;padding:18px}
+.wrap{max-width:720px;margin:0 auto}
+h3{margin:0 0 4px;font-size:1.05rem}
+.sub{color:var(--muted);font-size:.85rem;margin:0 0 16px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:14px;
+box-shadow:0 6px 18px rgba(23,36,47,.05)}
+label{display:block;font-size:.82rem;font-weight:700;color:var(--muted);margin:0 0 6px}
+.row{display:flex;gap:14px;flex-wrap:wrap}
+.row&gt;div{flex:1;min-width:150px}
+input[type=range]{width:100%;accent-color:var(--accent)}
+input[type=number],select{width:100%;padding:9px 10px;border:1px solid var(--line);border-radius:10px;
+font:inherit;color:var(--ink);background:#fff}
+.val{font-weight:800;color:var(--accent)}
+.big{font-size:2rem;font-weight:900;line-height:1.1}
+.chip{display:inline-block;padding:5px 11px;border-radius:999px;font-size:.8rem;font-weight:800}
+.bar{height:26px;border-radius:8px;background:#eef2f4;overflow:hidden;display:flex}
+.bar&gt;span{display:flex;align-items:center;justify-content:center;color:#fff;font-size:.75rem;font-weight:800;
+white-space:nowrap;transition:.3s}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.card{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:14px}
+.card h4{margin:0 0 6px;font-size:.9rem}
+.muted{color:var(--muted);font-size:.85rem}
+.result{border-radius:12px;padding:16px;font-weight:700;margin-top:6px}
+.ok{background:#e6f4ec;color:#176b57;border:1px solid #b9ddcd}
+.no{background:#fbe9e7;color:#c0392b;border:1px solid #f0c4bd}
+.warnbox{background:#fff8ec;color:#a66a08;border:1px solid #eddcb8}
+button.tog{border:1px solid var(--line);background:#fff;border-radius:10px;padding:9px 12px;font-weight:700;
+cursor:pointer;color:var(--ink)}
+button.tog.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+button.tog.off{background:#fbe9e7;color:#c0392b;border-color:#f0c4bd}
+.quad{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.quad button{padding:14px 10px;border:1px solid var(--line);background:#fff;border-radius:12px;cursor:pointer;
+text-align:left;font:inherit}
+.quad button.sel{border-color:var(--accent);box-shadow:0 0 0 2px rgba(23,107,87,.2)}
+.quad small{display:block;color:var(--muted);font-size:.72rem;margin-top:3px}
+table{width:100%;border-collapse:collapse;font-size:.85rem}
+td,th{padding:7px 6px;border-bottom:1px solid var(--line);text-align:left}
+th{color:var(--muted);font-weight:700}
+.pill{font-weight:800;font-size:.78rem;padding:3px 9px;border-radius:999px}
+svg{max-width:100%}
+&lt;/style&gt;&lt;/head&gt;&lt;body&gt;&lt;div class=&quot;wrap&quot;&gt;
+&lt;h3&gt;The SPYder Portfolio Architect&lt;/h3&gt;
+&lt;p class=&quot;sub&quot;&gt;The capstone. Enter the owner&#x27;s parameters and run the full protocol end to end — corridor, solvability, allocation across all four regimes, and the constitution checklist.&lt;/p&gt;
+&lt;div class=&quot;grid2&quot;&gt;
+ &lt;div class=&quot;panel&quot;&gt;&lt;h4&gt;1 · Owner &amp;amp; returns&lt;/h4&gt;
+  &lt;label&gt;Target real return z %&lt;/label&gt;&lt;input type=&quot;number&quot; id=&quot;z&quot; value=&quot;3&quot; step=&quot;0.5&quot;&gt;
+  &lt;label style=&quot;margin-top:6px&quot;&gt;Expected stock real return µE %&lt;/label&gt;&lt;input type=&quot;number&quot; id=&quot;e&quot; value=&quot;7&quot; step=&quot;0.5&quot;&gt;
+  &lt;label style=&quot;margin-top:6px&quot;&gt;Liquidity real yield µD %&lt;/label&gt;&lt;input type=&quot;number&quot; id=&quot;d&quot; value=&quot;1.5&quot; step=&quot;0.5&quot;&gt;
+ &lt;/div&gt;
+ &lt;div class=&quot;panel&quot;&gt;&lt;h4&gt;2 · Risk &amp;amp; stress&lt;/h4&gt;
+  &lt;label&gt;Allowable drawdown D* %&lt;/label&gt;&lt;input type=&quot;number&quot; id=&quot;ds&quot; value=&quot;25&quot;&gt;
+  &lt;label style=&quot;margin-top:6px&quot;&gt;Stock stress De %&lt;/label&gt;&lt;input type=&quot;number&quot; id=&quot;de&quot; value=&quot;50&quot;&gt;
+  &lt;label style=&quot;margin-top:6px&quot;&gt;Liquidity stress Dd %&lt;/label&gt;&lt;input type=&quot;number&quot; id=&quot;dd&quot; value=&quot;5&quot;&gt;
+ &lt;/div&gt;
+ &lt;div class=&quot;panel&quot;&gt;&lt;h4&gt;3 · Withdrawals&lt;/h4&gt;
+  &lt;label&gt;Withdrawal rate v %&lt;/label&gt;&lt;input type=&quot;number&quot; id=&quot;v&quot; value=&quot;0&quot;&gt;
+  &lt;label style=&quot;margin-top:6px&quot;&gt;External income q %&lt;/label&gt;&lt;input type=&quot;number&quot; id=&quot;q&quot; value=&quot;0&quot;&gt;
+  &lt;label style=&quot;margin-top:6px&quot;&gt;Horizon H · Usable U · Carry K&lt;/label&gt;
+  &lt;div class=&quot;row&quot;&gt;&lt;input type=&quot;number&quot; id=&quot;h&quot; value=&quot;5&quot;&gt;&lt;input type=&quot;number&quot; id=&quot;u&quot; value=&quot;0.8&quot; step=&quot;0.1&quot;&gt;&lt;input type=&quot;number&quot; id=&quot;k&quot; value=&quot;3&quot;&gt;&lt;/div&gt;
+ &lt;/div&gt;
+ &lt;div class=&quot;panel&quot;&gt;&lt;h4&gt;4 · Style &amp;amp; sequence&lt;/h4&gt;
+  &lt;label&gt;Stance inside corridor&lt;/label&gt;&lt;select id=&quot;stance&quot;&gt;
+    &lt;option value=&quot;c&quot;&gt;Conservative (near y)&lt;/option&gt;
+    &lt;option value=&quot;b&quot; selected&gt;Balanced (middle, with buffer)&lt;/option&gt;
+    &lt;option value=&quot;a&quot;&gt;Aggressive (near x, buffered)&lt;/option&gt;&lt;/select&gt;
+  &lt;label style=&quot;margin-top:6px&quot;&gt;Safe stock cap x_SEQ %&lt;/label&gt;&lt;input type=&quot;number&quot; id=&quot;seq&quot; value=&quot;60&quot;&gt;
+ &lt;/div&gt;
+&lt;/div&gt;
+
+&lt;div class=&quot;panel&quot;&gt;
+ &lt;table&gt;
+  &lt;tr&gt;&lt;th&gt;Floor y&lt;/th&gt;&lt;th&gt;x_DD&lt;/th&gt;&lt;th&gt;x_LIQ&lt;/th&gt;&lt;th&gt;x_SEQ&lt;/th&gt;&lt;th&gt;Ceiling x&lt;/th&gt;&lt;th&gt;Chosen a&lt;/th&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td id=&quot;ry&quot;&gt;—&lt;/td&gt;&lt;td id=&quot;rdd&quot;&gt;—&lt;/td&gt;&lt;td id=&quot;rliq&quot;&gt;—&lt;/td&gt;&lt;td id=&quot;rseq&quot;&gt;—&lt;/td&gt;&lt;td id=&quot;rx&quot;&gt;—&lt;/td&gt;&lt;td id=&quot;ra&quot;&gt;&lt;b&gt;—&lt;/b&gt;&lt;/td&gt;&lt;/tr&gt;
+ &lt;/table&gt;
+ &lt;div class=&quot;result&quot; id=&quot;verdict&quot; style=&quot;margin-top:12px&quot;&gt;—&lt;/div&gt;
+&lt;/div&gt;
+
+&lt;div class=&quot;panel&quot; id=&quot;allocPanel&quot;&gt;
+ &lt;h4&gt;Recommended allocation&lt;/h4&gt;
+ &lt;div class=&quot;row&quot; style=&quot;align-items:center&quot;&gt;
+   &lt;div style=&quot;flex:0 0 200px;text-align:center&quot;&gt;&lt;svg id=&quot;pie&quot; viewBox=&quot;0 0 120 120&quot; width=&quot;180&quot; height=&quot;180&quot;&gt;&lt;/svg&gt;&lt;/div&gt;
+   &lt;div style=&quot;flex:1&quot;&gt;
+     &lt;table id=&quot;legend&quot;&gt;&lt;/table&gt;
+   &lt;/div&gt;
+ &lt;/div&gt;
+ &lt;p class=&quot;muted&quot; id=&quot;regimeNote&quot; style=&quot;margin-top:8px&quot;&gt;&lt;/p&gt;
+&lt;/div&gt;
+
+&lt;div class=&quot;panel&quot;&gt;
+ &lt;h4&gt;Constitution checklist&lt;/h4&gt;
+ &lt;table&gt;
+  &lt;tr&gt;&lt;td&gt;Anti-Ruin — no forced-action situations (no margin/naked options)&lt;/td&gt;&lt;td class=&quot;pill&quot; style=&quot;background:#e6f4ec;color:#176b57&quot;&gt;enforced&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;QPTA filter on every trade&lt;/td&gt;&lt;td class=&quot;pill&quot; style=&quot;background:#e6f4ec;color:#176b57&quot;&gt;enforced&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;Position sizing = min(class limit, risk / stop)&lt;/td&gt;&lt;td class=&quot;pill&quot; style=&quot;background:#e6f4ec;color:#176b57&quot;&gt;enforced&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;Withdrawal order: carry → cash → bonds → gold → stocks last&lt;/td&gt;&lt;td class=&quot;pill&quot; style=&quot;background:#e6f4ec;color:#176b57&quot;&gt;enforced&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;Review cadence: monthly / quarterly / annual&lt;/td&gt;&lt;td class=&quot;pill&quot; style=&quot;background:#e6f4ec;color:#176b57&quot;&gt;enforced&lt;/td&gt;&lt;/tr&gt;
+ &lt;/table&gt;
+&lt;/div&gt;
+&lt;script&gt;
+function n(id){return +document.getElementById(id).value||0;}
+function polar(cx,cy,r,a){return [cx+r*Math.cos(a),cy+r*Math.sin(a)];}
+function arc(cx,cy,r,a0,a1,col){
+ var p0=polar(cx,cy,r,a0),p1=polar(cx,cy,r,a1);
+ var large=(a1-a0)&gt;Math.PI?1:0;
+ return &#x27;&lt;path d=&quot;M&#x27;+cx+&#x27; &#x27;+cy+&#x27; L&#x27;+p0[0]+&#x27; &#x27;+p0[1]+&#x27; A&#x27;+r+&#x27; &#x27;+r+&#x27; 0 &#x27;+large+&#x27; 1 &#x27;+p1[0]+&#x27; &#x27;+p1[1]+&#x27; Z&quot; fill=&quot;&#x27;+col+&#x27;&quot;/&gt;&#x27;;
+}
+window.render=function(){
+ var z=n(&#x27;z&#x27;),e=n(&#x27;e&#x27;),d=n(&#x27;d&#x27;);
+ var y=(e&gt;d)?(z-d)/(e-d)*100:999;
+ var xdd=((n(&#x27;de&#x27;)-n(&#x27;dd&#x27;))!==0)?(n(&#x27;ds&#x27;)-n(&#x27;dd&#x27;))/(n(&#x27;de&#x27;)-n(&#x27;dd&#x27;))*100:999;
+ var num=n(&#x27;h&#x27;)*Math.max(0,n(&#x27;v&#x27;)-n(&#x27;q&#x27;));
+ var den=n(&#x27;u&#x27;)+n(&#x27;h&#x27;)*n(&#x27;k&#x27;)/100;
+ var xliq=(n(&#x27;v&#x27;)&lt;=0)?999:(1-num/100/Math.max(0.001,den))*100;
+ var xseq=(n(&#x27;v&#x27;)&lt;=0)?999:n(&#x27;seq&#x27;);
+ var x=Math.min(xdd,xliq,xseq);
+ function f(v){return (v&gt;=999)?&#x27;n/a&#x27;:v.toFixed(0)+&#x27;%&#x27;;}
+ document.getElementById(&#x27;ry&#x27;).textContent=(y&gt;=999)?&#x27;no sol&#x27;:y.toFixed(0)+&#x27;%&#x27;;
+ document.getElementById(&#x27;rdd&#x27;).textContent=f(xdd);
+ document.getElementById(&#x27;rliq&#x27;).textContent=f(xliq);
+ document.getElementById(&#x27;rseq&#x27;).textContent=f(xseq);
+ document.getElementById(&#x27;rx&#x27;).innerHTML=&#x27;&lt;b&gt;&#x27;+f(x)+&#x27;&lt;/b&gt;&#x27;;
+ var vd=document.getElementById(&#x27;verdict&#x27;);
+ var bind=(x===xdd)?&#x27;drawdown&#x27;:(x===xliq)?&#x27;liquidity&#x27;:&#x27;sequence risk&#x27;;
+ var a=null;
+ if(y&gt;=999){vd.className=&#x27;result no&#x27;;vd.textContent=&#x27;Floor unsolvable: stock return must exceed liquidity yield.&#x27;;}
+ else if(y&lt;=x){
+   var stance=document.getElementById(&#x27;stance&#x27;).value;
+   if(stance===&#x27;c&#x27;)a=y+Math.min(2,(x-y)*0.25);
+   else if(stance===&#x27;a&#x27;)a=x-Math.min(4,(x-y)*0.3);
+   else a=(y+x)/2;
+   a=Math.max(y,Math.min(x,a));
+   vd.className=&#x27;result ok&#x27;;
+   vd.textContent=&#x27;Corridor exists: &#x27;+y.toFixed(0)+&#x27;% ≤ a ≤ &#x27;+x.toFixed(0)+&#x27;% (width &#x27;+(x-y).toFixed(0)+&#x27; pts, binding = &#x27;+bind+&#x27;). Chosen a = &#x27;+a.toFixed(0)+&#x27;%.&#x27;;
+ } else {
+   vd.className=&#x27;result no&#x27;;
+   vd.textContent=&#x27;UNSOLVABLE: y (&#x27;+y.toFixed(0)+&#x27;%) &gt; x (&#x27;+x.toFixed(0)+&#x27;%). Apply a fix: lower target, raise allowable drawdown, improve liquidity yield, cut withdrawals, or add income. (Lowering z by ~0.5% often closes a 1-point gap.)&#x27;;
+ }
+ document.getElementById(&#x27;ra&#x27;).innerHTML=&#x27;&lt;b&gt;&#x27;+(a===null?&#x27;—&#x27;:a.toFixed(0)+&#x27;%&#x27;)+&#x27;&lt;/b&gt;&#x27;;
+ // allocation
+ var pie=document.getElementById(&#x27;pie&#x27;), leg=document.getElementById(&#x27;legend&#x27;);
+ if(a===null){pie.innerHTML=&#x27;&lt;circle cx=&quot;60&quot; cy=&quot;60&quot; r=&quot;52&quot; fill=&quot;#eef2f4&quot;/&gt;&#x27;;leg.innerHTML=&#x27;&lt;tr&gt;&lt;td class=&quot;muted&quot;&gt;Resolve the corridor to see an allocation.&lt;/td&gt;&lt;/tr&gt;&#x27;;
+   document.getElementById(&#x27;regimeNote&#x27;).textContent=&#x27;&#x27;;return;}
+ var liq=100-a;
+ var cash=liq*0.50, bonds=liq*0.30, gold=liq*0.20;
+ var segs=[[&#x27;Stocks&#x27;,a,&#x27;#176b57&#x27;],[&#x27;Cash&#x27;,cash,&#x27;#94a3b8&#x27;],[&#x27;Bonds&#x27;,bonds,&#x27;#2f86a6&#x27;],[&#x27;Gold&#x27;,gold,&#x27;#d79822&#x27;]];
+ var ang=-Math.PI/2,html=&#x27;&#x27;;
+ segs.forEach(function(s){var a1=ang+s[1]/100*2*Math.PI;html+=arc(60,60,52,ang,a1,s[2]);ang=a1;});
+ pie.innerHTML=html+&#x27;&lt;circle cx=&quot;60&quot; cy=&quot;60&quot; r=&quot;26&quot; fill=&quot;#fff&quot;/&gt;&#x27;;
+ leg.innerHTML=segs.map(function(s){return &#x27;&lt;tr&gt;&lt;td&gt;&lt;span style=&quot;display:inline-block;width:12px;height:12px;border-radius:3px;background:&#x27;+s[2]+&#x27;;margin-right:6px&quot;&gt;&lt;/span&gt;&#x27;+s[0]+&#x27;&lt;/td&gt;&lt;td&gt;&lt;b&gt;&#x27;+s[1].toFixed(0)+&#x27;%&lt;/b&gt;&lt;/td&gt;&lt;/tr&gt;&#x27;;}).join(&#x27;&#x27;);
+ document.getElementById(&#x27;regimeNote&#x27;).textContent=&#x27;Regime-ready: stocks carry growth (Regime 1), bonds hedge recession (Regime 2), gold covers inflation &amp; stagflation (Regimes 3–4), cash funds withdrawals and dip-buying. This is a SPYder portfolio: passive core + patient ambush.&#x27;;
+};
+&lt;/script&gt;
+&lt;/div&gt;&lt;script&gt;
+function report(){try{parent.postMessage({type:&#x27;simHeight&#x27;,h:document.body.scrollHeight},&#x27;*&#x27;);}catch(e){}}
+document.addEventListener(&#x27;input&#x27;,()=&gt;{if(window.render)render();report();});
+document.addEventListener(&#x27;change&#x27;,()=&gt;{if(window.render)render();report();});
+document.addEventListener(&#x27;click&#x27;,()=&gt;setTimeout(()=&gt;{report();},60));
+window.addEventListener(&#x27;load&#x27;,()=&gt;{if(window.render)render();report();setTimeout(report,300);});
+if(window.ResizeObserver){new ResizeObserver(report).observe(document.body);}
+&lt;/script&gt;&lt;/body&gt;&lt;/html&gt;"></iframe></div></section>
+    <p class="footer-note">Educational content, not investment advice.</p>
+  </main>
+</div>
+<script>
+const KEY='volatility12ProgressV1';
+function loadC(){try{return new Set(JSON.parse(localStorage.getItem(KEY)||'[]'));}catch(e){return new Set();}}
+let completed=loadC();
+function save(){try{localStorage.setItem(KEY,JSON.stringify([...completed]));}catch(e){}renderProgress();}
+function toggleComplete(n){completed.has(n)?completed.delete(n):completed.add(n);save();}
+function renderProgress(){
+  document.querySelectorAll('.lesson-link').forEach(x=>{
+    let tgt=x.dataset.target; let n=tgt==='final-sim'?13:+tgt.split('-')[1];
+    x.classList.toggle('done',completed.has(n));
+  });
+  document.querySelectorAll('.lesson').forEach(s=>{
+    let n=+s.dataset.lesson,b=s.querySelector('.complete-btn');
+    if(b){b.classList.toggle('done',completed.has(n));b.textContent=completed.has(n)?'✓ Completed':'Mark complete';}
+  });
+  let c=[...completed].filter(n=>n>=1&&n<=12).length;
+  document.getElementById('progressText').textContent=c+' of 12 complete';
+  document.getElementById('progressFill').style.width=(c/12*100)+'%';
+}
+function goLesson(id){let el=document.getElementById(id);if(el){el.scrollIntoView({behavior:'smooth'});history.replaceState(null,'','#'+id);}}
+function resetProgress(){completed.clear();save();}
+document.querySelectorAll('.lesson-link').forEach(b=>b.onclick=()=>{goLesson(b.dataset.target);document.body.classList.remove('menu-open');});
+try{if('IntersectionObserver' in window){
+  const obs=new IntersectionObserver(es=>{let best=es.filter(e=>e.isIntersecting).sort((a,b)=>b.intersectionRatio-a.intersectionRatio)[0];
+    if(best){document.querySelectorAll('.lesson-link').forEach(x=>x.classList.toggle('active',x.dataset.target===best.target.id));}},
+    {rootMargin:'-20% 0px -65% 0px',threshold:[0,.2,.5]});
+  document.querySelectorAll('.lesson').forEach(x=>obs.observe(x));
+}}catch(e){}
+function checkOpt(btn){
+  const q=btn.closest('.q');
+  q.querySelectorAll('.opt').forEach(o=>{o.classList.remove('correct','wrong','dim');o.classList.add('dim');});
+  if(btn.dataset.correct==='1'){btn.classList.remove('dim');btn.classList.add('correct');}
+  else{btn.classList.remove('dim');btn.classList.add('wrong');
+    const c=q.querySelector('.opt[data-correct="1"]');if(c){c.classList.remove('dim');c.classList.add('correct');}}
+  const ex=q.querySelector('.explain');if(ex)ex.classList.add('show');
+}
+window.addEventListener('message',e=>{if(e.data&&e.data.type==='simHeight'){
+  document.querySelectorAll('.sim-frame').forEach(f=>{if(f.contentWindow===e.source)f.style.height=Math.max(300,e.data.h+8)+'px';});
+}});
+renderProgress();
+</script></body></html>

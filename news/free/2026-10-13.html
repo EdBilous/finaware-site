@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Daily brief, 13 October 2026 | Finaware</title>
+<meta charset="utf-8">
+<!--fw:head-->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Mixed bank earnings and a chip sell-off leave stocks flat. Goldman beat and JPMorgan missed as big banks kicked off earnings. Memory chips slid on China…">
+<meta property="og:title" content="Daily brief, 13 October 2026 | Finaware">
+<meta property="og:description" content="Mixed bank earnings and a chip sell-off leave stocks flat. Goldman beat and JPMorgan missed as big banks kicked off earnings. Memory chips slid on China…">
+<meta property="og:image" content="https://edbilous.github.io/finaware-site/assets/img/og-image.png">
+<meta property="og:type" content="website">
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<!--/fw:head--><style>
+@page { size: 1280px 720px; margin: 0; }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: "DejaVu Sans", sans-serif; color: #FFFFFF; }
+.slide {
+  width: 1280px; height: 720px;
+  background: #0E1A2B;
+  page-break-after: always;
+  position: relative;
+  padding: 60px 80px;
+  overflow: hidden;
+}
+.slide:last-child { page-break-after: avoid; }
+.footer-l { position: absolute; bottom: 28px; left: 80px; font-size: 14px; color: #5A6B7E; }
+.footer-r { position: absolute; bottom: 28px; right: 80px; font-size: 14px; color: #5A6B7E; }
+.kicker { font-size: 16px; letter-spacing: 4px; color: #F5A623; font-weight: bold; margin-bottom: 16px; }
+.headline { font-size: 40px; font-weight: bold; line-height: 1.15; margin-bottom: 14px; }
+.rule { width: 90px; height: 4px; background: #F5A623; margin-bottom: 26px; }
+.body { font-size: 22px; line-height: 1.55; color: #D7DEE6; max-width: 1040px; }
+.why { margin-top: 30px; border-left: 5px solid #F5A623; background: rgba(245,166,35,0.08); padding: 18px 26px; max-width: 1040px; }
+.why .wlabel { font-size: 14px; letter-spacing: 3px; color: #F5A623; font-weight: bold; margin-bottom: 7px; }
+.why .wtext { font-size: 21px; line-height: 1.4; color: #FFFFFF; }
+.pos { color: #2ECC71; } .neg { color: #E74C3C; }
+.gray { color: #9AA8B8; }
+
+/* Cover */
+.cover { padding-top: 150px; }
+.cover .brand { font-size: 20px; letter-spacing: 6px; color: #F5A623; font-weight: bold; margin-bottom: 26px; }
+.cover h1 { font-size: 78px; font-weight: bold; line-height: 1.05; margin-bottom: 24px; }
+.cover .date { font-size: 26px; color: #9AA8B8; margin-bottom: 44px; }
+.cover .mood { font-size: 30px; color: #FFFFFF; border-left: 6px solid #F5A623; padding-left: 22px; line-height: 1.3; }
+
+/* Dashboard */
+.grid { display: flex; flex-wrap: wrap; gap: 18px; margin-top: 8px; }
+.card { width: 258px; background: #16273C; border-radius: 12px; padding: 20px 22px; }
+.card .aname { font-size: 16px; color: #9AA8B8; margin-bottom: 10px; }
+.card .aval { font-size: 26px; font-weight: bold; margin-bottom: 8px; }
+.card .achg { font-size: 18px; font-weight: bold; }
+.dash-summary { margin-top: 28px; font-size: 23px; color: #FFFFFF; }
+.dash-note { margin-top: 10px; font-size: 15px; color: #5A6B7E; max-width: 1080px; }
+
+/* Number of the day */
+.num-wrap { display: flex; flex-direction: column; align-items: center; justify-content: center; height: 540px; text-align: center; }
+.num-wrap .bignum { font-size: 200px; font-weight: bold; color: #E74C3C; line-height: 1; }
+.num-wrap .numctx { font-size: 28px; color: #D7DEE6; margin-top: 30px; max-width: 900px; line-height: 1.4; }
+
+/* Spotlight */
+.spot-wrap { display: flex; margin-top: 26px; }
+.spot-left { width: 430px; padding-top: 16px; }
+.spot-left .ticker { font-size: 92px; font-weight: bold; line-height: 1; }
+.spot-left .move { font-size: 56px; font-weight: bold; margin-top: 14px; }
+.spot-left .price { font-size: 22px; color: #9AA8B8; margin-top: 12px; }
+.spot-right { flex: 1; padding-left: 50px; padding-top: 10px; }
+
+/* Winners & Losers */
+.wl-wrap { display: flex; gap: 40px; margin-top: 14px; }
+.wl-col { flex: 1; }
+.wl-head { font-size: 18px; letter-spacing: 3px; font-weight: bold; margin-bottom: 16px; }
+.wl-item { background: #16273C; border-radius: 10px; padding: 16px 20px; margin-bottom: 14px; }
+.wl-row { display: flex; justify-content: space-between; align-items: baseline; }
+.wl-tkr { font-size: 23px; font-weight: bold; }
+.wl-pct { font-size: 20px; font-weight: bold; }
+.wl-rsn { font-size: 17px; color: #9AA8B8; margin-top: 5px; }
+
+/* Macro inset */
+.inset { margin-top: 28px; background: #16273C; border-radius: 12px; padding: 22px 28px; max-width: 1040px; }
+.inset .ilabel { font-size: 14px; letter-spacing: 3px; color: #F5A623; font-weight: bold; margin-bottom: 8px; }
+.inset .itext { font-size: 21px; line-height: 1.5; color: #D7DEE6; }
+.macro-callout { margin-top: 24px; font-size: 28px; font-weight: bold; color: #2ECC71; }
+
+/* Sector bars */
+.sec-wrap { margin-top: 10px; }
+.sec-take { margin-top: 26px; font-size: 22px; color: #FFFFFF; }
+.sec-note { margin-top: 8px; font-size: 14px; color: #5A6B7E; }
+
+/* Watch list */
+.watch-row { display: flex; align-items: center; margin-top: 22px; }
+.chip { width: 150px; text-align: center; background: rgba(245,166,35,0.15); color: #F5A623; font-weight: bold; font-size: 16px; border-radius: 20px; padding: 9px 0; margin-right: 30px; }
+.watch-text { font-size: 22px; color: #FFFFFF; }
+
+/* Takeaways */
+.take { display: flex; margin-top: 30px; align-items: flex-start; }
+.tnum { font-size: 44px; font-weight: bold; color: #F5A623; width: 80px; }
+.ttext { font-size: 25px; line-height: 1.4; padding-top: 8px; max-width: 950px; }
+.disclaimer { position: absolute; bottom: 62px; left: 80px; font-size: 16px; color: #5A6B7E; }
+</style>
+</head>
+<body>
+<!--fw:chrome--><script src="../../assets/js/chrome.js" data-root="../../" data-ctx="{&quot;section&quot;: &quot;news&quot;, &quot;crumbs&quot;: [[&quot;Home&quot;, &quot;index.html&quot;], [&quot;Financial News&quot;, &quot;news/index.html&quot;], [&quot;Free briefs&quot;, &quot;news/index.html#free&quot;], [&quot;13 October 2026&quot;, null]], &quot;top&quot;: [], &quot;bottom&quot;: [[&quot;Newer&quot;, &quot;news/free/2026-10-14.html&quot;], [&quot;Older&quot;, &quot;news/free/2026-10-12.html&quot;]], &quot;subnav&quot;: [], &quot;rule&quot;: null}"></script><!--/fw:chrome-->
+<div class="slide cover">
+  <div class="brand">OPTIVUS · DAILY</div>
+  <h1>Daily Market Brief</h1>
+  <div class="date">Tuesday, October 13, 2026</div>
+  <div class="mood">Mixed bank earnings and a chip<br>sell-off leave stocks flat.</div>
+  <div class="footer-l">Daily Market Brief · October 13, 2026</div>
+  <div class="footer-r">1/15</div>
+</div>
+<div class="slide">
+  <div class="kicker">MARKET DASHBOARD</div>
+  <div class="headline">The day in numbers</div>
+  <div class="rule"></div>
+  <div class="grid"><div class="card"><div class="aname">S&amp;P 500</div><div class="aval">7,805.45</div><div class="achg neg">▼ −0.02%</div></div><div class="card"><div class="aname">Dow Jones</div><div class="aval">51,670.10</div><div class="achg neg">▼ −0.35%</div></div><div class="card"><div class="aname">Nasdaq</div><div class="aval">27,204.38</div><div class="achg neg">▼ −0.15%</div></div><div class="card"><div class="aname">Russell 2000</div><div class="aval">2,786.13</div><div class="achg neg">▼ −0.30%</div></div><div class="card"><div class="aname">10Y Treasury</div><div class="aval">≈ 5.22%</div><div class="achg pos">▼ −2 bps (midday)</div></div><div class="card"><div class="aname">Brent oil</div><div class="aval">$104.40</div><div class="achg pos">▼ −2.09%</div></div><div class="card"><div class="aname">Gold</div><div class="aval">$4,210.40</div><div class="achg pos">▲ +0.47%</div></div></div>
+  <div class="dash-summary">All four major indexes slipped as 56% of US stocks declined.</div>
+  <div class="dash-note">Oil and gold are early-morning snapshots; the 10-year yield is a midday read.</div>
+  <div class="footer-l">Daily Market Brief · October 13, 2026</div>
+  <div class="footer-r">2/15</div>
+</div>
+<div class="slide">
+  <div class="kicker">STORY OF THE DAY</div>
+  <div class="headline">Banks report: Goldman beats, JPMorgan misses</div>
+  <div class="rule"></div>
+  <div class="body">Goldman Sachs earned $17.01 per share versus about $13.02 expected, as equities trading revenue jumped 72% to $6.44 billion. JPMorgan earned $5.57 per share against a $5.90 forecast, though revenue rose 8% to $50.2 billion. CEO Jamie Dimon cited sticky inflation, large deficits and rising rates.</div>
+  <div class="why"><div class="wlabel">WHY IT MATTERS</div><div class="wtext">Bank results give an early read on how the economy is coping with high rates.</div></div>
+  <div class="footer-l">Daily Market Brief · October 13, 2026</div>
+  <div class="footer-r">3/15</div>
+</div>
+<div class="slide">
+  <div class="kicker">NUMBER OF THE DAY</div>
+  <div class="num-wrap">
+    <div class="bignum" style="color:#2ECC71;">72%</div>
+    <div class="numctx">Jump in Goldman Sachs' equities revenue to $6.44 billion as volatile markets drove trading.</div>
+  </div>
+  <div class="footer-l">Daily Market Brief · October 13, 2026</div>
+  <div class="footer-r">4/15</div>
+</div>
+<div class="slide">
+  <div class="kicker">STORY #2</div>
+  <div class="headline">Chips sell off on China DRAM news</div>
+  <div class="rule"></div>
+  <div class="body">Memory stocks fell after Chinese chipmaker CXMT said it will roll out a new 4F² DRAM structure by year-end, and Broadcom's CEO said many AI investors act "like they are in a casino." Micron fell 5.2%, SK Hynix 4.3% and Samsung 7.4%.</div>
+  <div class="why"><div class="wlabel">WHY IT MATTERS</div><div class="wtext">Competition from China and AI-bubble worries are pressuring the market's leading sector.</div></div>
+  <div class="footer-l">Daily Market Brief · October 13, 2026</div>
+  <div class="footer-r">5/15</div>
+</div>
+<div class="slide">
+  <div class="kicker">STORY #3</div>
+  <div class="headline">Healthcare splits: UNH up, J&amp;J down</div>
+  <div class="rule"></div>
+  <div class="body">UnitedHealth beat third-quarter estimates and raised its full-year profit outlook, rising 4–5% premarket. Johnson &amp; Johnson fell 5.3% despite raising guidance, as its MedTech unit missed and net profit sank 96% on a one-time talc-litigation charge.</div>
+  <div class="why"><div class="wlabel">WHY IT MATTERS</div><div class="wtext">Healthcare was the S&amp;P's weakest sector despite strong results at the biggest insurer.</div></div>
+  <div class="footer-l">Daily Market Brief · October 13, 2026</div>
+  <div class="footer-r">6/15</div>
+</div>
+<div class="slide">
+  <div class="kicker">STOCK SPOTLIGHT</div>
+  <div class="headline">Goldman Sachs</div>
+  <div class="rule"></div>
+  <div class="spot-wrap">
+    <div class="spot-left">
+      <div class="ticker">GS</div>
+      <div class="move pos">+3.5–4.2%</div>
+      <div class="price">premarket move</div>
+    </div>
+    <div class="spot-right">
+      <div class="body">Profit of $5.29 billion beat estimates, driven by trading and investment banking. Fixed-income revenue of $3.47 billion was light, down 1% from a year ago.</div>
+    </div>
+  </div>
+  <div class="footer-l">Daily Market Brief · October 13, 2026</div>
+  <div class="footer-r">7/15</div>
+</div>
+<div class="slide">
+  <div class="kicker">WINNERS &amp; LOSERS</div>
+  <div class="headline">Who moved today</div>
+  <div class="rule"></div>
+  <div class="wl-wrap">
+    <div class="wl-col">
+      <div class="wl-head pos">▲ GAINERS</div>
+<div class="wl-item"><div class="wl-row"><div class="wl-tkr">UnitedHealth</div><div class="wl-pct pos">+5.3%</div></div><div class="wl-rsn">Beat, raised outlook (premarket)</div></div><div class="wl-item"><div class="wl-row"><div class="wl-tkr">HP Inc.</div><div class="wl-pct pos">+3.6%</div></div><div class="wl-rsn">On-device AI rollout</div></div><div class="wl-item"><div class="wl-row"><div class="wl-tkr">Meta Platforms</div><div class="wl-pct pos">+3.4%</div></div><div class="wl-rsn">New AI models, upgrades</div></div>
+    </div>
+    <div class="wl-col">
+      <div class="wl-head neg">▼ LOSERS</div>
+<div class="wl-item"><div class="wl-row"><div class="wl-tkr">Six Flags</div><div class="wl-pct neg">−14.5%</div></div><div class="wl-rsn">Fatal coaster incident</div></div><div class="wl-item"><div class="wl-row"><div class="wl-tkr">Johnson &amp; Johnson</div><div class="wl-pct neg">−5.3%</div></div><div class="wl-rsn">Talc charge, MedTech miss</div></div><div class="wl-item"><div class="wl-row"><div class="wl-tkr">Micron</div><div class="wl-pct neg">−5.2%</div></div><div class="wl-rsn">China DRAM competition</div></div>
+    </div>
+  </div>
+  <div class="sec-note" style="margin-top:18px;">Morning and premarket reads, not closing figures.</div>
+  <div class="footer-l">Daily Market Brief · October 13, 2026</div>
+  <div class="footer-r">8/15</div>
+</div>
+<div class="slide">
+  <div class="kicker">MACRO CORNER</div>
+  <div class="headline">Fed voices and sticky inflation</div>
+  <div class="rule"></div>
+  <div class="body">Fed officials Christopher Waller, Tom Barkin and Susan Collins spoke Tuesday, and existing-home sales were due. Bond yields are climbing, inflation isn't cooling, and the Fed is expected to raise rates again before year-end. September CPI arrives Wednesday.</div>
+  <div class="inset"><div class="ilabel">THINK OF IT THIS WAY</div><div class="itext">If inflation stays hot, rate hikes could keep pressuring stock valuations.</div></div>
+  <div class="macro-callout">CPI due Wednesday</div>
+  <div class="footer-l">Daily Market Brief · October 13, 2026</div>
+  <div class="footer-r">9/15</div>
+</div>
+<div class="slide">
+  <div class="kicker">CHART OF THE DAY</div>
+  <div class="headline">Today's most extreme movers</div>
+  <div class="rule"></div>
+  <svg width="1060" height="400" viewBox="0 0 1060 400">
+    <line x1="60" y1="170" x2="1000" y2="170" stroke="#3D5A80" stroke-width="2"/>
+    <text x="48" y="176" fill="#9AA8B8" font-size="15" text-anchor="end">0%</text>
+    <line x1="60" y1="119" x2="1000" y2="119" stroke="#1E2F45" stroke-width="1"/>
+    <text x="48" y="125" fill="#5A6B7E" font-size="13" text-anchor="end">+5.3%</text>
+    <line x1="60" y1="310" x2="1000" y2="310" stroke="#1E2F45" stroke-width="1"/>
+    <text x="48" y="316" fill="#5A6B7E" font-size="13" text-anchor="end">-14.5%</text>
+    <rect x="290" y="119" width="220" height="51" rx="6" fill="#F5A623"/>
+    <text x="400" y="153" fill="#0E1A2B" font-size="26" font-weight="bold" text-anchor="middle">+5.3%</text>
+    <text x="400" y="196" fill="#F5A623" font-size="22" font-weight="bold" text-anchor="middle">UnitedHealth</text>
+    <rect x="580" y="170" width="220" height="140" rx="6" fill="#E74C3C"/>
+    <text x="690" y="156" fill="#D7DEE6" font-size="22" font-weight="bold" text-anchor="middle">Six Flags</text>
+    <text x="690" y="342" fill="#E74C3C" font-size="26" font-weight="bold" text-anchor="middle">−14.5%</text>
+  </svg>
+  <div class="body" style="margin-top:2px; font-size:21px;">UnitedHealth rose on an earnings beat while Six Flags plunged after a fatal ride incident. <span class="gray">(premarket/morning % move)</span></div>
+  <div class="footer-l">Daily Market Brief · October 13, 2026</div>
+  <div class="footer-r">10/15</div>
+</div>
+<div class="slide">
+  <div class="kicker">SECTOR PULSE</div>
+  <div class="headline">Best and worst sectors</div>
+  <div class="rule"></div>
+  <div class="sec-wrap">
+    <svg width="1060" height="330" viewBox="0 0 1060 330">
+      <line x1="530" y1="14" x2="530" y2="316" stroke="#3D5A80" stroke-width="2"/>
+      <text x="512" y="44" fill="#D7DEE6" font-size="20" text-anchor="end">Energy</text>
+      <rect x="530" y="22" width="150" height="34" rx="6" fill="#2ECC71"/>
+      <text x="692" y="44" fill="#2ECC71" font-size="19" font-weight="bold">led S&amp;P</text>
+      <text x="512" y="94" fill="#D7DEE6" font-size="20" text-anchor="end">Utilities</text>
+      <rect x="530" y="72" width="110" height="34" rx="6" fill="#2ECC71"/>
+      <text x="652" y="94" fill="#2ECC71" font-size="19" font-weight="bold">led S&amp;P</text>
+      <text x="512" y="144" fill="#D7DEE6" font-size="20" text-anchor="end">Comm Services</text>
+      <rect x="530" y="122" width="90" height="34" rx="6" fill="#2ECC71"/>
+      <text x="632" y="144" fill="#2ECC71" font-size="19" font-weight="bold">META</text>
+      <text x="548" y="194" fill="#D7DEE6" font-size="20">Healthcare</text>
+      <rect x="360" y="172" width="170" height="34" rx="6" fill="#E74C3C"/>
+      <text x="348" y="194" fill="#E74C3C" font-size="19" font-weight="bold" text-anchor="end">JNJ −5%</text>
+      <text x="548" y="244" fill="#D7DEE6" font-size="20">Memory Chips</text>
+      <rect x="400" y="222" width="130" height="34" rx="6" fill="#E74C3C"/>
+      <text x="388" y="244" fill="#E74C3C" font-size="19" font-weight="bold" text-anchor="end">MU, WDC, STX</text>
+      <text x="548" y="294" fill="#D7DEE6" font-size="20">Banks</text>
+      <rect x="440" y="272" width="90" height="34" rx="6" fill="#E74C3C"/>
+      <text x="428" y="294" fill="#E74C3C" font-size="19" font-weight="bold" text-anchor="end">KBW −1%+</text>
+    </svg>
+  </div>
+  <div class="sec-take">Energy and utilities led while healthcare and technology sagged.</div>
+  <div class="sec-note">Directional estimates, not confirmed closing figures.</div>
+  <div class="footer-l">Daily Market Brief · October 13, 2026</div>
+  <div class="footer-r">11/15</div>
+</div>
+<div class="slide">
+  <div class="kicker">GLOBAL SNAPSHOT</div>
+  <div class="headline">Houthi attacks widen Gulf risk</div>
+  <div class="rule"></div>
+  <div class="body">Saudi Arabia extended the suspension of flights at Riyadh's airport until Saturday after repeated Houthi attacks, with at least 20 people killed in a week. President Trump is reportedly considering joining Saudi strikes, and Iran is said to be fortifying nuclear sites ahead of possible post-midterm US strikes.</div>
+  <div class="why"><div class="wlabel">WHY IT MATTERS</div><div class="wtext">Escalation in the Gulf keeps oil prices and inflation expectations elevated.</div></div>
+  <div class="footer-l">Daily Market Brief · October 13, 2026</div>
+  <div class="footer-r">12/15</div>
+</div>
+<div class="slide">
+  <div class="kicker">COMMODITIES</div>
+  <div class="headline">Oil eases on Russian diesel move</div>
+  <div class="rule"></div>
+  <div class="grid"><div class="card"><div class="aname">Brent oil</div><div class="aval">$104.40</div><div class="achg pos">▼ −2.09%</div></div><div class="card"><div class="aname">WTI oil</div><div class="aval">$91.78</div><div class="achg pos">▼ −2.09%</div></div><div class="card"><div class="aname">Gold</div><div class="aval">$4,210.40</div><div class="achg pos">▲ +0.47%</div></div><div class="card"><div class="aname">Silver</div><div class="aval">$60.62</div><div class="achg pos">▲ +0.18%</div></div></div>
+  <div class="dash-summary">The Trump administration temporarily eased restrictions on Russian diesel for six months.</div>
+  <div class="dash-note">Early-morning snapshots. No reliable Bitcoin price was available.</div>
+  <div class="footer-l">Daily Market Brief · October 13, 2026</div>
+  <div class="footer-r">13/15</div>
+</div>
+<div class="slide">
+  <div class="kicker">WHAT TO WATCH TOMORROW</div>
+  <div class="headline">On the calendar</div>
+  <div class="rule"></div>
+  <div class="watch-row"><div class="chip">Wed Oct 14</div><div class="watch-text">September Consumer Price Index</div></div>
+  <div class="watch-row"><div class="chip">Thu Oct 15</div><div class="watch-text">Producer Price Index</div></div>
+  <div class="watch-row"><div class="chip">Ongoing</div><div class="watch-text">Middle East headlines, Saudi-Houthi conflict and oil</div></div>
+  <div class="watch-row"><div class="chip">Oct 28</div><div class="watch-text">Next FOMC meeting; another hike expected by year-end</div></div>
+  <div class="footer-l">Daily Market Brief · October 13, 2026</div>
+  <div class="footer-r">14/15</div>
+</div>
+<div class="slide" style="page-break-after: auto;">
+  <div class="kicker">KEY TAKEAWAYS</div>
+  <div class="headline">Three things to remember</div>
+  <div class="rule"></div>
+  <div class="take"><div class="tnum">01</div><div class="ttext">Goldman beat and JPMorgan missed as big banks kicked off earnings.</div></div>
+  <div class="take"><div class="tnum">02</div><div class="ttext">Memory chips slid on China competition and Broadcom's "casino" warning.</div></div>
+  <div class="take"><div class="tnum">03</div><div class="ttext">All four major indexes slipped; CPI arrives Wednesday.</div></div>
+  <div class="disclaimer">Not financial advice. For information only.</div>
+  <div class="footer-l">Daily Market Brief · October 13, 2026</div>
+  <div class="footer-r">15/15</div>
+</div></body>
+</html>

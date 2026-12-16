@@ -1,0 +1,1490 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<!--fw:head-->
+<meta name="description" content="Learn seven asset classes with lessons and hands-on simulators.">
+<meta property="og:title" content="Futures: A Practical Learning Path">
+<meta property="og:description" content="Learn seven asset classes with lessons and hands-on simulators.">
+<meta property="og:image" content="https://edbilous.github.io/finaware-site/assets/img/og-image.png">
+<meta property="og:type" content="website">
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<!--/fw:head--><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Futures: A Practical Learning Path</title><style>
+:root { --accent: #c4453f; }
+* { box-sizing: border-box; }
+body { font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  line-height: 1.7; color: #1f2933; max-width: 820px; margin: 0 auto;
+  padding: 48px 28px 80px; background: #ffffff; }
+.cover { border-bottom: 4px solid var(--accent); padding-bottom: 22px; margin-bottom: 32px; }
+.cover h1 { font-size: 2.2rem; margin: 0 0 6px; color: #102a43; }
+.cover .sub { font-size: 1.05rem; color: #52606d; margin: 0; }
+.cover .badge { display:inline-block; margin-top:14px; background:var(--accent); color:#fff;
+  font-size:.78rem; font-weight:600; letter-spacing:.04em; padding:5px 12px; border-radius:20px; text-transform:uppercase; }
+h2 { color: #102a43; font-size: 1.5rem; margin-top: 2.4em; padding-top: .6em;
+  border-top: 1px solid #e4e7eb; }
+h2:first-of-type { border-top: none; }
+h3 { color: var(--accent); font-size: 1.1rem; margin-top: 1.6em; }
+strong { color: #102a43; }
+blockquote { background: #f5f7fa; border-left: 4px solid var(--accent);
+  margin: 1.2em 0; padding: 12px 18px; border-radius: 0 6px 6px 0; color: #3e4c59; }
+code { background:#f0f4f8; padding:1px 5px; border-radius:4px; font-size:.92em; }
+ul, ol { padding-left: 1.4em; }
+li { margin: .3em 0; }
+hr { border: none; border-top: 1px solid #e4e7eb; margin: 2.4em 0; }
+em { color: #52606d; }
+a { color: var(--accent); }
+@media print { body { padding: 0; } h2 { page-break-after: avoid; } }
+table { border-collapse: collapse; width: 100%; margin: 1em 0; font-size: .95em; }
+th, td { border: 1px solid #e4e7eb; padding: 8px 10px; text-align: left; }
+th { background: #f5f7fa; color: #102a43; }
+blockquote p { margin: 0; }
+
+/* ---- Lesson carousel ---- */
+html { scroll-behavior: smooth; }
+body.carousel { padding-top: 0; padding-bottom: 120px; }
+.lc-bar { position: sticky; top: 0; z-index: 20; background: rgba(255,255,255,.96);
+  backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+  margin: 0 -28px 28px; padding: 14px 28px 0; border-bottom: 1px solid #e4e7eb; }
+.lc-bar-row { display: flex; align-items: center; gap: 12px; justify-content: space-between; }
+.lc-course { font-size: .82rem; font-weight: 600; color: #52606d; letter-spacing: .02em;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+.lc-count { font-size: .82rem; font-weight: 700; color: var(--accent); white-space: nowrap; }
+.lc-jump { font: inherit; font-size: .85rem; color: #102a43; border: 1px solid #cbd2d9; border-radius: 8px;
+  padding: 6px 8px; background: #fff; max-width: 46%; cursor: pointer; }
+.lc-sim { font-size: .82rem; font-weight: 600; color: var(--accent); text-decoration: none; white-space: nowrap;
+  border: 1px solid var(--accent); border-radius: 8px; padding: 5px 10px; }
+.lc-sim:hover { background: var(--accent); color: #fff; }
+.lc-sim-cta { display: inline-block; margin: .4em 0 1.2em; background: var(--accent); color: #fff !important;
+  text-decoration: none; font-weight: 600; padding: 12px 20px; border-radius: 10px; }
+.lc-sim-cta:hover { filter: brightness(1.08); }
+@media (max-width: 640px) { .lc-course { display: none; } }
+.lc-progress { height: 4px; background: #e4e7eb; border-radius: 4px; margin-top: 12px; overflow: hidden; }
+.lc-progress > span { display: block; height: 100%; width: 0; background: var(--accent);
+  border-radius: 4px; transition: width .35s ease; }
+.lc-dots { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; padding: 10px 0 12px; }
+.lc-dot { width: 10px; height: 10px; border-radius: 50%; border: 0; padding: 0; cursor: pointer;
+  background: #d9e2ec; transition: transform .2s, background .2s; }
+.lc-dot.done { background: color-mix(in srgb, var(--accent) 45%, #ffffff); }
+.lc-dot.active { background: var(--accent); transform: scale(1.35); }
+.lc-dot:focus-visible, .lc-btn:focus-visible, .lc-jump:focus-visible { outline: 3px solid color-mix(in srgb, var(--accent) 40%, transparent); outline-offset: 2px; }
+.lc-viewport { overflow: hidden; }
+.lc-track { display: flex; align-items: flex-start; transition: transform .45s cubic-bezier(.22,.61,.36,1); will-change: transform; }
+.slide { flex: 0 0 100%; min-width: 100%; padding: 0 2px; visibility: hidden; }
+.slide.active { visibility: visible; }
+.slide:not(.active) { height: 0; overflow: hidden; }
+.slide > h2:first-child { margin-top: .2em; padding-top: 0; border-top: none; }
+.slide .lc-kicker { font-size: .78rem; font-weight: 700; text-transform: uppercase; letter-spacing: .08em;
+  color: var(--accent); margin: 0 0 -.4em; }
+.slide table { display: block; overflow-x: auto; }
+.lc-nav { position: fixed; left: 0; right: 0; bottom: 0; z-index: 20; background: rgba(255,255,255,.97);
+  border-top: 1px solid #e4e7eb; backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+.lc-nav-inner { max-width: 820px; margin: 0 auto; padding: 12px 28px calc(12px + env(safe-area-inset-bottom));
+  display: flex; gap: 12px; align-items: center; justify-content: space-between; }
+.lc-btn { font: inherit; font-weight: 600; font-size: .95rem; border-radius: 10px; padding: 10px 18px;
+  cursor: pointer; border: 1px solid #cbd2d9; background: #fff; color: #102a43; max-width: 48%;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.lc-btn.next { background: var(--accent); border-color: var(--accent); color: #fff; }
+.lc-btn:disabled { opacity: .35; cursor: default; }
+.lc-hint { font-size: .78rem; color: #9aa5b1; text-align: center; flex: 1; }
+@media (max-width: 640px) {
+  body.carousel { padding-left: 18px; padding-right: 18px; }
+  .lc-bar { margin: 0 -18px 22px; padding: 12px 18px 0; }
+  .lc-nav-inner { padding-left: 18px; padding-right: 18px; }
+  .lc-hint { display: none; }
+  .lc-btn { flex: 1; max-width: none; }
+  .lc-dot { width: 8px; height: 8px; }
+}
+@media (prefers-reduced-motion: reduce) { .lc-track, .lc-progress > span { transition: none; } html { scroll-behavior: auto; } }
+@media print {
+  .lc-bar, .lc-nav { display: none !important; }
+  .lc-viewport { overflow: visible; }
+  .lc-track { display: block; transform: none !important; }
+  .slide, .slide:not(.active) { visibility: visible; height: auto; overflow: visible; }
+  .slide + .slide { page-break-before: always; }
+}
+</style></head>
+<body class="carousel">
+<!--fw:chrome--><script src="../../assets/js/chrome.js" data-root="../../" data-ctx="{&quot;section&quot;: &quot;learn&quot;, &quot;crumbs&quot;: [[&quot;Home&quot;, &quot;index.html&quot;], [&quot;Learning Hub&quot;, &quot;learn/index.html&quot;], [&quot;Futures&quot;, null]], &quot;top&quot;: [[&quot;Try the simulator&quot;, &quot;learn/futures/simulator.html&quot;]], &quot;bottom&quot;: [], &quot;subnav&quot;: [], &quot;rule&quot;: null}"></script><!--/fw:chrome--><header class="lc-bar" aria-label="Lesson navigation">
+  <div class="lc-bar-row">
+    <span class="lc-course">Futures: A Practical Learning Path</span>
+    <select class="lc-jump" aria-label="Jump to lesson"></select>
+    <a class="lc-sim" href="simulator.html" title="Futures Margin and P&amp;L Simulator">▶ Simulator</a>
+    <span class="lc-count" aria-live="polite"></span>
+  </div>
+  <div class="lc-progress" role="presentation"><span></span></div>
+  <div class="lc-dots" role="tablist" aria-label="Lessons"></div>
+</header>
+<main class="lc-viewport" aria-roledescription="carousel">
+<div class="lc-track">
+<section class="slide" id="slide-intro" data-title="Welcome" aria-roledescription="slide" aria-label="Welcome">
+<div class="cover">
+  <h1>Futures: A Practical Learning Path</h1>
+  <p class="sub">15 lessons — understanding leveraged contracts and their serious risks</p>
+  <span class="badge">Learning Hub</span>
+</div>
+<p><em>This is educational content, not financial advice.</em></p>
+<p>Welcome. This curriculum explains <strong>futures</strong> for advanced beginners to intermediate investors who already understand basic investing. Futures are an <strong>advanced</strong> instrument: they use leverage and can produce losses far larger than the money you put up — sometimes more than your entire account. These lessons emphasize understanding and risk control, not aggressive trading. There are <strong>15 lessons</strong>. Lessons 1–13 are free. Lessons 14–15 are premium lessons on professional strategies and quantitative systems.</p>
+<p>Each lesson follows a “learn → practice → decide” shape: a learning goal, why it matters in real life, a plain-English explanation, key terms defined the moment they appear, a real example that always shows <strong>notional value before margin</strong>, a decision scenario where you choose an action and see the trade-offs, a small calculation or checklist, common mistakes, a red flag, one costly mistake, one action to take before the next lesson, an idea for a hands-on simulator, key takeaways, and a preview of what comes next.</p>
+<p><strong>A running narrative.</strong> Throughout this path you’ll follow the same three characters every time a new kind of futures contract is introduced, so you always see the hedge-vs-speculate contrast in a fresh setting:</p>
+<ul>
+<li><strong>Harvest Ridge Farms</strong>, a wheat farmer who uses futures to lock in crop prices — a <strong>hedger</strong>.</li>
+<li><strong>BlueSky Air</strong>, a regional airline that uses futures to lock in fuel costs — a <strong>hedger</strong>.</li>
+<li><strong>Dana Cole</strong>, an independent fund manager who trades futures purely to profit from price direction — a <strong>speculator</strong>.</li>
+</ul>
+<p>Every time you meet a new futures market — commodities, stock indexes, currencies, interest rates — you’ll see how these same three would use it. And before every simulated trade, you’ll run a <strong>“Leverage Reality Check”</strong>: notional value, margin required, leverage ratio, the dollar loss on a 1% adverse move, the dollar loss on a 3% adverse move, and how far the market would have to move against you to trigger a margin call. This habit — checking the full contract value before you ever look at the margin — is the single most important discipline in this entire path.</p>
+<blockquote>
+<p><strong>Risk warning up front:</strong> Futures are leveraged. A small price move can wipe out your margin and you can lose more than you deposited. Most beginners should treat futures as something to <em>understand</em>, not necessarily to trade.</p>
+</blockquote>
+</section>
+<section class="slide" id="slide-lesson-1-what-are-futures-and-where-this-path-will-take-you" data-title="Lesson 1 — What Are Futures, and Where This Path Will Take You" aria-roledescription="slide" aria-label="Lesson 1 — What Are Futures, and Where This Path Will Take You">
+<h2 id="lesson-1-what-are-futures-and-where-this-path-will-take-you">Lesson 1 — What Are Futures, and Where This Path Will Take You</h2>
+<p><strong>Learning goal:</strong> Understand what a futures contract is and see the full map of what you’ll learn.</p>
+<p><strong>Why this matters.</strong>
+Futures let you control a huge amount of an asset while putting up a small deposit. That is exactly what makes them useful for hedging real business risk — and exactly what makes them dangerous for anyone who doesn’t respect the size of the position hiding behind that small deposit. Before you learn anything else, you need to be able to see the full notional value of a contract, not just the margin.</p>
+<p><strong>Plain-English explanation.</strong>
+A <strong>futures contract</strong> is a standardized, legally binding agreement to buy or sell a specific amount of something — a commodity like oil or wheat, or a financial asset like a stock index — at a set price on a set future date. Two parties agree today on a price for a transaction that settles later.</p>
+<p>Futures began as a tool for <strong>hedging</strong> — letting producers and buyers lock in prices in advance. Today they’re also widely used by <strong>speculators</strong> who never intend to handle the actual goods but aim to profit from price moves.</p>
+<p>The defining feature — and danger — of futures is <strong>leverage</strong>. You control a large contract by depositing only a small fraction of its value (the <strong>margin</strong>). This magnifies both gains and losses dramatically. A few percent move in the underlying can double your deposit or wipe it out. That’s why futures are considered advanced and risky.</p>
+<p><strong>Meet the three characters you’ll follow through this whole path.</strong> <strong>Harvest Ridge Farms</strong> grows wheat and will harvest in a few months; they use futures to lock in today’s price for their crop. <strong>BlueSky Air</strong> burns a lot of jet fuel and uses futures to lock in fuel costs. <strong>Dana Cole</strong> runs an independent trading account and uses the same contracts to bet on price direction, with no crop and no airplanes involved. Same instrument, three very different reasons to use it — you’ll return to all three in every new market we cover.</p>
+<p><strong>Your learning path.</strong> Lessons 2–5 cover the mechanics: contract specifications, margin, leverage, and hedging vs. speculation. Lessons 6–10 cover the markets and pricing: how futures are priced, then commodity, index, currency, and interest-rate futures. Lessons 11–13 cover practice: expiration and rollover, spread trading, and — most importantly — risk management. Lessons 14–15 are premium: professional strategies and quantitative systems.</p>
+<p><strong>Important terms explained simply.</strong></p>
+<ul>
+<li><strong>Futures contract:</strong> an agreement to buy/sell an asset at a set price on a future date.</li>
+<li><strong>Hedging:</strong> using futures to lock in a price and reduce risk.</li>
+<li><strong>Speculation:</strong> trading futures to profit from price moves.</li>
+<li><strong>Leverage:</strong> controlling a large position with a small deposit, magnifying gains and losses.</li>
+<li><strong>Margin:</strong> the deposit required to hold a futures position.</li>
+<li><strong>Notional value:</strong> the full dollar value of what the contract controls — always look at this first.</li>
+</ul>
+<p><strong>Practical example — notional value before margin.</strong>
+A single crude oil futures contract covers 1,000 barrels. At $80/barrel, the <strong>notional value</strong> is 1,000 × $80 = <strong>$80,000</strong> of oil. You might control that entire $80,000 position by depositing only about <strong>$6,000</strong> in margin. If oil rises $2 to $82, the contract gains 1,000 × $2 = $2,000 — a 33% gain on your $6,000 margin, but only a 2.5% move in the underlying oil price. If oil <em>falls</em> $2, you lose $2,000, a 33% loss on your deposit. Notice the order this was worked out in: notional value first, margin second, percentage-of-margin last. That order matters, and we’ll use it every single lesson.</p>
+<p><strong>Leverage Reality Check.</strong></p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Item</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Notional value</td>
+<td>$80,000 (1,000 barrels × $80)</td>
+</tr>
+<tr class="even">
+<td>Margin required</td>
+<td>$6,000</td>
+</tr>
+<tr class="odd">
+<td>Leverage ratio</td>
+<td>≈ 13:1</td>
+</tr>
+<tr class="even">
+<td>Loss on a 1% adverse move (oil falls to $79.20)</td>
+<td>≈ $800</td>
+</tr>
+<tr class="odd">
+<td>Loss on a 3% adverse move (oil falls to $77.60)</td>
+<td>≈ $2,400</td>
+</tr>
+<tr class="even">
+<td>Distance to margin call (if maintenance margin is $5,000)</td>
+<td>a loss of $1,000, or about 1.25% of notional value</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Decision scenario.</strong>
+You’re deciding how to think about a futures position for the first time. Do you:
+A. Judge the risk by looking at the $6,000 margin you put up.
+B. Judge the risk by looking at the $80,000 notional value the contract actually controls.
+C. Ignore both and just watch the daily profit/loss number.
+<em>B is the mindset this entire path is built to teach. The margin tells you what you deposited, not what you’re exposed to. A trader who thinks in terms of A or C is the one most likely to be blindsided by a “small” price move.</em></p>
+<p><strong>Mini exercise.</strong>
+A contract covers 1,000 barrels and oil moves $1. How much does the contract’s value change? <em>Answer:</em> 1,000 × $1 = <strong>$1,000</strong> per contract.</p>
+<p><strong>Common mistakes.</strong></p>
+<ul>
+<li>Treating futures like ordinary investing and ignoring the leverage.</li>
+<li>Risking money you can’t afford to lose entirely.</li>
+<li>Not realizing losses can exceed your initial deposit.</li>
+</ul>
+<p><strong>Red flag.</strong>
+“The trade looks small because margin is small, but notional exposure is huge.” If you ever catch yourself sizing a futures position by the margin instead of the full contract value, stop and recalculate.</p>
+<p><strong>One mistake that costs money.</strong> <strong>Confusing margin with your maximum possible loss</strong> — margin is a deposit, not a cap on what you can lose.</p>
+<p><strong>Before you continue.</strong> Write down, in your own notes, the notional value and margin for one contract you find interesting (pick anything — oil, gold, the S&amp;P 500). You’ll keep updating this note as you learn each contract’s specs in Lesson 2.</p>
+<p><strong>Key takeaways.</strong>
+A futures contract is a binding agreement to trade an asset at a set price on a future date. Used for hedging and speculation, its defining feature is leverage, which magnifies gains and losses. Always compute notional value before you look at margin. Futures are advanced and risky.</p>
+<p><strong>Suggested simulator idea.</strong>
+A notional-vs-margin visual: enter contract size and price, and show the full notional value bar next to the much smaller margin bar, side by side, before any P&amp;L is calculated.</p>
+<p><strong>Next lesson preview.</strong>
+Next we read the fine print: contract specifications.</p>
+</section>
+<section class="slide" id="slide-lesson-2-contract-specifications" data-title="Lesson 2 — Contract Specifications" aria-roledescription="slide" aria-label="Lesson 2 — Contract Specifications">
+<h2 id="lesson-2-contract-specifications">Lesson 2 — Contract Specifications</h2>
+<p><strong>Learning goal:</strong> Understand the standardized details that define every futures contract.</p>
+<p><strong>Why this matters.</strong>
+You need to read contract specs before anything else because they are what convert an abstract price move into real dollars. Trading a contract without knowing its tick value is like agreeing to a bet without knowing the stakes.</p>
+<p><strong>Plain-English explanation.</strong>
+Futures are <strong>standardized</strong>, meaning each contract has fixed, exchange-defined details so everyone trades identical terms. Knowing these specifications (“specs”) is essential — they determine how much money is at stake per price move.</p>
+<p>Key specs include the <strong>underlying</strong> (what the contract is based on — crude oil, gold, the S&amp;P 500), the <strong>contract size</strong> (how much of the underlying one contract represents — e.g., 1,000 barrels, 100 ounces), the <strong>tick size</strong> (the smallest allowed price movement), the <strong>tick value</strong> (the dollar amount one tick is worth), the <strong>expiration/delivery months</strong>, and whether the contract settles by <strong>physical delivery</strong> (actually delivering the goods) or <strong>cash settlement</strong> (just exchanging the cash difference).</p>
+<p>There are also smaller “mini” and “micro” contracts (like E-mini and Micro E-mini index futures) that represent fractions of the standard size, allowing smaller positions and less risk per contract. Always read the specs before trading anything — they tell you exactly how much each price tick will cost or earn you, and they let you compute the notional value from Lesson 1 for any contract.</p>
+<p><strong>Important terms explained simply.</strong></p>
+<ul>
+<li><strong>Underlying:</strong> the asset a futures contract is based on.</li>
+<li><strong>Contract size:</strong> how much of the underlying one contract represents.</li>
+<li><strong>Tick size / tick value:</strong> the smallest price move and its dollar value.</li>
+<li><strong>Physical vs. cash settlement:</strong> delivering the goods vs. settling in cash.</li>
+</ul>
+<p><strong>Practical example — notional value before margin.</strong>
+The E-mini S&amp;P 500 futures contract has a tick size of 0.25 index points, worth $12.50 per tick, and a contract multiplier of $50 per index point. At an index level of 5,000, the <strong>notional value</strong> is 5,000 × $50 = <strong>$250,000</strong> per contract. Margin to hold that position is roughly $13,000. If the index futures move 4 points (16 ticks) in your favor, you gain 16 × $12.50 = $200 per contract — a small fraction of the $250,000 notional, but a meaningful chunk of the $13,000 margin.</p>
+<p><strong>Leverage Reality Check.</strong></p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Item</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Notional value</td>
+<td>$250,000 (5,000 index points × $50 multiplier)</td>
+</tr>
+<tr class="even">
+<td>Margin required</td>
+<td>$13,000</td>
+</tr>
+<tr class="odd">
+<td>Leverage ratio</td>
+<td>≈ 19:1</td>
+</tr>
+<tr class="even">
+<td>Loss on a 1% adverse move (index falls 50 points)</td>
+<td>$2,500</td>
+</tr>
+<tr class="odd">
+<td>Loss on a 3% adverse move (index falls 150 points)</td>
+<td>$7,500</td>
+</tr>
+<tr class="even">
+<td>Distance to margin call (maintenance ≈ $11,800)</td>
+<td>a loss of $1,200, or about 0.5% of notional value</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Decision scenario.</strong>
+Dana Cole (our speculative fund manager) is deciding between two ways to get exposure to the S&amp;P 500: one standard E-mini contract, or four Micro E-mini contracts (each 1/10th the size). Both give roughly the same total notional exposure. Which should a newer trader prefer?
+A. The single E-mini, because it’s “simpler — just one position.”
+B. The four Micro E-minis, because position size can be adjusted in smaller increments.
+C. It doesn’t matter; leverage is the same either way.
+<em>B is usually the better fit for someone still calibrating their risk tolerance — the smaller increments let you scale a position up or down precisely, rather than being stuck with a single large jump in exposure.</em></p>
+<p><strong>Mini exercise.</strong>
+A contract’s tick value is $12.50 and the price moves 8 ticks in your favor. What’s the gain per contract? <em>Answer:</em> 8 × $12.50 = <strong>$100</strong>.</p>
+<p><strong>Common mistakes.</strong></p>
+<ul>
+<li>Trading without knowing the contract size and tick value (the real dollars at risk).</li>
+<li>Confusing index <em>points</em> with <em>ticks</em> and miscalculating profit/loss.</li>
+<li>Ignoring whether a contract settles physically (you don’t want barrels of oil delivered).</li>
+</ul>
+<p><strong>Red flag.</strong>
+A trader who can tell you the price of a contract but not its tick value or notional size. That’s a sign they’re trading blind to the actual dollars at stake.</p>
+<p><strong>One mistake that costs money.</strong> <strong>Sizing a position by “how many contracts feels right” instead of calculating the tick value and notional exposure first.</strong></p>
+<p><strong>Before you continue.</strong> Look up (or estimate) the tick value and contract multiplier for one contract that interests you, and calculate its notional value at today’s approximate price.</p>
+<p><strong>Key takeaways.</strong>
+Every futures contract is standardized with set specs: underlying, contract size, tick size and value, expiration, and settlement type. These determine the dollars at stake per price move — and let you compute notional value. Mini/micro contracts reduce size and risk. Always read the specs first.</p>
+<p><strong>Suggested simulator idea.</strong>
+A tick-value calculator: enter tick size, tick value, and a price move in ticks or points, and it converts the move into a dollar gain or loss per contract, alongside the contract’s full notional value.</p>
+<p><strong>Next lesson preview.</strong>
+Next, the deposit that makes futures possible — and dangerous: margin.</p>
+</section>
+<section class="slide" id="slide-lesson-3-margin" data-title="Lesson 3 — Margin" aria-roledescription="slide" aria-label="Lesson 3 — Margin">
+<h2 id="lesson-3-margin">Lesson 3 — Margin</h2>
+<p><strong>Learning goal:</strong> Understand how margin works in futures and why it differs from stock margin.</p>
+<p><strong>Why this matters.</strong>
+You need to understand margin calls before you ever place a trade, because a margin call is not a polite suggestion — it’s a demand for cash, often arriving on the worst possible day, and not meeting it means your position gets closed for you.</p>
+<p><strong>Plain-English explanation.</strong>
+In futures, <strong>margin</strong> isn’t a loan (as it is with stocks) — it’s a <strong>good-faith deposit</strong> that shows you can cover potential losses. You put up a fraction of the contract’s value to open a position, and the exchange holds it as security.</p>
+<p>There are two key levels. <strong>Initial margin</strong> is the deposit required to open a position. <strong>Maintenance margin</strong> is the minimum your account must stay above while the position is open. Futures are <strong>marked to market</strong> daily — your account is credited or debited each day as prices move. If losses push your balance below the maintenance margin, you get a <strong>margin call</strong>: a demand to add funds immediately. If you don’t, the broker can close your position at a loss, sometimes at the worst possible moment.</p>
+<p>Because margin is only a small slice of the contract’s value, futures are highly leveraged. The flip side is that adverse moves can quickly erode your deposit and force you out — or leave you owing more than you put in.</p>
+<p><strong>Important terms explained simply.</strong></p>
+<ul>
+<li><strong>Margin (futures):</strong> a good-faith deposit, not a loan.</li>
+<li><strong>Initial vs. maintenance margin:</strong> to open vs. the minimum to keep a position open.</li>
+<li><strong>Marked to market:</strong> daily crediting/debiting of gains and losses.</li>
+<li><strong>Margin call:</strong> a demand to add funds when your balance drops too low.</li>
+</ul>
+<p><strong>Practical example — notional value before margin.</strong>
+Harvest Ridge Farms sells one wheat futures contract (5,000 bushels at $6.00/bushel) to lock in their harvest price. <strong>Notional value:</strong> 5,000 × $6.00 = <strong>$30,000</strong>. Initial margin is $2,000; maintenance margin is $1,600. The first day, the position moves $400 against Harvest Ridge (remember: they’re hedging their crop, so this “loss” on the futures leg is offset by a better price on the actual crop later), dropping the futures-account balance to $1,600 — right at the maintenance line. One more bad day triggers a margin call.</p>
+<p><strong>Leverage Reality Check.</strong></p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Item</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Notional value</td>
+<td>$30,000 (5,000 bushels × $6.00)</td>
+</tr>
+<tr class="even">
+<td>Margin required</td>
+<td>$2,000</td>
+</tr>
+<tr class="odd">
+<td>Leverage ratio</td>
+<td>15:1</td>
+</tr>
+<tr class="even">
+<td>Loss on a 1% adverse move (wheat falls to $5.94)</td>
+<td>$300</td>
+</tr>
+<tr class="odd">
+<td>Loss on a 3% adverse move (wheat falls to $5.82)</td>
+<td>$900</td>
+</tr>
+<tr class="even">
+<td>Distance to margin call (maintenance $1,600)</td>
+<td>a loss of $400, or about 1.3% of notional value</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Decision scenario.</strong>
+Dana Cole’s account balance has just dropped below maintenance margin on a speculative wheat position. Dana can:
+A. Ignore it and hope the market bounces back before the broker acts.
+B. Immediately add funds to restore the account above initial margin.
+C. Close part of the position to reduce the margin requirement instead of adding cash.
+<em>Both B and C are legitimate responses — the wrong answer is A. Ignoring a margin call risks the broker force-closing the position at whatever price is available, often the worst moment to sell.</em></p>
+<p><strong>Mini exercise.</strong>
+Initial margin is $6,000 and maintenance is $4,500. Your balance falls to $4,200. Do you get a margin call? <em>Answer:</em> <strong>yes</strong> — you’re below the $4,500 maintenance level.</p>
+<p><strong>Common mistakes.</strong></p>
+<ul>
+<li>Thinking margin is the most you can lose; losses can exceed it.</li>
+<li>Using maximum leverage with no buffer above maintenance margin.</li>
+<li>Being unprepared for fast, daily margin calls.</li>
+</ul>
+<p><strong>Red flag.</strong>
+An account sitting only a few dollars above maintenance margin with no cash buffer available. That’s a position one bad tick away from a forced liquidation.</p>
+<p><strong>One mistake that costs money.</strong> <strong>Confusing margin with your maximum possible loss</strong> — losses can exceed the margin you posted, and a margin call demands new cash on top of what’s already lost.</p>
+<p><strong>Before you continue.</strong> Calculate the distance (in dollars and in percent of notional value) between your hypothetical contract’s margin and its maintenance margin. That gap is your real cushion before a margin call.</p>
+<p><strong>Key takeaways.</strong>
+Futures margin is a good-faith deposit, not a loan. Positions are marked to market daily; dropping below maintenance margin triggers a margin call. Small deposits mean high leverage and the risk of rapid, forced losses.</p>
+<p><strong>Suggested simulator idea.</strong>
+A margin-call simulator: set initial and maintenance margin, apply daily price moves, and show when a margin call is triggered and how much cash is needed to clear it.</p>
+<p><strong>Next lesson preview.</strong>
+Next, the force behind it all, examined directly: leverage.</p>
+</section>
+<section class="slide" id="slide-lesson-4-leverage" data-title="Lesson 4 — Leverage" aria-roledescription="slide" aria-label="Lesson 4 — Leverage">
+<h2 id="lesson-4-leverage">Lesson 4 — Leverage</h2>
+<p><strong>Learning goal:</strong> Understand leverage in depth and respect how dramatically it amplifies outcomes.</p>
+<p><strong>Why this matters.</strong>
+You need to internalize leverage as a ratio, not just a word, because “leverage” sounds abstract until you see that a completely ordinary 5% price move can erase two-thirds of your account. That reframing is what keeps traders alive.</p>
+<p><strong>Plain-English explanation.</strong>
+<strong>Leverage</strong> is the use of a small amount of money to control a much larger position. In futures, because margin is only a fraction of the contract’s value, leverage is built in and often very high — sometimes 10:1, 20:1, or more.</p>
+<p>Leverage is best understood through a ratio: if you control $80,000 of oil with $6,000 of margin, your leverage is about 13:1. That means a 1% move in the oil price translates to roughly a 13% move in your deposit. A move that would be trivial in an unleveraged investment becomes huge. This is why futures can be so profitable — and so destructive.</p>
+<p>The crucial mental shift: in futures you must think about risk in terms of the <strong>full contract value</strong>, not just your margin. A small adverse move, multiplied by leverage, can wipe out your deposit quickly. Professionals respect leverage by using only a fraction of their capital, sizing positions small, and always knowing their worst-case loss before entering.</p>
+<p><strong>Important terms explained simply.</strong></p>
+<ul>
+<li><strong>Leverage ratio:</strong> notional value ÷ margin deposited.</li>
+<li><strong>Notional value:</strong> the full value of the contract being controlled.</li>
+<li><strong>Amplification:</strong> the way leverage multiplies both gains and losses.</li>
+<li><strong>Position sizing:</strong> choosing how many contracts to risk, given leverage.</li>
+</ul>
+<p><strong>Practical example — notional value before margin.</strong>
+Dana Cole deposits $6,000 to control an $80,000 oil contract. <strong>Notional value first: $80,000. Margin second: $6,000. Leverage ratio: ≈13:1.</strong> Oil moves just 5% against Dana — an everyday move. That’s a $4,000 loss (5% of $80,000), wiping out two-thirds of the $6,000 deposit from a move that would barely register in an unleveraged position. Had Dana held two contracts, the same 5% move would exceed the entire deposit.</p>
+<p><strong>Leverage Reality Check.</strong></p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Item</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Notional value</td>
+<td>$80,000</td>
+</tr>
+<tr class="even">
+<td>Margin required</td>
+<td>$6,000</td>
+</tr>
+<tr class="odd">
+<td>Leverage ratio</td>
+<td>≈ 13:1</td>
+</tr>
+<tr class="even">
+<td>Loss on a 1% adverse move</td>
+<td>$800</td>
+</tr>
+<tr class="odd">
+<td>Loss on a 3% adverse move</td>
+<td>$2,400</td>
+</tr>
+<tr class="even">
+<td>Distance to margin call (maintenance ≈ $5,500)</td>
+<td>a loss of $500, or about 0.6% of notional value</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Decision scenario.</strong>
+Dana Cole just closed a winning oil trade and has extra cash sitting in the account. Dana is deciding what to do next:
+A. Add more contracts on the next trade, since the account “can afford it” after the win.
+B. Keep position size the same, calculated fresh from the new account balance and the same fixed risk percentage.
+C. Double the position size to “make up for” a losing month two months ago.
+<em>B is the disciplined answer. A and C both let a recent result (good or bad) creep leverage upward — exactly how disciplined traders slide into oversized, account-threatening positions.</em></p>
+<p><strong>Mini exercise.</strong>
+You control $50,000 of an asset with $5,000 margin. What’s your leverage ratio? <em>Answer:</em> $50,000 ÷ $5,000 = <strong>10:1</strong>.</p>
+<p><strong>Common mistakes.</strong></p>
+<ul>
+<li>Judging risk by margin instead of the full notional value.</li>
+<li>Using maximum leverage, leaving no room for normal price swings.</li>
+<li>Adding contracts after a win, raising leverage to dangerous levels.</li>
+</ul>
+<p><strong>Red flag.</strong>
+“The trade looks small because margin is small, but notional exposure is huge.” Any time your gut says a position “feels small,” recheck the notional value before trusting that feeling.</p>
+<p><strong>One mistake that costs money.</strong> <strong>Confusing margin with maximum loss</strong> — at 13:1 leverage, a routine 5–8% adverse move can erase most or all of your deposit, not just a “small” slice of it.</p>
+<p><strong>Before you continue.</strong> For the contract you’ve been tracking since Lesson 1, calculate what a 1%, 3%, and 5% adverse move would cost in dollars, and compare each to your hypothetical margin.</p>
+<p><strong>Key takeaways.</strong>
+Leverage lets a small deposit control a large position, multiplying gains and losses by the leverage ratio. Always assess risk against the full notional value, size positions small, and know your worst-case loss before entering.</p>
+<p><strong>Suggested simulator idea.</strong>
+A loss-amplification calculator: set notional value, margin, and a percentage move, and show the magnified dollar and percentage effect on the deposit.</p>
+<p><strong>Next lesson preview.</strong>
+Next, the two reasons people use futures: hedging vs. speculation.</p>
+</section>
+<section class="slide" id="slide-lesson-5-hedging-vs.-speculation" data-title="Lesson 5 — Hedging vs. Speculation" aria-roledescription="slide" aria-label="Lesson 5 — Hedging vs. Speculation">
+<h2 id="lesson-5-hedging-vs.-speculation">Lesson 5 — Hedging vs. Speculation</h2>
+<p><strong>Learning goal:</strong> Understand the two main purposes of futures and how they differ.</p>
+<p><strong>Why this matters.</strong>
+You need a clear, honest test for “is this a hedge or a bet?” because it’s easy to dress up speculation in the language of hedging — and the two carry very different risk profiles even when the trade looks identical on a screen.</p>
+<p><strong>Plain-English explanation.</strong>
+Futures serve two very different goals. <strong>Hedging</strong> uses futures to <em>reduce</em> risk — locking in a price to protect against unfavorable moves. <strong>Speculation</strong> uses futures to <em>take on</em> risk in pursuit of profit from price changes. The same contract can be a safety tool for one party and a bet for another.</p>
+<p>A <strong>hedger</strong> has a real exposure they want to neutralize. <strong>Harvest Ridge Farms</strong> will harvest wheat in months and sells wheat futures now to lock in today’s price, protecting against a price drop. <strong>BlueSky Air</strong> buys fuel futures to lock in costs, protecting against a price rise. Their goal isn’t profit on the futures themselves — it’s price certainty for their actual business.</p>
+<p><strong>Dana Cole</strong>, our speculator, has no underlying business exposure; Dana trades futures purely to profit from predicting price direction. Speculators like Dana provide <strong>liquidity</strong> (making it easy to enter and exit), which helps hedgers, but they bear the full risk of the leverage. Most individual futures traders are speculators — and this is where the danger concentrates.</p>
+<p>The simple test: <em>do you have a real, offsetting exposure in the actual business you run?</em> If yes, you’re likely hedging. If no, you’re speculating — no matter how it’s phrased.</p>
+<p><strong>Important terms explained simply.</strong></p>
+<ul>
+<li><strong>Hedging:</strong> using futures to lock in prices and reduce risk.</li>
+<li><strong>Speculation:</strong> trading futures to profit from price moves.</li>
+<li><strong>Hedger vs. speculator:</strong> someone reducing real exposure vs. someone taking on risk.</li>
+<li><strong>Liquidity:</strong> the ease of entering and exiting positions.</li>
+</ul>
+<p><strong>Practical example — notional value before margin, all three characters.</strong>
+Harvest Ridge Farms expects to sell 5,000 bushels of wheat at harvest. Worried prices may fall, they sell one wheat futures contract now (<strong>notional value:</strong> 5,000 × $6.00 = <strong>$30,000</strong>; margin ≈ $2,000), locking in today’s price. If prices fall, the futures gain offsets the lower crop price; if prices rise, the futures lose but their crop sells for more — either way, they got price certainty. Meanwhile, BlueSky Air buys jet fuel futures (say, notional value $250,000 covering several months of fuel, margin roughly $18,000) to lock in fuel costs the same way. Dana Cole, with no crop and no airplanes, sells the identical wheat contract as Harvest Ridge (same $30,000 notional, same $2,000 margin) purely betting wheat prices will fall — pure speculation, with the full leveraged risk and no offsetting business exposure to cushion a wrong guess.</p>
+<p><strong>Leverage Reality Check (Dana Cole’s speculative wheat position).</strong></p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Item</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Notional value</td>
+<td>$30,000</td>
+</tr>
+<tr class="even">
+<td>Margin required</td>
+<td>$2,000</td>
+</tr>
+<tr class="odd">
+<td>Leverage ratio</td>
+<td>15:1</td>
+</tr>
+<tr class="even">
+<td>Loss on a 1% adverse move</td>
+<td>$300</td>
+</tr>
+<tr class="odd">
+<td>Loss on a 3% adverse move</td>
+<td>$900</td>
+</tr>
+<tr class="even">
+<td>Distance to margin call (maintenance $1,600)</td>
+<td>a loss of $400, or about 1.3% of notional value</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Decision scenario.</strong>
+A trader says: “I’m hedging my portfolio” while holding leveraged index futures with no actual stock portfolio behind them. Is this:
+A. Genuine hedging, since the word “hedge” was used.
+B. Speculation dressed up in hedging language.
+C. Impossible to tell without more information.
+<em>B, in this case — there’s no real offsetting exposure (no stock portfolio) to neutralize. Calling a leveraged directional bet a “hedge” doesn’t change its risk profile. C would be the honest answer only if you genuinely didn’t know whether an offsetting position existed.</em></p>
+<p><strong>Mini exercise.</strong>
+BlueSky Air buys fuel futures to protect against rising fuel costs. Is it hedging or speculating? <em>Answer:</em> <strong>hedging</strong> — it’s reducing a real business risk, not betting for profit.</p>
+<p><strong>Common mistakes.</strong></p>
+<ul>
+<li>Speculating while telling yourself you’re “hedging.”</li>
+<li>Forgetting that as a speculator you bear the full leveraged risk.</li>
+<li>Over-hedging or mismatching the hedge to the actual exposure.</li>
+</ul>
+<p><strong>Red flag.</strong>
+Someone justifying a leveraged directional bet by calling it a “hedge” with no real underlying exposure to point to. That’s a rationalization, not a risk-reduction strategy.</p>
+<p><strong>One mistake that costs money.</strong> <strong>Confusing margin with maximum loss</strong> while speculating — Dana Cole’s account is exposed to the same $30,000 notional swing as Harvest Ridge’s, but with no crop profit to cushion a loss.</p>
+<p><strong>Before you continue.</strong> For any futures idea you’re considering, write one sentence answering: “What real, offsetting exposure do I have — and if none, am I comfortable calling this speculation?”</p>
+<p><strong>Key takeaways.</strong>
+Hedging uses futures to reduce real price risk; speculation uses them to profit from price moves and bears the full leveraged risk. Most individual traders are speculators, where the danger is greatest. Test yourself honestly: is there a real offsetting exposure, or not?</p>
+<p><strong>Suggested simulator idea.</strong>
+A hedge-vs-speculation classifier: describe a scenario (with or without a real underlying exposure), let the user pick hedge or speculation, and give feedback explaining the reasoning.</p>
+<p><strong>Next lesson preview.</strong>
+Next, what actually determines a futures price.</p>
+<hr />
+<h3 id="checkpoint-before-you-continue-after-lesson-5">✅ Checkpoint — Before You Continue (After Lesson 5)</h3>
+<p>Before moving into the markets themselves, make sure you can answer these without looking back:</p>
+<ul>
+<li>Can you explain what a futures contract is, and name its defining feature (leverage)?</li>
+<li>Can you calculate a contract’s notional value before looking at its margin?</li>
+<li>Can you explain the difference between initial margin, maintenance margin, and a margin call?</li>
+<li>Can you calculate a leverage ratio and use it to estimate the dollar impact of a 1% and 3% adverse move?</li>
+<li>Can you tell hedging from speculation using Harvest Ridge Farms, BlueSky Air, and Dana Cole as your test cases?</li>
+</ul>
+<p>If any of these feel shaky, skim back before continuing — Lessons 6–13 build directly on this foundation.</p>
+</section>
+<section class="slide" id="slide-lesson-6-futures-pricing" data-title="Lesson 6 — Futures Pricing" aria-roledescription="slide" aria-label="Lesson 6 — Futures Pricing">
+<h2 id="lesson-6-futures-pricing">Lesson 6 — Futures Pricing</h2>
+<p><strong>Learning goal:</strong> Understand the basics of how futures prices relate to the underlying asset.</p>
+<p><strong>Why this matters.</strong>
+You need to understand contango and backwardation because these patterns quietly determine whether rolling a position (Lesson 11) costs you money or earns you money — even when your directional view turns out to be right.</p>
+<p><strong>Plain-English explanation.</strong>
+A futures price is closely linked to the current (“<strong>spot</strong>”) price of the underlying asset, but not identical. The difference reflects the costs and benefits of holding the asset until the contract’s delivery date — together called the <strong>cost of carry</strong> (things like storage, insurance, and financing for commodities, minus any income the asset pays).</p>
+<p>Two important patterns describe the relationship between futures and spot prices. In <strong>contango</strong>, futures prices are higher than the spot price — common when there are storage and carrying costs. In <strong>backwardation</strong>, futures prices are lower than spot — often when there’s strong immediate demand or a shortage. As a contract nears expiration, its price <strong>converges</strong> toward the spot price, since at delivery the futures and the actual asset must be worth the same.</p>
+<p>You don’t need complex math to trade thoughtfully, but understanding carry, contango, and backwardation helps you interpret why futures prices sit where they do and why <strong>rolling</strong> contracts (Lesson 11) can gain or cost you money.</p>
+<p><strong>Important terms explained simply.</strong></p>
+<ul>
+<li><strong>Spot price:</strong> the current price of the underlying asset.</li>
+<li><strong>Cost of carry:</strong> the net cost of holding the asset until delivery.</li>
+<li><strong>Contango / backwardation:</strong> futures priced above / below spot.</li>
+<li><strong>Convergence:</strong> futures and spot prices meeting at expiration.</li>
+</ul>
+<p><strong>Practical example — notional value before margin.</strong>
+Crude oil’s spot price is $80. Because storing oil costs money, the 6-month futures might trade at $83 — a <strong>contango</strong> of $3, reflecting carrying costs. One contract of the 6-month future has a <strong>notional value</strong> of 1,000 × $83 = <strong>$83,000</strong>, held with roughly $6,000 margin. As that contract approaches delivery, its price drifts toward the $80 spot price (convergence) — meaning a long holder loses that $3 gap over time even if spot never moves, purely from the roll. If instead there were an immediate supply shortage, near-term demand could push spot above futures — <strong>backwardation</strong>.</p>
+<p><strong>Leverage Reality Check.</strong></p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Item</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Notional value</td>
+<td>$83,000</td>
+</tr>
+<tr class="even">
+<td>Margin required</td>
+<td>$6,000</td>
+</tr>
+<tr class="odd">
+<td>Leverage ratio</td>
+<td>≈ 14:1</td>
+</tr>
+<tr class="even">
+<td>Loss on a 1% adverse move</td>
+<td>$830</td>
+</tr>
+<tr class="odd">
+<td>Loss on a 3% adverse move</td>
+<td>$2,490</td>
+</tr>
+<tr class="even">
+<td>Distance to margin call (maintenance ≈ $5,500)</td>
+<td>a loss of $500, or about 0.6% of notional value</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Decision scenario.</strong>
+Dana Cole is holding a long oil futures position in a market that’s in steep contango. Dana can:
+A. Ignore contango entirely and focus only on the spot price direction.
+B. Factor in that convergence will quietly erode the position’s value even if spot stays flat.
+C. Switch to backwardated markets only, avoiding contango altogether.
+<em>B is the informed choice — contango is a real, quantifiable cost that erodes long positions independent of whether Dana’s spot-price view is right. C is not always practical (a trader can’t just declare a market backwardated), but understanding the effect (B) lets Dana account for it in the trade’s real breakeven.</em></p>
+<p><strong>Mini exercise.</strong>
+If 3-month futures trade at $105 while the spot price is $100, is the market in contango or backwardation? <em>Answer:</em> <strong>contango</strong> (futures above spot).</p>
+<p><strong>Common mistakes.</strong></p>
+<ul>
+<li>Assuming the futures price should exactly equal the spot price.</li>
+<li>Ignoring contango/backwardation, which affects rolling costs and some ETFs.</li>
+<li>Overlooking convergence as expiration approaches.</li>
+</ul>
+<p><strong>Red flag.</strong>
+A long-term futures position held through repeated contango rolls with no accounting for the cumulative cost. That drag can quietly erase gains that looked fine on paper.</p>
+<p><strong>One mistake that costs money.</strong> <strong>Assuming a flat spot price means a flat position value</strong> — in contango, convergence alone can produce a loss on a long position even without the spot price falling.</p>
+<p><strong>Before you continue.</strong> Sketch (even roughly, in words) whether a market you’re curious about tends toward contango or backwardation, and why (storage costs? Immediate shortage?).</p>
+<p><strong>Key takeaways.</strong>
+Futures prices relate to spot prices through the cost of carry, sitting above (contango) or below (backwardation) spot, and converging to spot at expiration. Understanding this explains pricing and rolling effects.</p>
+<p><strong>Suggested simulator idea.</strong>
+A contango/backwardation curve visual: set spot price and carrying cost, and show the futures curve across several expiration months, plus convergence toward expiration.</p>
+<p><strong>Next lesson preview.</strong>
+Now we tour the markets, starting with commodity futures.</p>
+</section>
+<section class="slide" id="slide-lesson-7-commodity-futures" data-title="Lesson 7 — Commodity Futures" aria-roledescription="slide" aria-label="Lesson 7 — Commodity Futures">
+<h2 id="lesson-7-commodity-futures">Lesson 7 — Commodity Futures</h2>
+<p><strong>Learning goal:</strong> Understand commodity futures and what makes them distinctive.</p>
+<p><strong>Why this matters.</strong>
+You need to understand commodity-specific supply shocks because these markets can move violently and quickly on a single piece of news — a drought, a mine closure, a pipeline outage — in ways that stock prices rarely do in a single day.</p>
+<p><strong>Plain-English explanation.</strong>
+<strong>Commodity futures</strong> are contracts on physical goods. They fall into broad groups: <strong>energy</strong> (crude oil, natural gas, gasoline), <strong>metals</strong> (gold, silver, copper), and <strong>agriculture</strong> (wheat, corn, soybeans, coffee, livestock). These were the original futures markets, created so producers and buyers could manage price risk — this is exactly where Harvest Ridge Farms’ wheat hedge lives.</p>
+<p>Commodity prices are driven by <strong>supply and demand</strong> factors specific to each good: weather and harvests for crops, geopolitics and production decisions for oil, mining output and industrial demand for metals. This makes them volatile and sometimes seasonal. Commodities can also behave differently from stocks and bonds, which is why some investors use them for diversification or as a potential inflation hedge.</p>
+<p>For individual traders, commodity futures are highly leveraged and can move sharply on news (a drought, a supply disruption). Some contracts settle by <strong>physical delivery</strong>, so speculators must close or roll positions before delivery to avoid receiving the actual goods. The volatility and delivery mechanics make commodities a serious, advanced market.</p>
+<p><strong>Important terms explained simply.</strong></p>
+<ul>
+<li><strong>Commodity futures:</strong> contracts on physical goods (energy, metals, agriculture).</li>
+<li><strong>Supply and demand factors:</strong> weather, geopolitics, production, and demand that move prices.</li>
+<li><strong>Seasonality:</strong> predictable seasonal patterns in some commodities.</li>
+<li><strong>Physical delivery:</strong> settling by delivering the actual goods.</li>
+</ul>
+<p><strong>Practical example — notional value before margin, all three characters.</strong>
+A drought damages the corn crop. With less supply expected, corn futures prices jump from $5.00 to $5.75 per bushel. A corn contract covers 5,000 bushels, so <strong>notional value</strong> moves from 5,000 × $5.00 = $25,000 to 5,000 × $5.75 = $28,750 — a $3,750 swing on perhaps $2,200 of margin. Dana Cole, who anticipated the drought and held a long corn futures position, profits handsomely relative to the margin put up — a strong illustration of leverage’s upside. A food company that hedged by buying corn futures earlier (the same structure as Harvest Ridge Farms hedging wheat, just on the buying side) is protected from the price spike, since its higher cost of raw corn is offset by the futures gain.</p>
+<p><strong>Leverage Reality Check.</strong></p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Item</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Notional value (at $5.75)</td>
+<td>$28,750</td>
+</tr>
+<tr class="even">
+<td>Margin required</td>
+<td>$2,200</td>
+</tr>
+<tr class="odd">
+<td>Leverage ratio</td>
+<td>≈ 13:1</td>
+</tr>
+<tr class="even">
+<td>Loss on a 1% adverse move</td>
+<td>$288</td>
+</tr>
+<tr class="odd">
+<td>Loss on a 3% adverse move</td>
+<td>$863</td>
+</tr>
+<tr class="even">
+<td>Distance to margin call (maintenance ≈ $1,800)</td>
+<td>a loss of $400, or about 1.4% of notional value</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Decision scenario.</strong>
+News breaks of a drought damaging the corn crop, and corn futures gap up sharply overnight. Dana Cole, who does not yet hold a position, is deciding whether to chase the move:
+A. Buy immediately at the gapped-up price, assuming the trend continues.
+B. Wait to see whether the price stabilizes and re-assess the actual supply damage.
+C. Sell short, betting the gap is an overreaction.
+<em>There’s no universally right answer, but A carries the highest risk of “buying the news” right at its most emotional, least-informed peak. B is the more disciplined default; C requires real conviction the move is overdone, not just a hunch.</em></p>
+<p><strong>Mini exercise.</strong>
+Why might agricultural futures be seasonal? <em>Answer:</em> because crops are <strong>planted and harvested on a calendar</strong>, so supply (and prices) follow predictable seasonal patterns.</p>
+<p><strong>Common mistakes.</strong></p>
+<ul>
+<li>Trading commodities without understanding their specific supply/demand drivers.</li>
+<li>Holding a physically settled contract into delivery by accident.</li>
+<li>Underestimating how fast commodity prices move on news.</li>
+</ul>
+<p><strong>Red flag.</strong>
+A large, sudden price gap in a commodity with no clear news attached, or a position held close to a physical delivery date without a rollover plan.</p>
+<p><strong>One mistake that costs money.</strong> <strong>Confusing margin with maximum loss</strong> on a volatile commodity — an overnight gap can blow straight through a stop-loss order and cost far more than the margin on deposit.</p>
+<p><strong>Before you continue.</strong> Pick one commodity (energy, metal, or agricultural) and write down one supply factor and one demand factor that could move its price.</p>
+<p><strong>Key takeaways.</strong>
+Commodity futures cover energy, metals, and agriculture, driven by good-specific supply and demand, often volatile and seasonal. Some settle physically, so speculators must exit before delivery. They offer diversification but are advanced and risky.</p>
+<p><strong>Suggested simulator idea.</strong>
+A supply-shock simulator: apply a weather or supply event to a commodity and show the leveraged effect on both a hedged position (Harvest Ridge Farms-style) and a speculative position (Dana Cole-style).</p>
+<p><strong>Next lesson preview.</strong>
+Next, futures on the stock market itself: index futures.</p>
+</section>
+<section class="slide" id="slide-lesson-8-index-futures" data-title="Lesson 8 — Index Futures" aria-roledescription="slide" aria-label="Lesson 8 — Index Futures">
+<h2 id="lesson-8-index-futures">Lesson 8 — Index Futures</h2>
+<p><strong>Learning goal:</strong> Understand stock index futures and how they’re used.</p>
+<p><strong>Why this matters.</strong>
+You need to understand index futures because they let a portfolio manager protect millions of dollars of stock holdings in minutes, without selling a single share — a powerful tool, but one built on the same leverage that can hurt an unprepared speculator just as fast.</p>
+<p><strong>Plain-English explanation.</strong>
+<strong>Index futures</strong> are contracts based on a stock market index, like the S&amp;P 500 or Nasdaq-100, rather than a physical good. They let traders take a position on the whole market’s direction in a single contract, and they always settle in <strong>cash</strong> (you can’t deliver an index), based on the index’s value.</p>
+<p>Index futures are used in several ways. <strong>Hedgers</strong> — like fund managers — use them to protect a stock portfolio against a market drop without selling all their holdings. <strong>Speculators</strong> like Dana Cole use them to bet on the market’s direction with leverage. They’re also valued for trading nearly around the clock, so they reflect overnight news before regular stock markets open — which is why you’ll hear that “futures are up” before the market opens.</p>
+<p>Smaller versions like the <strong>E-mini</strong> and <strong>Micro E-mini</strong> S&amp;P 500 contracts make index futures accessible with less capital and risk per contract. Still, like all futures, they’re leveraged: a modest index move can produce large gains or losses relative to your margin.</p>
+<p><strong>Important terms explained simply.</strong></p>
+<ul>
+<li><strong>Index futures:</strong> contracts based on a stock index, cash-settled.</li>
+<li><strong>Cash settlement:</strong> settling the cash difference, since you can’t deliver an index.</li>
+<li><strong>E-mini / Micro E-mini:</strong> smaller-sized index contracts for less capital.</li>
+<li><strong>Portfolio hedge:</strong> using index futures to protect stock holdings.</li>
+</ul>
+<p><strong>Practical example — notional value before margin.</strong>
+A fund manager holds a $2,500,000 stock portfolio and fears a short-term drop but doesn’t want to sell. They sell 10 E-mini S&amp;P 500 contracts as a hedge — <strong>notional value:</strong> 10 × $250,000 = <strong>$2,500,000</strong>, closely matching the portfolio, with margin of roughly $130,000. If the market falls 5%, the futures gain about $125,000, offsetting most of the portfolio’s $125,000 loss; if the market rises, the futures lose but the portfolio gains — either way, the hedge buys protection without disrupting the underlying holdings. Dana Cole, by contrast, might buy a single E-mini contract with no stock portfolio at all — same $250,000 notional exposure, but a pure directional bet.</p>
+<p><strong>Leverage Reality Check (Dana Cole’s single-contract speculative position).</strong></p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Item</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Notional value</td>
+<td>$250,000</td>
+</tr>
+<tr class="even">
+<td>Margin required</td>
+<td>$13,000</td>
+</tr>
+<tr class="odd">
+<td>Leverage ratio</td>
+<td>≈ 19:1</td>
+</tr>
+<tr class="even">
+<td>Loss on a 1% adverse move</td>
+<td>$2,500</td>
+</tr>
+<tr class="odd">
+<td>Loss on a 3% adverse move</td>
+<td>$7,500</td>
+</tr>
+<tr class="even">
+<td>Distance to margin call (maintenance ≈ $11,800)</td>
+<td>a loss of $1,200, or about 0.5% of notional value</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Decision scenario.</strong>
+A fund manager holding a $2,500,000 stock portfolio wants downside protection for the next month without selling anything. Options:
+A. Sell 10 E-mini contracts sized to roughly match the portfolio’s notional value (a hedge).
+B. Buy 10 E-mini contracts, doubling the market exposure (adding a speculative bet on top).
+C. Do nothing and hope for the best.
+<em>A matches the classic hedging use case — offsetting exposure roughly equal and opposite to the real portfolio. B would actually increase risk, not reduce it — a common and costly mix-up between hedging and speculating. C simply accepts full downside risk.</em></p>
+<p><strong>Mini exercise.</strong>
+Why can’t index futures settle by physical delivery? <em>Answer:</em> because an <strong>index isn’t a physical thing</strong> — there’s nothing to deliver, so they settle in cash.</p>
+<p><strong>Common mistakes.</strong></p>
+<ul>
+<li>Treating leveraged index futures like simply “buying the market.”</li>
+<li>Ignoring that small index moves are magnified by leverage.</li>
+<li>Confusing pre-market futures moves with guaranteed market outcomes.</li>
+</ul>
+<p><strong>Red flag.</strong>
+Sizing an index futures hedge larger than the actual portfolio it’s meant to protect — that turns a hedge into a leveraged bet layered on top of your existing exposure.</p>
+<p><strong>One mistake that costs money.</strong> <strong>Confusing margin with maximum loss</strong> on an index futures position — the $13,000 margin on one E-mini contract is nowhere near the $250,000 actually at risk in a sharp market move.</p>
+<p><strong>Before you continue.</strong> If you had a hypothetical $100,000 stock portfolio, calculate roughly how many Micro E-mini contracts (1/10th the size of a standard E-mini) you’d need to hedge it.</p>
+<p><strong>Key takeaways.</strong>
+Index futures track a stock index, settle in cash, and let traders hedge portfolios or speculate on market direction with leverage. E-mini and Micro contracts lower the capital needed, but the leverage risk remains.</p>
+<p><strong>Suggested simulator idea.</strong>
+A portfolio-hedge demo: set a portfolio value and an index drop, and show how a properly sized index futures hedge offsets the loss — versus an oversized hedge that overshoots into speculation.</p>
+<p><strong>Next lesson preview.</strong>
+Next, futures on money itself: currency futures.</p>
+</section>
+<section class="slide" id="slide-lesson-9-currency-futures" data-title="Lesson 9 — Currency Futures" aria-roledescription="slide" aria-label="Lesson 9 — Currency Futures">
+<h2 id="lesson-9-currency-futures">Lesson 9 — Currency Futures</h2>
+<p><strong>Learning goal:</strong> Understand currency futures and their main uses.</p>
+<p><strong>Why this matters.</strong>
+You need to understand currency futures because even a business with zero interest in “trading” can be quietly exposed to exchange-rate risk the moment it sends or receives money across a border — and that risk is just as leveraged as any speculative bet if left unhedged.</p>
+<p><strong>Plain-English explanation.</strong>
+<strong>Currency futures</strong> are contracts to exchange one currency for another at a set price on a future date — for example, euros for U.S. dollars. They let participants lock in or speculate on <strong>exchange rates</strong>, the relative value of currencies.</p>
+<p>Their classic use is hedging currency risk. A U.S. company expecting to receive euros from a sale in a few months faces the risk that the euro weakens before then, reducing the dollars they’ll get. By using currency futures, they lock in today’s exchange rate, removing that uncertainty. Importers, exporters, and global investors all use currency futures this way. Speculators, meanwhile, trade them to profit from predicting currency moves driven by interest rates, economic data, and central-bank policy.</p>
+<p>Currency futures are related to the larger <strong>forex (foreign exchange)</strong> market but are standardized and exchange-traded. Like other futures, they’re leveraged, so even small exchange-rate moves can produce significant gains or losses relative to margin.</p>
+<p><strong>Important terms explained simply.</strong></p>
+<ul>
+<li><strong>Currency futures:</strong> contracts to exchange currencies at a set future rate.</li>
+<li><strong>Exchange rate:</strong> the relative value of one currency against another.</li>
+<li><strong>Currency (FX) risk:</strong> the danger that exchange-rate moves hurt a position or business.</li>
+<li><strong>Forex:</strong> the broader foreign-exchange market.</li>
+</ul>
+<p><strong>Practical example — notional value before margin.</strong>
+BlueSky Air, our airline, buys parts from a European manufacturer and must pay €500,000 in three months. Worried the euro might strengthen (making those euros more expensive in dollars), BlueSky buys euro futures to lock in today’s rate. A standard euro FX contract covers €125,000, so BlueSky needs 4 contracts: <strong>notional value</strong> = 4 × €125,000 × $1.10/€ ≈ <strong>$550,000</strong>, held with roughly $16,000 total margin. If the euro rises, the futures gain offsets the higher cost; if it falls, the futures lose but the euros cost less — either way, BlueSky fixed its cost. Dana Cole could take the identical position purely speculating that the euro will rise, with the same notional exposure but no underlying euro payment to offset a wrong guess.</p>
+<p><strong>Leverage Reality Check (Dana Cole’s speculative version, 1 contract).</strong></p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Item</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Notional value</td>
+<td>$137,500 (€125,000 × $1.10)</td>
+</tr>
+<tr class="even">
+<td>Margin required</td>
+<td>$4,000</td>
+</tr>
+<tr class="odd">
+<td>Leverage ratio</td>
+<td>≈ 34:1</td>
+</tr>
+<tr class="even">
+<td>Loss on a 1% adverse move</td>
+<td>$1,375</td>
+</tr>
+<tr class="odd">
+<td>Loss on a 3% adverse move</td>
+<td>$4,125</td>
+</tr>
+<tr class="even">
+<td>Distance to margin call (maintenance ≈ $3,000)</td>
+<td>a loss of $1,000, or about 0.7% of notional value</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Decision scenario.</strong>
+BlueSky Air’s CFO is deciding whether to hedge the €500,000 payment due in three months:
+A. Hedge with euro futures, locking in today’s rate regardless of which way the euro moves.
+B. Leave it unhedged and hope the euro weakens, effectively speculating on the exchange rate as a side effect of running the business.
+C. Hedge only half the exposure.
+<em>A removes the uncertainty entirely, which is the point of hedging a real, known future payment. B quietly turns a normal business expense into an unhedged currency bet. C is a legitimate middle ground some firms use when they have some tolerance for FX movement.</em></p>
+<p><strong>Mini exercise.</strong>
+A company will receive foreign currency in the future and fears it will weaken. Should it hedge to lock in a rate, or do nothing? <em>Answer:</em> <strong>hedge</strong> to lock in the current rate and remove the currency risk.</p>
+<p><strong>Common mistakes.</strong></p>
+<ul>
+<li>Ignoring currency risk on international exposures.</li>
+<li>Speculating on currencies without understanding the macro drivers.</li>
+<li>Underestimating leverage on currency moves, which are often small in percentage terms.</li>
+</ul>
+<p><strong>Red flag.</strong>
+A business with regular foreign-currency payments that has never once calculated its FX exposure or considered hedging it. That’s an unmanaged risk sitting in plain sight.</p>
+<p><strong>One mistake that costs money.</strong> <strong>Confusing margin with maximum loss</strong> on currency futures — leverage ratios here are often the highest of any futures market (30:1 or more is common), because currency moves are usually small in percentage terms.</p>
+<p><strong>Before you continue.</strong> If you ran a business that received €100,000 in six months, write one sentence on whether you’d hedge, and why.</p>
+<p><strong>Key takeaways.</strong>
+Currency futures lock in or speculate on exchange rates, widely used to hedge international business and investment exposure. They’re leveraged and tied to the broader forex market, so small rate moves are magnified.</p>
+<p><strong>Suggested simulator idea.</strong>
+An FX hedge calculator: set a future foreign payment, an exchange rate, and a rate move, and show the hedged vs. unhedged cost side by side.</p>
+<p><strong>Next lesson preview.</strong>
+Next, futures tied to interest rates.</p>
+</section>
+<section class="slide" id="slide-lesson-10-interest-rate-futures" data-title="Lesson 10 — Interest-Rate Futures" aria-roledescription="slide" aria-label="Lesson 10 — Interest-Rate Futures">
+<h2 id="lesson-10-interest-rate-futures">Lesson 10 — Interest-Rate Futures</h2>
+<p><strong>Learning goal:</strong> Understand interest-rate futures and why they matter.</p>
+<p><strong>Why this matters.</strong>
+You need to understand interest-rate futures because rate moves affect nearly everything — bond portfolios, mortgages, stock valuations — and this is one of the few tools that lets an investor hedge that risk directly instead of just absorbing it.</p>
+<p><strong>Plain-English explanation.</strong>
+<strong>Interest-rate futures</strong> are contracts whose value depends on interest rates or the prices of interest-bearing instruments like government bonds. Examples include Treasury bond and note futures and short-term rate futures. They let participants hedge or speculate on the direction of interest rates — among the most important forces in all of finance.</p>
+<p>Their main use is managing <strong>interest-rate risk</strong>. Banks, bond investors, and corporations use them to protect against rates moving the wrong way. For instance, a bond portfolio loses value when rates rise (recall bonds and rates move opposite); a manager can use interest-rate futures to offset that risk. Borrowers and lenders can lock in future rates to plan with certainty.</p>
+<p>Because they reflect expectations about central-bank policy and the economy, interest-rate futures are closely watched as a gauge of where markets think rates are heading. As with all futures, they’re leveraged, and because they’re tied to rates that affect everything from mortgages to stock valuations, they can move on economic news.</p>
+<p><strong>Important terms explained simply.</strong></p>
+<ul>
+<li><strong>Interest-rate futures:</strong> contracts whose value depends on interest rates or bond prices.</li>
+<li><strong>Interest-rate risk:</strong> the danger that rate changes hurt a position or portfolio.</li>
+<li><strong>Bond futures:</strong> contracts on government bonds, sensitive to rate moves.</li>
+<li><strong>Rate expectations:</strong> market views on future central-bank policy, reflected in these futures.</li>
+</ul>
+<p><strong>Practical example — notional value before margin.</strong>
+A bond fund manager holds a $10,000,000 government bond portfolio and expects interest rates to rise, which would lower the value of the bonds. To protect the portfolio, the manager sells 80 Treasury bond futures contracts (each with a notional value around $125,000, so <strong>total notional ≈ $10,000,000</strong>, matched closely to the portfolio), held with roughly $3,500 margin per contract, or $280,000 total. If rates rise and bond prices fall as feared, the short futures position gains, offsetting the portfolio’s loss. The manager has hedged interest-rate risk without selling the underlying bonds. Dana Cole, speculating on the same rate view with no bond portfolio to protect, might sell just 2 contracts — full leveraged exposure to a rate move, with no offsetting position.</p>
+<p><strong>Leverage Reality Check (Dana Cole’s speculative 2-contract position).</strong></p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Item</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Notional value</td>
+<td>$250,000 (2 × $125,000)</td>
+</tr>
+<tr class="even">
+<td>Margin required</td>
+<td>$7,000</td>
+</tr>
+<tr class="odd">
+<td>Leverage ratio</td>
+<td>≈ 36:1</td>
+</tr>
+<tr class="even">
+<td>Loss on a 1% adverse move</td>
+<td>$2,500</td>
+</tr>
+<tr class="odd">
+<td>Loss on a 3% adverse move</td>
+<td>$7,500</td>
+</tr>
+<tr class="even">
+<td>Distance to margin call (maintenance ≈ $6,300)</td>
+<td>a loss of $700, or about 0.3% of notional value</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Decision scenario.</strong>
+A bond fund manager is worried about rising rates over the next quarter. Options:
+A. Sell interest-rate futures sized to roughly offset the bond portfolio’s value (a hedge).
+B. Sell far more contracts than the portfolio would justify, turning the hedge into a bet that rates will rise sharply.
+C. Do nothing and simply accept the interest-rate risk.
+<em>A is the disciplined hedge. B is the same mistake as Lesson 8’s oversized index hedge — good intentions sliding into speculation through sizing. C is a legitimate choice only if the manager has genuinely decided the risk is acceptable, not just avoided the decision.</em></p>
+<p><strong>Mini exercise.</strong>
+Bond prices move which way when interest rates rise? <em>Answer:</em> <strong>down</strong> — and interest-rate futures let you hedge that risk.</p>
+<p><strong>Common mistakes.</strong></p>
+<ul>
+<li>Overlooking interest-rate risk in a bond-heavy portfolio.</li>
+<li>Speculating on rate direction, which is notoriously hard to predict.</li>
+<li>Forgetting the leverage embedded in these contracts.</li>
+</ul>
+<p><strong>Red flag.</strong>
+A rate hedge sized well beyond what the actual bond portfolio requires. As with index futures, an oversized “hedge” is a speculative bet wearing a hedge’s name tag.</p>
+<p><strong>One mistake that costs money.</strong> <strong>Confusing margin with maximum loss</strong> on interest-rate futures — leverage ratios here can exceed 30:1, since rate moves are usually measured in small fractions of a percent.</p>
+<p><strong>Before you continue.</strong> If you held a hypothetical $500,000 bond portfolio, sketch (in words) roughly how many futures contracts might be needed to hedge it, using the ratio above as a rough guide.</p>
+<p><strong>Key takeaways.</strong>
+Interest-rate futures derive value from rates or bond prices and are used to hedge or speculate on rate moves. They help manage interest-rate risk and signal market expectations, but carry the usual leverage risk.</p>
+<p><strong>Suggested simulator idea.</strong>
+A bond-portfolio rate hedge tool: set a bond portfolio value, a rate change, and a hedge ratio, and show how interest-rate futures offset the portfolio impact — with a warning when the hedge size exceeds the portfolio.</p>
+<p><strong>Next lesson preview.</strong>
+Next, a practical reality of futures: expiration and rollover.</p>
+<hr />
+<h3 id="checkpoint-before-you-continue-after-lesson-10">✅ Checkpoint — Before You Continue (After Lesson 10)</h3>
+<p>Before moving into the practical mechanics of trading, make sure you can answer these without looking back:</p>
+<ul>
+<li>Can you explain contango and backwardation, and why they matter when rolling a position?</li>
+<li>Can you name the four markets covered so far (commodities, index, currency, interest-rate) and one hedging use for each?</li>
+<li>For any of these markets, can you explain how Harvest Ridge Farms, BlueSky Air, and Dana Cole would each use the same contract differently?</li>
+<li>Can you calculate a Leverage Reality Check (notional, margin, leverage ratio, 1% and 3% loss) from basic contract specs?</li>
+<li>Can you spot when a “hedge” has actually been sized into a speculative bet?</li>
+</ul>
+<p>If any of these feel shaky, skim back before continuing — Lessons 11–13 assume you can move fluently between hedging and speculation examples.</p>
+</section>
+<section class="slide" id="slide-lesson-11-expiration-and-rollover" data-title="Lesson 11 — Expiration and Rollover" aria-roledescription="slide" aria-label="Lesson 11 — Expiration and Rollover">
+<h2 id="lesson-11-expiration-and-rollover">Lesson 11 — Expiration and Rollover</h2>
+<p><strong>Learning goal:</strong> Understand contract expiration and how traders roll positions forward.</p>
+<p><strong>Why this matters.</strong>
+You need a rollover plan before you ever open a position, because forgetting an expiration date doesn’t just cost you money — for a physically settled contract, it can leave you legally obligated to send or receive goods you were never prepared to handle.</p>
+<p><strong>Plain-English explanation.</strong>
+Every futures contract has an <strong>expiration date</strong>, after which it ceases to exist and settles — either by physical delivery or cash. Traders who want to keep a position beyond expiration must <strong>roll</strong> it: close the expiring contract and open a similar one with a later expiration. This is a routine but important part of trading futures.</p>
+<p>Rolling matters for two reasons. First, <strong>delivery avoidance</strong>: a speculator holding a physically settled contract (like crude oil) must close or roll before the delivery period, or they could be obligated to deliver or receive the actual goods — clearly not their intent. Second, <strong>roll cost</strong>: because of contango or backwardation (Lesson 6), the new contract may be priced higher or lower than the expiring one, so rolling can quietly gain or cost you money over time. Long-term holders, including some commodity ETFs, can be eroded by repeated rolling in contango.</p>
+<p>Active traders track expiration calendars carefully and roll in advance to avoid the lower liquidity and price quirks near expiration. Understanding expiration and rollover prevents nasty surprises.</p>
+<p><strong>Important terms explained simply.</strong></p>
+<ul>
+<li><strong>Expiration date:</strong> when a futures contract ends and settles.</li>
+<li><strong>Rollover:</strong> closing an expiring contract and opening a later-dated one.</li>
+<li><strong>Delivery avoidance:</strong> rolling/closing to avoid handling the physical asset.</li>
+<li><strong>Roll cost/yield:</strong> the gain or loss from rolling, due to contango/backwardation.</li>
+</ul>
+<p><strong>Practical example — notional value before margin.</strong>
+Dana Cole holds a crude oil futures contract expiring this month (<strong>notional value:</strong> 1,000 × $80 = <strong>$80,000</strong>, margin ≈ $6,000) but wants to maintain the position. Before the delivery period, Dana sells the expiring contract and buys next month’s. If the market is in contango, next month’s contract costs $0.75 more per barrel — a roll cost of 1,000 × $0.75 = <strong>$750</strong>, about 0.9% of notional value, paid just to keep the same exposure. Done routinely over a year (say, monthly rolls), these roll costs can add up to a meaningful drag — a cost Harvest Ridge Farms, hedging a single real harvest, doesn’t face the same way, since their hedge naturally ends at harvest time.</p>
+<p><strong>Leverage Reality Check.</strong></p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Item</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Notional value</td>
+<td>$80,000</td>
+</tr>
+<tr class="even">
+<td>Margin required</td>
+<td>$6,000</td>
+</tr>
+<tr class="odd">
+<td>Leverage ratio</td>
+<td>≈ 13:1</td>
+</tr>
+<tr class="even">
+<td>Loss on a 1% adverse move</td>
+<td>$800</td>
+</tr>
+<tr class="odd">
+<td>Loss on a 3% adverse move</td>
+<td>$2,400</td>
+</tr>
+<tr class="even">
+<td>Roll cost this cycle (contango, $0.75/barrel)</td>
+<td>$750, ≈ 0.9% of notional value</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Decision scenario.</strong>
+Dana Cole’s crude oil contract expires in five days, and Dana wants to keep the position. Options:
+A. Wait until the last day or two to roll, to avoid “wasting” time on the decision.
+B. Roll several days ahead of expiration, in normal trading conditions.
+C. Let the contract run into the delivery period and deal with it after.
+<em>B is the professional standard — rolling early avoids the reduced liquidity and erratic pricing that can appear right before expiration. A adds unnecessary risk for no benefit. C, for a physically settled contract, risks an actual delivery obligation — a serious, avoidable mistake.</em></p>
+<p><strong>Mini exercise.</strong>
+Why must a speculator roll or close a physically settled contract before delivery? <em>Answer:</em> to <strong>avoid being obligated to deliver or receive the actual goods</strong>, which they never intended to handle.</p>
+<p><strong>Common mistakes.</strong></p>
+<ul>
+<li>Forgetting an expiration date and being forced into settlement or delivery.</li>
+<li>Ignoring roll costs, which erode long-term positions in contango.</li>
+<li>Rolling at the last minute into thin, illiquid markets.</li>
+</ul>
+<p><strong>Red flag.</strong>
+A position approaching a physically settled contract’s delivery window with no rollover plan in place. This is one of the few futures mistakes that can create obligations beyond just losing money.</p>
+<p><strong>One mistake that costs money.</strong> <strong>Confusing margin with maximum loss</strong> near expiration — a forgotten physically settled position can trigger delivery logistics and costs that go well beyond the margin on deposit.</p>
+<p><strong>Before you continue.</strong> Note the (approximate) expiration cycle for the contract you’ve been tracking, and write down when you’d plan to roll it if you held it long-term.</p>
+<p><strong>Key takeaways.</strong>
+Futures expire and settle; to maintain a position you roll it into a later contract. Rolling avoids unwanted delivery and carries a cost or benefit from contango/backwardation. Track expirations and roll in advance.</p>
+<p><strong>Suggested simulator idea.</strong>
+A rollover calendar and roll-cost simulator: set the price gap between expiring and next contracts, a rolling frequency, and show the cumulative roll cost over a year, plus a countdown to the next expiration.</p>
+<p><strong>Next lesson preview.</strong>
+Next, a lower-risk way to use futures: spread trading.</p>
+</section>
+<section class="slide" id="slide-lesson-12-spread-trading" data-title="Lesson 12 — Spread Trading" aria-roledescription="slide" aria-label="Lesson 12 — Spread Trading">
+<h2 id="lesson-12-spread-trading">Lesson 12 — Spread Trading</h2>
+<p><strong>Learning goal:</strong> Understand spread trading and why it can reduce (though not eliminate) risk.</p>
+<p><strong>Why this matters.</strong>
+You need to understand spreads because they’re often marketed as the “safer” way to trade futures — true in a relative sense, but still leveraged, and still capable of losing real money if you mistake “lower-risk” for “risk-free.”</p>
+<p><strong>Plain-English explanation.</strong>
+A <strong>spread</strong> in futures means simultaneously buying one contract and selling a related one, profiting from the <em>difference</em> between their prices rather than from the outright direction of the market. Because the two positions partly offset, spreads are generally less volatile than holding a single outright position — though they’re still leveraged and carry real risk.</p>
+<p>There are several types. A <strong>calendar spread</strong> (or intra-commodity spread) buys and sells the same commodity in different expiration months, betting on the price relationship between them changing — directly related to the contango/backwardation and rollover ideas from Lessons 6 and 11. An <strong>inter-commodity spread</strong> trades two related but different products (like the difference between crude oil and gasoline). The idea is that the <em>relationship</em> between the two prices is often more stable and predictable than either price alone.</p>
+<p>Spreads appeal to more experienced traders who want defined, relative bets with somewhat lower margin requirements (because the offsetting legs reduce risk). But spreads can still lose money if the price relationship moves against you, and the leverage and complexity mean they’re not “safe” — just often less wild than outright positions.</p>
+<p><strong>Important terms explained simply.</strong></p>
+<ul>
+<li><strong>Spread:</strong> holding one long and one short related futures position at once.</li>
+<li><strong>Calendar spread:</strong> same commodity, different expiration months.</li>
+<li><strong>Inter-commodity spread:</strong> two related but different products.</li>
+<li><strong>Relative bet:</strong> profiting from the difference between prices, not outright direction.</li>
+</ul>
+<p><strong>Practical example — notional value before margin.</strong>
+Dana Cole believes near-term oil demand will strengthen relative to later months. Dana buys the near-month oil contract (<strong>notional value $80,000</strong>) and sells a later-month one (<strong>notional value $83,000</strong>, in contango) — a calendar spread. The two notional values largely offset, but the margin required for the spread is much lower than for two outright positions — often around $1,500–$2,000, versus roughly $12,000 for two unhedged outright contracts. If the near contract rises relative to the far one, the spread profits, regardless of whether oil overall goes up or down. The offsetting legs cushion against a general market move, but a shift in the relationship between the months can still cause a loss.</p>
+<p><strong>Leverage Reality Check (spread margin vs. two outright positions).</strong></p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Item</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Combined notional value (both legs)</td>
+<td>≈ $163,000</td>
+</tr>
+<tr class="even">
+<td>Spread margin required</td>
+<td>≈ $1,800</td>
+</tr>
+<tr class="odd">
+<td>Effective leverage ratio</td>
+<td>≈ 90:1 on the <em>combined</em> notional, though the offsetting legs mean the <em>practical</em> risk is far lower than that ratio implies</td>
+</tr>
+<tr class="even">
+<td>Loss on a 1% adverse move in the spread relationship</td>
+<td>≈ $1,630</td>
+</tr>
+<tr class="odd">
+<td>Loss on a 3% adverse move in the spread relationship</td>
+<td>≈ $4,890</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Decision scenario.</strong>
+Dana Cole is deciding how to express a view that near-term oil demand will outpace later months:
+A. Buy the near-month contract outright, taking full directional exposure to oil prices.
+B. Buy the near-month and sell the far-month contract as a calendar spread, betting only on the relationship.
+C. Buy multiple near-month contracts to amplify the view.
+<em>B most precisely expresses Dana’s actual view (a relationship, not an outright direction) while reducing exposure to a general oil price swing. A and C both add outright directional risk that isn’t really part of Dana’s thesis.</em></p>
+<p><strong>Mini exercise.</strong>
+In a spread trade, are you betting on the outright price direction or the difference between two contracts? <em>Answer:</em> the <strong>difference</strong> between the two contracts.</p>
+<p><strong>Common mistakes.</strong></p>
+<ul>
+<li>Assuming spreads are risk-free; they’re lower-risk, not no-risk.</li>
+<li>Underestimating leverage even within a spread.</li>
+<li>Trading complex spreads without fully understanding both legs.</li>
+</ul>
+<p><strong>Red flag.</strong>
+A trader describing a spread as “safe” rather than “lower-risk.” That framing invites exactly the kind of oversized position that turns a modest tool into a real problem.</p>
+<p><strong>One mistake that costs money.</strong> <strong>Confusing margin with maximum loss</strong> on a spread — the lower margin requirement reflects lower typical volatility, not a cap on how much the relationship can move against you.</p>
+<p><strong>Before you continue.</strong> Write down one calendar spread idea (same commodity, two expiration months) and one inter-commodity spread idea (two related products), just to practice recognizing the two types.</p>
+<p><strong>Key takeaways.</strong>
+Spread trading buys one contract and sells a related one to profit from the price difference, usually less volatile than outright positions. Calendar and inter-commodity spreads are common. They reduce but don’t eliminate risk.</p>
+<p><strong>Suggested simulator idea.</strong>
+A spread-risk comparison tool: set prices for two related contracts, show the spread’s margin and effective risk next to an equivalent outright position’s margin and risk, side by side.</p>
+<p><strong>Next lesson preview.</strong>
+The most important lesson of all is next: risk management.</p>
+</section>
+<section class="slide" id="slide-lesson-13-risk-management" data-title="Lesson 13 — Risk Management" aria-roledescription="slide" aria-label="Lesson 13 — Risk Management">
+<h2 id="lesson-13-risk-management">Lesson 13 — Risk Management</h2>
+<p><strong>Learning goal:</strong> Learn the essential risk controls that make futures survivable.</p>
+<p><strong>Why this matters.</strong>
+You need a pre-trade risk checklist because in the moment — excited about a setup or trying to recover a loss — you will not naturally stop and calculate your worst case. The checklist has to exist before that moment, not during it.</p>
+<p><strong>Plain-English explanation.</strong>
+Because futures are leveraged, <strong>risk management is not optional — it’s the whole game</strong>. The traders who last aren’t those with the best predictions; they’re those who control losses so that no single trade can ruin them.</p>
+<p>The core tools: <strong>position sizing</strong> — risk only a small fraction (commonly 1–2%) of your account on any one trade, calculated from the contract’s tick value and your stop level. <strong>Stop-loss orders</strong> — pre-set exit points that close a losing position before it grows catastrophic. <strong>Defining worst-case loss before entering</strong> — knowing in dollars exactly what you’ll lose if the trade goes against you, and confirming you can absorb it. <strong>Maintaining a margin buffer</strong> — never trading so large that a normal move triggers a margin call. And <strong>avoiding overtrading and revenge trading</strong> — emotional decisions after a loss are how accounts blow up.</p>
+<p>It’s also vital to use only <strong>risk capital</strong> — money you can afford to lose entirely — and to remember that with futures, losses can exceed your deposit. Many experienced voices say beginners should paper-trade (practice without real money) for a long time, and that most people are better off not trading futures at all. The leverage that makes futures exciting is exactly what makes disciplined risk control essential.</p>
+<p><strong>Important terms explained simply.</strong></p>
+<ul>
+<li><strong>Position sizing:</strong> risking only a small, fixed fraction of your account per trade.</li>
+<li><strong>Stop-loss order:</strong> an automatic exit that caps a loss.</li>
+<li><strong>Risk capital:</strong> money you can afford to lose entirely.</li>
+<li><strong>Revenge trading:</strong> emotional trading to “win back” losses; a common account-killer.</li>
+</ul>
+<p><strong>Practical example — notional value before margin, with a pre-trade risk checklist.</strong>
+Dana Cole, with a $30,000 account, is considering an oil futures trade. <strong>Step 1 — notional value:</strong> one contract is $80,000. <strong>Step 2 — margin:</strong> $6,000. <strong>Step 3 — leverage ratio:</strong> ≈13:1. <strong>Step 4 — worst-case loss at the planned stop</strong> (a $1.50 adverse move): 1,000 × $1.50 = $1,500, or <strong>5% of the account</strong> — too large by Dana’s own 1–2% rule. <strong>Step 5 — resize:</strong> Dana reduces the stop distance or risks a smaller position (for example, sizing so the same $1.50 stop only risks 1% of the account, roughly $300) rather than skipping the checklist and hoping for the best. Over many trades, no single loss is catastrophic, so a few bad trades can’t wipe out the account. An undisciplined trader risking 30% per trade can be ruined by two or three losses in a row.</p>
+<p><strong>Leverage Reality Check.</strong></p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Item</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Notional value</td>
+<td>$80,000</td>
+</tr>
+<tr class="even">
+<td>Margin required</td>
+<td>$6,000</td>
+</tr>
+<tr class="odd">
+<td>Leverage ratio</td>
+<td>≈ 13:1</td>
+</tr>
+<tr class="even">
+<td>Loss on a 1% adverse move</td>
+<td>$800 (2.7% of Dana’s $30,000 account)</td>
+</tr>
+<tr class="odd">
+<td>Loss on a 3% adverse move</td>
+<td>$2,400 (8% of Dana’s account)</td>
+</tr>
+<tr class="even">
+<td>Distance to margin call (maintenance ≈ $5,500)</td>
+<td>a loss of $500, or about 0.6% of notional value</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Decision scenario.</strong>
+Dana Cole’s pre-trade checklist reveals that the planned stop-loss would risk 5% of the account — well above the 1–2% rule. Dana can:
+A. Take the trade anyway, since the setup “looks really good.”
+B. Reduce the position size (or tighten the stop) so the dollar risk matches the 1–2% rule.
+C. Skip the trade entirely.
+<em>B is usually the best answer — it keeps the trade but brings the risk back in line with the rule. A is exactly the rationalization that turns one bad trade into an account-threatening one. C is a reasonable fallback if the position can’t be resized cleanly (for example, if the minimum contract size is still too large for the account).</em></p>
+<p><strong>Mini exercise.</strong>
+You have a $20,000 account and risk 1% per trade. What’s your maximum loss per trade? <em>Answer:</em> 1% × $20,000 = <strong>$200</strong>.</p>
+<p><strong>Common mistakes.</strong></p>
+<ul>
+<li>Trading without stop-losses or a defined worst-case loss.</li>
+<li>Risking too much per trade, so a losing streak is fatal.</li>
+<li>Revenge trading after losses, and using money you can’t afford to lose.</li>
+</ul>
+<p><strong>Red flag.</strong>
+Any planned trade where the worst-case loss, calculated honestly, exceeds your own stated risk-per-trade rule. If the checklist fails, the trade doesn’t go on — full stop.</p>
+<p><strong>One mistake that costs money.</strong> <strong>Confusing margin with maximum loss</strong> one final time — the entire discipline of risk management exists because margin tells you what you deposited, and the pre-trade checklist is what tells you what you can actually lose.</p>
+<p><strong>Before you continue.</strong> Write your own pre-trade risk checklist in five lines: account size, risk-per-trade percentage, planned stop distance, resulting dollar risk, and a yes/no on whether the trade passes your own rule.</p>
+<p><strong>Key takeaways.</strong>
+With leverage, risk management is everything: small position sizes, stop-losses, a defined worst-case loss, a margin buffer, and emotional discipline, using only risk capital. Survival, not prediction, is what keeps futures traders in the game.</p>
+<p><strong>Suggested simulator idea.</strong>
+A pre-trade risk checklist tool: enter account size, risk-per-trade rule, contract notional and margin, and a planned stop distance, and it tells you whether the trade passes your own rule — and how to resize it if not.</p>
+<p><strong>Next lesson preview.</strong>
+You’ve finished the free path. Lessons 14–15 are premium: professional strategies and quantitative systems.</p>
+<hr />
+<h3 id="checkpoint-before-you-continue-after-lesson-13">✅ Checkpoint — Before You Continue (After Lesson 13)</h3>
+<p>Before moving into the premium, professional-level lessons, make sure you can answer these without looking back:</p>
+<ul>
+<li>Can you explain why rolling a contract before expiration matters, and what it can cost in a contango market?</li>
+<li>Can you describe a calendar spread and explain why its margin is usually lower than two outright positions?</li>
+<li>Can you state your own risk-per-trade rule and calculate the dollar amount it implies for a given account size?</li>
+<li>Can you run a full pre-trade risk checklist: notional value, margin, leverage ratio, worst-case loss at your stop, and pass/fail against your rule?</li>
+<li>Looking back across Lessons 1–13, can you say in one sentence why “notional value before margin” has been repeated in every single lesson?</li>
+</ul>
+</section>
+<section class="slide" id="slide-lesson-14-premium-professional-futures-strategies" data-title="Lesson 14 — Premium: Professional Futures Strategies" aria-roledescription="slide" aria-label="Lesson 14 — Premium: Professional Futures Strategies">
+<h2 id="lesson-14-premium-professional-futures-strategies">Lesson 14 — Premium: Professional Futures Strategies</h2>
+<blockquote>
+<p><strong>Premium lesson.</strong> How experienced and professional traders approach futures with structured, risk-controlled strategies.</p>
+</blockquote>
+<p><strong>Learning goal:</strong> Understand the structured strategies and disciplines professionals use in futures markets.</p>
+<p><strong>Why this matters.</strong>
+You need to see how professionals actually operate because the gap between “professional trading” and “gambling with leverage” isn’t talent or luck — it’s process, diversification, and risk control applied relentlessly, trade after trade, for years.</p>
+<p><strong>Plain-English explanation.</strong>
+Professional futures traders rarely make impulsive directional bets. They operate within structured strategies and strict risk frameworks. A few common approaches:</p>
+<p><strong>Trend following.</strong> Many professional managers (including large “managed futures” funds) systematically follow trends: they buy markets that are rising and sell those that are falling, across many futures markets at once, accepting frequent small losses in exchange for occasional large trend-driven gains. Diversification across dozens of markets smooths results.</p>
+<p><strong>Hedging programs.</strong> Commercial firms run disciplined hedging — systematically using futures to lock in prices for their real business exposures (fuel, crops, currencies, rates), not to speculate. This is Harvest Ridge Farms and BlueSky Air’s world, scaled up: a professional hedging desk runs the same logic across an entire portfolio of exposures, on a schedule, with defined rules — not one-off decisions.</p>
+<p><strong>Spread and relative-value strategies.</strong> Professionals use calendar and inter-commodity spreads (Lesson 12) and other relative-value trades to express views with lower volatility than outright positions, while managing the relationships carefully.</p>
+<p>What unites them is <strong>process and risk control</strong>: defined rules for entry and exit, strict position sizing, diversification across markets, and rigorous loss limits. They treat trading as a probabilistic business run on discipline, not a series of hunches. Individual traders can learn from this mindset even if they never operate at professional scale — and should recognize they’re competing against exactly these well-resourced players.</p>
+<p><strong>Important terms explained simply.</strong></p>
+<ul>
+<li><strong>Trend following:</strong> systematically trading in the direction of established trends.</li>
+<li><strong>Managed futures:</strong> professionally run funds trading futures across many markets.</li>
+<li><strong>Relative-value strategy:</strong> profiting from price relationships rather than outright direction.</li>
+<li><strong>Process discipline:</strong> following predefined rules rather than emotions.</li>
+</ul>
+<p><strong>Decision scenario.</strong>
+An individual trader wants to “trade like a professional.” Which is the more realistic starting point?
+A. Copy a single professional’s trade idea for one market.
+B. Adopt the underlying discipline — fixed risk-per-trade, diversification across several uncorrelated markets, and a written rule set — even at a much smaller scale.
+<em>B captures what actually makes professional trading work. A copies the output (a single trade) without the process that made it survivable — diversification and strict risk control across dozens of positions, which a single copied trade can’t replicate.</em></p>
+<p><strong>Practical example (worked).</strong>
+A managed-futures fund applies a trend-following rule across 50 markets: enter when a market’s price crosses above its long-term average (uptrend) or below it (downtrend), risk a fixed small percentage per market, and exit when the trend reverses. In a typical year most trades are small losers, but a handful of strong trends (say, a sustained oil rally or bond decline) produce gains that outweigh the many small losses. Diversification across 50 markets means no single market dominates, and strict per-market risk limits cap the damage from any one. The edge isn’t prediction — it’s disciplined process and diversification.</p>
+<p><strong>Mini exercise.</strong>
+Trend followers often have many small losing trades. How do they still profit overall? <em>Answer:</em> a <strong>few large winning trends</strong> more than offset the many small losses — as long as losses are kept small.</p>
+<p><strong>Common mistakes.</strong></p>
+<ul>
+<li>Mimicking professional strategies without their risk controls and diversification.</li>
+<li>Abandoning a systematic process during a losing streak.</li>
+<li>Underestimating that you’re competing against sophisticated, well-funded players.</li>
+</ul>
+<p><strong>Red flag.</strong>
+An individual trader running a single concentrated “trend” position sized like a professional fund’s aggregate book, without the professional’s diversification across dozens of other markets to smooth the ride.</p>
+<p><strong>One mistake that costs money.</strong> <strong>Adopting a professional-sounding strategy’s entry rule while skipping its risk-control rules</strong> — the entry signal is the least important part of what makes these strategies survive.</p>
+<p><strong>Before you continue.</strong> Pick one professional discipline from this lesson (fixed risk-per-trade, market diversification, or written rules) and write one sentence on how you’d apply it, even at a tiny scale.</p>
+<p><strong>Key takeaways.</strong>
+Professionals use structured strategies — trend following, disciplined hedging, relative-value spreads — unified by strict process and risk control, not hunches. Individuals can adopt the disciplined mindset and should respect the competition they face.</p>
+<p><strong>Suggested simulator idea.</strong>
+A trend-following demo: apply a simple moving-average rule across several simulated markets and show how small losses and large trend gains net out, with a per-market risk limit the user can adjust.</p>
+<p><strong>Next lesson preview.</strong>
+Finally, the systematic, data-driven end of futures: quantitative systems.</p>
+</section>
+<section class="slide" id="slide-lesson-15-premium-quantitative-futures-systems" data-title="Lesson 15 — Premium: Quantitative Futures Systems" aria-roledescription="slide" aria-label="Lesson 15 — Premium: Quantitative Futures Systems">
+<h2 id="lesson-15-premium-quantitative-futures-systems">Lesson 15 — Premium: Quantitative Futures Systems</h2>
+<blockquote>
+<p><strong>Premium lesson.</strong> An introduction to systematic, rules-based and data-driven futures trading, built around a quantitative risk-control system.</p>
+</blockquote>
+<p><strong>Learning goal:</strong> Understand how quantitative (systematic) futures systems are built, and design a simple quantitative risk-control system of your own.</p>
+<p><strong>Why this matters.</strong>
+You need to understand quantitative risk control because it converts everything from Lessons 1–14 — notional value, margin, leverage ratios, position sizing — into one consistent, automatic system, instead of a series of separate judgment calls made under pressure.</p>
+<p><strong>Plain-English explanation.</strong>
+A <strong>quantitative (quant) system</strong> is a fully rules-based approach to trading: decisions come from a tested model and data, not human judgment in the moment. The goal is to remove emotion and apply a consistent, statistically grounded <strong>edge</strong> repeatedly across many trades.</p>
+<p>Building one involves several stages. <strong>Hypothesis:</strong> a clear idea of a market behavior to exploit (e.g., trends persist, or volatility clusters). <strong>Rules:</strong> precise, unambiguous entry, exit, and position-sizing rules. <strong>Backtesting:</strong> running the rules on historical data to see how they would have performed — while being wary of <strong>overfitting</strong> (tuning a system so tightly to the past that it fails in the future). <strong>Risk model:</strong> strict limits on per-trade risk, total exposure, and drawdowns. <strong>Execution and monitoring:</strong> running the system live with controls, and watching for when its edge degrades.</p>
+<p><strong>A quantitative risk-control system, in practice.</strong> The most useful thing a beginner can build isn’t a prediction engine — it’s an automatic risk layer that sits on top of any trade idea, hedged or speculative. A simple version has four rules, applied every single time, without exception: (1) calculate notional value and margin before sizing anything; (2) cap risk-per-trade at a fixed percentage of the account, recalculated fresh each trade (never based on a recent win or loss); (3) require a defined stop-loss and worst-case-loss calculation before entry, exactly as in Lesson 13’s checklist; (4) track total portfolio exposure across all open positions, not just one trade at a time, so several “small” positions can’t quietly combine into an oversized bet.</p>
+<p>Quant systems demand honesty about statistics and costs. Real-world results are dragged down by <strong>transaction costs</strong>, slippage, and the fact that markets change. Many backtested systems that look brilliant on paper fail live. Even sophisticated quant funds experience long losing periods. For individuals, the lesson is sobering: systematic trading is a rigorous, data-intensive discipline, and most retail attempts underperform simple, low-cost investing. Understanding quant systems — and building even a simple risk-control layer like the one above — mainly helps you appreciate how demanding successful futures trading really is, and gives you one concrete, repeatable tool to take away from this whole path.</p>
+<p><strong>Important terms explained simply.</strong></p>
+<ul>
+<li><strong>Quantitative (systematic) system:</strong> trading driven entirely by tested rules and data.</li>
+<li><strong>Backtesting:</strong> evaluating rules on historical data.</li>
+<li><strong>Overfitting:</strong> tailoring a system so closely to past data that it fails on new data.</li>
+<li><strong>Drawdown:</strong> the peak-to-trough decline a system suffers.</li>
+<li><strong>Quantitative risk-control system:</strong> a rules-based layer (notional/margin check, fixed risk-per-trade, mandatory stop, and total-exposure tracking) applied automatically to every trade.</li>
+</ul>
+<p><strong>Decision scenario.</strong>
+A trader has built a promising quant system on paper. Before running it live, they must decide:
+A. Deploy it live immediately at full intended size, since the backtest looked strong.
+B. Stress-test it with realistic transaction costs and a simulated worst-case drawdown, then start live trading small.
+C. Keep tuning the rules on the same historical data until the backtest looks even better.
+<em>B is the disciplined path — real transaction costs and a stress-tested drawdown reveal whether the edge survives contact with reality, and starting small limits the damage if it doesn’t. C is the classic overfitting trap: each round of re-tuning on the same data makes the backtest look better while making it less likely to work on new, unseen data. A skips the stress test entirely.</em></p>
+<p><strong>Practical example (worked, with the quantitative risk-control system applied).</strong>
+A developer hypothesizes that price trends persist. They write precise rules (enter on a breakout above an N-day high, exit on a stop, risk 0.5% per trade), then backtest across 20 years and many markets. The backtest looks promising — but they deliberately test on data the rules weren’t tuned on, add realistic transaction costs, and stress for a worst-case drawdown of, say, 25%. They then wrap the four-rule risk-control system around it: every signal is sized only after computing notional value and margin, risk-per-trade is capped at 0.5% freshly each time, a stop-loss is mandatory before any entry, and total exposure across all open positions is capped at, say, 15% of the account. Only if it survives all of that honestly do they consider running it small and live, with hard risk limits. They know that even a sound system will endure long, uncomfortable losing stretches — and that abandoning it at the wrong time would forfeit its edge.</p>
+<p><strong>Mini exercise.</strong>
+A backtested system performs amazingly on the exact historical data it was tuned on but poorly on new data. What problem is this? <em>Answer:</em> <strong>overfitting</strong> — it was tailored to the past and doesn’t generalize.</p>
+<p><strong>Common mistakes.</strong></p>
+<ul>
+<li>Trusting an overfit backtest that won’t survive live trading.</li>
+<li>Ignoring transaction costs and slippage, which erode real returns.</li>
+<li>Abandoning a sound system during its inevitable drawdowns.</li>
+</ul>
+<p><strong>Red flag.</strong>
+A backtest with no out-of-sample testing, no transaction costs, and no stated maximum drawdown. A result that clean is a sign the testing was too generous, not that the strategy is unusually good.</p>
+<p><strong>One mistake that costs money.</strong> <strong>Running a quant system live without the risk-control layer wrapped around it</strong> — a good entry signal with no cap on per-trade risk or total exposure can still destroy an account exactly like an undisciplined discretionary trade.</p>
+<p><strong>Before you continue.</strong> Write your own four-rule quantitative risk-control system, adapted from this lesson, in plain language you could actually follow: your notional/margin check, your risk-per-trade cap, your mandatory stop rule, and your total-exposure cap.</p>
+<p><strong>Key takeaways.</strong>
+Quant futures systems trade by tested rules and data to remove emotion, built through hypothesis, rules, careful backtesting (avoiding overfitting), strict risk models, and monitored execution. A simple quantitative risk-control system — notional/margin check, fixed risk-per-trade, mandatory stop, total-exposure cap — is a practical tool any trader can adopt. Most retail attempts underperform simple investing; understanding this reveals how hard successful futures trading is.</p>
+<p><strong>Suggested simulator idea.</strong>
+A backtest-vs-live demo combined with the risk-control system: show a system’s idealized backtest, then add transaction costs, slippage, and a regime change to reveal how live results can diverge — and let the user toggle the four-rule risk-control layer on and off to see its effect on worst-case account drawdown.</p>
+</section>
+<section class="slide" id="slide-final-challenge-hedge-or-speculation-and-whats-the-leverage-risk" data-title="Final Challenge — Hedge or Speculation, and What’s the Leverage Risk?" aria-roledescription="slide" aria-label="Final Challenge — Hedge or Speculation, and What’s the Leverage Risk?">
+<h2 id="final-challenge-hedge-or-speculation-and-whats-the-leverage-risk">Final Challenge — Hedge or Speculation, and What’s the Leverage Risk?</h2>
+<p>You’ve followed Harvest Ridge Farms, BlueSky Air, and Dana Cole through the whole path. Now test the skill on a fresh scenario you haven’t seen before.</p>
+<p><strong>The scenario: Meridian Copper Fabricators.</strong></p>
+<p>Meridian Copper Fabricators is a mid-size manufacturer that buys raw copper and fabricates it into wiring components, which it sells to electrical contractors on fixed-price contracts agreed months in advance. Copper is currently $4.20 per pound. Meridian has just signed contracts to deliver components requiring 500,000 pounds of copper over the next four months, at prices that assume today’s copper cost. Worried that copper prices might rise before they buy the raw material, Meridian’s treasury team is considering buying copper futures now to lock in today’s price. One standard copper futures contract covers 25,000 pounds.</p>
+<p><strong>Your task, in three parts:</strong></p>
+<ol type="1">
+<li><strong>Hedge or speculation?</strong> Decide whether Meridian buying copper futures here would be a hedge or speculation, and justify it in one or two sentences using the same test from Lesson 5 (is there a real, offsetting exposure?).</li>
+<li><strong>How many contracts?</strong> Calculate how many copper futures contracts Meridian would need to cover the full 500,000-pound exposure.</li>
+<li><strong>Leverage Reality Check.</strong> Using a margin of roughly $4,500 per contract, calculate: total notional value, total margin required, the leverage ratio, and the dollar loss on a <strong>2% adverse move</strong> (copper rising 2%, which would raise Meridian’s future raw-material cost if unhedged).</li>
+</ol>
+<p><strong>A guided answer (compare after you’ve worked through your own):</strong></p>
+<p><strong>1. Hedge or speculation?</strong> This is a <strong>hedge</strong>. Meridian has a real, contractually committed need to buy 500,000 pounds of copper in the coming months — a genuine offsetting business exposure, exactly like Harvest Ridge Farms locking in a crop price or BlueSky Air locking in fuel costs. Buying futures now protects Meridian’s fixed-price contracts from a copper price increase; it is not a directional bet with no underlying exposure.</p>
+<p><strong>2. How many contracts?</strong> 500,000 pounds ÷ 25,000 pounds per contract = <strong>20 contracts</strong>.</p>
+<p><strong>3. Leverage Reality Check.</strong></p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Item</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Notional value</td>
+<td>20 contracts × 25,000 lbs × $4.20 = <strong>$2,100,000</strong></td>
+</tr>
+<tr class="even">
+<td>Margin required</td>
+<td>20 × $4,500 = <strong>$90,000</strong></td>
+</tr>
+<tr class="odd">
+<td>Leverage ratio</td>
+<td>$2,100,000 ÷ $90,000 ≈ <strong>23:1</strong></td>
+</tr>
+<tr class="even">
+<td>Cost of a 2% adverse move (copper rises to $4.284)</td>
+<td>2% × $2,100,000 = <strong>$42,000</strong></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Interpretation:</strong> Without the hedge, a 2% rise in copper would add $42,000 to Meridian’s raw-material costs on this order — a real hit to a manufacturer working on fixed-price contracts. With the futures hedge in place, that $42,000 higher cost is offset by a matching $42,000 gain on the futures position, which is exactly the point: Meridian isn’t trying to profit from copper prices, it’s trying to make its costs predictable. Note too how large the notional value ($2.1 million) is relative to the margin ($90,000) — a vivid, real-world reminder of why “notional value before margin” has been this entire path’s opening habit.</p>
+</section>
+<section class="slide" id="slide-youve-completed-the-futures-path" data-title="You’ve Completed the Futures Path" aria-roledescription="slide" aria-label="You’ve Completed the Futures Path">
+<h2 id="youve-completed-the-futures-path">You’ve Completed the Futures Path</h2>
+<p>You now understand what futures are, how contract specs, margin, and leverage work, the difference between hedging and speculation (tested across commodity, index, currency, and interest-rate markets with Harvest Ridge Farms, BlueSky Air, and Dana Cole), how futures are priced, expiration and rollover, spread trading, and — above all — risk management and the disciplined, professional, and quantitative approaches, including a quantitative risk-control system you can apply yourself. You finished by running a full hedge-vs-speculation and Leverage Reality Check analysis on a brand-new scenario in the Final Challenge.</p>
+<p><strong>Badges you’ve earned on this path:</strong> Notional Reality-Checker · Margin-Call Anticipator · Leverage Risk Aware · Hedge-vs-Speculation Classifier · Rollover Planner · Quantitative Risk Builder (premium).</p>
+<p>Practice with the companion <a href="simulator.html"><strong>Futures Margin and P&amp;L Simulator</strong></a> to see how leverage, ticks, and margin translate into real dollars.</p>
+<p><a class="lc-sim-cta" href="simulator.html">Open the Futures Margin and P&amp;L Simulator →</a></p>
+<p><em>Reminder: This is educational content, not financial advice. Futures are advanced, leveraged instruments. Losses can be rapid and can exceed the money you deposit. Most beginners should treat futures as something to understand rather than trade. Consider your own situation carefully and, if needed, consult a qualified professional.</em></p>
+</section>
+</div>
+</main>
+<nav class="lc-nav" aria-label="Previous and next lesson"><div class="lc-nav-inner">
+  <button type="button" class="lc-btn prev">← Previous</button>
+  <span class="lc-hint">Use ← → keys or swipe</span>
+  <button type="button" class="lc-btn next">Next →</button>
+</div></nav>
+<script>
+(function () {
+  var track = document.querySelector('.lc-track');
+  var slides = Array.prototype.slice.call(track.querySelectorAll('.slide'));
+  var n = slides.length;
+  var dotsWrap = document.querySelector('.lc-dots');
+  var jump = document.querySelector('.lc-jump');
+  var bar = document.querySelector('.lc-progress > span');
+  var count = document.querySelector('.lc-count');
+  var prev = document.querySelector('.lc-btn.prev');
+  var next = document.querySelector('.lc-btn.next');
+  var key = 'lc:' + location.pathname;
+  var cur = 0, seen = 0;
+  try { seen = parseInt(localStorage.getItem(key + ':max') || '0', 10) || 0; } catch (e) {}
+
+  slides.forEach(function (s, i) {
+    var t = s.getAttribute('data-title');
+    var d = document.createElement('button');
+    d.className = 'lc-dot'; d.type = 'button';
+    d.setAttribute('aria-label', 'Go to ' + t); d.title = t;
+    d.addEventListener('click', function () { go(i); });
+    dotsWrap.appendChild(d);
+    var o = document.createElement('option'); o.value = i; o.textContent = t; jump.appendChild(o);
+  });
+  var dots = dotsWrap.children;
+
+  function short(t) { return t.length > 34 ? t.slice(0, 32) + '…' : t; }
+
+  function go(i, opts) {
+    i = Math.max(0, Math.min(n - 1, i));
+    cur = i; if (i > seen) seen = i;
+    track.style.transform = 'translateX(' + (-100 * i) + '%)';
+    slides.forEach(function (s, k) {
+      s.classList.toggle('active', k === i);
+      s.setAttribute('aria-hidden', k === i ? 'false' : 'true');
+      if (k === i) s.removeAttribute('inert'); else s.setAttribute('inert', '');
+    });
+    for (var k = 0; k < dots.length; k++) {
+      dots[k].classList.toggle('active', k === i);
+      dots[k].classList.toggle('done', k <= seen && k !== i);
+      dots[k].setAttribute('aria-current', k === i ? 'step' : 'false');
+    }
+    jump.value = i;
+    bar.style.width = (n > 1 ? (i / (n - 1)) * 100 : 100) + '%';
+    count.textContent = (i + 1) + ' / ' + n;
+    prev.disabled = i === 0; next.disabled = i === n - 1;
+    prev.textContent = i > 0 ? '← ' + short(slides[i - 1].getAttribute('data-title')) : '← Previous';
+    next.textContent = i < n - 1 ? short(slides[i + 1].getAttribute('data-title')) + ' →' : 'Finished ✓';
+    try { localStorage.setItem(key, i); localStorage.setItem(key + ':max', seen); } catch (e) {}
+    if (history.replaceState) history.replaceState(null, '', '#' + (i + 1));
+    if (!(opts && opts.noScroll)) window.scrollTo({ top: 0, behavior: 'auto' });
+  }
+
+  prev.addEventListener('click', function () { go(cur - 1); });
+  next.addEventListener('click', function () { go(cur + 1); });
+  jump.addEventListener('change', function () { go(parseInt(jump.value, 10)); });
+
+  document.addEventListener('keydown', function (e) {
+    var t = e.target.tagName;
+    if (t === 'INPUT' || t === 'TEXTAREA' || t === 'SELECT' || e.altKey || e.ctrlKey || e.metaKey) return;
+    if (e.key === 'ArrowRight') { e.preventDefault(); go(cur + 1); }
+    else if (e.key === 'ArrowLeft') { e.preventDefault(); go(cur - 1); }
+    else if (e.key === 'Home' && e.shiftKey) { go(0); }
+    else if (e.key === 'End' && e.shiftKey) { go(n - 1); }
+  });
+
+  // Swipe (ignored inside horizontally scrollable tables and when mostly vertical)
+  var sx = 0, sy = 0, tracking = false;
+  track.addEventListener('touchstart', function (e) {
+    if (e.touches.length !== 1) { tracking = false; return; }
+    var el = e.target.closest ? e.target.closest('table') : null;
+    tracking = !(el && el.scrollWidth > el.clientWidth);
+    sx = e.touches[0].clientX; sy = e.touches[0].clientY;
+  }, { passive: true });
+  track.addEventListener('touchend', function (e) {
+    if (!tracking) return; tracking = false;
+    var dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy;
+    if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.5) go(cur + (dx < 0 ? 1 : -1));
+  }, { passive: true });
+
+  // In-page links (e.g. "see Lesson 6") jump to the right slide
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href^="#"]');
+    if (!a) return;
+    var target = document.getElementById(decodeURIComponent(a.getAttribute('href').slice(1)));
+    var s = target && target.closest('.slide');
+    if (s) { e.preventDefault(); go(slides.indexOf(s)); if (target !== s) target.scrollIntoView(); }
+  });
+
+  // Start: URL hash > saved position > first slide
+  var start = 0;
+  var h = decodeURIComponent(location.hash.slice(1));
+  var hs = h && document.getElementById(h);
+  if (/^\d+$/.test(h)) start = parseInt(h, 10) - 1;
+  else if (hs && hs.closest('.slide')) start = slides.indexOf(hs.closest('.slide'));
+  else { try { start = parseInt(localStorage.getItem(key) || '0', 10) || 0; } catch (e) {} }
+  go(start, { noScroll: true });
+})();
+</script></body></html>

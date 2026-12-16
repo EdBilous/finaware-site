@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<!--fw:head-->
+<meta name="description" content="US Markets: The AI Trade Splits Into Winners and Losers All returns use SPDR Select Sector ETF price returns from the July 24 close to the July 31 close.…">
+<meta property="og:title" content="Weekly Institutional Sector Report - July 27-31, 2026">
+<meta property="og:description" content="US Markets: The AI Trade Splits Into Winners and Losers All returns use SPDR Select Sector ETF price returns from the July 24 close to the July 31 close.…">
+<meta property="og:image" content="https://edbilous.github.io/finaware-site/assets/img/og-image.png">
+<meta property="og:type" content="website">
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<!--/fw:head--><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Weekly Institutional Sector Report - July 27-31, 2026</title>
+<style>
+  @page { size: Letter; margin: .55in .5in; }
+  :root {
+    --ink:#1c1c1c; --sub:#54524c; --rule:#d8d4c8; --cream:#faf8f2; --card:#ffffff;
+    --red:#b01f24; --green:#0e7c3f; --gold:#c99a2e; --navy:#1f3350;
+    --pale-red:#ead0cf; --pale-green:#d4e5d7; --pale-gold:#f1e6c7;
+  }
+  * { box-sizing:border-box; }
+  html, body { margin:0; padding:0; }
+  body {
+    font-family:Georgia, 'Times New Roman', serif;
+    color:var(--ink); background:#e8e5db; font-size:13.5px; line-height:1.5;
+    -webkit-print-color-adjust:exact; print-color-adjust:exact;
+  }
+  h1, h2, h3, h4 { font-family:Georgia, 'Times New Roman', serif; font-weight:normal; margin:0; }
+  p { margin:0 0 8px; font-family:Helvetica, Arial, sans-serif; font-size:12.4px; color:#2b2b2b; }
+  ul { font-family:Helvetica, Arial, sans-serif; font-size:12.2px; margin:4px 0 8px 18px; padding:0; }
+  li { margin-bottom:5px; }
+  table { width:100%; border-collapse:collapse; font-family:Helvetica, Arial, sans-serif; font-size:11.2px; }
+  th { text-align:left; border-bottom:2px solid var(--ink); padding:5px 6px; font-size:10px; text-transform:uppercase; letter-spacing:.4px; color:var(--sub); }
+  td { padding:5px 6px; border-bottom:1px solid var(--rule); vertical-align:top; }
+  .sheet {
+    background:var(--cream); width:7.5in; height:9.9in; margin:14px auto; padding:.5in .55in;
+    page-break-after:always; position:relative; overflow:hidden;
+  }
+  .sheet:last-child { page-break-after:auto; }
+  .cover { display:flex; flex-direction:column; justify-content:center; align-items:center; text-align:center; }
+  .cover .kicker { margin-bottom:22px; }
+  .cover h1 { font-size:36px; color:var(--navy); max-width:5.9in; line-height:1.15; }
+  .cover .period { font-family:Helvetica, Arial, sans-serif; font-size:15px; color:var(--sub); margin-top:16px; }
+  .cover .divider { width:70px; border-top:3px solid var(--red); margin:26px 0; }
+  .cover .meta { font-family:Helvetica, Arial, sans-serif; font-size:10.7px; color:var(--sub); margin-top:54px; line-height:1.8; }
+  .sans { font-family:Helvetica, Arial, sans-serif; }
+  .kicker { font-family:Helvetica, Arial, sans-serif; text-transform:uppercase; letter-spacing:2px; font-size:10.5px; color:var(--red); font-weight:bold; margin-bottom:4px; }
+  .title { font-size:26px; color:var(--navy); margin-bottom:2px; }
+  .subtitle { font-family:Helvetica, Arial, sans-serif; font-size:12px; color:var(--sub); margin-bottom:14px; }
+  .rule { border:none; border-top:2px solid var(--ink); margin:8px 0 16px; }
+  .rule-thin { border:none; border-top:1px solid var(--rule); margin:10px 0; }
+  .pagefoot { position:absolute; bottom:.3in; left:.55in; right:.55in; font-family:Helvetica, Arial, sans-serif; font-size:9px; color:#918d80; display:flex; justify-content:space-between; border-top:1px solid var(--rule); padding-top:5px; }
+  .grid2, .two-col { display:flex; gap:16px; }
+  .grid2 > div, .two-col > div { flex:1; }
+  .grid3 { display:flex; gap:12px; }
+  .grid3 > div { flex:1; }
+  .grid4 { display:flex; gap:10px; }
+  .grid4 > div { flex:1; }
+  .card { background:var(--card); border:1px solid var(--rule); border-radius:4px; padding:12px 14px; }
+  .metric { text-align:center; }
+  .metric .val { font-size:22px; color:var(--navy); font-family:Georgia, serif; }
+  .metric .lbl { font-family:Helvetica, Arial, sans-serif; font-size:9.7px; color:var(--sub); text-transform:uppercase; letter-spacing:.45px; margin-top:2px; }
+  .pos { color:var(--green) !important; }
+  .neg { color:var(--red) !important; }
+  .gold-text { color:#9a6e0f !important; }
+  .callout { border-left:4px solid var(--red); background:#fff; padding:10px 14px; font-family:Helvetica, Arial, sans-serif; font-size:12px; margin:10px 0; }
+  .callout.green { border-left-color:var(--green); }
+  .callout.gold { border-left-color:var(--gold); }
+  .tag { display:inline-block; font-family:Helvetica, Arial, sans-serif; font-size:9.2px; font-weight:bold; letter-spacing:.5px; text-transform:uppercase; padding:2px 8px; border-radius:10px; color:#fff; }
+  .tag-t1 { background:var(--red); }
+  .tag-t2 { background:var(--gold); }
+  .tag-t3 { background:#8a8a80; }
+  .sec-h { display:flex; align-items:baseline; gap:10px; margin-bottom:4px; }
+  .sec-h .name { font-size:18px; color:var(--navy); }
+  .sec-h .ret { font-size:16px; font-family:Helvetica, Arial, sans-serif; font-weight:bold; }
+  .small { font-size:11px; color:var(--sub); font-family:Helvetica, Arial, sans-serif; }
+  .footnote { font-family:Helvetica, Arial, sans-serif; font-size:9.4px; color:var(--sub); font-style:italic; margin-top:6px; }
+  .svgwrap { text-align:center; }
+  .legend { display:flex; gap:14px; justify-content:center; font-family:Helvetica, Arial, sans-serif; font-size:10px; color:var(--sub); margin-top:6px; flex-wrap:wrap; }
+  .dot { display:inline-block; width:10px; height:10px; border-radius:2px; margin-right:4px; vertical-align:middle; }
+  .badge-row { display:flex; gap:8px; flex-wrap:wrap; margin:6px 0; }
+  .badge { font-family:Helvetica, Arial, sans-serif; font-size:10.3px; background:#fff; border:1px solid var(--rule); border-radius:3px; padding:3px 8px; }
+  .num { text-align:right; font-variant-numeric:tabular-nums; }
+  .tight td { padding:4px 6px; }
+  .barlabel { font-family:Helvetica, Arial, sans-serif; font-size:10px; color:var(--sub); text-transform:uppercase; letter-spacing:.4px; }
+  .progress { height:9px; background:#e7e3d9; border-radius:5px; overflow:hidden; margin:5px 0 2px; }
+  .progress > span { display:block; height:100%; border-radius:5px; }
+  @media print {
+    body { background:#fff; }
+    .sheet { margin:0 auto; }
+  }
+</style>
+</head>
+<body>
+<!--fw:chrome--><script src="../../assets/js/chrome.js" data-root="../../" data-ctx="{&quot;section&quot;: &quot;market&quot;, &quot;crumbs&quot;: [[&quot;Home&quot;, &quot;index.html&quot;], [&quot;Market Overview&quot;, &quot;market/index.html&quot;], [&quot;Sector report, week of 27 Jul 2026&quot;, null]], &quot;top&quot;: [[&quot;All weeks&quot;, &quot;market/index.html#week-2026-07-27&quot;], [&quot;This week&#x27;s paid report&quot;, &quot;news/paid/2026-07-27.html&quot;]], &quot;bottom&quot;: [], &quot;subnav&quot;: [], &quot;rule&quot;: null}"></script><!--/fw:chrome-->
+<!-- COVER -->
+<section class="sheet cover">
+  <div class="kicker">Weekly Institutional Sector Report</div>
+  <h1>US Markets: The AI Trade Splits Into Winners and Losers</h1>
+  <div class="divider"></div>
+  <div class="period">Week of July 27-31, 2026</div>
+  <div class="meta">
+    Prepared for business owners, IT professionals, office employees and informed investors<br>
+    Data Analyst - Financial Analyst - Financial Writer - Designer workflow<br>
+    Sources: AP, ICI, Census, BLS, Kiplinger, S&amp;P Global Market Intelligence via StockAnalysis
+  </div>
+</section>
+
+<!-- PAGE 1 -->
+<section class="sheet">
+  <div class="kicker">Page 1 - Executive Summary</div>
+  <div class="title">The Week in One Page</div>
+  <div class="subtitle">What changed, where prices pointed, and what to watch next</div>
+  <hr class="rule">
+  <div class="grid4" style="margin-bottom:14px;">
+    <div class="card metric"><div class="val pos">+1.0%</div><div class="lbl">S&amp;P 500</div></div>
+    <div class="card metric"><div class="val pos">+1.6%</div><div class="lbl">Nasdaq</div></div>
+    <div class="card metric"><div class="val pos">+6.24%</div><div class="lbl">Consumer Discretionary</div></div>
+    <div class="card metric"><div class="val neg">-4.19%</div><div class="lbl">Utilities</div></div>
+  </div>
+  <p><b>What changed this week.</b> The market rose, but the average company did not share equally in the gain. The Nasdaq led while the Russell 2000 was almost flat. Investors concentrated in a small group of large companies that could show immediate earnings from cloud and AI demand.</p>
+  <p><b>The defining split.</b> Microsoft rose 21.75%, Amazon 17.01%, and Alphabet 11.38%. Meta fell 6.47% and Apple fell 7.24%. Investors did not reject AI spending. They rewarded companies that connected spending to revenue and punished companies where cash returns or forward visibility looked weaker.</p>
+  <p><b>Where prices pointed.</b> Consumer Discretionary led because Amazon dominated the sector result. Communication Services rose because Alphabet outweighed Meta. Utilities and Real Estate fell as high Treasury yields reduced the appeal of bond-like equity income.</p>
+  <div class="two-col">
+    <div class="callout"><b>Biggest surprise -</b> Amazon raised planned investment to $220 billion and still rallied because AWS growth accelerated to 37% and profit was much stronger than expected.</div>
+    <div class="callout gold"><b>Biggest risk -</b> GDP slowed to a 1.5% annualized pace while PCE inflation remained 3.7%. Slower growth plus sticky inflation is difficult for debt-heavy and high-valuation assets.</div>
+  </div>
+  <div class="callout green"><b>Biggest opportunity to watch -</b> Proven AI monetization. The market is still willing to fund the buildout when paid users, cloud revenue, and cash returns are visible.</div>
+  <p class="footnote">Price performance is verified from close-to-close sector ETF proxies. Current-week sector ETF flows, exact Friday VIX and DXY closes, normalized Form 4 totals, and current-period short-interest changes were not verified. Institutional movement is described as a price-based inference, not a confirmed fund-flow record.</p>
+  <div class="pagefoot"><span>Weekly Institutional Sector Report - July 27-31, 2026</span><span>Page 1</span></div>
+</section>
+
+<!-- PAGE 2 -->
+<section class="sheet">
+  <div class="kicker">Page 2 - Market Dashboard</div>
+  <div class="title">Market Heat Map and Macro Snapshot</div>
+  <div class="subtitle">Box size approximates S&amp;P 500 sector weight - color shows weekly ETF proxy return</div>
+  <hr class="rule">
+  <div class="svgwrap">
+    <svg viewBox="0 0 820 430" xmlns="http://www.w3.org/2000/svg" font-family="Georgia, 'Times New Roman', serif">
+      <rect x="0" y="0" width="820" height="430" fill="#faf8f2"/>
+      <rect x="0" y="0" width="265" height="250" fill="#e6e4da" stroke="#fff"/><text x="132" y="117" text-anchor="middle" font-size="16" fill="#2a2a2a">Information Technology</text><text x="132" y="143" text-anchor="middle" font-size="20" font-weight="bold" fill="#2a2a2a">-0.3%</text>
+      <rect x="265" y="0" width="195" height="155" fill="#d9e7d7" stroke="#fff"/><text x="362" y="70" text-anchor="middle" font-size="15">Financials</text><text x="362" y="95" text-anchor="middle" font-size="19" font-weight="bold">+1.1%</text>
+      <rect x="265" y="155" width="195" height="120" fill="#eee9d9" stroke="#fff"/><text x="362" y="208" text-anchor="middle" font-size="15">Health Care</text><text x="362" y="233" text-anchor="middle" font-size="19" font-weight="bold">0.0%</text>
+      <rect x="460" y="0" width="195" height="135" fill="#0e7c3f" stroke="#fff"/><text x="557" y="61" text-anchor="middle" font-size="14" fill="#fff">Consumer Discretionary</text><text x="557" y="88" text-anchor="middle" font-size="20" font-weight="bold" fill="#fff">+6.2%</text>
+      <rect x="655" y="0" width="165" height="135" fill="#65a875" stroke="#fff"/><text x="737" y="61" text-anchor="middle" font-size="14" fill="#fff">Communication Services</text><text x="737" y="88" text-anchor="middle" font-size="20" font-weight="bold" fill="#fff">+1.8%</text>
+      <rect x="460" y="135" width="185" height="120" fill="#dba3a1" stroke="#fff"/><text x="552" y="188" text-anchor="middle" font-size="15">Industrials</text><text x="552" y="213" text-anchor="middle" font-size="19" font-weight="bold">-1.3%</text>
+      <rect x="645" y="135" width="175" height="120" fill="#dce8da" stroke="#fff"/><text x="732" y="188" text-anchor="middle" font-size="15">Consumer Staples</text><text x="732" y="213" text-anchor="middle" font-size="19" font-weight="bold">+1.1%</text>
+      <rect x="0" y="250" width="210" height="180" fill="#e8d2d0" stroke="#fff"/><text x="105" y="331" text-anchor="middle" font-size="15">Real Estate</text><text x="105" y="357" text-anchor="middle" font-size="20" font-weight="bold">-1.9%</text>
+      <rect x="210" y="275" width="170" height="155" fill="#b94146" stroke="#fff"/><text x="295" y="346" text-anchor="middle" font-size="15" fill="#fff">Utilities</text><text x="295" y="372" text-anchor="middle" font-size="20" font-weight="bold" fill="#fff">-4.2%</text>
+      <rect x="380" y="275" width="160" height="155" fill="#d9b2b0" stroke="#fff"/><text x="460" y="346" text-anchor="middle" font-size="15">Materials</text><text x="460" y="372" text-anchor="middle" font-size="20" font-weight="bold">-1.4%</text>
+      <rect x="540" y="255" width="145" height="175" fill="#eee9df" stroke="#fff"/><text x="612" y="337" text-anchor="middle" font-size="15">Energy</text><text x="612" y="363" text-anchor="middle" font-size="20" font-weight="bold">-0.1%</text>
+    </svg>
+  </div>
+  <div class="legend"><span><span class="dot" style="background:#b94146"></span>Down 3%+</span><span><span class="dot" style="background:#e6e4da"></span>Near flat</span><span><span class="dot" style="background:#0e7c3f"></span>Up 3%+</span></div>
+  <p class="footnote" style="text-align:center;">All returns use SPDR Select Sector ETF price returns from the July 24 close to the July 31 close. These are price proxies, not official GICS total-return indices.</p>
+  <hr class="rule-thin">
+  <div class="grid3">
+    <div class="card metric"><div class="val">4.68%</div><div class="lbl">US 10-Year Treasury</div></div>
+    <div class="card metric"><div class="val">5.21%</div><div class="lbl">US 30-Year Treasury</div></div>
+    <div class="card metric"><div class="val">20.05</div><div class="lbl">VIX July 29 close</div></div>
+  </div>
+  <div class="grid3" style="margin-top:10px;">
+    <div class="card metric"><div class="val neg">~-5.5%</div><div class="lbl">WTI matched weekly reference</div></div>
+    <div class="card metric"><div class="val">~$4,160</div><div class="lbl">Gold indicative</div></div>
+    <div class="card metric"><div class="val">~$64,700</div><div class="lbl">Bitcoin indicative</div></div>
+  </div>
+  <p style="margin-top:10px;"><b>Reading this page:</b> headline indexes rose, but the market was concentrated. Long-term yields stayed high, traditional dividend sectors weakened, and earnings evidence mattered more than broad economic optimism.</p>
+  <div class="pagefoot"><span>Weekly Institutional Sector Report - July 27-31, 2026</span><span>Page 2</span></div>
+</section>
+
+<!-- PAGE 3 -->
+<section class="sheet">
+  <div class="kicker">Page 3 - Positioning Dashboard</div>
+  <div class="title">Where the Market Was Leaning</div>
+  <div class="subtitle">A price-based read of leadership, rates, and earnings dispersion</div>
+  <hr class="rule">
+  <div class="grid3">
+    <div class="card">
+      <div class="barlabel">Leadership breadth</div><div style="font-size:23px;color:var(--navy);margin:3px 0;">Narrow</div>
+      <div class="progress"><span style="width:73%;background:var(--red);"></span></div>
+      <p class="small">Nasdaq +1.6%; Russell 2000 almost flat. Large liquid names led.</p>
+    </div>
+    <div class="card">
+      <div class="barlabel">Rate pressure</div><div style="font-size:23px;color:var(--navy);margin:3px 0;">High</div>
+      <div class="progress"><span style="width:82%;background:var(--gold);"></span></div>
+      <p class="small">10-year near 4.68%; 30-year near 5.21%. Utilities and REITs lagged.</p>
+    </div>
+    <div class="card">
+      <div class="barlabel">Earnings dispersion</div><div style="font-size:23px;color:var(--navy);margin:3px 0;">Extreme</div>
+      <div class="progress"><span style="width:91%;background:var(--green);"></span></div>
+      <p class="small">Microsoft and Amazon surged while Meta and Apple fell.</p>
+    </div>
+  </div>
+  <div class="grid2" style="margin-top:12px;">
+    <div class="card">
+      <b class="sans" style="font-size:12.5px;">Large versus small companies</b>
+      <div class="svgwrap"><svg viewBox="0 0 360 155" xmlns="http://www.w3.org/2000/svg" font-family="Helvetica, Arial, sans-serif">
+        <line x1="55" y1="125" x2="335" y2="125" stroke="#aaa"/>
+        <rect x="85" y="45" width="70" height="80" fill="#1f3350" rx="3"/><text x="120" y="38" text-anchor="middle" font-size="16" font-weight="bold">+1.6%</text><text x="120" y="145" text-anchor="middle" font-size="11">Nasdaq</text>
+        <rect x="210" y="75" width="70" height="50" fill="#8aa1b9" rx="3"/><text x="245" y="68" text-anchor="middle" font-size="16" font-weight="bold">+1.0%</text><text x="245" y="145" text-anchor="middle" font-size="11">S&amp;P 500</text>
+        <rect x="295" y="120" width="35" height="5" fill="#c99a2e" rx="2"/><text x="312" y="112" text-anchor="middle" font-size="13" font-weight="bold">~0%</text><text x="312" y="145" text-anchor="middle" font-size="10">Russell</text>
+      </svg></div>
+      <p class="small">Scale and financing capacity mattered more than broad economic exposure.</p>
+    </div>
+    <div class="card">
+      <b class="sans" style="font-size:12.5px;">Major earnings reactions</b>
+      <table class="tight" style="margin-top:8px;">
+        <tr><td>Microsoft</td><td class="num pos">+21.75%</td></tr>
+        <tr><td>Amazon</td><td class="num pos">+17.01%</td></tr>
+        <tr><td>Alphabet</td><td class="num pos">+11.38%</td></tr>
+        <tr><td>Meta</td><td class="num neg">-6.47%</td></tr>
+        <tr><td>Apple</td><td class="num neg">-7.24%</td></tr>
+      </table>
+      <p class="small">The market rewarded visible AI revenue and punished weaker cash conversion or outlooks.</p>
+    </div>
+  </div>
+  <div class="card" style="margin-top:12px;">
+    <b class="sans" style="font-size:12.5px;">Data confidence and gaps</b>
+    <div class="badge-row">
+      <span class="badge">Verified: index closes</span><span class="badge">Verified: all 11 sector ETF returns</span><span class="badge">Verified: major stock moves</span><span class="badge">Gap: current-week ETF flows</span><span class="badge">Gap: Friday VIX and DXY closes</span><span class="badge">Gap: current short interest and dealer gamma</span>
+    </div>
+    <p class="small">The latest located ICI ETF-flow release covered the week ended July 15. Do not read the price moves as a confirmed creations/redemptions map.</p>
+  </div>
+  <div class="callout gold"><b>Bottom line -</b> the market behaved like a selective earnings market, not a broad risk-on rally. Liquid mega-cap winners received the strongest bid; rate-sensitive income sectors did not.</div>
+  <div class="pagefoot"><span>Weekly Institutional Sector Report - July 27-31, 2026</span><span>Page 3</span></div>
+</section>
+
+<!-- PAGE 4 -->
+<section class="sheet">
+  <div class="kicker">Page 4 - Sector Scorecard</div>
+  <div class="title">All 11 Sectors, Ranked</div>
+  <div class="subtitle">Weekly SPDR Select Sector ETF price returns</div>
+  <hr class="rule">
+  <div class="svgwrap"><svg viewBox="0 0 820 470" xmlns="http://www.w3.org/2000/svg" font-family="Georgia, 'Times New Roman', serif">
+    <text x="270" y="34" text-anchor="end" font-size="13">Consumer Discretionary</text><rect x="290" y="14" width="175" height="26" fill="#0e7c3f" rx="3"/><text x="473" y="34" font-size="14" font-weight="bold">+6.24%</text>
+    <text x="270" y="74" text-anchor="end" font-size="13">Communication Services</text><rect x="290" y="54" width="51" height="26" fill="#55a16d" rx="3"/><text x="349" y="74" font-size="14" font-weight="bold">+1.83%</text>
+    <text x="270" y="114" text-anchor="end" font-size="13">Financials</text><rect x="290" y="94" width="31" height="26" fill="#72af82" rx="3"/><text x="329" y="114" font-size="14" font-weight="bold">+1.12%</text>
+    <text x="270" y="154" text-anchor="end" font-size="13">Consumer Staples</text><rect x="290" y="134" width="31" height="26" fill="#80b58d" rx="3"/><text x="329" y="154" font-size="14" font-weight="bold">+1.09%</text>
+    <text x="270" y="194" text-anchor="end" font-size="13">Health Care</text><rect x="290" y="174" width="2" height="26" fill="#d7d5cc" rx="2"/><text x="300" y="194" font-size="14" font-weight="bold">-0.01%</text>
+    <text x="270" y="234" text-anchor="end" font-size="13">Energy</text><rect x="290" y="214" width="4" height="26" fill="#d7b8b5" rx="2"/><text x="302" y="234" font-size="14" font-weight="bold">-0.12%</text>
+    <text x="270" y="274" text-anchor="end" font-size="13">Information Technology</text><rect x="290" y="254" width="9" height="26" fill="#d2aaa7" rx="2"/><text x="307" y="274" font-size="14" font-weight="bold">-0.30%</text>
+    <text x="270" y="314" text-anchor="end" font-size="13">Industrials</text><rect x="290" y="294" width="36" height="26" fill="#cf8c89" rx="3"/><text x="334" y="314" font-size="14" font-weight="bold">-1.30%</text>
+    <text x="270" y="354" text-anchor="end" font-size="13">Materials</text><rect x="290" y="334" width="40" height="26" fill="#c97775" rx="3"/><text x="338" y="354" font-size="14" font-weight="bold">-1.44%</text>
+    <text x="270" y="394" text-anchor="end" font-size="13">Real Estate</text><rect x="290" y="374" width="54" height="26" fill="#bd5d5c" rx="3"/><text x="352" y="394" font-size="14" font-weight="bold">-1.92%</text>
+    <text x="270" y="434" text-anchor="end" font-size="13">Utilities</text><rect x="290" y="414" width="117" height="26" fill="#a81f24" rx="3"/><text x="415" y="434" font-size="14" font-weight="bold">-4.19%</text>
+  </svg></div>
+  <p class="footnote">Close-to-close period: July 24 to July 31, 2026. Sector ETF price returns can differ from official GICS total-return index figures.</p>
+  <p style="margin-top:10px;"><b>The most important read:</b> Consumer Discretionary's lead was largely Amazon, while Communication Services combined a major Alphabet gain with a major Meta decline. Utilities and Real Estate showed the clearest broad macro pressure.</p>
+  <p><b>Index context:</b> The S&amp;P 500 and Dow each gained about 1.0%, the Nasdaq gained 1.6%, and the Russell 2000 was effectively flat. Sector leadership was narrower than the index headline suggests.</p>
+  <div class="pagefoot"><span>Weekly Institutional Sector Report - July 27-31, 2026</span><span>Page 4</span></div>
+</section>
+
+<!-- PAGE 5 -->
+<section class="sheet">
+  <div class="kicker">Sector Report</div>
+  <div class="sec-h"><span class="name">Consumer Discretionary</span><span class="tag tag-t1">Major Mover</span><span class="ret pos">+6.24% WTD</span></div>
+  <hr class="rule">
+  <div class="callout green"><b>The headline -</b> Amazon, not a broad improvement in consumer spending, explains much of the sector's leadership.</div>
+  <p><b>What happened.</b> Amazon rose 17.01% for the week, including 15.32% on Friday. Tesla finished down 0.58%. Because both companies carry large weights, the sector return was driven more by platform earnings than by a uniform move across retailers, travel, apparel, or autos.</p>
+  <p><b>Why Amazon was rewarded.</b> AWS growth accelerated to 37%, its fastest pace in 18 quarters. Management raised expected 2026 investment to $220 billion, but stronger profit and cloud demand made the spending look productive rather than speculative.</p>
+  <p><b>Why this matters.</b> Amazon is part retailer, part cloud provider, part advertising platform, and part logistics network. XLY's 6.24% gain is not proof that the average household suddenly became stronger. Q2 GDP grew at only a 1.5% annualized rate, and high borrowing costs still matter for consumer-facing businesses.</p>
+  <div class="grid2" style="margin-top:12px;">
+    <div class="card">
+      <div class="barlabel">Key winner</div><div style="font-size:24px;color:var(--green);">AMZN +17.01%</div>
+      <p class="small">AWS growth and stronger profit provided visible evidence of AI monetization.</p>
+    </div>
+    <div class="card">
+      <div class="barlabel">Internal contrast</div><div style="font-size:24px;color:var(--red);">TSLA -0.58%</div>
+      <p class="small">The sector was not uniformly strong despite its top ranking.</p>
+    </div>
+  </div>
+  <hr class="rule-thin">
+  <div class="two-col">
+    <div><p><b>Positioning read.</b> Prices point to a concentrated preference for profitable, liquid growth. Without current-week ETF-flow and short-interest data, fresh buying cannot be separated from short covering.</p></div>
+    <div><p><b>Watch next.</b> AWS growth, retail margins, consumer credit, and whether non-Amazon discretionary companies begin to participate.</p></div>
+  </div>
+  <div class="pagefoot"><span>Weekly Institutional Sector Report - July 27-31, 2026</span><span>Page 5</span></div>
+</section>
+
+<!-- PAGE 6 -->
+<section class="sheet">
+  <div class="kicker">Sector Report</div>
+  <div class="sec-h"><span class="name">Communication Services</span><span class="tag tag-t1">Major Mover</span><span class="ret pos">+1.83% WTD</span></div>
+  <hr class="rule">
+  <p><b>A two-stock sector story.</b> Alphabet rose 11.38% while Meta fell 6.47%. The sector finished higher because Alphabet's gain outweighed Meta's decline. A positive ETF return did not mean every platform or telecom stock received the same bid.</p>
+  <p><b>Why the split.</b> Alphabet benefited from renewed interest in large platforms with several ways to monetize AI through advertising and cloud services. Meta's reaction focused on the cost of its buildout, including high expenses and much weaker free cash flow.</p>
+  <div class="two-col">
+    <div class="callout green"><b>GOOGL +11.38%</b><br>Platform scale and multiple revenue channels helped restore confidence.</div>
+    <div class="callout"><b>META -6.47%</b><br>Investors demanded clearer cash conversion from heavy AI investment.</div>
+  </div>
+  <p class="small"><b>Watch:</b> Meta free cash flow, Alphabet cloud and advertising growth, and whether future reports produce more "good revenue, bad cash conversion" reactions.</p>
+  <hr class="rule-thin">
+  <div class="sec-h"><span class="name">Information Technology</span><span class="tag tag-t2">High Dispersion</span><span class="ret neg">-0.30% WTD</span></div>
+  <p><b>Flat outside, volatile inside.</b> Microsoft rose 21.75%, Apple fell 7.24%, and Intel fell 2.30%. The sector was a contest between proven enterprise AI monetization and weaker supply, margin, or confidence signals.</p>
+  <p><b>Microsoft's validation.</b> Azure revenue passed $100 billion and paid Microsoft 365 Copilot seats exceeded 30 million. Management kept 2026 capital-investment expectations unchanged, answering both the demand and spending-discipline questions.</p>
+  <p><b>Apple's problem.</b> Investors focused on a weaker forward read and component constraints as AI demand absorbed advanced chip and memory supply. A high-quality business can still be marked down when future visibility weakens.</p>
+  <p class="small"><b>Watch:</b> cloud growth, AI gross margins, semiconductor orders, Apple component availability, and the interaction between valuation and long-term yields.</p>
+  <div class="pagefoot"><span>Weekly Institutional Sector Report - July 27-31, 2026</span><span>Page 6</span></div>
+</section>
+
+<!-- PAGE 7 -->
+<section class="sheet">
+  <div class="kicker">Sector Report</div>
+  <div class="sec-h"><span class="name">Utilities</span><span class="tag tag-t1">Major Laggard</span><span class="ret neg">-4.19% WTD</span></div>
+  <hr class="rule">
+  <p><b>Why it moved.</b> Utilities are often treated as defensive income stocks, but they also borrow heavily and compete with Treasury bonds. A 10-year yield near 4.68% and a 30-year near 5.21% made bond-like equity income less attractive.</p>
+  <p><b>What changed from a classic defensive week.</b> Investors did not hide in slow, dividend-paying sectors. They preferred liquid companies with visible earnings growth. The market's version of safety was cash flow and scale, not simply low volatility.</p>
+  <div class="grid2">
+    <div class="card"><div class="barlabel">Macro pressure</div><div style="font-size:23px;color:var(--red);">Long yields high</div><p class="small">Higher discount rates and financing costs both matter.</p></div>
+    <div class="card"><div class="barlabel">Structural support</div><div style="font-size:23px;color:var(--green);">Data-center load</div><p class="small">Long-term power demand remains a potential offset.</p></div>
+  </div>
+  <p class="small" style="margin-top:8px;"><b>Watch:</b> Treasury yields, borrowing costs, fuel expenses, allowed returns, and data-center electricity demand.</p>
+  <hr class="rule-thin">
+  <div class="sec-h"><span class="name">Real Estate</span><span class="tag tag-t2">Moderate Laggard</span><span class="ret neg">-1.92% WTD</span></div>
+  <p><b>Why it moved.</b> REITs depend on financing and are often valued for income. A Fed on hold, sticky inflation, and elevated long-term yields did not provide a friendly backdrop.</p>
+  <p><b>Why this matters.</b> Individual property groups can still have strong cash flows, but the sector-level valuation is sensitive to refinancing costs and the income available from safer bonds.</p>
+  <p><b>Positioning read.</b> Prices are consistent with reduced appetite for duration and dividend substitutes. The absence of current-week fund flows prevents a stronger claim about outright institutional redemptions.</p>
+  <p class="small"><b>Watch:</b> refinancing schedules, occupancy, property cash flow, and whether long-term yields fall without a recession shock.</p>
+  <div class="pagefoot"><span>Weekly Institutional Sector Report - July 27-31, 2026</span><span>Page 7</span></div>
+</section>
+
+<!-- PAGE 8 -->
+<section class="sheet">
+  <div class="kicker">Sector Report</div>
+  <div class="sec-h"><span class="name">Financials</span><span class="tag tag-t2">Moderate Gainer</span><span class="ret pos">+1.12% WTD</span></div>
+  <hr class="rule">
+  <p><b>Why it moved.</b> Financials benefited from payments resilience and value exposure. Mastercard rose 6.20% and Visa rose 2.92%, showing that transaction activity remained investable.</p>
+  <p><b>The macro trade-off.</b> A Fed on hold can preserve some bank margin income, but slower GDP and high rates can eventually raise credit stress. The weekly gain was helpful, not a guarantee that conditions improved for every bank or borrower.</p>
+  <div class="grid2">
+    <div class="card metric"><div class="val pos">+6.20%</div><div class="lbl">Mastercard</div></div>
+    <div class="card metric"><div class="val pos">+2.92%</div><div class="lbl">Visa</div></div>
+  </div>
+  <p class="small" style="margin-top:8px;"><b>Watch:</b> consumer credit, delinquencies, the yield curve, and whether payments leadership broadens.</p>
+  <hr class="rule-thin">
+  <div class="sec-h"><span class="name">Consumer Staples</span><span class="tag tag-t2">Moderate Gainer</span><span class="ret pos">+1.09% WTD</span></div>
+  <p><b>Why it moved.</b> Staples offered predictable demand and cash flow, but did not dominate because investors were also willing to buy large-cap growth. The sector formed the defensive side of a barbell market: visible growth at one end, dependable demand at the other.</p>
+  <p><b>What could challenge it.</b> PCE inflation and a 0.9% quarterly rise in employment costs keep pressure on labor and inputs. Companies without pricing power may struggle to protect margins.</p>
+  <p class="small"><b>Watch:</b> pricing, volumes, labor costs, and whether Staples continue to outperform Utilities and Real Estate.</p>
+  <div class="callout gold"><b>Portfolio lesson -</b> defensive sectors are not interchangeable. Staples held up because demand is steady; Utilities and Real Estate fell because their valuations are more directly tied to bond yields and borrowing costs.</div>
+  <div class="pagefoot"><span>Weekly Institutional Sector Report - July 27-31, 2026</span><span>Page 8</span></div>
+</section>
+
+<!-- PAGE 9 -->
+<section class="sheet">
+  <div class="kicker">Sector Report</div>
+  <div class="title">Industrials, Materials, Energy and Health Care</div>
+  <div class="subtitle">Short coverage for sectors with limited or moderate weekly movement</div>
+  <hr class="rule">
+  <div class="sec-h"><span class="name">Industrials</span><span class="tag tag-t2">Moderate Laggard</span><span class="ret neg">-1.30% WTD</span></div>
+  <p>Physical investment, tariffs, labor expenses, and borrowing costs made the sector less attractive than asset-light platform earnings. Watch durable-goods revisions, freight, and manufacturing guidance.</p>
+  <hr class="rule-thin">
+  <div class="sec-h"><span class="name">Materials</span><span class="tag tag-t2">Moderate Laggard</span><span class="ret neg">-1.44% WTD</span></div>
+  <p>Slower GDP growth, elevated rates, and input-cost uncertainty weighed on cyclical exposure. Metals prices, manufacturing activity, and orders are the next confirmation points.</p>
+  <hr class="rule-thin">
+  <div class="sec-h"><span class="name">Energy</span><span class="tag tag-t3">Little Movement</span><span class="ret neg">-0.12% WTD</span></div>
+  <p>Energy finished nearly flat while the matched weekly WTI reference declined approximately 5.5%. Geopolitical risk remained important, but it did not produce another strong equity-sector rally. The oil comparison is approximate and should be matched by contract before final investment use.</p>
+  <hr class="rule-thin">
+  <div class="sec-h"><span class="name">Health Care</span><span class="tag tag-t3">Little Movement</span><span class="ret neg">-0.01% WTD</span></div>
+  <p>Health Care was essentially unchanged. It did not receive a broad defensive bid, and no single sector-wide catalyst dominated. Drug, biotech, and managed-care dispersion may be much larger than the ETF result.</p>
+  <div class="callout"><b>Common thread -</b> the middle of the market struggled to compete with concentrated mega-cap earnings. Cyclical sectors lacked a strong macro catalyst, while Health Care lacked a strong defensive catalyst.</div>
+  <div class="pagefoot"><span>Weekly Institutional Sector Report - July 27-31, 2026</span><span>Page 9</span></div>
+</section>
+
+<!-- PAGE 10 -->
+<section class="sheet">
+  <div class="kicker">Page 10 - Earnings</div>
+  <div class="title">Earnings Recap and Notable Movers</div>
+  <hr class="rule">
+  <table>
+    <tr><th>Company</th><th class="num">Weekly move</th><th>Why the market reacted</th></tr>
+    <tr><td>Microsoft (MSFT)</td><td class="num pos">+21.75%</td><td>Azure passed $100B; paid Copilot seats above 30M; capex expectations unchanged</td></tr>
+    <tr><td>Amazon (AMZN)</td><td class="num pos">+17.01%</td><td>AWS growth accelerated to 37%; stronger profit; planned investment raised to $220B</td></tr>
+    <tr><td>Alphabet (GOOGL)</td><td class="num pos">+11.38%</td><td>Platform rebound and multiple AI monetization channels</td></tr>
+    <tr><td>Mastercard (MA)</td><td class="num pos">+6.20%</td><td>Payments resilience and earnings-week strength</td></tr>
+    <tr><td>Visa (V)</td><td class="num pos">+2.92%</td><td>Payments activity remained investable</td></tr>
+    <tr><td>Intel (INTC)</td><td class="num neg">-2.30%</td><td>Large intraweek rebound did not fully repair the weekly loss</td></tr>
+    <tr><td>Meta (META)</td><td class="num neg">-6.47%</td><td>Higher AI spending and expenses; investors focused on weaker free cash flow</td></tr>
+    <tr><td>Apple (AAPL)</td><td class="num neg">-7.24%</td><td>Forward visibility and component-supply concerns</td></tr>
+  </table>
+  <div class="callout green" style="margin-top:14px;"><b>The winners' formula -</b> show cloud demand, paid users, and revenue that can absorb capital spending.</div>
+  <div class="callout"><b>The losers' problem -</b> strong businesses can still fall when the next dollar of investment is not clearly converting into cash flow or when supply and forward visibility weaken.</div>
+  <p><b>Event risk was larger than the index move.</b> Microsoft and Amazon each rose roughly 15% on their main reaction days. Meta fell about 8% and Apple about 7% on their main reaction days. An investor could own the broad index and still experience substantial internal turnover.</p>
+  <p class="footnote">Company returns are Friday-to-Friday historical price returns from Agent 1. Earnings descriptions are drawn from AP and Kiplinger coverage summarized by Agents 1-3.</p>
+  <div class="pagefoot"><span>Weekly Institutional Sector Report - July 27-31, 2026</span><span>Page 10</span></div>
+</section>
+
+<!-- PAGE 11 -->
+<section class="sheet">
+  <div class="kicker">Page 11 - Rotation and Outlook</div>
+  <div class="title">Cross-Sector Themes</div>
+  <hr class="rule">
+  <p><b>The rotation, in one sentence:</b> investors bought proof of earnings power and sold rate-sensitive income or uncertain cash conversion.</p>
+  <div class="grid2" style="margin-top:12px;">
+    <div class="card">
+      <b class="sans" style="font-size:13px;color:var(--green);">What the market rewarded</b>
+      <ul>
+        <li>Accelerating cloud demand</li>
+        <li>Paid enterprise AI adoption</li>
+        <li>Large balance sheets and liquidity</li>
+        <li>Payments resilience</li>
+        <li>Visible revenue against capex</li>
+      </ul>
+    </div>
+    <div class="card">
+      <b class="sans" style="font-size:13px;color:var(--red);">What the market rejected</b>
+      <ul>
+        <li>High spending without cash conversion</li>
+        <li>Forward supply uncertainty</li>
+        <li>Bond-like equity income at high yields</li>
+        <li>Cyclical exposure without demand confirmation</li>
+        <li>Small-company financing sensitivity</li>
+      </ul>
+    </div>
+  </div>
+  <b class="sans" style="display:block;font-size:13px;margin-top:16px;">Themes to watch</b>
+  <ul>
+    <li><b>AI spending must show a payoff.</b> Revenue, margins, paid users, and free cash flow matter more than headline budgets.</li>
+    <li><b>Large versus small companies.</b> Nasdaq outperformance and a flat Russell 2000 show that scale mattered.</li>
+    <li><b>Rate-sensitive income.</b> Utilities and Real Estate need lower yields or stronger company news to regain leadership.</li>
+    <li><b>Payments as a consumer check.</b> Visa and Mastercard remain useful indicators of transaction strength.</li>
+    <li><b>Selective risk-taking.</b> Current-week ETF flows are missing, so this remains a price-based rotation map.</li>
+  </ul>
+  <b class="sans" style="display:block;font-size:13px;margin-top:14px;">Watchlist for next week</b>
+  <ul>
+    <li>10-year and 30-year Treasury yields.</li>
+    <li>AI capex-to-revenue conversion and cloud growth.</li>
+    <li>Meta free cash flow and Apple component availability.</li>
+    <li>Consumer credit and whether Amazon's strength broadens.</li>
+    <li>Manufacturing, durable goods, and energy-price direction.</li>
+  </ul>
+  <div class="pagefoot"><span>Weekly Institutional Sector Report - July 27-31, 2026</span><span>Page 11</span></div>
+</section>
+
+<!-- PAGE 12 -->
+<section class="sheet">
+  <div class="kicker">Page 12 - Calendars and Method</div>
+  <div class="title">Economic and Earnings Recap</div>
+  <hr class="rule">
+  <b class="sans" style="font-size:12.5px;">Economic releases</b>
+  <table style="margin-bottom:14px;">
+    <tr><th>Date</th><th>Release</th><th>Result</th></tr>
+    <tr><td>Mon 7/27</td><td>Durable goods, June</td><td>+0.3% month over month; May revised to -4.0%</td></tr>
+    <tr><td>Tue 7/28</td><td>Consumer confidence</td><td>Calendar confirmed; normalized value not captured</td></tr>
+    <tr><td>Wed 7/29</td><td>Federal Reserve decision</td><td>Held 3.50%-3.75%; fifth consecutive hold</td></tr>
+    <tr><td>Thu 7/30</td><td>Q2 GDP</td><td>+1.5% annualized</td></tr>
+    <tr><td>Thu 7/30</td><td>June PCE / core PCE</td><td>+3.7% / +3.3% year over year</td></tr>
+    <tr><td>Thu 7/30</td><td>Initial jobless claims</td><td>207,500 in Agent 1 calendar capture; primary check needed</td></tr>
+    <tr><td>Fri 7/31</td><td>Employment Cost Index</td><td>+0.9% quarter over quarter in calendar capture; primary check needed</td></tr>
+  </table>
+  <b class="sans" style="font-size:12.5px;">Notable earnings</b>
+  <table>
+    <tr><th>Company</th><th>Market summary</th></tr>
+    <tr><td>Microsoft</td><td>Strong Azure and Copilot demand; +21.75% WTD</td></tr>
+    <tr><td>Meta</td><td>Heavy AI investment and cash-flow pressure; -6.47% WTD</td></tr>
+    <tr><td>Visa / Mastercard</td><td>Payments resilience; +2.92% / +6.20% WTD</td></tr>
+    <tr><td>Apple</td><td>Forward supply and visibility concerns; -7.24% WTD</td></tr>
+    <tr><td>Amazon</td><td>AWS accelerated; planned investment raised; +17.01% WTD</td></tr>
+    <tr><td>Exxon / Chevron</td><td>Reported; company-level details not normalized in Agent 1</td></tr>
+  </table>
+  <p class="small" style="margin-top:14px;">This report was produced through a four-agent workflow. Agent 1 collected structured data. Agent 2 explained why sectors moved. Agent 3 rewrote the analysis in plain English. Agent 4 assembled the visual report. All 11 sector returns use comparable SPDR ETF closes. Remaining gaps are stated explicitly rather than estimated from price or volume.</p>
+  <p class="footnote">Sources include AP market and earnings coverage, ICI ETF data, Census durable-goods data, BLS Employment Cost Index materials, Kiplinger market coverage, and S&amp;P Global Market Intelligence data distributed through StockAnalysis. This is informational analysis, not individualized investment advice.</p>
+  <div class="pagefoot"><span>Weekly Institutional Sector Report - July 27-31, 2026</span><span>Page 12</span></div>
+</section></body>
+</html>

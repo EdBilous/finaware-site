@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<!--fw:head-->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Cipher Digital (CIFR): Fair Price Valuation. Independent Fair Value Analysis · Current price $16.31 (2026-08-25 close) · Base fair value $0.50 ·…">
+<meta property="og:title" content="Cipher Digital Inc. (CIFR) - Independent Fair Value Analysis">
+<meta property="og:description" content="Cipher Digital (CIFR): Fair Price Valuation. Independent Fair Value Analysis · Current price $16.31 (2026-08-25 close) · Base fair value $0.50 ·…">
+<meta property="og:image" content="https://edbilous.github.io/finaware-site/assets/img/og-image.png">
+<meta property="og:type" content="website">
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<!--/fw:head--><title>Cipher Digital Inc. (CIFR) - Independent Fair Value Analysis</title>
+<style>
+  :root {
+    --navy:#12213b; --navy2:#1c3358; --ink:#1a1f2b; --muted:#5b6472;
+    --red:#c0392b; --red-bg:#fdecea; --yellow:#a9740a; --yellow-bg:#fff6df;
+    --green:#1e7e46; --green-bg:#e9f8ef; --blue:#1a5fb4; --blue-bg:#eaf2fd;
+    --card-bd:#e2e5ea; --page-bg:#fbfbfc;
+  }
+  * { box-sizing: border-box; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; color: var(--ink); background: var(--page-bg); margin:0; line-height:1.55; }
+  .wrap { max-width: 980px; margin: 0 auto; padding: 32px 24px 80px; }
+  header.hero { background: linear-gradient(135deg, var(--navy), var(--navy2)); color:#fff; padding: 36px 32px; border-radius: 14px; margin-bottom: 28px; }
+  header.hero h1 { margin:0 0 6px; font-size: 26px; }
+  header.hero p { margin:4px 0 0; opacity:.88; font-size:14px; }
+  .badge { display:inline-block; padding:4px 12px; border-radius:999px; font-weight:700; font-size:13px; letter-spacing:.02em; }
+  .badge.expensive { background:#fff; color:var(--red); }
+  h2.section-title { font-size: 22px; border-bottom: 3px solid var(--navy); padding-bottom:8px; margin-top:44px; }
+  h3 { font-size:17px; margin-top:28px; }
+  table { border-collapse: collapse; width:100%; margin: 14px 0 22px; font-size: 14px; }
+  th, td { border: 1px solid var(--card-bd); padding: 8px 10px; text-align: left; vertical-align:top; }
+  th { background:#f1f3f7; font-weight:700; }
+  td.num, th.num { text-align:right; font-variant-numeric: tabular-nums; }
+  .callout { border-left: 5px solid var(--navy); background:#f4f6fa; padding: 14px 18px; border-radius:6px; margin: 16px 0; }
+  .takeaway { border-left: 5px solid var(--blue); background: var(--blue-bg); padding: 10px 16px; border-radius:6px; margin-top:8px; font-size:14px; }
+  .takeaway b { color: var(--blue); }
+  .glossary dt { font-weight:700; margin-top:10px; }
+  .glossary dd { margin:2px 0 0 0; color:var(--muted); }
+  .thermo-track { position:relative; height:54px; background: linear-gradient(90deg,#dff1e2,#fff6df,#fdecea); border-radius:10px; margin: 24px 0 38px; border:1px solid var(--card-bd); }
+  .thermo-mark { position:absolute; top:-23px; transform: translateX(-50%); font-size:12px; font-weight:700; text-align:center; white-space:nowrap; }
+  .thermo-mark.bear { left: 2%; transform:none; text-align:left; }
+  .thermo-mark.base { left: 13%; transform:none; text-align:left; }
+  .thermo-mark.bull { right: 0; transform:none; text-align:right; }
+  .thermo-mark .dot { width:10px; height:10px; border-radius:50%; background:var(--navy); margin:0 auto 4px; }
+  .thermo-mark.bear .dot, .thermo-mark.base .dot { margin-left:0; }
+  .thermo-mark.bull .dot { margin-right:0; }
+  .thermo-mark.price { top:-31px; color:var(--red); }
+  .thermo-mark.price .pin { font-size:21px; line-height:1; }
+  .cards { display:grid; grid-template-columns: repeat(3, 1fr); gap:14px; margin: 16px 0 8px; }
+  .card { border:1px solid var(--card-bd); border-radius:12px; padding:16px; background:#fff; break-inside: avoid; }
+  .card h4 { margin:0 0 6px; font-size:15px; }
+  .card .fv { font-size:26px; font-weight:800; color:var(--navy); margin:4px 0 10px; }
+  .card ul { margin:6px 0; padding-left:18px; font-size:13px; color:var(--muted); }
+  .card p.meaning { font-size:13px; margin-top:8px; }
+  .card.bear { border-top:5px solid var(--red); }
+  .card.base { border-top:5px solid var(--yellow); }
+  .card.bull { border-top:5px solid var(--green); }
+  .gauge-track { display:flex; height:34px; border-radius:8px; overflow:hidden; margin:16px 0; border:1px solid var(--card-bd);}
+  .gauge-seg { flex:1; display:flex; align-items:center; justify-content:center; font-size:12px; font-weight:700; color:#fff; }
+  .gauge-seg.none { background:#8a8f98; }
+  .gauge-seg.weak { background:#d9a441; }
+  .gauge-seg.moderate { background:#4c9a5c; }
+  .gauge-seg.strong { background:#1e7e46; }
+  .gauge-current { font-size:13px; font-weight:700; color:var(--red); }
+  .light-row { display:flex; align-items:center; gap:10px; padding:8px 0; border-bottom:1px solid var(--card-bd); }
+  .light { width:16px; height:16px; border-radius:50%; flex:none; }
+  .light.red { background:var(--red); } .light.yellow { background:#d9a441; } .light.green { background:var(--green); }
+  .light-label { font-weight:700; width:170px; flex:none; font-size:14px; }
+  .light-reason { font-size:13px; color:var(--muted); }
+  .heat-cell { text-align:center; font-variant-numeric: tabular-nums; }
+  .heat-lo { background:#e9f8ef; } .heat-mid { background:#fff6df; } .heat-hi { background:#fdecea; }
+  .risk-neg { color: var(--red); font-weight:700; }
+  .risk-pos { color: var(--green); font-weight:700; }
+  .bar-table td:nth-child(2) { width: 52%; }
+  .bar-wrap { height:14px; background:#edf2f7; border-radius:999px; overflow:hidden; border:1px solid var(--card-bd); }
+  .bar { height:100%; background:var(--navy2); }
+  .triangulation-block { break-inside: avoid; page-break-inside: avoid; }
+  .footer-note { margin-top: 50px; padding-top:16px; border-top:1px solid var(--card-bd); font-size:12px; color:var(--muted); }
+  @media print {
+    body { background:#fff; }
+    header.hero { background: var(--navy) !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .card, .callout, .takeaway, .light-row, .thermo-track, .triangulation-block { break-inside: avoid; }
+    h2.section-title, h3 { break-after: avoid; }
+    h2#infographics { break-before: page; }
+    .triangulation-block { break-before: page; }
+  }
+</style>
+</head>
+<body>
+<!--fw:chrome--><script src="../../assets/js/chrome.js" data-root="../../" data-ctx="{&quot;section&quot;: &quot;companies&quot;, &quot;crumbs&quot;: [[&quot;Home&quot;, &quot;index.html&quot;], [&quot;Company Analysis&quot;, &quot;companies/index.html&quot;], [&quot;CIFR&quot;, &quot;companies/cifr/index.html&quot;], [&quot;Fair Price Valuation&quot;, null]], &quot;top&quot;: [[&quot;All companies&quot;, &quot;companies/index.html&quot;]], &quot;bottom&quot;: [], &quot;subnav&quot;: [[&quot;Full Analysis&quot;, &quot;companies/cifr/full-analysis.html&quot;, false], [&quot;Fair Price&quot;, &quot;companies/cifr/fair-price.html&quot;, true]], &quot;rule&quot;: null}"></script><!--/fw:chrome--><div class="wrap">
+<header class="hero">
+  <span class="badge expensive">EXPENSIVE - no base-case cushion</span>
+  <h1>Cipher Digital Inc. (NASDAQ: CIFR)</h1>
+  <p>Independent Fair Value Analysis · Current price $16.31 (2026-08-25 close) · Base fair value $0.50 · Confidence 36/100</p>
+  <p>Produced by a 5-agent research and valuation flow using company filings and named market/macro sources. No analyst price targets used. Not investment advice.</p>
+</header>
+
+<h2 class="section-title" id="summary">Ordinary Investor Summary</h2>
+<h3>1. Final view</h3>
+<p>Cipher Digital Inc. appears <b>EXPENSIVE</b> at the current price of <b>$16.31</b>.</p>
+<h3>2. Fair value range</h3>
+<table><tr><th class='num'>Bear case</th><th class='num'>Base case</th><th class='num'>Bull case</th><th class='num'>Current market price</th></tr><tr><td class='num'>$0.00</td><td class='num'>$0.50</td><td class='num'>$30.93</td><td class='num'><strong>$16.31</strong></td></tr></table>
+<h3>3. Simple interpretation</h3>
+<p>CIFR is priced like investors expect a successful data-center and HPC ramp. HPC means high-performance computing, such as large data-center capacity for AI or intensive computing workloads. The base case does not support today's price.</p>
+<p>The base case leaves only <b>$0.50</b> per share after debt, warrant liability and other claims. The current price needs an outcome much closer to the bull case.</p>
+<h3>4. Main reason to buy</h3>
+<p>CIFR could be worth much more if its data-center buildout turns into high revenue, high utilization and durable cash flow. The bull case reaches <b>$30.93</b> per share.</p>
+<h3>5. Main reason to avoid</h3>
+<p>The company has heavy debt, negative free cash flow, restricted cash, dilution risk and no disclosed standalone HPC segment economics. Debt holders and warrant holders have claims ahead of common shareholders.</p>
+<h3>6. What must improve for the bull case</h3>
+<ul><li>HPC revenue must ramp quickly.</li><li>CapEx must taper after the buildout.</li><li>Debt refinancing must stay available.</li><li>Bitcoin/hashprice and power costs must not create a cash-flow shock.</li></ul>
+<h3>7. What would break the thesis</h3>
+<ul><li>Major construction delays or cost overruns.</li><li>Weak tenant economics or missing utilization.</li><li>Refinancing stress before cash flow turns positive.</li><li>Material dilution beyond the claims already reflected.</li></ul>
+<h3>8. Price-zone decision map</h3>
+<table><tr><th class=''>Zone</th><th class=''>Meaning</th></tr><tr><td class=''>Below $0.00 (bear)</td><td class=''>Potentially attractive if risks are stable</td></tr>
+<tr><td class=''>$0.00-$0.50 (bear to base)</td><td class=''>Reasonable value zone</td></tr>
+<tr><td class=''>$0.50-$30.93 (base to bull)</td><td class=''>Fair-value zone, limited margin of safety</td></tr>
+<tr><td class=''>Above $30.93 (bull)</td><td class=''><strong>Expensive unless bull-case assumptions become more likely</strong></td></tr></table>
+<div class="callout"><b>Current price $16.31 sits between base and bull, but it is still classified EXPENSIVE because it is far above base value and needs bull-case execution to make sense.</b></div>
+<h3>9. Confidence</h3>
+<p><b>Confidence score: 36 / 100.</b> Held back by missing standalone HPC economics, LOW peer reliability, heavy debt, restricted cash, dilution claims and high sensitivity to construction timing.</p>
+
+<h2 class="section-title" id="glossary">Key Terms in Plain English</h2>
+<dl class="glossary">
+<dt>WACC (Weighted Average Cost of Capital)</dt><dd>The minimum yearly return the company needs to earn to satisfy shareholders and lenders - its hurdle rate for converting future cash into today's dollars. A higher WACC lowers fair value; a lower WACC raises it.</dd>
+<dt>DCF (Discounted Cash Flow)</dt><dd>Estimating what a business is worth today by adding up expected future cash and shrinking each future dollar to reflect risk and time.</dd>
+<dt>EBITDA</dt><dd>Profit before interest, taxes, depreciation and amortization. It can look better than real cash flow when a business needs heavy assets.</dd>
+<dt>Enterprise Value (EV)</dt><dd>The value of the operating business before deciding how much belongs to lenders, warrant holders or common shareholders.</dd>
+<dt>Terminal value</dt><dd>The estimated value of a business after the detailed forecast period.</dd>
+<dt>Peer / comparable multiple</dt><dd>A ratio from similar public companies, used to estimate value if the market priced the company like peers.</dd>
+<dt>Margin of safety</dt><dd>The cushion between estimated fair value and the market price.</dd>
+<dt>ROE and DuPont decomposition</dt><dd>ROE shows profit earned on shareholder money. DuPont breaks it into margin, asset use and leverage.</dd>
+<dt>Triangulation</dt><dd>Combining several valuation methods instead of relying on one number.</dd>
+<dt>Quality score</dt><dd>A 0-100 score summarizing profitability, cash flow, balance sheet and risk.</dd>
+</dl>
+
+<h2 class="section-title" id="infographics">Investor Infographics</h2>
+
+<h3>A. Fair-value thermometer / price-zone bar</h3>
+<div class="thermo-track">
+  <div class="thermo-mark bear"><div class="dot"></div>Bear $0.00</div>
+  <div class="thermo-mark base"><div class="dot"></div>Base $0.50</div>
+  <div class="thermo-mark price" style="left:52.7%"><div class="pin">◆</div>Price $16.31</div>
+  <div class="thermo-mark bull"><div class="dot"></div>Bull $30.93</div>
+</div>
+<div class="takeaway"><b>Investor takeaway:</b> At $16.31, CIFR sits far above the base estimate and only below the bull case. The market is already paying for major HPC success.</div>
+
+<h3>B. Scenario comparison cards</h3>
+<div class="cards"><div class='card bear'><h4>Bear</h4><div class='fv'>$0.00</div><ul><li>2030 revenue: $280M</li><li>2030 UFCF: $39.5M</li><li>Bitcoin/hashprice economics weaken or remain choppy; mining revenue does not recover to FY2025 levels.</li></ul><p class='meaning'>Debt and cash burn leave no modeled value for common equity.</p></div><div class='card base'><h4>Base</h4><div class='fv'>$0.50</div><ul><li>2030 revenue: $1.6B</li><li>2030 UFCF: $307.4M</li><li>Mining revenue stabilizes but remains bounded by bitcoin/hashprice volatility rather than returning to a smooth growth curve.</li></ul><p class='meaning'>The base case barely clears the equity bridge after debt and warrant claims.</p></div><div class='card bull'><h4>Bull</h4><div class='fv'>$30.93</div><ul><li>2030 revenue: $3.4B</li><li>2030 UFCF: $1.25B</li><li>Bitcoin/hashprice environment is supportive enough that mining remains a useful contributor rather than a drag.</li></ul><p class='meaning'>Fast HPC revenue and better margins can create equity value, but execution has to be strong.</p></div></div>
+
+<h3>C. Margin-of-safety gauge</h3>
+<div class="gauge-track"><div class="gauge-seg none">NONE</div><div class="gauge-seg weak">WEAK</div><div class="gauge-seg moderate">MODERATE</div><div class="gauge-seg strong">STRONG</div></div>
+<p class="gauge-current">Current reading: -96.9% -> classified NONE</p>
+<div class="takeaway"><b>Investor takeaway:</b> The margin of safety is <b>-96.9%</b>. There is no base-case cushion at the current price.</div>
+
+<h3>D. Valuation-method contribution chart</h3>
+<table><tr><th class=''>Method</th><th class=''>Weight / role</th><th class='num'>Base value/share</th><th class=''>Reliability</th></tr><tr><td class=''>DCF</td><td class=''>70%</td><td class='num'>$0.50</td><td class=''>LOW_TO_MEDIUM</td></tr>
+<tr><td class=''>Peer multiple</td><td class=''>15% cap</td><td class='num'>$0.00 after bridge</td><td class=''>LOW</td></tr>
+<tr><td class=''>Quality adjustment</td><td class=''>Directional</td><td class='num'>Material discount</td><td class=''>MEDIUM</td></tr>
+<tr><td class=''>DuPont adjustment</td><td class=''>Directional</td><td class='num'>Negative to neutral</td><td class=''>MEDIUM</td></tr></table>
+<div class="takeaway"><b>Investor takeaway:</b> The result is driven by the equity bridge. Debt and warrant claims absorb most base-case operating value.</div>
+
+<h3>E. Sensitivity heatmap - base fair value/share</h3>
+<table><tr><th>WACC ↓ \ Exit EV/Sales →</th><th>3.0x</th><th>6.0x</th><th>9.0x</th><th>12.0x</th><th>15.0x</th></tr><tr><td>9.0%</td><td class='num heat-cell heat-lo'>$0.00</td><td class='num heat-cell heat-lo'>$2.29</td><td class='num heat-cell heat-mid'>$9.80</td><td class='num heat-cell heat-hi'>$17.32</td><td class='num heat-cell heat-hi'>$24.84</td></tr><tr><td>12.0%</td><td class='num heat-cell heat-lo'>$0.00</td><td class='num heat-cell heat-lo'>$0.68</td><td class='num heat-cell heat-mid'>$7.24</td><td class='num heat-cell heat-mid'>$13.80</td><td class='num heat-cell heat-hi'>$20.37</td></tr><tr><td>12.4%</td><td class='num heat-cell heat-lo'>$0.00</td><td class='num heat-cell heat-lo'>$0.50</td><td class='num heat-cell heat-mid'>$6.95</td><td class='num heat-cell heat-mid'>$13.41</td><td class='num heat-cell heat-hi'>$19.86</td></tr><tr><td>15.0%</td><td class='num heat-cell heat-lo'>$0.00</td><td class='num heat-cell heat-lo'>$0.00</td><td class='num heat-cell heat-mid'>$5.09</td><td class='num heat-cell heat-mid'>$10.84</td><td class='num heat-cell heat-hi'>$16.59</td></tr><tr><td>18.0%</td><td class='num heat-cell heat-lo'>$0.00</td><td class='num heat-cell heat-lo'>$0.00</td><td class='num heat-cell heat-lo'>$3.27</td><td class='num heat-cell heat-mid'>$8.32</td><td class='num heat-cell heat-mid'>$13.38</td></tr></table>
+<div class="takeaway"><b>Investor takeaway:</b> Base fair value stays far below the current price unless the market gives CIFR a very rich future multiple.</div>
+
+<h3>F. Key-risk impact map</h3>
+<table><tr><th>Risk</th><th>Main valuation hit</th><th>Direction</th></tr><tr><td>Debt-funded expansion is now the central shareholder risk</td><td>Agent 5 should use current debt and maturity data, not only FY2025 year-end debt</td><td><span class='risk-neg'>Negative</span></td></tr><tr><td>Restricted cash should not be treated as excess cash</td><td>Agent 5 should separate unrestricted cash from restricted cash in the enterprise-to-equity bridge</td><td><span class='risk-neg'>Negative</span></td></tr><tr><td>HPC/data-center economics are not yet separately proven in the provided segment data</td><td>Agent 4 should forecast HPC with clearly labeled assumptions and wide bear/base/bull ranges</td><td><span class='risk-neg'>Negative</span></td></tr><tr><td>Construction-in-progress is very large</td><td>Agent 5 should include construction delay/cost overrun risk in the bear case and should avoid valuing construction assets as if they are already stabilized data-center cash flows</td><td><span class='risk-neg'>Negative</span></td></tr><tr><td>Free cash flow is deeply negative</td><td>Agent 4 should model external funding needs if growth CapEx continues before cash flow turns positive</td><td><span class='risk-neg'>Negative</span></td></tr><tr><td>Google warrant liability and convertibles create dilution and earnings volatility</td><td>Agent 5 should model warrants/convertibles separately from operating value and use a diluted share-count framework for per-share fair value</td><td><span class='risk-neg'>Negative</span></td></tr><tr><td>Bitcoin and hashprice volatility remain material</td><td>Agent 4 should avoid straight-line extrapolation from one bitcoin/hashprice point</td><td><span class='risk-neg'>Negative</span></td></tr><tr><td>Power and Texas interconnection risk can delay revenue conversion</td><td>Agent 4 should cap near-term capacity ramp assumptions and Agent 5 should assign lower confidence to cash flows requiring timely Texas interconnection approvals</td><td><span class='risk-neg'>Negative</span></td></tr></table>
+<div class="takeaway"><b>Investor takeaway:</b> The largest risks mostly affect revenue timing, liabilities, dilution and terminal value.</div>
+
+<h3>G. Bear/base/bull assumption bridge</h3>
+<table><tr><th class=''>Assumption</th><th class='num'>Bear</th><th class='num'>Base</th><th class='num'>Bull</th></tr><tr><td class=''>2030 revenue</td><td class='num'>$280M</td><td class='num'>$1.6B</td><td class='num'>$3.4B</td></tr>
+<tr><td class=''>2030 EBITDA</td><td class='num'>$292M</td><td class='num'>$840M</td><td class='num'>$2.04B</td></tr>
+<tr><td class=''>2030 UFCF</td><td class='num'>$39.5M</td><td class='num'>$307.4M</td><td class='num'>$1.25B</td></tr>
+<tr><td class=''>Terminal EV/Sales</td><td class='num'>3.0x</td><td class='num'>6.0x</td><td class='num'>9.0x</td></tr></table>
+<div class="takeaway"><b>Investor takeaway:</b> The gap between base and bull is mostly an HPC execution story.</div>
+
+<h3>H. What is WACC, and how is it built?</h3>
+<p>WACC (Weighted Average Cost of Capital) is the minimum yearly return CIFR needs to earn to satisfy shareholders and lenders - its hurdle rate for converting future cash into today's dollars. A higher WACC lowers fair value; a lower WACC raises fair value.</p>
+<table><tr><th class=''>Building block</th><th class='num'>Value</th></tr><tr><td class=''>Risk-free rate</td><td class='num'>4.64%</td></tr>
+<tr><td class=''>Beta</td><td class='num'>3.22</td></tr>
+<tr><td class=''>Equity risk premium</td><td class='num'>4.45%</td></tr>
+<tr><td class=''>Beta x ERP</td><td class='num'>14.33%</td></tr>
+<tr><td class=''>Cost of equity</td><td class='num'><strong>18.97%</strong></td></tr>
+<tr><td class=''>Pre-tax cost of debt proxy</td><td class='num'>4.95%</td></tr>
+<tr><td class=''>Equity / debt weights</td><td class='num'>53.0% / 47.0%</td></tr>
+<tr><td class=''>WACC</td><td class='num'><strong>12.37%</strong></td></tr></table>
+<div class="takeaway"><b>Investor takeaway:</b> CIFR's WACC is high because the stock is volatile and the balance sheet uses major debt financing.</div>
+
+<h3>I. Quality scorecard / traffic-light dashboard</h3>
+<div class='light-row'><div class='light red'></div><div class='light-label'>Profitability</div><div class='light-reason'>CIFR is growing revenue, but it is still losing a lot of money. FY2025 net loss was $822.2 million on $223.9 million of revenue.</div></div><div class='light-row'><div class='light red'></div><div class='light-label'>Cash conversion</div><div class='light-reason'>Free cash flow was negative every year provided and reached -$695.9 million in FY2025.</div></div><div class='light-row'><div class='light red'></div><div class='light-label'>Balance sheet</div><div class='light-reason'>The balance sheet has a lot of cash, but much of it is restricted and debt reached $6.0155 billion of principal borrowings by Q2 2026.</div></div><div class='light-row'><div class='light yellow'></div><div class='light-label'>Capital allocation</div><div class='light-reason'>Management is making a large debt-funded bet on data-center/HPC infrastructure before standalone HPC revenue and margin are disclosed.</div></div><div class='light-row'><div class='light yellow'></div><div class='light-label'>Legal/regulatory risk</div><div class='light-reason'>Agent 1 flags $16.4 million of accrued contingent liabilities and a Texas data-center review pause that may affect interconnection timing.</div></div><div class='light-row'><div class='light yellow'></div><div class='light-label'>Asset quality</div><div class='light-reason'>Book assets are increasingly restricted cash and construction-stage infrastructure. These assets are valuable only if projects are completed and earn good returns.</div></div><div class='light-row'><div class='light red'></div><div class='light-label'>Overall quality</div><div class='light-reason'>Overall quality score is about 34 out of 100. The company has real growth assets, but leverage, cash burn, restricted cash and dilution risk dominate the current quality profile.</div></div>
+<div class="takeaway"><b>Investor takeaway:</b> The overall light is RED because cash burn, leverage and restricted cash outweigh the growth story today.</div>
+
+<h3>J. Peer comparison chart</h3>
+<table><tr><th class=''>Company</th><th class='num'>EV/Sales</th></tr><tr><td class=''>CIFR current</td><td class='num'>60.29x</td></tr>
+<tr><td class=''>CIFR applied cross-check</td><td class='num'>6.00x</td></tr>
+<tr><td class=''>CLSK</td><td class='num'>4.01x</td></tr>
+<tr><td class=''>MARA</td><td class='num'>9.82x</td></tr>
+<tr><td class=''>RIOT</td><td class='num'>13.06x</td></tr>
+<tr><td class=''>WULF</td><td class='num'>48.00x</td></tr>
+<tr><td class=''>Outlier-adjusted peer median</td><td class='num'>9.82x</td></tr></table>
+<div class="takeaway"><b>Investor takeaway:</b> CIFR trades far above the peer median, while this report applies a discounted 6.0x multiple because peer evidence is weak.</div>
+
+<h3>K. Liability/debt breakdown chart</h3>
+<table><tr><th class=''>Claim ahead of common equity</th><th class='num'>Amount</th></tr><tr><td class=''>Principal borrowings</td><td class='num'>$6,015.5M</td></tr>
+<tr><td class=''>Google warrant liability</td><td class='num'>$632.1M</td></tr>
+<tr><td class=''>Leases</td><td class='num'>$17.6M</td></tr>
+<tr><td class=''>Asset retirement obligation</td><td class='num'>$33.7M</td></tr>
+<tr><td class=''>Contingent liabilities</td><td class='num'>$16.4M</td></tr></table>
+<div class="takeaway"><b>Investor takeaway:</b> The $6.0B debt load is the main claim, and the $632M Google warrant liability is also material.</div>
+
+<h3>L. Bonus: Is the historical cash-flow trend improving?</h3>
+<table><tr><th class=''>Year</th><th class='num'>Revenue</th><th class='num'>Operating income</th><th class='num'>Free cash flow</th></tr><tr><td class=''>FY2022</td><td class='num'>$3.0M</td><td class='num'>$-37.4M</td><td class='num'>$-60.1M</td></tr>
+<tr><td class=''>FY2023</td><td class='num'>$126.8M</td><td class='num'>$-20.1M</td><td class='num'>$-114.7M</td></tr>
+<tr><td class=''>FY2024</td><td class='num'>$151.3M</td><td class='num'>$-43.7M</td><td class='num'>$-227.0M</td></tr>
+<tr><td class=''>FY2025</td><td class='num'>$223.9M</td><td class='num'>$-421.6M</td><td class='num'>$-695.9M</td></tr></table>
+<div class="takeaway"><b>Investor takeaway:</b> CIFR has grown revenue, but the data-center buildout has kept free cash flow sharply negative.</div>
+
+<h2 class="section-title" id="appendix">Technical Appendix</h2>
+<h3>1. DCF model</h3>
+<table><tr><th class=''>Scenario</th><th class='num'>PV of UFCF</th><th class='num'>PV terminal value</th><th class='num'>DCF EV</th><th class='num'>Equity value</th><th class='num'>Fair value/share</th></tr><tr><td class=''>Bear</td><td class='num'>$-2,018.7M</td><td class='num'>$468.8M</td><td class='num'>$-1,549.9M</td><td class='num'>$-3,629.5M</td><td class='num'>$0.00</td></tr>
+<tr><td class=''>Base</td><td class='num'>$-3,070.8M</td><td class='num'>$5,357.8M</td><td class='num'>$2,286.9M</td><td class='num'>$207.3M</td><td class='num'>$0.50</td></tr>
+<tr><td class=''>Bull</td><td class='num'>$-2,162.6M</td><td class='num'>$17,077.9M</td><td class='num'>$14,915.3M</td><td class='num'>$12,835.8M</td><td class='num'>$30.93</td></tr></table>
+<h3>2. Enterprise-to-equity bridge</h3>
+<table><tr><th class=''>Bridge item</th><th class='num'>Base case</th></tr><tr><td class=''>DCF enterprise value</td><td class='num'>$2,286.9M</td></tr>
+<tr><td class=''>plus unrestricted cash, bitcoin, derivative assets and investments</td><td class='num'>$907.7M</td></tr>
+<tr><td class=''>plus restricted cash as constrained project-funding offset, not excess cash</td><td class='num'>$3,728.0M</td></tr>
+<tr><td class=''>less principal borrowings</td><td class='num'>$6,015.5M</td></tr>
+<tr><td class=''>less Google warrant liability</td><td class='num'>$632.1M</td></tr>
+<tr><td class=''>less leases</td><td class='num'>$17.6M</td></tr>
+<tr><td class=''>less asset retirement obligation</td><td class='num'>$33.7M</td></tr>
+<tr><td class=''>less contingent liabilities</td><td class='num'>$16.4M</td></tr>
+<tr><td class=''>equity value</td><td class='num'>$207.3M</td></tr>
+<tr><td class=''>shares used, millions</td><td class='num'>415.03</td></tr>
+<tr><td class=''>fair value per share</td><td class='num'>$0.50</td></tr></table>
+<p>Restricted cash is included only as a constrained project-funding offset. It is not treated as excess cash available to common shareholders.</p>
+<h3>3. WACC calculation</h3>
+<p>Cost of equity is <b>18.97%</b>. Pre-tax cost of debt is <b>4.95%</b> using the disclosed note coupons. The blended WACC is <b>12.37%</b>.</p>
+<h3>4. Peer valuation</h3>
+<p>Peer valuation is capped at <b>15%</b> because Agent 1 and Agent 4 rate peer reliability as LOW. EV/EBITDA, EV/EBIT, P/E and P/FCF are not reliable because peer EBITDA is missing and earnings or free cash flow are negative.</p>
+<div class="triangulation-block">
+<h3>5. Triangulation table</h3>
+<table><tr><th class=''>Scenario</th><th class='num'>DCF value/share</th><th class='num'>Peer cross-check/share</th><th class=''>Peer weight cap</th><th class=''>Quality/DuPont treatment</th><th class='num'>Final fair value/share</th></tr><tr><td class=''>Bear</td><td class='num'>$0.00</td><td class='num'>$0.00</td><td class=''>15% max</td><td class=''>Quality discount; DuPont negative/neutral</td><td class='num'>$0.00</td></tr>
+<tr><td class=''>Base</td><td class='num'>$0.50</td><td class='num'>$0.00</td><td class=''>15% max</td><td class=''>Quality discount; DuPont negative/neutral</td><td class='num'>$0.50</td></tr>
+<tr><td class=''>Bull</td><td class='num'>$30.93</td><td class='num'>$0.00</td><td class=''>15% max</td><td class=''>Quality discount; DuPont negative/neutral</td><td class='num'>$30.93</td></tr></table>
+<p>The peer result is a secondary cross-check only: the applied 6.0x EV/Sales cross-check produces <b>$0.00/share</b> after the same debt, restricted-cash and warrant-liability bridge. Therefore, the final range remains DCF-led and is constrained by the quality and DuPont risk signals.</p>
+</div>
+<h3>6. Warnings</h3>
+<ul><li>No analyst targets, ratings, recommendations or analyst fair values were used.</li><li>Restricted cash is treated as constrained project funding, not excess cash available to common shareholders.</li><li>Primary per-share value uses current shares because convertible debt principal and the Google warrant liability are already included as claims; adding all antidilutive shares would double-count those claims.</li><li>Peer valuation weight is capped at 15% because Agent 1/4 peer reliability is LOW.</li><li>The base and bear DCF equity values are floored at $0.00 per share for common-stock limited liability; underlying model equity value is negative in the bear case.</li></ul>
+<div class="footer-note">Prepared from CIFR fair-price workflow outputs. No analyst target prices or recommendations were used.</div>
+</div></body>
+</html>
