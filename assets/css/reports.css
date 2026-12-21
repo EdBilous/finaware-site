@@ -1,0 +1,110 @@
+/* Screen-only layout for the fixed-size slides and print sheets. */
+/* The brief deck has a 1280px design width. Keep the text at its intended
+   size on wide screens, including exports with inline zoom or scale. */
+html:has(body > .slide, body > .stage), body:has(> .slide, > .stage) { background: var(--fw-page); }
+body > .stage { display: block; width: auto; height: auto; }
+body .slide {
+  margin-inline: auto; max-width: 100%; zoom: 1 !important; transform: none !important;
+  height: auto; min-height: 720px; padding-bottom: 105px;
+}
+body .slide :is(.footer-l,.footer-r,.disclaimer,.dash-note,.sec-note) { color: var(--fw-muted); }
+body .slide svg { max-width: 100%; height: auto; }
+body > .sheet { height: auto; min-height: 9.9in; overflow-wrap: anywhere; }
+body > .sheet svg { max-width: 100%; height: auto; }
+body > section:not(.sheet) { height: auto; min-height: 1056px; padding-bottom: 90px; }
+
+@media (max-width: 1279px) {
+  body .slide {
+    width: 100%; min-height: 0; padding: 2rem clamp(1.1rem, 5vw, 4rem);
+    border-bottom: 1px solid #35445c; overflow-wrap: anywhere; overflow: auto;
+  }
+  .slide.cover .brand, .slide .kicker { font-size: .88rem; letter-spacing: .14em; }
+  .slide.cover h1 { font-size: clamp(2rem, 6vw, 4.5rem); }
+  .slide.cover .date { font-size: 1.1rem; margin-block: 1rem; color: #adbbce; }
+  .slide .headline { font-size: clamp(1.55rem, 4vw, 2.4rem); }
+  .slide :is(.badge,.disclaimer,.footer-l,.footer-r) { position: static; }
+  .slide .badge { display: inline-block; font-size: .75rem; margin-bottom: 1rem; }
+  .slide .footer-l, .slide .disclaimer { margin-top: 1.5rem; font-size: .82rem; }
+  .slide .footer-r { font-size: .82rem; }
+  .slide .num-wrap { height: auto; padding-block: 1rem; }
+  .slide .num-wrap .bignum { font-size: clamp(2rem, 10vw, 6rem); }
+  .slide .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr)); gap: .75rem; }
+  .slide .grid .card, .slide .wm-card, .slide .pc-item { width: auto; max-width: 100%; }
+  .slide .tnum { flex: 0 0 2.7rem; font-size: 1.6rem; }
+  .slide .ttext { padding-top: 0; }
+}
+@media (max-width: 816px) {
+  .slide :is(.spot-wrap,.wl-wrap,.watch-row,.wm-card,.sc-row) { display: block; }
+  .slide .spot-left { width: auto; }
+  .slide .spot-left .ticker { font-size: 2rem; }
+  .slide .spot-right { padding-left: 0; }
+  .slide .wl-head, .slide .watch-text { margin-top: 1rem; }
+  .slide .sc-row :is(.c3,.sc-hyp) { width: auto; text-align: left; }
+  .slide :is(.body,.why .wtext,.num-wrap .numctx,.spot-right,.watch-text,.ttext,.dash-summary,.analogy,.sec-take,.sub,.promise,.mood) {
+    font-size: 1.08rem; line-height: 1.55;
+  }
+  .slide :is(.why,.analogy,.wl-item,.kp,.q-item) { padding: 1rem; }
+  .slide .chain { flex-direction: column; align-items: center; }
+  .slide .chain .arr { transform: rotate(90deg); }
+  .slide .chain .step { width: 100%; }
+
+  body > .sheet, body > section:not(.sheet) {
+    width: 100%; min-height: 0; margin: 0 auto 10px; padding: 1.75rem 1.1rem;
+    overflow: auto; overflow-wrap: anywhere;
+  }
+  body > .sheet.cover { min-height: 55vh; }
+  body > .sheet h1, body > section:first-of-type h1, body > section h1 {
+    font-size: clamp(1.7rem, 5vw, 2.5rem); margin-block: 1.2rem;
+  }
+  body > .sheet :is(.pagefoot,.foot,.footer), body > section footer { position: static; width: auto; margin-top: 1.2rem; }
+  body > .sheet :is(.grid2,.grid3,.grid4,.two-col,.twocol,.sec-h) { flex-direction: column; }
+  body > .sheet :is(.heat,.metrics), body > section > article { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  body > section:not(.sheet) > div { grid-template-columns: 35% auto 25%; font-size: .82rem; }
+  body > .sheet :is(ul,p,.callout) { font-size: .96rem; line-height: 1.5; }
+  body > :is(.sheet,section) table { display: block; overflow-x: auto; font-size: .8rem; }
+  body > :is(.sheet,section) :is(td,th) { overflow-wrap: normal; }
+}
+
+/* Slides stay fluid on screen. Keep the data and the explanatory text separate. */
+html[data-fw-doc="brief"][data-theme] {
+  & :is(body,.stage,.slide) { background: var(--fw-page); }
+  & .slide { color: var(--fw-heading); }
+  & .slide.cover h1 { font-size: clamp(2.25rem,5vw,4rem); line-height: 1.12; }
+  & .slide .headline { font-size: clamp(1.625rem,3.8vw,2rem); }
+  & .slide :is(.body,.why .wtext,.dash-summary,.analogy,.sec-take,.spot-right,.watch-text,.ttext,.kpt,.qt,.sc-summary,.wm-txt,.hyp-text,.itext,.mt,.pct) {
+    max-width: var(--fw-measure); font: 400 var(--fw-prose)/1.65 var(--fw-body) !important;
+  }
+  & .slide :is(.mood,.subtitle,.promise,.sub,.date,.numctx) { font-size: 1.25rem; line-height: 1.55; }
+  & .slide :is(.card,.step,.analogy,.hyp-card,.inset,.kp,.mini,.pc-item,.q-item,.sc-row,.wl-item,.wm-card) { background: var(--fw-panel); }
+  & .slide :is(.aname,.achg,.footer-l,.footer-r,.disclaimer,.sec-note,.dash-note,.wl-rsn) { font-size: var(--fw-caption); line-height: 1.5; }
+  & .slide :is(.kicker,.brand,.wlabel,.badge) { font-size: .875rem; letter-spacing: .11em; font-weight: 600; }
+  & .slide :is(.aval,.ticker,.bignum) { font-family: var(--fw-display); font-weight: 700; }
+}
+
+/* The larger type needs flexible sheets and footers in normal document flow. */
+html[data-theme][data-fw-doc="sector"] {
+  --cream: var(--fw-page); --sub: var(--fw-muted); --ink: var(--fw-copy); --card: var(--fw-panel);
+  & body { background: var(--fw-panel); }
+  & body > section {
+    width: min(100%, 960px); height: auto; min-height: 0; padding: clamp(18px,5vw,56px);
+    margin: 0 auto 16px; overflow: visible; background: var(--fw-page); color: var(--fw-copy);
+    font: 400 var(--fw-prose)/1.65 var(--fw-body);
+  }
+  & body > section.cover { min-height: min(70vh,680px); }
+  & body > section :is(.pagefoot,.foot,.footer,footer) {
+    position: static; width: 100%; margin-top: 2rem; flex-wrap: wrap; gap: .75rem;
+    font: 400 var(--fw-caption)/1.5 var(--fw-body); color: var(--fw-muted);
+  }
+  & body > section :is(p,ul,li,.callout,.covertext) { font: 400 var(--fw-prose)/1.65 var(--fw-body); }
+  & body > section :is(.kicker,.lbl,.meta,.legend,.badge,.subtitle,.small,.footnote,.barlabel,.note,.barrow,small) {
+    font: 400 var(--fw-caption)/1.5 var(--fw-body);
+  }
+  & body > section :is(.title,h1,h2,h3,h4) { font-family: var(--fw-display); color: var(--fw-heading); font-weight: 700; }
+  & .sheet .title { font-size: 1.625rem; }
+  & body > section:is(.cover,:first-of-type) h1 { font-size: clamp(2rem,4vw,3rem); margin-block: 1.5rem; }
+  & body > section :is(.grid2,.grid3,.grid4,.two-col,.twocol,.sec-h,.metrics,.heat,.cards) > * { min-width: 0; }
+  & .sec-h { flex-wrap: wrap; }
+  & :is(.barrow,.barlabel,.barval) { height: auto; }
+  & .sheet .tag { font: 600 .875rem/1.4 var(--fw-body); }
+  & .sheet :is(.val,.sec-h .name,.sec-h .ret) { font-family: var(--fw-display); font-weight: 700; }
+}

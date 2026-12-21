@@ -1,5 +1,29 @@
 [
  {
+  "id": "2026-12-14",
+  "date": "2026-12-14",
+  "sector": {
+   "title": "Eight sectors rose, but only technology beat the market",
+   "url": "market/sectors/2026-12-14.html",
+   "summary": [
+    "The S&P 500 gained 3.33%. For anyone following the market on Tuesday evening, that result would have seemed unlikely. The index had fallen from…",
+    "Chipmaker Micron beat reported sales and profit estimates and still fell 6.22% on Friday. It finished the week up 6.56%. The timing explains how…",
+    "The index gives a more optimistic picture than most sectors do. A slowdown in chip and software stocks would leave a large gap for other industries…"
+   ]
+  },
+  "cot": {
+   "title": "COT positioning · 15 December 2026",
+   "url": "market/cot/2026-12-14.html",
+   "summary": [
+    "Reference snapshot edition · Report week: 2026-12-15 · Tuesday position snapshot: 2026-12-08 · Local CFTC API extract · No later position dates…",
+    "No valid Tuesday positions are available for 2026-12-15. Nothing new is claimed for that week. The latest verified position date is 2026-12-08.",
+    "Five largest absolute weekly changes for the 2026-12-08 position snapshot. Positive means net positioning rose; negative means it fell. Contract…"
+   ],
+   "badge": "Reference snapshot"
+  },
+  "paid": "news/index.html#paid-2026-12-14"
+ },
+ {
   "id": "2026-12-07",
   "date": "2026-12-07",
   "sector": {
@@ -12,14 +36,13 @@
    ]
   },
   "cot": {
-   "title": "COT | 8–11 December 2026",
+   "title": "COT positioning · 08 December 2026",
    "url": "market/cot/2026-12-07.html",
    "summary": [
-    "Reference snapshot. Positions are from Tuesday 24 November 2026, the latest in these reports. Nothing new is claimed for 8 December.",
-    "Euro FX and consolidated equity index net shorts narrowed. Weekly changes are net changes, not necessarily short covering.",
-    "Funds flipped on corn. Managed money held a 404,097-contract net long on 22 September. By 24 November it was net short 72,837, after cutting another…"
-   ],
-   "badge": "Reference snapshot"
+    "Full edition · Report week: 2026-12-08 · Tuesday position snapshot: 2026-12-08 · Local CFTC API extract · No later position dates included",
+    "Five largest absolute weekly changes for the 2026-12-08 position snapshot. Positive means net positioning rose; negative means it fell. Contract…",
+    "34 markets · 49 valid Tuesday snapshots in the trailing 52-week window ending 2026-12-08."
+   ]
   },
   "paid": "news/index.html#paid-2026-12-07"
  },
@@ -36,14 +59,13 @@
    ]
   },
   "cot": {
-   "title": "COT | 1–4 December 2026",
+   "title": "COT positioning · 01 December 2026",
    "url": "market/cot/2026-11-30.html",
    "summary": [
-    "Reference snapshot. Positions are from Tuesday 24 November 2026, the latest in these reports. Nothing new is claimed for 1 December.",
-    "Euro FX and consolidated equity index net shorts narrowed. Weekly changes are net changes, not necessarily short covering.",
-    "Treasury bets split. 2Y and 5Y shorts shrank by 143,999 and 105,492, while 10Y shorts grew 84,473 to −2,566,916, the largest net short here."
-   ],
-   "badge": "Reference snapshot"
+    "Full edition · Report week: 2026-12-01 · Tuesday position snapshot: 2026-12-01 · Local CFTC API extract · No later position dates included",
+    "Five largest absolute weekly changes for the 2026-12-01 position snapshot. Positive means net positioning rose; negative means it fell. Contract…",
+    "34 markets · 48 valid Tuesday snapshots in the trailing 52-week window ending 2026-12-01."
+   ]
   },
   "paid": "news/index.html#paid-2026-11-30"
  },
@@ -60,14 +82,13 @@
    ]
   },
   "cot": {
-   "title": "COT | 24–30 November 2026",
+   "title": "COT positioning · 24 November 2026",
    "url": "market/cot/2026-11-23.html",
    "summary": [
-    "Positions as of Tuesday 24 November 2026. Partial edition: financial futures only, because commodity data was not yet available.",
-    "Euro FX and consolidated equity index net shorts narrowed. Weekly changes are net changes, not necessarily short covering.",
-    "Leveraged funds bought back shorts in stock indexes. Russell 2000 +33,814, Nasdaq-100 +8,892 and S&P 500 +8,652."
-   ],
-   "badge": "Partial"
+    "Full edition · Report week: 2026-11-24 · Tuesday position snapshot: 2026-11-24 · Local CFTC API extract · No later position dates included",
+    "Five largest absolute weekly changes for the 2026-11-24 position snapshot. Positive means net positioning rose; negative means it fell. Contract…",
+    "34 markets · 47 valid Tuesday snapshots in the trailing 52-week window ending 2026-11-24."
+   ]
   },
   "paid": "news/index.html#paid-2026-11-23"
  },
@@ -84,12 +105,12 @@
    ]
   },
   "cot": {
-   "title": "Rates shorts expand; commodity longs cool",
+   "title": "COT positioning · 17 November 2026",
    "url": "market/cot/2026-11-16.html",
    "summary": [
-    "19 futures-only markets · Managed Money commodities · Leveraged Funds financial futures",
-    "Positions as of Tuesday 17 November 2026. There is no report for the week of 10 November, so the chart skips it.",
-    "Only gold and corn have independently verified OI; other markets are not estimated."
+    "Full edition · Report week: 2026-11-17 · Tuesday position snapshot: 2026-11-17 · Local CFTC API extract · No later position dates included",
+    "Five largest absolute weekly changes for the 2026-11-17 position snapshot. Positive means net positioning rose; negative means it fell. Contract…",
+    "34 markets · 46 valid Tuesday snapshots in the trailing 52-week window ending 2026-11-17."
    ]
   },
   "paid": "news/index.html#paid-2026-11-16"
@@ -104,6 +125,15 @@
     "A market-cap-sized company heat map is not publication-ready : company market caps and verified constituent returns are missing. Do not substitute…",
     "What happened. Energy gained 5.42% in the reported weekly ETF proxy series.",
     "Evidence limit. A full constituent-level winners/losers ranking, matched ETF closes, direct ETF fund flows and verified institutional positioning…"
+   ]
+  },
+  "cot": {
+   "title": "COT positioning · 10 November 2026",
+   "url": "market/cot/2026-11-09.html",
+   "summary": [
+    "Full edition · Report week: 2026-11-10 · Tuesday position snapshot: 2026-11-10 · Local CFTC API extract · No later position dates included",
+    "Five largest absolute weekly changes for the 2026-11-10 position snapshot. Positive means net positioning rose; negative means it fell. Contract…",
+    "34 markets · 45 valid Tuesday snapshots in the trailing 52-week window ending 2026-11-10."
    ]
   },
   "paid": "news/index.html#paid-2026-11-09"
@@ -121,12 +151,12 @@
    ]
   },
   "cot": {
-   "title": "Rates shorts expand; grain longs cool",
+   "title": "COT positioning · 03 November 2026",
    "url": "market/cot/2026-11-02.html",
    "summary": [
-    "10 selected futures-only large-speculator observations. This category differs from the Managed Money / Leveraged Funds series used in earlier…",
-    "Positions as of Tuesday 3 November 2026. This edition uses the Large Speculators series, a different trader group from other weeks, so compare its…",
-    "5Y Treasury net short expanded by 246.3k contracts; SOFR net short expanded by 89.0k. Corn and soybean net longs fell by 63.7k and 40.5k. Euro FX…"
+    "Full edition · Report week: 2026-11-03 · Tuesday position snapshot: 2026-11-03 · Local CFTC API extract · No later position dates included",
+    "Five largest absolute weekly changes for the 2026-11-03 position snapshot. Positive means net positioning rose; negative means it fell. Contract…",
+    "34 markets · 44 valid Tuesday snapshots in the trailing 52-week window ending 2026-11-03."
    ]
   },
   "paid": "news/index.html#paid-2026-11-02"
@@ -134,13 +164,22 @@
  {
   "id": "2026-10-26",
   "date": "2026-10-26",
+  "sector": {
+   "title": "AI Spending Fears Hit Mega-Caps as Most Sectors Advance",
+   "url": "market/sectors/2026-10-26.html",
+   "summary": [
+    "Investors may continue questioning whether AI spending will produce cash profits soon enough to justify high share prices. Company guidance, not…",
+    "The Russell outperformed the Nasdaq by 3.29 percentage points . Lower yields might have helped some companies that rely on borrowing, but the files…",
+    "Secondary-reported Select Sector SPDR ETF price returns; matched October 23 and 30 closing prices have not been independently verified. Not official…"
+   ]
+  },
   "cot": {
-   "title": "Positioning: mixed, not uniform",
+   "title": "COT positioning · 27 October 2026",
    "url": "market/cot/2026-10-26.html",
    "summary": [
-    "Six selected futures-only observations with historical positioning ranks.",
-    "Positions as of Tuesday 27 October 2026. This edition covers six markets.",
-    "Commodities show Managed Money and financial futures show Leveraged Funds. Dashed lines bridge weeks with no comparable figure. Each point comes…"
+    "Full edition · Report week: 2026-10-27 · Tuesday position snapshot: 2026-10-27 · Local CFTC API extract · No later position dates included",
+    "Five largest absolute weekly changes for the 2026-10-27 position snapshot. Positive means net positioning rose; negative means it fell. Contract…",
+    "34 markets · 43 valid Tuesday snapshots in the trailing 52-week window ending 2026-10-27."
    ]
   },
   "paid": "news/index.html#paid-2026-10-26"
@@ -148,13 +187,22 @@
  {
   "id": "2026-10-19",
   "date": "2026-10-19",
+  "sector": {
+   "title": "Small Caps Advance as Communication Services Slumps — Energy Leads a Divided Market",
+   "url": "market/sectors/2026-10-19.html",
+   "summary": [
+    "Energy and Health Care held up better than the headline growth benchmarks. The opportunity is to test whether their strength has lasting earnings…",
+    "Lower yields can make borrowing easier and increase the relative appeal of some stocks, especially property companies. But this is a possible…",
+    "These are LSEG fund-category net subscriptions and redemptions , not direct transactions in XLE, XLC or other individual ETFs. The dataset does not…"
+   ]
+  },
   "cot": {
-   "title": "Positioning pressure shifts",
+   "title": "COT positioning · 20 October 2026",
    "url": "market/cot/2026-10-19.html",
    "summary": [
-    "17 CFTC-derived observations · commodity and financial categories kept separate",
-    "Commodities show Managed Money and financial futures show Leveraged Funds. Dashed lines bridge weeks with no comparable figure. Each point comes…",
-    "Corn net long fell 82,002 contracts. Natural gas net short widened. US 10Y shorts eased by 98,713 contracts, while Ultra Bond shorts increased.…"
+    "Full edition · Report week: 2026-10-20 · Tuesday position snapshot: 2026-10-20 · Local CFTC API extract · No later position dates included",
+    "Five largest absolute weekly changes for the 2026-10-20 position snapshot. Positive means net positioning rose; negative means it fell. Contract…",
+    "34 markets · 42 valid Tuesday snapshots in the trailing 52-week window ending 2026-10-20."
    ]
   },
   "paid": "news/index.html#paid-2026-10-19"
@@ -172,12 +220,12 @@
    ]
   },
   "cot": {
-   "title": "Commodity longs are cooling",
+   "title": "COT positioning · 13 October 2026",
    "url": "market/cot/2026-10-12.html",
    "summary": [
-    "Six markets with verified net and weekly changes. No invented historical or price signals.",
-    "Positions as of Tuesday 13 October 2026. This edition covers six markets.",
-    "Commodities show Managed Money and financial futures show Leveraged Funds. Dashed lines bridge weeks with no comparable figure. Each point comes…"
+    "Full edition · Report week: 2026-10-13 · Tuesday position snapshot: 2026-10-13 · Local CFTC API extract · No later position dates included",
+    "Five largest absolute weekly changes for the 2026-10-13 position snapshot. Positive means net positioning rose; negative means it fell. Contract…",
+    "34 markets · 41 valid Tuesday snapshots in the trailing 52-week window ending 2026-10-13."
    ]
   },
   "paid": "news/index.html#paid-2026-10-12"
@@ -195,12 +243,12 @@
    ]
   },
   "cot": {
-   "title": "Positioning cooled across commodities",
+   "title": "COT positioning · 06 October 2026",
    "url": "market/cot/2026-10-05.html",
    "summary": [
-    "10 verified contracts · Blue Seven Principles-inspired design · Futures only",
-    "Commodities show Managed Money and financial futures show Leveraged Funds. Dashed lines bridge weeks with no comparable figure. Each point comes…",
-    "Corn selling sped up. Managed money cut 51,381 contracts, taking the net long to 329,839 from 404,097 two weeks earlier."
+    "Full edition · Report week: 2026-10-06 · Tuesday position snapshot: 2026-10-06 · Local CFTC API extract · No later position dates included",
+    "Five largest absolute weekly changes for the 2026-10-06 position snapshot. Positive means net positioning rose; negative means it fell. Contract…",
+    "34 markets · 40 valid Tuesday snapshots in the trailing 52-week window ending 2026-10-06."
    ]
   },
   "paid": "news/index.html#paid-2026-10-05"
@@ -218,12 +266,12 @@
    ]
   },
   "cot": {
-   "title": "29 September 2026",
+   "title": "COT positioning · 29 September 2026",
    "url": "market/cot/2026-09-28.html",
    "summary": [
-    "Where are large futures positions, what changed this week, and where could positioning pressure matter next?",
-    "Commodities show Managed Money and financial futures show Leveraged Funds. Dashed lines bridge weeks with no comparable figure. Each point comes…",
-    "The broad message is cooling rather than fresh accumulation."
+    "Full edition · Report week: 2026-09-29 · Tuesday position snapshot: 2026-09-29 · Local CFTC API extract · No later position dates included",
+    "Five largest absolute weekly changes for the 2026-09-29 position snapshot. Positive means net positioning rose; negative means it fell. Contract…",
+    "34 markets · 39 valid Tuesday snapshots in the trailing 52-week window ending 2026-09-29."
    ]
   },
   "paid": "news/index.html#paid-2026-09-28"
@@ -241,12 +289,12 @@
    ]
   },
   "cot": {
-   "title": "Where the futures market is crowded.",
+   "title": "COT positioning · 22 September 2026",
    "url": "market/cot/2026-09-21.html",
    "summary": [
-    "See where large futures positions sit and what changed this week.",
-    "A reader-friendly cross-asset map of major futures participants. Large positions are potential pressure points — not automatic buy or sell signals.",
-    "Positions as of Tuesday 22 September 2026. This is the first report in the series, so the chart and table start here."
+    "Full edition · Report week: 2026-09-22 · Tuesday position snapshot: 2026-09-22 · Local CFTC API extract · No later position dates included",
+    "Five largest absolute weekly changes for the 2026-09-22 position snapshot. Positive means net positioning rose; negative means it fell. Contract…",
+    "34 markets · 38 valid Tuesday snapshots in the trailing 52-week window ending 2026-09-22."
    ]
   },
   "paid": "news/index.html#paid-2026-09-21"

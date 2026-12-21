@@ -1,5 +1,19 @@
 [
  {
+  "id": "2026-12-14",
+  "title": "Weekly Financial Report",
+  "date": "2026-12-14",
+  "type": "paid",
+  "label": "Weekly Paid",
+  "headline": "Technology-led rebound amid abrupt PMI cooling and restrictive rates",
+  "url": "news/paid/2026-12-14.html",
+  "summary": [
+   "Weekly markets rallied, but macro momentum cooled sharply.",
+   "Market regime 57/100 contrasts with macro 40 and liquidity 38.",
+   "Nasdaq +5.5%, S&P +3.3%, Russell +1.5%, Dow +1.2% for the week."
+  ]
+ },
+ {
   "id": "2026-12-07",
   "title": "Weekly Financial Report",
   "date": "2026-12-07",

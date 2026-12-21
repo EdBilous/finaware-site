@@ -9,6 +9,8 @@
 <meta property="og:image" content="https://edbilous.github.io/finaware-site/assets/img/og-image.png">
 <meta property="og:type" content="website">
 <link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/css/narrow.css" media="screen and (max-width: 1024px)">
+<link rel="stylesheet" href="../../assets/css/documents.css" media="screen" data-fw-doc="company">
 <!--/fw:head--><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light">
 <title>AEP Company Analysis - UX Design Copy</title>
@@ -329,5 +331,6 @@ const progress=document.getElementById('progress');
 const backTop=document.getElementById('backTop');
 function updateUI(){const h=document.documentElement.scrollHeight-innerHeight;progress.style.width=(h?scrollY/h*100:0)+'%';backTop.classList.toggle('visible',scrollY>700);}
 addEventListener('scroll',updateUI,{passive:true});updateUI();backTop.addEventListener('click',()=>scrollTo({top:0,behavior:'smooth'}));
-</script></body>
+</script>
+</body>
 </html>

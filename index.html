@@ -4,54 +4,99 @@
 <meta charset="utf-8">
 <!--fw:head-->
 <meta property="og:title" content="Finaware | Market briefs, research and an investing course">
-<meta property="og:description" content="Daily market briefs, weekly sector and COT reports, research on 23 companies and a nine-chapter investing course by Vlad Chuvardynskyi.">
+<meta property="og:description" content="Daily market briefs, weekly sector and COT reports, company research and a nine-chapter investing course by Vlad Chuvardynskyi.">
 <meta property="og:image" content="https://edbilous.github.io/finaware-site/assets/img/og-image.png">
 <meta property="og:type" content="website">
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
 <!--/fw:head--><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Finaware | Market briefs, research and an investing course</title>
-<meta name="description" content="Daily market briefs, weekly sector and COT reports, research on 23 companies and a nine-chapter investing course by Vlad Chuvardynskyi.">
+<meta name="description" content="Daily market briefs, weekly sector and COT reports, company research and a nine-chapter investing course by Vlad Chuvardynskyi.">
 <link rel="stylesheet" href="assets/css/site.css">
 </head>
 <body class="fw-page" data-view="home">
 <!--fw:chrome--><script src="assets/js/chrome.js" data-root="" data-ctx="{&quot;section&quot;: &quot;home&quot;, &quot;crumbs&quot;: [], &quot;top&quot;: [], &quot;bottom&quot;: [], &quot;subnav&quot;: [], &quot;rule&quot;: null}"></script><!--/fw:chrome--><main>
-  <div class="mosaic">
-    <section class="tile t-id" aria-labelledby="home-title">
-      <h1 class="display" id="home-title">Finaware</h1>
-      <p>Daily market briefs, weekly research on sectors and positioning, company valuations, and a course that ends with your own investing rules.</p>
-      <p class="by">By Vlad Chuvardynskyi. Educational content, not financial advice.</p>
-    </section>
+  <section class="hero" aria-labelledby="home-title">
+    <div class="wrap hero-inner">
+      <div>
+        <p class="eyebrow">Finance in plain English</p>
+        <h1 class="display" id="home-title">Finaware</h1>
+        <p class="intro">Follow the markets with daily briefs and weekly research. Explore company valuations and build your own investing rules with interactive lessons.</p>
+        <div class="hero-actions">
+          <a class="action primary" href="news/index.html">Latest news
+            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+          </a>
+          <a class="action" href="literacy/index.html">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 6Q8 3 2 5v14q6-2 10 1 4-3 10-1V5q-6-2-10 1v14"/></svg>
+            Start learning
+          </a>
+          <button type="button" class="action hero-search" data-fw-search aria-haspopup="dialog">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg>
+            Search everything <kbd aria-hidden="true">/</kbd>
+          </button>
+        </div>
+      </div>
+      <img class="hero-art" src="assets/img/skyline.svg" width="640" height="400" alt="" fetchpriority="high">
+    </div>
+  </section>
 
-    <a class="tile t-ne" href="news/index.html">
-      <h2 class="tile-name display">Financial News</h2>
-      <p class="tile-what">A brief every trading day, a Saturday recap, Sunday research and a weekly report.</p>
-      <p class="tile-latest" data-latest="news"><small>Latest brief</small><strong>Read the newest brief</strong></p>
-    </a>
+  <section class="wrap explore" aria-labelledby="explore-title">
+    <h2 class="display" id="explore-title">Explore Finaware</h2>
+    <div class="tiles">
+      <a class="tile t-ne" href="news/index.html">
+        <svg class="tile-icon" aria-hidden="true" viewBox="0 0 24 24">
+          <path d="M5 21h14a2 2 0 0 0 2-2V3H6v16a2 2 0 0 1-4 0V8h4M10 7h7m-7 5h7m-7 5h4"/>
+        </svg>
+        <h3 class="display">Financial News</h3>
+        <p>A brief every trading day, a Saturday recap, Sunday research and a weekly report.</p>
+        <p class="tile-latest" data-latest="news"><small>Latest brief</small><strong>Read the newest brief</strong></p>
+      </a>
 
-    <a class="tile t-ma" href="market/index.html">
-      <h2 class="tile-name display">Market Overview</h2>
-      <p class="tile-what">The Market's Barometer, then each week's sector report and COT positioning.</p>
-      <p class="tile-latest" data-latest="market"><small>Latest week</small><strong>Open the weekly feed</strong></p>
-    </a>
+      <a class="tile t-ma" href="market/index.html">
+        <svg class="tile-icon" aria-hidden="true" viewBox="0 0 24 24">
+          <path d="M3 3v18h18M7 15l4-5 4 2 6-8m-5 0h5v5"/>
+        </svg>
+        <h3 class="display">Market Overview</h3>
+        <p>Check the Market’s Barometer and compare weekly sector reports with COT positioning.</p>
+        <p class="tile-latest" data-latest="market"><small>Latest week</small><strong>Open the weekly feed</strong></p>
+      </a>
 
-    <a class="tile t-co" href="companies/index.html">
-      <h2 class="tile-name display">Company Analysis</h2>
-      <p class="tile-what">A full analysis and a fair-price valuation for each company.</p>
-      <ul class="tickers" data-latest="companies" aria-label="Companies covered"></ul>
-    </a>
+      <a class="tile t-li" href="literacy/index.html">
+        <svg class="tile-icon" aria-hidden="true" viewBox="0 0 24 24">
+          <path d="M12 6Q8 3 2 5v14q6-2 10 1 4-3 10-1V5q-6-2-10 1v14M5 9l4 1m6 0 4-1"/>
+        </svg>
+        <h3 class="display">Financial Literacy</h3>
+        <p>Nine chapters. Each simulator adds one rule to your Money Rulebook.</p>
+        <div class="tile-latest" data-latest="literacy"></div>
+      </a>
 
-    <a class="tile t-li" href="literacy/index.html">
-      <h2 class="tile-name display">Financial Literacy</h2>
-      <p class="tile-what">Nine chapters. Each simulator adds one rule to your Money Rulebook.</p>
-      <div class="tile-latest" data-latest="literacy"></div>
-    </a>
+      <a class="tile t-le" href="learn/index.html">
+        <svg class="tile-icon" aria-hidden="true" viewBox="0 0 24 24">
+          <path d="m2 9 10-5 10 5-10 5zM6 11v6q6 5 12 0v-6m4-2v7"/>
+        </svg>
+        <h3 class="display">Learning Hub</h3>
+        <p>Learn how each asset class works, then practise with simulated money.</p>
+        <p class="tile-latest" data-latest="learn"></p>
+      </a>
 
-    <a class="tile t-le" href="learn/index.html">
-      <h2 class="tile-name display">Learning Hub</h2>
-      <p class="tile-what">Short lessons on each asset class, then a simulator to practise with pretend money.</p>
-      <p class="assetnames tile-latest" data-latest="learn"></p>
-    </a>
-  </div>
+      <a class="tile t-co" href="companies/index.html">
+        <svg class="tile-icon" aria-hidden="true" viewBox="0 0 24 24">
+          <path d="M2 21h20M4 21V3h10v18m0-14h6v14M8 7h2m-2 4h2m-2 4h2"/>
+        </svg>
+        <h3 class="display">Company Analysis</h3>
+        <p>Explore a full analysis and a fair-price valuation for each company.</p>
+        <ul class="tickers tile-latest" data-latest="companies" aria-label="Companies covered"></ul>
+      </a>
+
+      <a class="tile t-ab" href="about/index.html">
+        <svg class="tile-icon" aria-hidden="true" viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="9"/><path d="M11 11h1v5m-1 0h2m-1-9v.25"/>
+        </svg>
+        <h3 class="display">About Us</h3>
+        <p>Meet the author and find out how to use Finaware’s research and lessons.</p>
+        <p class="tile-latest"><small>By Vlad Chuvardynskyi</small>Educational content, not financial advice.</p>
+      </a>
+    </div>
+  </section>
 </main>
 <script src="assets/js/site.js" data-root=""></script></body>
 </html>

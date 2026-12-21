@@ -1,5 +1,103 @@
 [
  {
+  "id": "2026-12-20",
+  "title": "Sunday Weekly Brief",
+  "date": "2026-12-20",
+  "type": "sunday",
+  "label": "Sunday Weekly",
+  "headline": "The AI trade snaps back: the S&P 500 jumps 5.9% in three days to end the week up 3.3%.",
+  "url": "news/free/2026-12-20.html",
+  "summary": [
+   "The S&P 500 jumped 5.9% in three days — its best run since April 2025.",
+   "Core producer prices ran hot, keeping the 10-year yield near 5%.",
+   "Central banks kept hiking: the ECB to 2.75%, Japan to 1.5%."
+  ]
+ },
+ {
+  "id": "2026-12-19",
+  "title": "The AI Trade Snaps Back",
+  "date": "2026-12-19",
+  "type": "saturday",
+  "label": "Saturday",
+  "headline": "The S&P 500 rose 5.9% in three days and 3.3% on the week after a rough Monday–Tuesday.",
+  "url": "news/free/2026-12-19.html",
+  "summary": [
+   "The S&P 500 rose 5.9% in three days and 3.3% on the week after a rough Monday–Tuesday.",
+   "Core PPI (+0.4%) ran hot and the 10-year stayed near 5% — rates, not just AI, may matter next.",
+   "Hypotheses: 5 of 7 held; core PPI and the 10-year yield missed."
+  ]
+ },
+ {
+  "id": "2026-12-18",
+  "title": "Daily Market Brief",
+  "date": "2026-12-18",
+  "type": "daily",
+  "label": "Daily",
+  "headline": "Stocks cap best three-day run since April 2025.",
+  "url": "news/free/2026-12-18.html",
+  "summary": [
+   "The S&P 500 gained 5.9% in three days and 3.3% on the week.",
+   "Micron beat estimates yet fell about 6.2% on outlook worries.",
+   "The Bank of Japan raised rates to 1.5%, a 31-year high."
+  ]
+ },
+ {
+  "id": "2026-12-17",
+  "title": "Daily Market Brief",
+  "date": "2026-12-17",
+  "type": "daily",
+  "label": "Daily",
+  "headline": "AI chips fuel a second big rally.",
+  "url": "news/free/2026-12-17.html",
+  "summary": [
+   "Nvidia and chips drove stocks to their best day in weeks.",
+   "Micron beat its own guidance with $63.6 billion in revenue.",
+   "The ECB hiked and the Bank of England held."
+  ]
+ },
+ {
+  "id": "2026-12-16",
+  "title": "Daily Market Brief",
+  "date": "2026-12-16",
+  "type": "daily",
+  "label": "Daily",
+  "headline": "Chips spark the market's best rally in weeks.",
+  "url": "news/free/2026-12-16.html",
+  "summary": [
+   "Chip stocks powered the best day for the S&P 500 since late November.",
+   "Retail sales were flat; hike expectations linger with yields near 4.9%.",
+   "Micron reports Thursday after the close, a test for AI chips."
+  ]
+ },
+ {
+  "id": "2026-12-15",
+  "title": "Daily Market Brief",
+  "date": "2026-12-15",
+  "type": "daily",
+  "label": "Daily",
+  "headline": "Big tech slides again; Oracle bucks the trend.",
+  "url": "news/free/2026-12-15.html",
+  "summary": [
+   "Stocks fell again; the Dow lost 786 points, or 1.6%.",
+   "Oracle jumped on strong results while Nvidia and other big tech fell.",
+   "Wholesale inflation cooled a bit but remains stubbornly high."
+  ]
+ },
+ {
+  "id": "2026-12-14",
+  "title": "Daily Market Brief",
+  "date": "2026-12-14",
+  "type": "daily",
+  "label": "Daily",
+  "headline": "Early rally fades; banks drag stocks lower.",
+  "url": "news/free/2026-12-14.html",
+  "summary": [
+   "Stocks erased an early rally; all three indexes fell about 1%.",
+   "Banks lagged on worries that higher rates could slow growth.",
+   "This week: US prices, retail sales, then ECB and Bank of Japan."
+  ]
+ },
+ {
   "id": "2026-12-13",
   "title": "Sunday Weekly Brief",
   "date": "2026-12-13",

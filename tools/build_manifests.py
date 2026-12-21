@@ -21,7 +21,7 @@ from pathlib import Path
 
 SITE = Path(__file__).resolve().parent.parent
 DATA = SITE / "data"
-# TODO(owner): set to the published address (or custom domain) for sitemap.xml.
+# Published address used for sitemap.xml and social previews.
 BASE_URL = "https://edbilous.github.io/finaware-site/"
 
 MONTHS = ["January", "February", "March", "April", "May", "June", "July",
@@ -411,6 +411,40 @@ HEAD_RE = re.compile(r"\n?<!--fw:head-->.*?<!--/fw:head-->\n?", re.S)
 CHROME_RE = re.compile(r"\n?<!--fw:chrome-->.*?<!--/fw:chrome-->\n?", re.S)
 
 
+# Standalone exports have several different source palettes. Keep the original
+# colours as fallbacks for print and for copies opened without the screen CSS.
+BRIEF_INK = {
+    "FFFFFF": "ink", "D7DEE6": "body", "5A6B7E": "sub", "9AA8B8": "sub",
+    "2ECC71": "up", "E74C3C": "down", "F5A623": "gold", "6FB1E0": "blue",
+}
+
+
+def brief_ink(match):
+    prefix, value = match.groups()
+    role = BRIEF_INK.get(value.upper())
+    return f"{prefix}var(--brief-{role}, #{value})" if role else match[0]
+
+
+def document_style(rel, text):
+    if 'assets/css/site.css' in text:
+        return None
+    if rel.startswith("news/free/"):
+        return "brief"
+    if rel.startswith("news/paid/"):
+        return "weekly"
+    if rel.startswith("market/cot/"):
+        return "cot"
+    if rel.startswith("market/sectors/"):
+        return "sector"
+    if rel.startswith("companies/"):
+        return "company"
+    if 'html[data-theme="light"]' in text:
+        return "native"
+    if rel.startswith(("literacy/09-declaration/", "literacy/10-constitution/")):
+        return "night-lesson"
+    return "lesson"
+
+
 def inject(path, rel, ctx, desc):
     text = path.read_text(encoding="utf-8")
     text = HEAD_RE.sub("", text)
@@ -431,6 +465,28 @@ def inject(path, rel, ctx, desc):
              '<meta property="og:type" content="website">',
              f'<link rel="icon" href="{root}assets/img/favicon.svg" type="image/svg+xml">',
              "<!--/fw:head-->"]
+    if rel.startswith(("market/sectors/", "news/free/")):
+        head.insert(-1, f'<link rel="stylesheet" href="{root}assets/css/reports.css" media="screen">')
+    elif (rel.startswith("companies/") and not rel.endswith("/index.html")) or rel.startswith("news/paid/") or rel in (
+            "market/barometer.html", "literacy/06-crash-protocol/lesson.html", "literacy/08-portfolio/lesson.html",
+            "literacy/09-declaration/simulator.html", "learn/bonds/simulator.html"):
+        # SMR uses a fixed reading column even on desktop, with wider tables.
+        media = "screen" if rel == "companies/smr/full-analysis.html" else "screen and (max-width: 1024px)"
+        head.insert(-1, f'<link rel="stylesheet" href="{root}assets/css/narrow.css" media="{media}">')
+    style = document_style(rel, text)
+    if style:
+        head.insert(-1, f'<link rel="stylesheet" href="{root}assets/css/documents.css" '
+                        f'media="screen" data-fw-doc="{style}">')
+    if style == "brief":
+        # The same KPI class can be positive or negative depending on the day.
+        text = re.sub(r"(?<![-\w])(color:\s*)#([a-fA-F0-9]{6})\b", brief_ink, text)
+    elif style == "cot":
+        # Keep SVG points and lines live when the theme changes, even mid-chart.
+        text = text.replace('getComputedStyle(document.body).getPropertyValue("--chart").trim()',
+                            '"var(--chart)"')
+        # Keep relative heat-map intensity, using a lower opacity on white.
+        text = text.replace("',' + alpha.toFixed(2) + ');' + strong",
+                            "',calc(' + alpha.toFixed(2) + ' * var(--heat-scale,1)));' + strong")
     head_block = "\n".join(head)
     m = re.search(r"<head[^>]*>", text, re.I)
     cs = re.search(r"<meta[^>]+charset[^>]*>", text, re.I)

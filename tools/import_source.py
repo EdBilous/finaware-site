@@ -1,16 +1,16 @@
 #!/usr/bin/env python3
-"""One-time import: copy the finished reports from the Finaware/ content folder
+"""Import: copy the finished reports from the Finaware/ content folder
 into the site layout (see SITE_STRUCTURE.md), with URL-safe names and the
 broken local links fixed.
 
 Usage:  python3 tools/import_source.py <path-to-Finaware-folder>
 
-Re-running is safe: report folders are rebuilt from the source each time.
+Validate all inputs before updating files. Keep site-only pages intact.
 Afterwards run:  python3 tools/build_manifests.py
 """
 import re
-import shutil
 import sys
+from datetime import date, timedelta
 from pathlib import Path
 
 SITE = Path(__file__).resolve().parent.parent
@@ -18,7 +18,7 @@ YEAR = 2026
 MONTHS = ["January", "February", "March", "April", "May", "June", "July",
           "August", "September", "October", "November", "December"]
 
-copied = []
+pending = {}
 warnings = []
 
 
@@ -27,10 +27,9 @@ def read(p: Path) -> str:
 
 
 def write(rel: str, text: str, source: Path):
-    out = SITE / rel
-    out.parent.mkdir(parents=True, exist_ok=True)
-    out.write_text(text, encoding="utf-8")
-    copied.append((rel, source))
+    if rel in pending:
+        raise ValueError(f"Two reports map to {rel}: {pending[rel][0]} and {source}")
+    pending[rel] = (source, text)
 
 
 def replace_all(text: str, pairs, where: str) -> str:
@@ -78,7 +77,7 @@ def import_news(src: Path):
             continue
         f = files[0]
         dd, mm = folder.name.split(".")
-        date = f"{YEAR}-{int(mm):02d}-{int(dd):02d}"
+        iso = f"{YEAR}-{int(mm):02d}-{int(dd):02d}"
         n = f.name
         if n.startswith("brief-sunday-") or n.startswith("sunday-research-brief-"):
             kind = "Sunday Weekly"
@@ -87,13 +86,13 @@ def import_news(src: Path):
         else:
             kind = "Daily"
         # Some weekend editions are named like dailies (13.06, 20.06): trust the calendar.
-        wd = __import__("datetime").date.fromisoformat(date).weekday()
+        wd = date.fromisoformat(iso).weekday()
         if wd == 5:
             kind = "Saturday"
         elif wd == 6:
             kind = "Sunday Weekly"
-        text = ensure_title_lang(read(f), f"{kind} brief, {human(date)} | Finaware")
-        write(f"news/free/{date}.html", text, f)
+        text = ensure_title_lang(read(f), f"{kind} brief, {human(iso)} | Finaware")
+        write(f"news/free/{iso}.html", text, f)
 
     paid = src / "Financial_News" / "Paid"
     for folder in sorted(p for p in paid.iterdir() if p.is_dir()):
@@ -104,22 +103,6 @@ def import_news(src: Path):
 
 
 # ---------------------------------------------------------------- Block 2
-COT = {
-    "21.09-25.09/weekly_cftc_cot_report_2026-09-22_app.html": "2026-09-21",
-    "28.09-02.10/weekly_cftc_cot_report_2026-09-29_app.html": "2026-09-28",
-    "06.10-09.10/weekly_cftc_cot_report_2026-10-06_app.html": "2026-10-05",
-    "12.10-16.10/weekly_cftc_cot_report_2026-10-13_app.html": "2026-10-12",
-    "20.10-23.10/COT_Dashboard_20-23_Oct_2026_REFRESH.html": "2026-10-19",
-    "27.10-30.10/weekly_cftc_cot_report_2026-10-27_app.html": "2026-10-26",
-    "03.11-06.11/weekly_cftc_cot_report_2026-11-03_app.html": "2026-11-02",
-    "17.11-20.11/weekly_cftc_cot_report_2026-11-17_app.html": "2026-11-16",
-    "24.11-30.11/COT_2026-11-24_partial.html": "2026-11-23",
-    "01.12-04.12/COT_2026-12-01_reference.html": "2026-11-30",
-    "08.12-11.12/COT_2026-12-08_reference.html": "2026-12-07",
-}
-
-
-
 BAROMETER_TOGGLE = """      <div class="toggle" id="themeToggle">
         <button data-theme="light">White</button>
         <button data-theme="dark">Dark</button>
@@ -158,10 +141,19 @@ def import_market(src: Path):
           site_theme(ensure_title_lang(read(f), "Market's Barometer | Finaware")), f)
     for f in sorted((src / "Sectoral_Reports").glob("*/Weekly_Sector_Report_*.html")):
         start = re.search(r"Report_(\d{4}-\d{2}-\d{2})_to_", f.name).group(1)
+        text = read(f)
+        # Some print exports omit the optional html/head/body tags.
+        if not re.search(r"<body\b", text, re.I):
+            text = re.sub(r"(?i)<!doctype html>", "", text, count=1)
+            text = '<!doctype html><html lang="en"><head>' + text.replace(
+                "</style>", "</style></head><body>", 1) + "</body></html>"
+            text = text.replace("section:first-child h1", "section:first-of-type h1")
         write(f"market/sectors/{start}.html",
-              ensure_title_lang(read(f), f"Sector report, week of {human(start)} | Finaware"), f)
-    for rel, monday in COT.items():
-        f = src / "Financial_News" / "COT" / rel
+              ensure_title_lang(text, f"Sector report, week of {human(start)} | Finaware"), f)
+    for f in sorted((src / "Financial_News" / "COT").glob("*/*.html")):
+        # Some folders start on the Tuesday of the CFTC snapshot.
+        first = date.fromisoformat(week_monday(f.parent.name))
+        monday = (first - timedelta(days=first.weekday())).isoformat()
         write(f"market/cot/{monday}.html",
               ensure_title_lang(read(f), f"COT positioning, week of {human(monday)} | Finaware"), f)
 
@@ -253,49 +245,31 @@ def import_learn(src: Path):
 
 
 # ---------------------------------------------------------------- Block 5
-COMPANIES = {
-    "3M": ("3M/Company_Analysis_3M/06_Company_Analysis_Report.html", None),
-    "AEP": (None, "AEP/AEP_Deep_Analysis/publication/AEP_12_Questions_2026-11-07.html"),
-    "ASPI": (None, None),
-    "AVEX": (None, None),
-    "BMNR": ("BMNR/Company_Analysis_BMNR/Final_Report/BMNR_Full_Company_Analysis.html", None),
-    "CEG": (None, "CEG/Deep_Analysis_CEG/publication/CEG_Deep_Audit_2026-10-26.html"),
-    "CIFR": (None, None),
-    "ENVX": ("ENVX/Company_Analysis_ENVX/Final_Report/ENVX_Full_Company_Analysis.html", None),
-    "ETN": (None, None),
-    "F": (None, "F/F_Deep_Analysis/report/F_12_Questions_2026-12-11.html"),
-    "INFQ": (None, None),
-    "KTOS": (None, None),
-    "MRAM": (None, None),
-    "NVDA": (None, "NVDA/NVDA_Deep_Analysis/Publication/NVDA_12_Questions_2026-11-29.html"),
-    "ONDS": (None, None),
-    "RGTI": (None, None),
-    "RXRX": (None, None),
-    "SMR": ("SMR/Company_Analysis_SMR/SMR_Full_Company_Analysis.html", None),
-    "TEVA": ("TEVA/Company_Analysis _TEVA/Final_Report/TEVA_Full_Company_Analysis_UX.html",
-             "TEVA/TEVA_Deep_Analysis/Publication/TEVA_12_Questions_2026-12-10.html"),
-    "TTWO": (None, None),
-    "TWST": (None, None),
-    "USAR": (None, None),
-    "VST": (None, "VST/Deep_Analysis_VST/publication/VST_12_Questions_2026-11-02.html"),
-}
-FAIR_OVERRIDE = {"BMNR": "BMNR/Fair_Price_Analysis_BMNR/Final Report/05_Final_Valuation_Report.html"}
 LABEL = {"full-analysis": "Full Company Analysis", "fair-price": "Fair Price Valuation",
          "12-questions": "12 Questions Deep Analysis"}
 
 
 def import_companies(src: Path):
     base = src / "Company_Analysis"
-    for t, (full, q12) in COMPANIES.items():
-        full = full or f"{t}/Company_Analysis_{t}/Final_Report/{t}_Full_Company_Analysis_UX.html"
-        fair = FAIR_OVERRIDE.get(t, f"{t}/Fair_Price_Analysis_{t}/05_Final_Valuation_Report.html")
-        slug = t.lower()
-        for kind, rel in (("full-analysis", full), ("fair-price", fair), ("12-questions", q12)):
-            if not rel:
+    for folder in sorted(p for p in base.iterdir() if p.is_dir()):
+        t = folder.name
+        # The UX edition supersedes the plain report where both exist.
+        full = list(folder.glob("Company_Analysis*/*_Full_Company_Analysis_UX.html"))
+        if not full:
+            full = list(folder.glob("Company_Analysis*/*_Full_Company_Analysis.html"))
+        if t == "3M":
+            full = [folder / "Company_Analysis_3M/06_Company_Analysis_Report.html"]
+        fair = list(folder.glob("Fair_Price_Analysis*/05_Final_Valuation_Report.html"))
+        deep = [f for f in folder.glob("*Deep_Analysis*/*.html")
+                if f.name.startswith((f"{t}_12_Questions_", f"{t}_Deep_Audit_"))]
+        if len(full) != 1 or len(fair) != 1 or len(deep) > 1:
+            raise ValueError(f"Check the final reports in {folder}: {full}, {fair}, {deep}")
+        for kind, files in (("full-analysis", full), ("fair-price", fair), ("12-questions", deep)):
+            if not files:
                 continue
-            f = base / rel
+            f = files[0]
             text = ensure_title_lang(read(f), f"{t}: {LABEL[kind]} | Finaware")
-            write(f"companies/{slug}/{kind}.html", fix_company_links(text, t, kind), f)
+            write(f"companies/{t.lower()}/{kind}.html", fix_company_links(text, t, kind), f)
 
 
 SEC = {
@@ -344,20 +318,18 @@ def main():
     if len(sys.argv) != 2:
         sys.exit(__doc__)
     src = Path(sys.argv[1]).resolve()
-    for d in ("news/free", "news/paid", "market/sectors", "market/cot"):
-        shutil.rmtree(SITE / d, ignore_errors=True)
-    for d in ("literacy", "learn", "companies"):
-        for p in (SITE / d).glob("*/"):
-            if p.is_dir():
-                shutil.rmtree(p)
     import_news(src)
     import_market(src)
     import_literacy(src)
     import_learn(src)
     import_companies(src)
+    for rel, (_, text) in pending.items():
+        out = SITE / rel
+        out.parent.mkdir(parents=True, exist_ok=True)
+        out.write_text(text, encoding="utf-8")
     (SITE / "tools" / "source_map.txt").write_text(
-        "\n".join(f"{rel}\t{s.relative_to(src)}" for rel, s in copied) + "\n", encoding="utf-8")
-    print(f"Copied {len(copied)} pages.")
+        "\n".join(f"{rel}\t{s.relative_to(src)}" for rel, (s, _) in pending.items()) + "\n", encoding="utf-8")
+    print(f"Copied {len(pending)} pages.")
     for w in warnings:
         print("WARNING:", w)
 

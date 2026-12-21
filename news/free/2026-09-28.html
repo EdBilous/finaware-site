@@ -4,17 +4,18 @@
 <title>Daily brief, 28 September 2026 | Finaware</title>
 <meta charset="utf-8">
 <!--fw:head-->
-<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Trump rejects Iran deal, oil and yields surge. Trump rejected Iran&#x27;s Hormuz proposal, sending oil and Treasury yields to multi-decade highs. Nvidia…">
 <meta property="og:title" content="Daily brief, 28 September 2026 | Finaware">
 <meta property="og:description" content="Trump rejects Iran deal, oil and yields surge. Trump rejected Iran&#x27;s Hormuz proposal, sending oil and Treasury yields to multi-decade highs. Nvidia…">
 <meta property="og:image" content="https://edbilous.github.io/finaware-site/assets/img/og-image.png">
 <meta property="og:type" content="website">
 <link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/css/reports.css" media="screen">
+<link rel="stylesheet" href="../../assets/css/documents.css" media="screen" data-fw-doc="brief">
 <!--/fw:head--><style>
 @page { size: 1280px 720px; margin: 0; }
 * { margin: 0; padding: 0; box-sizing: border-box; }
-body { font-family: "DejaVu Sans", sans-serif; color: #FFFFFF; }
+body { font-family: "DejaVu Sans", sans-serif; color: var(--brief-ink, #FFFFFF); }
 .slide {
   width: 1280px; height: 720px;
   background: #0E1A2B;
@@ -24,45 +25,45 @@ body { font-family: "DejaVu Sans", sans-serif; color: #FFFFFF; }
   overflow: hidden;
 }
 .slide:last-child { page-break-after: avoid; }
-.footer-l { position: absolute; bottom: 28px; left: 80px; font-size: 14px; color: #5A6B7E; }
-.footer-r { position: absolute; bottom: 28px; right: 80px; font-size: 14px; color: #5A6B7E; }
-.kicker { font-size: 16px; letter-spacing: 4px; color: #F5A623; font-weight: bold; margin-bottom: 16px; }
+.footer-l { position: absolute; bottom: 28px; left: 80px; font-size: 14px; color: var(--brief-sub, #5A6B7E); }
+.footer-r { position: absolute; bottom: 28px; right: 80px; font-size: 14px; color: var(--brief-sub, #5A6B7E); }
+.kicker { font-size: 16px; letter-spacing: 4px; color: var(--brief-gold, #F5A623); font-weight: bold; margin-bottom: 16px; }
 .headline { font-size: 40px; font-weight: bold; line-height: 1.15; margin-bottom: 14px; }
 .rule { width: 90px; height: 4px; background: #F5A623; margin-bottom: 26px; }
-.body { font-size: 22px; line-height: 1.55; color: #D7DEE6; max-width: 1040px; }
+.body { font-size: 22px; line-height: 1.55; color: var(--brief-body, #D7DEE6); max-width: 1040px; }
 .why { margin-top: 30px; border-left: 5px solid #F5A623; background: rgba(245,166,35,0.08); padding: 18px 26px; max-width: 1040px; }
-.why .wlabel { font-size: 14px; letter-spacing: 3px; color: #F5A623; font-weight: bold; margin-bottom: 7px; }
-.why .wtext { font-size: 21px; line-height: 1.4; color: #FFFFFF; }
-.pos { color: #2ECC71; } .neg { color: #E74C3C; }
-.gray { color: #9AA8B8; }
+.why .wlabel { font-size: 14px; letter-spacing: 3px; color: var(--brief-gold, #F5A623); font-weight: bold; margin-bottom: 7px; }
+.why .wtext { font-size: 21px; line-height: 1.4; color: var(--brief-ink, #FFFFFF); }
+.pos { color: var(--brief-up, #2ECC71); } .neg { color: var(--brief-down, #E74C3C); }
+.gray { color: var(--brief-sub, #9AA8B8); }
 
 /* Cover */
 .cover { padding-top: 150px; }
-.cover .brand { font-size: 20px; letter-spacing: 6px; color: #F5A623; font-weight: bold; margin-bottom: 26px; }
+.cover .brand { font-size: 20px; letter-spacing: 6px; color: var(--brief-gold, #F5A623); font-weight: bold; margin-bottom: 26px; }
 .cover h1 { font-size: 78px; font-weight: bold; line-height: 1.05; margin-bottom: 24px; }
-.cover .date { font-size: 26px; color: #9AA8B8; margin-bottom: 44px; }
-.cover .mood { font-size: 30px; color: #FFFFFF; border-left: 6px solid #F5A623; padding-left: 22px; line-height: 1.3; }
+.cover .date { font-size: 26px; color: var(--brief-sub, #9AA8B8); margin-bottom: 44px; }
+.cover .mood { font-size: 30px; color: var(--brief-ink, #FFFFFF); border-left: 6px solid #F5A623; padding-left: 22px; line-height: 1.3; }
 
 /* Dashboard */
 .grid { display: flex; flex-wrap: wrap; gap: 18px; margin-top: 8px; }
 .card { width: 258px; background: #16273C; border-radius: 12px; padding: 20px 22px; }
-.card .aname { font-size: 16px; color: #9AA8B8; margin-bottom: 10px; }
+.card .aname { font-size: 16px; color: var(--brief-sub, #9AA8B8); margin-bottom: 10px; }
 .card .aval { font-size: 26px; font-weight: bold; margin-bottom: 8px; }
 .card .achg { font-size: 18px; font-weight: bold; }
-.dash-summary { margin-top: 28px; font-size: 23px; color: #FFFFFF; }
-.dash-note { margin-top: 10px; font-size: 15px; color: #5A6B7E; max-width: 1080px; }
+.dash-summary { margin-top: 28px; font-size: 23px; color: var(--brief-ink, #FFFFFF); }
+.dash-note { margin-top: 10px; font-size: 15px; color: var(--brief-sub, #5A6B7E); max-width: 1080px; }
 
 /* Number of the day */
 .num-wrap { display: flex; flex-direction: column; align-items: center; justify-content: center; height: 540px; text-align: center; }
-.num-wrap .bignum { font-size: 200px; font-weight: bold; color: #E74C3C; line-height: 1; }
-.num-wrap .numctx { font-size: 28px; color: #D7DEE6; margin-top: 30px; max-width: 900px; line-height: 1.4; }
+.num-wrap .bignum { font-size: 200px; font-weight: bold; color: var(--brief-down, #E74C3C); line-height: 1; }
+.num-wrap .numctx { font-size: 28px; color: var(--brief-body, #D7DEE6); margin-top: 30px; max-width: 900px; line-height: 1.4; }
 
 /* Spotlight */
 .spot-wrap { display: flex; margin-top: 26px; }
 .spot-left { width: 430px; padding-top: 16px; }
 .spot-left .ticker { font-size: 92px; font-weight: bold; line-height: 1; }
 .spot-left .move { font-size: 56px; font-weight: bold; margin-top: 14px; }
-.spot-left .price { font-size: 22px; color: #9AA8B8; margin-top: 12px; }
+.spot-left .price { font-size: 22px; color: var(--brief-sub, #9AA8B8); margin-top: 12px; }
 .spot-right { flex: 1; padding-left: 50px; padding-top: 10px; }
 
 /* Winners & Losers */
@@ -73,34 +74,37 @@ body { font-family: "DejaVu Sans", sans-serif; color: #FFFFFF; }
 .wl-row { display: flex; justify-content: space-between; align-items: baseline; }
 .wl-tkr { font-size: 23px; font-weight: bold; }
 .wl-pct { font-size: 20px; font-weight: bold; }
-.wl-rsn { font-size: 17px; color: #9AA8B8; margin-top: 5px; }
+.wl-rsn { font-size: 17px; color: var(--brief-sub, #9AA8B8); margin-top: 5px; }
 
 /* Macro inset */
 .inset { margin-top: 28px; background: #16273C; border-radius: 12px; padding: 22px 28px; max-width: 1040px; }
-.inset .ilabel { font-size: 14px; letter-spacing: 3px; color: #F5A623; font-weight: bold; margin-bottom: 8px; }
-.inset .itext { font-size: 21px; line-height: 1.5; color: #D7DEE6; }
-.macro-callout { margin-top: 24px; font-size: 28px; font-weight: bold; color: #2ECC71; }
+.inset .ilabel { font-size: 14px; letter-spacing: 3px; color: var(--brief-gold, #F5A623); font-weight: bold; margin-bottom: 8px; }
+.inset .itext { font-size: 21px; line-height: 1.5; color: var(--brief-body, #D7DEE6); }
+.macro-callout { margin-top: 24px; font-size: 28px; font-weight: bold; color: var(--brief-up, #2ECC71); }
 
 /* Sector bars */
 .sec-wrap { margin-top: 10px; }
-.sec-take { margin-top: 26px; font-size: 22px; color: #FFFFFF; }
-.sec-note { margin-top: 8px; font-size: 14px; color: #5A6B7E; }
+.sec-take { margin-top: 26px; font-size: 22px; color: var(--brief-ink, #FFFFFF); }
+.sec-note { margin-top: 8px; font-size: 14px; color: var(--brief-sub, #5A6B7E); }
 
 /* Watch list */
 .watch-row { display: flex; align-items: center; margin-top: 22px; }
-.chip { width: 150px; text-align: center; background: rgba(245,166,35,0.15); color: #F5A623; font-weight: bold; font-size: 16px; border-radius: 20px; padding: 9px 0; margin-right: 30px; }
-.watch-text { font-size: 22px; color: #FFFFFF; }
+.chip { width: 150px; text-align: center; background: rgba(245,166,35,0.15); color: var(--brief-gold, #F5A623); font-weight: bold; font-size: 16px; border-radius: 20px; padding: 9px 0; margin-right: 30px; }
+.watch-text { font-size: 22px; color: var(--brief-ink, #FFFFFF); }
 
 /* Takeaways */
 .take { display: flex; margin-top: 30px; align-items: flex-start; }
-.tnum { font-size: 44px; font-weight: bold; color: #F5A623; width: 80px; }
+.tnum { font-size: 44px; font-weight: bold; color: var(--brief-gold, #F5A623); width: 80px; }
 .ttext { font-size: 25px; line-height: 1.4; padding-top: 8px; max-width: 950px; }
-.disclaimer { position: absolute; bottom: 62px; left: 80px; font-size: 16px; color: #5A6B7E; }
+.disclaimer { position: absolute; bottom: 62px; left: 80px; font-size: 16px; color: var(--brief-sub, #5A6B7E); }
 </style>
+<style id="fit-scale">
+@media screen { html, body { background:#0E1A2B; } body { overflow-x:hidden; } .slide { margin:0 auto; } }
+</style>
+<meta name="viewport" content="width=device-width, initial-scale=1">
 </head>
 <body>
-<!--fw:chrome--><script src="../../assets/js/chrome.js" data-root="../../" data-ctx="{&quot;section&quot;: &quot;news&quot;, &quot;crumbs&quot;: [[&quot;Home&quot;, &quot;index.html&quot;], [&quot;Financial News&quot;, &quot;news/index.html&quot;], [&quot;Free briefs&quot;, &quot;news/index.html#free&quot;], [&quot;28 September 2026&quot;, null]], &quot;top&quot;: [], &quot;bottom&quot;: [[&quot;Newer&quot;, &quot;news/free/2026-09-29.html&quot;], [&quot;Older&quot;, &quot;news/free/2026-09-27.html&quot;]], &quot;subnav&quot;: [], &quot;rule&quot;: null}"></script><!--/fw:chrome-->
-<!-- SLIDE 1: COVER -->
+<!--fw:chrome--><script src="../../assets/js/chrome.js" data-root="../../" data-ctx="{&quot;section&quot;: &quot;news&quot;, &quot;crumbs&quot;: [[&quot;Home&quot;, &quot;index.html&quot;], [&quot;Financial News&quot;, &quot;news/index.html&quot;], [&quot;Free briefs&quot;, &quot;news/index.html#free&quot;], [&quot;28 September 2026&quot;, null]], &quot;top&quot;: [], &quot;bottom&quot;: [[&quot;Newer&quot;, &quot;news/free/2026-09-29.html&quot;], [&quot;Older&quot;, &quot;news/free/2026-09-27.html&quot;]], &quot;subnav&quot;: [], &quot;rule&quot;: null}"></script><!--/fw:chrome--><!-- SLIDE 1: COVER -->
 <div class="slide cover">
   <div class="brand">OPTIVUS · DAILY</div>
   <h1>Daily Market Brief</h1>
@@ -346,5 +350,11 @@ body { font-family: "DejaVu Sans", sans-serif; color: #FFFFFF; }
   <div class="disclaimer">Not financial advice. For information only.</div>
   <div class="footer-l">Daily Market Brief · September 28, 2026</div>
   <div class="footer-r">15/15</div>
-</div></body>
+</div>
+
+<script id="fit-scale-js">
+(function(){function f(){if(matchMedia('print').matches)return;var z=document.documentElement.clientWidth/1280;document.querySelectorAll('.slide').forEach(function(s){s.style.zoom=z;});}
+f();addEventListener('resize',f);addEventListener('beforeprint',function(){document.querySelectorAll('.slide').forEach(function(s){s.style.zoom='';});});addEventListener('afterprint',f);})();
+</script>
+</body>
 </html>

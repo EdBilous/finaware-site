@@ -14,6 +14,7 @@
   "MRAM": {"name": "Everspin Technologies", "sector": "Information Technology"},
   "NVDA": {"name": "NVIDIA", "sector": "Information Technology"},
   "ONDS": {"name": "Ondas", "sector": "Information Technology"},
+  "PFE":  {"name": "Pfizer", "sector": "Health Care"},
   "RGTI": {"name": "Rigetti Computing", "sector": "Information Technology"},
   "RXRX": {"name": "Recursion Pharmaceuticals", "sector": "Health Care"},
   "SMR":  {"name": "NuScale Power", "sector": "Industrials"},

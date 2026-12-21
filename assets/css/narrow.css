@@ -1,0 +1,24 @@
+/* Keep legacy research tables scrollable independently of the page. */
+body { overflow-wrap: anywhere; }
+body table { display: block; max-width: 100%; overflow-x: auto; overflow-wrap: normal; }
+body :is(.grid,.cards,.two-col,.summary-grid,.mini-grid,.scenario-cards) > * { min-width: 0; }
+body .grid.grid-2 { grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); }
+body .grid .card { overflow-x: auto; }
+body pre { max-width: 100%; overflow-x: auto; }
+body :is(img,svg) { max-width: 100%; }
+@media (max-width: 680px) {
+  body :is(.cards,.scenario-cards,.two-col,.grid:has(> .bull)) { grid-template-columns: minmax(0, 1fr); }
+  body :is(.mini-grid,.summary-grid) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  body :is(.bar-row,.peer-row) { grid-template-columns: minmax(0, 1fr) minmax(35px, 1fr) minmax(0, 1fr); }
+  body :is(.thermo,.thermo-track,.bar:has(> .pin)) { margin-inline: 1.6rem; }
+  body .classbar-row .name { width: 38%; }
+  body .classbar-row { gap: 5px; }
+  body .topbar-inner:has(.progress-wrap) { flex-wrap: wrap; gap: 8px; }
+  body .topbar-inner .progress-wrap { order: 1; flex-basis: 100%; }
+}
+@media (max-width: 420px) {
+  body .slider-row input[type=range] { min-width: 0; }
+  body .slider-row label { width: 40%; }
+  body .action-list { grid-template-columns: minmax(0, 1fr); }
+  body .action-list li { min-width: 0; overflow-wrap: anywhere; }
+}

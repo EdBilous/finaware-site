@@ -9,6 +9,8 @@
 <meta property="og:image" content="https://edbilous.github.io/finaware-site/assets/img/og-image.png">
 <meta property="og:type" content="website">
 <link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/css/narrow.css" media="screen and (max-width: 1024px)">
+<link rel="stylesheet" href="../../assets/css/documents.css" media="screen" data-fw-doc="company">
 <!--/fw:head--><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light">
 <title>ETN Company Analysis - UX Report</title>
@@ -273,5 +275,6 @@
 const progress=document.getElementById('progress');const backTop=document.getElementById('backTop');const nav=[...document.querySelectorAll('.nav a')];const sections=nav.map(a=>document.querySelector(a.getAttribute('href'))).filter(Boolean);
 function onScroll(){const h=document.documentElement;progress.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100||0)+'%';backTop.classList.toggle('visible',h.scrollTop>650);let active=sections[0];for(const s of sections){if(s.getBoundingClientRect().top<110)active=s}nav.forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+active.id))}
 document.addEventListener('scroll',onScroll,{passive:true});backTop.addEventListener('click',()=>scrollTo({top:0,behavior:'smooth'}));onScroll();
-</script></body>
+</script>
+</body>
 </html>

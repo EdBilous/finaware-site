@@ -1,0 +1,21 @@
+/* Shared by the site, document templates and their shadow-root navigation. */
+:root {
+  --fw-body: system-ui, sans-serif;
+  --fw-display: "Figtree", system-ui, sans-serif;
+  --fw-page: #101722;
+  --fw-panel: #182230;
+  --fw-heading: #edf1f6;
+  --fw-copy: #d7dfe9;
+  --fw-muted: #b1bdcc;
+  --fw-line: #344153;
+  --fw-link: #9acdff;
+}
+:root[data-theme="light"] {
+  --fw-page: #fff;
+  --fw-panel: #f6f7f9;
+  --fw-heading: #19212d;
+  --fw-copy: #323b47;
+  --fw-muted: #536070;
+  --fw-line: #dfe3e8;
+  --fw-link: #184f87;
+}

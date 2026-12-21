@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Daily brief, 18 December 2026 | Finaware</title>
+<meta charset="utf-8">
+<!--fw:head-->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Stocks cap best three-day run since April 2025. The S&amp;P 500 gained 5.9% in three days and 3.3% on the week. Micron beat estimates yet fell about 6.2% on…">
+<meta property="og:title" content="Daily brief, 18 December 2026 | Finaware">
+<meta property="og:description" content="Stocks cap best three-day run since April 2025. The S&amp;P 500 gained 5.9% in three days and 3.3% on the week. Micron beat estimates yet fell about 6.2% on…">
+<meta property="og:image" content="https://edbilous.github.io/finaware-site/assets/img/og-image.png">
+<meta property="og:type" content="website">
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/css/reports.css" media="screen">
+<link rel="stylesheet" href="../../assets/css/documents.css" media="screen" data-fw-doc="brief">
+<!--/fw:head--><style>
+@page { size: 1280px 720px; margin: 0; }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: "DejaVu Sans", sans-serif; color: var(--brief-ink, #FFFFFF); }
+.slide { width: 1280px; height: 720px; background: #0E1A2B; page-break-after: always; position: relative; padding: 60px 80px; overflow: hidden; }
+.slide:last-child { page-break-after: avoid; }
+.footer-l { position: absolute; bottom: 28px; left: 80px; font-size: 14px; color: var(--brief-sub, #5A6B7E); }
+.footer-r { position: absolute; bottom: 28px; right: 80px; font-size: 14px; color: var(--brief-sub, #5A6B7E); }
+.kicker { font-size: 16px; letter-spacing: 4px; color: var(--brief-gold, #F5A623); font-weight: bold; margin-bottom: 16px; }
+.headline { font-size: 40px; font-weight: bold; line-height: 1.15; margin-bottom: 14px; }
+.rule { width: 90px; height: 4px; background: #F5A623; margin-bottom: 26px; }
+.body { font-size: 22px; line-height: 1.55; color: var(--brief-body, #D7DEE6); max-width: 1040px; }
+.why { margin-top: 30px; border-left: 5px solid #F5A623; background: rgba(245,166,35,0.08); padding: 18px 26px; max-width: 1040px; }
+.why .wlabel { font-size: 14px; letter-spacing: 3px; color: var(--brief-gold, #F5A623); font-weight: bold; margin-bottom: 7px; }
+.why .wtext { font-size: 21px; line-height: 1.4; color: var(--brief-ink, #FFFFFF); }
+.pos { color: var(--brief-up, #2ECC71); } .neg { color: var(--brief-down, #E74C3C); }
+.gray { color: var(--brief-sub, #9AA8B8); }
+.cover { padding-top: 150px; }
+.cover .brand { font-size: 20px; letter-spacing: 6px; color: var(--brief-gold, #F5A623); font-weight: bold; margin-bottom: 26px; }
+.cover h1 { font-size: 78px; font-weight: bold; line-height: 1.05; margin-bottom: 24px; }
+.cover .date { font-size: 26px; color: var(--brief-sub, #9AA8B8); margin-bottom: 44px; }
+.cover .mood { font-size: 30px; color: var(--brief-ink, #FFFFFF); border-left: 6px solid #F5A623; padding-left: 22px; line-height: 1.3; }
+.grid { display: flex; flex-wrap: wrap; gap: 18px; margin-top: 8px; }
+.card { width: 258px; background: #16273C; border-radius: 12px; padding: 20px 22px; }
+.card .aname { font-size: 16px; color: var(--brief-sub, #9AA8B8); margin-bottom: 10px; }
+.card .aval { font-size: 18px; font-weight: bold; margin-bottom: 8px; }
+.card .achg { font-size: 14px; font-weight: bold; }
+.dash-summary { margin-top: 28px; font-size: 23px; color: var(--brief-ink, #FFFFFF); }
+.dash-note { margin-top: 10px; font-size: 15px; color: var(--brief-sub, #5A6B7E); max-width: 1080px; }
+.num-wrap { display: flex; flex-direction: column; align-items: center; justify-content: center; height: 540px; text-align: center; }
+.num-wrap .bignum { font-size: 200px; font-weight: bold; color: var(--brief-gold, #F5A623); line-height: 1; }
+.num-wrap .numctx { font-size: 28px; color: var(--brief-body, #D7DEE6); margin-top: 30px; max-width: 900px; line-height: 1.4; }
+.spot-wrap { display: flex; margin-top: 26px; }
+.spot-left { width: 430px; padding-top: 16px; }
+.spot-left .ticker { font-size: 92px; font-weight: bold; line-height: 1; }
+.spot-left .move { font-size: 56px; font-weight: bold; margin-top: 14px; }
+.spot-left .price { font-size: 22px; color: var(--brief-sub, #9AA8B8); margin-top: 12px; }
+.spot-right { flex: 1; padding-left: 50px; padding-top: 10px; }
+.wl-wrap { display: flex; gap: 40px; margin-top: 14px; }
+.wl-col { flex: 1; }
+.wl-head { font-size: 18px; letter-spacing: 3px; font-weight: bold; margin-bottom: 16px; }
+.wl-item { background: #16273C; border-radius: 10px; padding: 16px 20px; margin-bottom: 14px; }
+.wl-row { display: flex; justify-content: space-between; align-items: baseline; }
+.wl-tkr { font-size: 23px; font-weight: bold; }
+.wl-pct { font-size: 20px; font-weight: bold; }
+.wl-rsn { font-size: 17px; color: var(--brief-sub, #9AA8B8); margin-top: 5px; }
+.inset { margin-top: 28px; background: #16273C; border-radius: 12px; padding: 22px 28px; max-width: 1040px; }
+.inset .ilabel { font-size: 14px; letter-spacing: 3px; color: var(--brief-gold, #F5A623); font-weight: bold; margin-bottom: 8px; }
+.inset .itext { font-size: 21px; line-height: 1.5; color: var(--brief-body, #D7DEE6); }
+.macro-callout { margin-top: 24px; font-size: 24px; font-weight: bold; color: var(--brief-down, #E74C3C); }
+.sec-wrap { margin-top: 10px; }
+.sec-take { margin-top: 26px; font-size: 22px; color: var(--brief-ink, #FFFFFF); }
+.sec-note { margin-top: 8px; font-size: 14px; color: var(--brief-sub, #5A6B7E); }
+.watch-row { display: flex; align-items: center; margin-top: 22px; }
+.chip { width: 150px; text-align: center; background: rgba(245,166,35,0.15); color: var(--brief-gold, #F5A623); font-weight: bold; font-size: 16px; border-radius: 20px; padding: 9px 0; margin-right: 30px; }
+.watch-text { font-size: 23px; color: var(--brief-ink, #FFFFFF); }
+.take { display: flex; margin-top: 30px; align-items: flex-start; }
+.tnum { font-size: 44px; font-weight: bold; color: var(--brief-gold, #F5A623); width: 80px; }
+.ttext { font-size: 25px; line-height: 1.4; padding-top: 8px; max-width: 950px; }
+.disclaimer { position: absolute; bottom: 62px; left: 80px; font-size: 16px; color: var(--brief-sub, #5A6B7E); }
+@media screen {
+  html, body { width: 100%; height: 100%; background: #0E1A2B; }
+  body { overflow-x: hidden; scroll-snap-type: y proximity; }
+  .stage { width: 100vw; height: 100vh; display: flex; align-items: center; justify-content: center; overflow: hidden; scroll-snap-align: start; background: #0E1A2B; }
+  .stage > .slide { flex: none; transform-origin: center center; page-break-after: auto; }
+}
+</style>
+</head>
+<body>
+<!--fw:chrome--><script src="../../assets/js/chrome.js" data-root="../../" data-ctx="{&quot;section&quot;: &quot;news&quot;, &quot;crumbs&quot;: [[&quot;Home&quot;, &quot;index.html&quot;], [&quot;Financial News&quot;, &quot;news/index.html&quot;], [&quot;Free briefs&quot;, &quot;news/index.html#free&quot;], [&quot;18 December 2026&quot;, null]], &quot;top&quot;: [], &quot;bottom&quot;: [[&quot;Newer&quot;, &quot;news/free/2026-12-19.html&quot;], [&quot;Older&quot;, &quot;news/free/2026-12-17.html&quot;]], &quot;subnav&quot;: [], &quot;rule&quot;: null}"></script><!--/fw:chrome--><div class="stage"><div class="slide cover">
+  <div class="brand">OPTIVUS · DAILY</div>
+  <h1>Daily Market Brief</h1>
+  <div class="date">Friday, December 18, 2026</div>
+  <div class="mood">Stocks cap best three-day run<br>since April 2025.</div>
+  <div class="footer-l">Daily Market Brief · December 18, 2026</div>
+  <div class="footer-r">1/15</div>
+</div></div>
+<div class="stage"><div class="slide">
+  <div class="kicker">MARKET DASHBOARD</div>
+  <div class="headline">Stocks rally for a third day</div>
+  <div class="rule"></div>
+  <div class="grid"><div class="card"><div class="aname">S&amp;P 500</div><div class="aval">7,301.33</div><div class="achg pos">▲ +1.5%</div></div><div class="card"><div class="aname">Dow Jones</div><div class="aval">49,574.63</div><div class="achg pos">▲ +1.2%</div></div><div class="card"><div class="aname">Nasdaq</div><div class="aval">24,888.18</div><div class="achg pos">▲ +1.9%</div></div><div class="card"><div class="aname">Russell 2000</div><div class="aval">2,687.17</div><div class="achg pos">▲ +0.7%</div></div><div class="card"><div class="aname">Nvidia</div><div class="aval">Price not found</div><div class="achg pos">▲ ≈+2.5%</div></div><div class="card"><div class="aname">VIX</div><div class="aval">≈17.4–18.0</div><div class="achg pos">▼ ≈−12% to −15%</div></div><div class="card"><div class="aname">10Y Treasury</div><div class="aval">≈4.98%</div><div class="achg gray">▬ ≈+1bp (intraday)</div></div><div class="card"><div class="aname">WTI crude</div><div class="aval">$81.25</div><div class="achg neg">▼ −$0.26 (settle)</div></div></div>
+  <div class="dash-summary">All three major indexes rose and finished the week higher.</div>
+  <div class="dash-note">Index closes are from AP. VIX sources differ; yield is an intraday reading; Nvidia price not found.</div>
+  <div class="footer-l">Daily Market Brief · December 18, 2026</div>
+  <div class="footer-r">2/15</div>
+</div></div>
+<div class="stage"><div class="slide">
+  <div class="kicker">STORY OF THE DAY</div>
+  <div class="headline">S&amp;P 500 caps best three days since April 2025</div>
+  <div class="rule"></div>
+  <div class="body">The S&amp;P 500 rose 1.5% to 7,301.33 and the Nasdaq 1.9%, extending Thursday's leap. From Tuesday's close the S&amp;P 500 gained 5.9%. It is back within 6.6% of its October record after falling nearly 12% below it earlier this week.</div><div class="why"><div class="wlabel">WHY IT MATTERS</div><div class="wtext">The S&amp;P 500 ended the week up 3.3%.</div></div>
+  <div class="footer-l">Daily Market Brief · December 18, 2026</div>
+  <div class="footer-r">3/15</div>
+</div></div>
+<div class="stage"><div class="slide">
+  <div class="kicker">NUMBER OF THE DAY</div>
+  <div class="num-wrap"><div class="bignum">5.9%</div><div class="numctx">How much the S&amp;P 500 rose from Tuesday's close through Friday, its biggest three-day gain since April 2025.</div></div>
+  <div class="footer-l">Daily Market Brief · December 18, 2026</div>
+  <div class="footer-r">4/15</div>
+</div></div>
+<div class="stage"><div class="slide">
+  <div class="kicker">STORY #2</div>
+  <div class="headline">Micron falls despite a record quarter</div>
+  <div class="rule"></div>
+  <div class="body">Micron reported revenue of $63.61 billion, above its own guidance, and forecast $66.5 billion to $69.5 billion for next quarter. Yet shares fell about 6.2% as investors worried about export controls, weak China demand and a possible peak in the memory boom.</div><div class="why"><div class="wlabel">WHY IT MATTERS</div><div class="wtext">Even strong results can disappoint when hopes run high.</div></div>
+  <div class="footer-l">Daily Market Brief · December 18, 2026</div>
+  <div class="footer-r">5/15</div>
+</div></div>
+<div class="stage"><div class="slide">
+  <div class="kicker">STORY #3</div>
+  <div class="headline">Nike falls on weak profit and China</div>
+  <div class="rule"></div>
+  <div class="body">Nike fell about 6.6% after reporting weaker profit and revenue than analysts expected for its latest quarter, with sales in Greater China sliding sharply. It was one of few big names to fall on a day when all 11 S&amp;P 500 sectors rose.</div><div class="why"><div class="wlabel">WHY IT MATTERS</div><div class="wtext">China demand is a risk for global brands.</div></div>
+  <div class="footer-l">Daily Market Brief · December 18, 2026</div>
+  <div class="footer-r">6/15</div>
+</div></div>
+<div class="stage"><div class="slide">
+  <div class="kicker">STOCK SPOTLIGHT</div>
+  <div class="headline">Micron</div>
+  <div class="rule"></div>
+  <div class="spot-wrap"><div class="spot-left"><div class="ticker">MU</div><div class="move neg">≈−6.2%</div><div class="price">Friday</div></div>
+    <div class="spot-right"><div class="body">Micron reported record revenue of $63.61 billion on Thursday after the close. Shares still dropped about 6.2%, as investors weighed export controls, China weakness and signs the memory boom may be peaking. Closing price not found.</div></div></div>
+  <div class="footer-l">Daily Market Brief · December 18, 2026</div>
+  <div class="footer-r">7/15</div>
+</div></div>
+<div class="stage"><div class="slide">
+  <div class="kicker">WINNERS &amp; LOSERS</div>
+  <div class="headline">Who moved</div>
+  <div class="rule"></div>
+  <div class="wl-wrap"><div class="wl-col"><div class="wl-head pos">▲ GAINERS</div><div class="wl-item"><div class="wl-row"><div class="wl-tkr">Nvidia</div><div class="wl-pct pos">≈+2.5%</div></div><div class="wl-rsn">After Thursday's 11.8% jump</div></div><div class="wl-item"><div class="wl-row"><div class="wl-tkr">CrowdStrike</div><div class="wl-pct pos">≈+8% (midday)</div></div><div class="wl-rsn">Cybersecurity AI-growth bid</div></div><div class="wl-item"><div class="wl-row"><div class="wl-tkr">Apple</div><div class="wl-pct pos">≈+3% (midday)</div></div><div class="wl-rsn">Megacap tech strength</div></div></div><div class="wl-col"><div class="wl-head neg">▼ LOSERS</div><div class="wl-item"><div class="wl-row"><div class="wl-tkr">Nike</div><div class="wl-pct neg">≈−6.6%</div></div><div class="wl-rsn">Weak profit, China sales</div></div><div class="wl-item"><div class="wl-row"><div class="wl-tkr">Micron</div><div class="wl-pct neg">≈−6.2%</div></div><div class="wl-rsn">Cautious memory demand worries</div></div></div></div>
+  <div class="sec-note" style="margin-top:18px;">Only two losers among well-known names were confirmed. Nvidia, Nike and Micron are AP figures; midday moves are not closes.</div>
+  <div class="footer-l">Daily Market Brief · December 18, 2026</div>
+  <div class="footer-r">8/15</div>
+</div></div>
+<div class="stage"><div class="slide">
+  <div class="kicker">MACRO CORNER</div>
+  <div class="headline">Why options expiry shakes markets</div>
+  <div class="rule"></div>
+  <div class="body">Friday was "triple witching": stock options, index options and index futures all expire together. Sources put the contracts expiring at a record, roughly $7.6 trillion or more. Funds that track indexes also rebalanced into the close, which can make prices jumpy.</div><div class="inset"><div class="ilabel">THINK OF IT THIS WAY</div><div class="itext">It is like a store's closing-time rush: everyone settles up at once, so lines get long.</div></div><div class="macro-callout">Last triple witching of 2026</div>
+  <div class="footer-l">Daily Market Brief · December 18, 2026</div>
+  <div class="footer-r">9/15</div>
+</div></div>
+<div class="stage"><div class="slide">
+  <div class="kicker">CHART OF THE DAY</div>
+  <div class="headline">Three straight gains; Thursday biggest</div>
+  <div class="rule"></div>
+  <svg width="1060" height="360" viewBox="0 0 1060 360">
+    <line x1="60" y1="270" x2="1010" y2="270" stroke="#3D5A80" stroke-width="2"/>
+    <text x="52" y="276" fill="#9AA8B8" font-size="15" text-anchor="end">0</text>
+    <rect x="80" y="210" width="110" height="60" rx="6" fill="#2ECC71"/>
+    <text x="135" y="198" fill="#2ECC71" font-size="22" font-weight="bold" text-anchor="middle">+1.2%</text>
+    <text x="135" y="320" fill="#D7DEE6" font-size="19" font-weight="bold" text-anchor="middle">S&amp;P Wed</text>
+    <rect x="230" y="110" width="110" height="160" rx="6" fill="#2ECC71"/>
+    <text x="285" y="98" fill="#2ECC71" font-size="22" font-weight="bold" text-anchor="middle">+3.2%</text>
+    <text x="285" y="320" fill="#D7DEE6" font-size="19" font-weight="bold" text-anchor="middle">S&amp;P Thu</text>
+    <rect x="380" y="195" width="110" height="75" rx="6" fill="#2ECC71"/>
+    <text x="435" y="183" fill="#2ECC71" font-size="22" font-weight="bold" text-anchor="middle">+1.5%</text>
+    <text x="435" y="320" fill="#D7DEE6" font-size="19" font-weight="bold" text-anchor="middle">S&amp;P Fri</text>
+    <rect x="530" y="195" width="110" height="75" rx="6" fill="#2ECC71"/>
+    <text x="585" y="183" fill="#2ECC71" font-size="22" font-weight="bold" text-anchor="middle">+1.5%</text>
+    <text x="585" y="320" fill="#D7DEE6" font-size="19" font-weight="bold" text-anchor="middle">Nasdaq Wed</text>
+    <rect x="680" y="65" width="110" height="205" rx="6" fill="#F5A623"/>
+    <text x="735" y="53" fill="#F5A623" font-size="22" font-weight="bold" text-anchor="middle">+4.1%</text>
+    <text x="735" y="320" fill="#D7DEE6" font-size="19" font-weight="bold" text-anchor="middle">Nasdaq Thu</text>
+    <rect x="830" y="175" width="110" height="95" rx="6" fill="#2ECC71"/>
+    <text x="885" y="163" fill="#2ECC71" font-size="22" font-weight="bold" text-anchor="middle">+1.9%</text>
+    <text x="885" y="320" fill="#D7DEE6" font-size="19" font-weight="bold" text-anchor="middle">Nasdaq Fri</text>
+  </svg>
+  <div class="body" style="margin-top:2px; font-size:20px;">Daily closing moves, December 16–18. Source: AP and Zacks closes. <span class="gray">(rounded)</span></div>
+  <div class="footer-l">Daily Market Brief · December 18, 2026</div>
+  <div class="footer-r">10/15</div>
+</div></div>
+<div class="stage"><div class="slide">
+  <div class="kicker">SECTOR PULSE</div>
+  <div class="headline">Every sector rose; leaders unclear</div>
+  <div class="rule"></div>
+  <div class="sec-wrap"><svg width="1060" height="200" viewBox="0 0 1060 200">
+      <line x1="530" y1="14" x2="530" y2="186" stroke="#3D5A80" stroke-width="2"/>
+      <text x="512" y="44" fill="#D7DEE6" font-size="20" text-anchor="end">Technology</text>
+      <rect x="530" y="22" width="100" height="34" rx="6" fill="#2ECC71"/>
+      <text x="642" y="44" fill="#2ECC71" font-size="19" font-weight="bold">≈+1.3% (late morning)</text>
+      <text x="512" y="94" fill="#D7DEE6" font-size="20" text-anchor="end">Consumer discretionary</text>
+      <rect x="530" y="72" width="120" height="34" rx="6" fill="#2ECC71"/>
+      <text x="662" y="94" fill="#2ECC71" font-size="19" font-weight="bold">Led midday (Reuters)</text>
+      <text x="512" y="144" fill="#D7DEE6" font-size="20" text-anchor="end">Comm. services, energy</text>
+      <rect x="530" y="122" width="120" height="34" rx="6" fill="#2ECC71"/>
+      <text x="662" y="144" fill="#2ECC71" font-size="19" font-weight="bold">Led at close (one source)</text>
+    </svg></div>
+  <div class="sec-take">All 11 S&amp;P 500 sectors rose on Friday.</div>
+  <div class="sec-note">Sources differ on which sectors led, and official sector returns were not found; bar lengths are illustrative.</div>
+  <div class="footer-l">Daily Market Brief · December 18, 2026</div>
+  <div class="footer-r">11/15</div>
+</div></div>
+<div class="stage"><div class="slide">
+  <div class="kicker">GLOBAL SNAPSHOT</div>
+  <div class="headline">Bank of Japan hikes to 1.5%</div>
+  <div class="rule"></div>
+  <div class="grid"><div class="card"><div class="aname">Bank of Japan rate</div><div class="aval">1.5%</div><div class="achg pos">▲ +0.25 pt hike</div></div><div class="card"><div class="aname">Board vote</div><div class="aval">7–2</div><div class="achg gray">▬ in favor</div></div><div class="card"><div class="aname">Nikkei 225</div><div class="aval">Not found</div><div class="achg gray">▬ no data</div></div><div class="card"><div class="aname">Stoxx 600</div><div class="aval">Not found</div><div class="achg gray">▬ no data</div></div></div>
+  <div class="dash-summary">Japan raised rates to a 31-year high, its third hike this year.</div>
+  <div class="dash-note">Asian and European closes for December 18 were not found.</div>
+  <div class="footer-l">Daily Market Brief · December 18, 2026</div>
+  <div class="footer-r">12/15</div>
+</div></div>
+<div class="stage"><div class="slide">
+  <div class="kicker">CRYPTO &amp; COMMODITIES</div>
+  <div class="headline">Oil ends the week higher</div>
+  <div class="rule"></div>
+  <div class="grid"><div class="card"><div class="aname">Bitcoin</div><div class="aval">Below $45,000</div><div class="achg neg">▼ premarket; reversed rally</div></div><div class="card"><div class="aname">Gold</div><div class="aval">≈$3,658</div><div class="achg neg">▼ ≈−0.7% (premarket)</div></div><div class="card"><div class="aname">WTI crude</div><div class="aval">$81.25</div><div class="achg neg">▼ −$0.26 (settle)</div></div><div class="card"><div class="aname">Brent oil</div><div class="aval">≈$89</div><div class="achg gray">▬ premarket; close not found</div></div></div>
+  <div class="dash-summary">WTI slipped Friday but ended the week higher on Middle East shipping attacks.</div>
+  <div class="dash-note">Bitcoin, gold and Brent are early-morning snapshots; closes not found.</div>
+  <div class="footer-l">Daily Market Brief · December 18, 2026</div>
+  <div class="footer-r">13/15</div>
+</div></div>
+<div class="stage"><div class="slide">
+  <div class="kicker">WHAT TO WATCH NEXT</div>
+  <div class="headline">Coming up</div>
+  <div class="rule"></div>
+  <div class="watch-row"><div class="chip">Mon Dec 21</div><div class="watch-text">Anthropic (ANT) joins the Nasdaq-100</div></div><div class="watch-row"><div class="chip">Wed Dec 23</div><div class="watch-text">PCE inflation and Q3 GDP (one source)</div></div><div class="watch-row"><div class="chip">Fri Dec 25</div><div class="watch-text">US markets closed for Christmas</div></div>
+  <div class="footer-l">Daily Market Brief · December 18, 2026</div>
+  <div class="footer-r">14/15</div>
+</div></div>
+<div class="stage"><div class="slide" style="page-break-after: auto;">
+  <div class="kicker">KEY TAKEAWAYS</div>
+  <div class="headline">Three things to remember</div>
+  <div class="rule"></div>
+  <div class="take"><div class="tnum">01</div><div class="ttext">The S&amp;P 500 gained 5.9% in three days and 3.3% on the week.</div></div><div class="take"><div class="tnum">02</div><div class="ttext">Micron beat estimates yet fell about 6.2% on outlook worries.</div></div><div class="take"><div class="tnum">03</div><div class="ttext">The Bank of Japan raised rates to 1.5%, a 31-year high.</div></div><div class="disclaimer">Not financial advice. For information only.</div>
+  <div class="footer-l">Daily Market Brief · December 18, 2026</div>
+  <div class="footer-r">15/15</div>
+</div></div>
+<script>
+(function(){
+  function fit(){
+    var s=Math.min(window.innerWidth/1280, window.innerHeight/720);
+    document.querySelectorAll('.stage > .slide').forEach(function(el){ el.style.transform='scale('+s+')'; });
+  }
+  window.addEventListener('resize',fit); fit();
+})();
+</script>
+</body>
+</html>
