@@ -520,6 +520,11 @@
       else window.addEventListener("resize", fitBars);
     }
     b.insertBefore(top, b.firstChild);
+    if (["news","market"].includes(ctx.section) && /\/(free|paid|sectors|cot)\/\d{4}-\d{2}-\d{2}\.html$/.test(location.pathname)) {
+      var reader = document.createElement("script");
+      reader.src = ROOT + "assets/js/issues.js";
+      document.head.appendChild(reader);
+    }
   }
   // Imported charts paint rectangles and bars behind the text, independently
   // of the page theme. Measure in SVG coordinates, so resizing needs no redraw.

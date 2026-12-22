@@ -116,7 +116,7 @@
       sel.value = state.month;
       render();
       var target = /^paid-/.test(hash) && document.getElementById(hash);
-      if (target) { target.scrollIntoView(); target.querySelector(".flip-inner").focus(); }
+      if (target) { target.scrollIntoView(); target.querySelector("a").focus(); }
       else restoreScroll();
     }).catch(function (e) { fail(panel, e); });
 
@@ -149,44 +149,34 @@
         panel.innerHTML = '<p class="empty">No reports match these filters. Choose All, or another month.</p>';
         return;
       }
+      var lead = "";
+      if (state.tab === "free" && state.type === "all" && state.month === "all") {
+        var latest = list.shift();
+        lead = '<article class="latest-issue"><div>Latest · ' + esc(latest.label) + ' · ' + human(latest.date) +
+          '</div><h2><a href="' + ROOT + esc(latest.url) + '">' + esc(latest.headline || latest.title) +
+          '</a></h2><a class="link" href="' + ROOT + esc(latest.url) + '">Read brief →</a></article>';
+      }
       var groups = [], cur = null;
       list.forEach(function (e) {
         var m = e.date.slice(0, 7);
         if (!cur || cur.m !== m) { cur = { m: m, items: [] }; groups.push(cur); }
         cur.items.push(e);
       });
-      panel.innerHTML = groups.map(function (g) {
+      panel.innerHTML = lead + groups.map(function (g) {
         return '<section class="month"><h2 class="month-head">' + MONTHS[+g.m.slice(5) - 1] + " " + g.m.slice(0, 4) +
-          '</h2><ul class="flip-grid">' + g.items.map(card).join("") + "</ul></section>";
+          '</h2><ul class="issue-list">' + g.items.map(card).join("") + "</ul></section>";
       }).join("");
-      panel.querySelectorAll(".flip-inner").forEach(function (el) {
-        function flip(ev) {
-          if (ev.target.closest("a")) return;
-          el.parentNode.classList.toggle("is-flipped");
-          el.setAttribute("aria-pressed", String(el.parentNode.classList.contains("is-flipped")));
-        }
-        el.addEventListener("click", flip);
-        el.addEventListener("keydown", function (ev) {
-          if (ev.target !== el) return;
-          if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); flip(ev); }
-        });
-      });
     }
 
     function card(e) {
-      var d = parse(e.date);
       var paid = e.type === "paid";
-      var sub = paid ? "Week of " + weekRange(e.date) : DAYS[d.getDay()];
-      var pts = (e.summary || []).map(function (p) { return "<li>" + esc(p) + "</li>"; }).join("");
       var id = paid ? ' id="paid-' + e.id + '"' : "";
-      return '<li class="flip"' + id + '><div class="flip-inner" tabindex="0" role="button" aria-pressed="false" ' +
-        'aria-label="' + esc(e.label + ", " + human(e.date) + ". Show key points") + '">' +
-        '<div class="flip-face flip-front ' + e.type + '"><span class="kind">' + esc(e.label) + "</span>" +
-        '<div class="flip-date">' + d.getDate() + " " + MONTHS[d.getMonth()].slice(0, 3) + "<small>" + esc(sub) + "</small></div>" +
-        '<p class="flip-headline">' + esc(e.headline || e.title) + "</p></div>" +
-        '<div class="flip-face flip-back ' + e.type + '"><ul>' + (pts || "<li>" + esc(e.title) + "</li>") + "</ul>" +
-        '<a href="' + ROOT + esc(e.url) + '">Read the full report</a></div>' +
-        "</div></li>";
+      var date = paid ? weekRange(e.date) : human(e.date);
+      var points = (e.summary || []).map(function (p) { return "<li>" + esc(p) + "</li>"; }).join("");
+      return '<li' + id + '><a class="issue-link ' + esc(e.type) + '" href="' + ROOT + esc(e.url) + '">' +
+        '<span>' + esc(e.label) + '</span><time datetime="' + e.date + '">' + esc(date) + '</time>' +
+        '<strong>' + esc(e.headline || e.title) + '</strong><b aria-hidden="true">→</b></a>' +
+        (points ? '<details><summary>Key points</summary><ul>' + points + '</ul></details>' : '') + '</li>';
     }
   }
 
@@ -195,7 +185,15 @@
     var box = $("#weeks");
     var filter = /^(sector|cot)$/.test(params.get("show") || "") ? params.get("show") : "all";
     var weeks = [];
-    get("market-weeks.json").then(function (w) { weeks = w; draw(); jump(); }).catch(function (e) { fail(box, e); });
+    get("market-weeks.json").then(function (w) { weeks = w;
+      var selected = weeks.find(function (item) { return item.date === params.get("week"); });
+      if (selected) {
+        weeks = [selected];
+        filter = "all";
+        document.querySelector(".toolbar").innerHTML = '<strong>Week of ' + esc(weekRange(selected.date)) +
+          '</strong> <a class="link" href="index.html">All weeks →</a>';
+      }
+      draw(); jump(); }).catch(function (e) { fail(box, e); });
     document.querySelectorAll("[data-filter]").forEach(function (c) {
       c.addEventListener("click", function () { filter = c.getAttribute("data-filter"); draw(); });
     });

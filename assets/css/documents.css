@@ -430,3 +430,8 @@ html[data-fw-doc] svg rect[data-fw-plate] { fill: var(--fw-page) !important; poi
 [data-fw-doc="company"] svg[aria-labelledby="t19 d19"] text[x="650.0"][y="177.9"] {
   transform: translate(-16px,-40px);
 }
+
+/* Keep the export's own toolbar inside the report column. */
+html[data-fw-doc="weekly"] body:has(fw-issues) > nav {
+  position:static; max-width:1070px; margin-inline:auto;
+}

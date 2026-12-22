@@ -108,3 +108,19 @@ html[data-theme][data-fw-doc="sector"] {
   & .sheet .tag { font: 600 .875rem/1.4 var(--fw-body); }
   & .sheet :is(.val,.sec-h .name,.sec-h .ret) { font-family: var(--fw-display); font-weight: 700; }
 }
+
+/* Web reading layout. The print export keeps its slide geometry. */
+html[data-fw-doc="brief"][data-theme] {
+  &, & body { scroll-snap-type:none; }
+  & body .slide {
+    min-height:0; height:auto; padding-block:2rem;
+    border-bottom:1px solid var(--fw-line);
+  }
+  & .slide :is(.footer-l,.footer-r), & .slide.cover :is(.badge,.brand) { display:none; }
+  & .slide .disclaimer { position:static; margin-top:1.5rem; }
+  & .slide.cover { padding-top:2.5rem; }
+  & .slide.cover h1 { margin:0; font-size:clamp(2rem,4vw,3rem); }
+  & .slide.cover .date { margin:.6rem 0 1.25rem; font-size:1.05rem; }
+  & .slide.cover .mood { max-width:68ch; padding-left:1rem; border-left-width:4px; }
+  & .slide .grid { gap:1rem; }
+}

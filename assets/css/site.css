@@ -57,7 +57,7 @@ body.fw-page > main { flex: 1 0 auto; }
 :where(.fw-page) a { color: inherit; text-underline-offset: .18em; }
 .fw-page :focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
 
-.fw-page :is(h1,h2,h3,h4), .display, .flip-date, .hub-body strong {
+.fw-page :is(h1,h2,h3,h4), .display, .hub-body strong {
   font-family: var(--fw-display); font-weight: 700; line-height: 1.25;
   letter-spacing: -.01em; color: var(--paper);
 }
@@ -229,46 +229,37 @@ body.fw-page > main { flex: 1 0 auto; }
   .tile { padding: 1.25rem; }
 }
 
-/* ---------------------------------------------------------------- NEWS: flip cards (spec §3) */
+/* ---------------------------------------------------------------- NEWS: issue archive */
 .month { margin: 0 0 2.6rem; }
 .month-head { position: sticky; top: 0; z-index: 2; margin: 0 0 1rem; padding: .6rem 0; background: var(--night); border-bottom: 1px solid var(--line);
   font-weight: 700; font-size: 1.25rem; line-height: 1.2; }
-.flip-grid { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; grid-template-columns: repeat(4, minmax(0, 1fr)); }
-@media (max-width: 1040px) { .flip-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (max-width: 560px) { .flip-grid { grid-template-columns: 1fr; } }
-
-.flip { perspective: 1400px; display: grid; min-height: 16rem; }
-.flip-inner { display: grid; border-radius: 16px; min-width: 0; transform-style: preserve-3d; transition: transform .5s cubic-bezier(.3, .7, .2, 1); cursor: pointer; }
-.flip.is-flipped .flip-inner, .flip-inner:has(a:focus-visible) { transform: rotateY(180deg); }
-/* a short delay so sweeping the pointer across the grid does not flip every card */
-@media (hover: hover) { .flip:hover .flip-inner { transform: rotateY(180deg); transition-delay: .15s; } }
-.flip-face { border-radius: 16px; grid-area: 1 / 1; min-width: 0; overflow-wrap: anywhere; backface-visibility: hidden; -webkit-backface-visibility: hidden; display: flex; flex-direction: column; gap: .5rem; padding: 1rem 1.1rem 1.1rem; overflow: hidden; }
-.flip-face.daily { --kind: var(--literacy); }
-.flip-face.saturday { --kind: var(--learn); }
-.flip-face.sunday { --kind: var(--market); }
-.flip-face.paid { --kind: var(--companies); }
-.flip-front { background: var(--raise); border-top: 3px solid var(--kind); }
-.kind { font-size: .9375rem; font-weight: 600; color: var(--kind); }
-.flip-date { font-weight: 700; font-size: 1.6rem; line-height: 1.1; }
-.flip-date small { display: block; margin-top: .25rem; font-family: var(--fw-body); font-size: .9375rem; font-weight: 500; color: var(--fw-muted); }
-.flip-headline { margin: auto 0 0; font-weight: 400; font-size: 1.0625rem; line-height: 1.55; }
-.flip-back { transform: rotateY(180deg); background: var(--raise); border-top: 3px solid var(--kind); }
-.flip-back ul { margin: 0; padding-left: 1.05rem; display: grid; gap: .4rem; font-size: 1rem; line-height: 1.5; font-weight: 400; }
-.flip-back a { margin-top: auto; padding-top: .5rem; align-self: flex-start; font-weight: 700; text-decoration: underline; text-decoration-color: var(--kind); text-decoration-thickness: 2px; }
-.flip-back a:hover { text-decoration: underline; }
-@media (prefers-reduced-motion: reduce) {
-  .flip-inner { transition: none; transform: none !important; }
-  .flip-back { transform: none; visibility: hidden; }
-  .flip.is-flipped .flip-back { visibility: visible; }
-  @media (hover: hover) { .flip:hover .flip-back { visibility: visible; } }
+.issue-list { list-style:none; margin:0; padding:0; }
+.issue-list > li { border-bottom:1px solid var(--line); padding:0 1rem .85rem; scroll-margin-top:5rem; }
+.issue-list > li:hover { background:var(--raise); }
+.issue-link { display:grid; grid-template-columns:9rem 12rem 1fr auto; gap:1rem; align-items:baseline; text-decoration:none; padding:1rem 0 .35rem; color:var(--paper); }
+.issue-link strong { font-size:1.15rem; line-height:1.45; }
+.issue-link:hover strong { text-decoration:underline; text-underline-offset:.2em; }
+.issue-link span { font-size:.94rem; font-weight:600; color:var(--literacy); }
+.issue-link.saturday span { color:var(--learn); }
+.issue-link.sunday span { color:var(--market); }
+.issue-link.paid span { color:var(--companies); }
+.issue-link time, .issue-list summary { color:var(--fw-muted); font-size:.94rem; }
+.issue-list details { margin-left:23rem; color:var(--haze); }
+.issue-list summary { cursor:pointer; width:fit-content; }
+.issue-list summary:hover { color:var(--paper); }
+@media(max-width:980px) {
+  .issue-link { grid-template-columns:auto 1fr auto; gap:.4rem .8rem; }
+  .issue-link strong { grid-column:1/3; }
+  .issue-list details { margin:0; }
+  .issue-list > li { padding-inline:0; }
 }
-[data-theme="light"] .flip-front, [data-theme="light"] .flip-back { background: #fff; }
 
 /* ---------------------------------------------------------------- MARKET */
 .barometer { border-radius: 16px; overflow: hidden; margin: 0 0 3rem; border: 2px solid var(--line); }
 .barometer-head { display: flex; flex-wrap: wrap; gap: .8rem 2rem; justify-content: space-between; align-items: center; padding: 1rem 1.2rem; }
 .barometer-head h2 { margin: 0; font-size: 1.3rem; line-height: 1.25; }
 .barometer-head p { margin: .2rem 0 0; color: var(--haze); font-size: .95rem; }
+.barometer summary { cursor:pointer; padding:.75rem 1.2rem; background:var(--raise); color:var(--fw-link); font-weight:600; }
 .barometer iframe { display: block; width: 100%; height: 88vh; border: 0; border-top: 2px solid var(--line); background: #fff; }
 @media (max-width: 700px) { .barometer iframe { height: 75vh; } }
 
@@ -356,3 +347,13 @@ a.rep:hover h4 { text-decoration: underline; text-decoration-color: var(--rep); 
 .prose h2:first-child { margin-top: 0; }
 .link-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
 .link-list li { padding: .8rem 0; border-bottom: 1px solid var(--line); }
+
+.latest-issue { padding:clamp(1rem,2vw,2rem); background:var(--raise); border:1px solid var(--line); border-left:4px solid var(--news); border-radius:12px; margin-bottom:1.75rem; }
+.latest-issue div { color:var(--news); font-weight:600; font-size:.95rem; }
+.latest-issue h2 { font-size:clamp(1.35rem,2vw,1.9rem); max-width:55ch; margin:.65rem 0 1rem; line-height:1.25; }
+.latest-issue h2 a { color:var(--paper); text-decoration:none; }
+.latest-issue h2 a:hover { text-decoration:underline; }
+
+@media (min-width:1880px) and (min-height:720px) {
+  body[data-view="market"]:has(fw-issues) .wrap { max-width:1180px; }
+}
