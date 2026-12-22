@@ -95,92 +95,74 @@
 
   /* ---------------------------------------------------------------- news */
   if (view === "news") {
-    var panel = $("#news-panel");
-    var state = { tab: params.get("tab") === "paid" ? "paid" : "free",
-                  type: params.get("type") || "all", month: params.get("month") || "all" };
-    var data = {};
-    var hash = location.hash.replace("#", "");
-    if (/^paid/.test(hash)) state.tab = "paid";
-
-    Promise.all([get("news-free.json"), get("news-paid.json")]).then(function (r) {
-      data.free = r[0]; data.paid = r[1];
-      var months = {};
-      data.free.concat(data.paid).forEach(function (e) { months[e.date.slice(0, 7)] = 1; });
-      var sel = $("#month");
-      Object.keys(months).sort().reverse().forEach(function (m) {
-        var o = document.createElement("option");
-        o.value = m; o.textContent = MONTHS[+m.slice(5) - 1] + " " + m.slice(0, 4);
-        sel.appendChild(o);
-      });
-      if (!months[state.month]) state.month = "all";
-      sel.value = state.month;
+    const panel = $("#news-panel"), month = $("#month");
+    const premium = document.documentElement.dataset.access === "premium";
+    const filters = [...document.querySelectorAll("[data-type]")];
+    const hash = location.hash.slice(1);
+    let type = params.get("tab") === "paid" || hash.startsWith("paid") ? "paid" : params.get("type");
+    if (!filters.some(btn=>btn.dataset.type===type)) type = "all";
+    const range = new Intl.DateTimeFormat("en-GB",{day:"numeric",month:"short",year:"numeric"});
+    const groups = new Map(), market = new Map();
+    Promise.all(["news-free.json","news-paid.json","market-weeks.json"].map(get)).then(([free,paid,weeks])=>{
+      weeks.forEach(w=>market.set(w.date,w));
+      const months = new Set();
+      for (const item of [...free,...paid]) {
+        const key = item.week_id;
+        if (!groups.has(key)) groups.set(key,[]);
+        groups.get(key).push(item);
+        months.add(item.date.slice(0,7));
+        if (item.period_end) months.add(item.period_end.slice(0,7));
+      }
+      [...months].sort().reverse().forEach(m=>month.add(new Option(MONTHS[+m.slice(5)-1]+" "+m.slice(0,4),m)));
+      if (months.has(params.get("month"))) month.value=params.get("month");
       render();
-      var target = /^paid-/.test(hash) && document.getElementById(hash);
+      const target = hash.startsWith("paid-") && document.getElementById(hash);
       if (target) target.scrollIntoView({block:"nearest"});
       else restoreScroll();
-    }).catch(function (e) { fail(panel, e); });
+    }).catch(e=>fail(panel,e));
 
-    document.querySelectorAll("[data-tab]").forEach(function (t) {
-      t.addEventListener("click", function () {
-        state.tab = t.getAttribute("data-tab");
-        history.replaceState(null, "", location.pathname + location.search);
-        render();
-      });
-    });
-    document.querySelectorAll("[data-type]").forEach(function (c) {
-      c.addEventListener("click", function () { state.type = c.getAttribute("data-type"); render(); });
-    });
-    $("#month").addEventListener("change", function (e) {
-      state.month = e.target.value;
-      history.replaceState(null, "", location.pathname + location.search);
+    function filterChanged() {
+      history.replaceState(null,"",location.pathname+location.search);
       render();
-    });
+    }
+    filters.forEach(btn=>btn.onclick=()=>{ type=btn.dataset.type; filterChanged(); });
+    month.onchange=filterChanged;
 
-    function render() {
-      setParams({ tab: state.tab === "paid" ? "paid" : "", type: state.tab === "free" ? state.type : "", month: state.month });
-      document.querySelectorAll("[data-tab]").forEach(function (t) {
-        t.setAttribute("aria-selected", String(t.getAttribute("data-tab") === state.tab));
-      });
-      $("#type-filter").hidden = state.tab !== "free";
-      document.querySelectorAll("[data-type]").forEach(function (c) {
-        c.setAttribute("aria-pressed", String(c.getAttribute("data-type") === state.type));
-      });
-      var list = (data[state.tab] || []).filter(function (e) {
-        return (state.tab !== "free" || state.type === "all" || e.type === state.type) &&
-               (state.month === "all" || e.date.slice(0, 7) === state.month);
-      });
-      if (!list.length) {
-        panel.innerHTML = '<p class="empty">No reports match these filters. Choose All, or another month.</p>';
-        return;
-      }
-      var lead = "";
-      if (state.tab === "free" && state.type === "all" && state.month === "all") {
-        var latest = list.shift();
-        lead = '<article class="latest-issue"><div>Latest · ' + esc(latest.label) + ' · ' + human(latest.date) +
-          '</div><h2><a href="' + ROOT + esc(latest.url) + '">' + esc(latest.headline || latest.title) +
-          '</a></h2><a class="link" href="' + ROOT + esc(latest.url) + '">Read brief →</a></article>';
-      }
-      var groups = [], cur = null;
-      list.forEach(function (e) {
-        var m = e.date.slice(0, 7);
-        if (!cur || cur.m !== m) { cur = { m: m, items: [] }; groups.push(cur); }
-        cur.items.push(e);
-      });
-      panel.innerHTML = lead + groups.map(function (g) {
-        return '<section class="month"><h2 class="month-head">' + MONTHS[+g.m.slice(5) - 1] + " " + g.m.slice(0, 4) +
-          '</h2><ul class="issue-list">' + g.items.map(card).join("") + "</ul></section>";
-      }).join("");
+    function feature(item) {
+      const paid = item.type==="paid";
+      const date = paid ? range.formatRange(parse(item.date),parse(item.period_end)) : human(item.date);
+      const action = paid ? (premium ? "Read full research" : "Preview research") : "Read weekly brief";
+      return '<a class="edition '+item.type+'" id="'+item.type+'-'+item.date+'" href="'+ROOT+esc(item.url)+'">' +
+        '<span>'+esc(item.label)+' · '+date+'</span><strong>'+esc(item.headline || item.title)+'</strong>' +
+        '<b>'+action+' →</b></a>';
     }
 
-    function card(e) {
-      var paid = e.type === "paid";
-      var id = paid ? ' id="paid-' + e.id + '"' : "";
-      var date = paid ? weekRange(e.date) : human(e.date);
-      var points = (e.summary || []).map(function (p) { return "<li>" + esc(p) + "</li>"; }).join("");
-      return '<li' + id + '><a class="issue-link ' + esc(e.type) + '" href="' + ROOT + esc(e.url) + '">' +
-        '<span>' + esc(e.label) + '</span><time datetime="' + e.date + '">' + esc(date) + '</time>' +
-        '<strong>' + esc(e.headline || e.title) + '</strong><b aria-hidden="true">→</b></a>' +
-        (points ? '<details><summary>Key points</summary><ul>' + points + '</ul></details>' : '') + '</li>';
+    function brief(item) {
+      const label = item.type==="saturday" ? (item.title==="Weekly Market Brief" ? "Saturday" : "Weekend Deep Dive") : item.label;
+      const points = item.summary.map(p=>"<li>"+esc(p)+"</li>").join("");
+      return '<li><a class="issue-link '+item.type+'" href="'+ROOT+esc(item.url)+'"><span>'+esc(label)+'</span>' +
+        '<time datetime="'+item.date+'">'+human(item.date)+'</time><strong>'+esc(item.headline || item.title)+'</strong>' +
+        '<b aria-hidden="true">→</b></a>'+(points?'<details><summary>Key points</summary><ul>'+points+'</ul></details>':'')+'</li>';
+    }
+
+    function render() {
+      setParams({tab:"",type,month:month.value});
+      filters.forEach(btn=>btn.setAttribute("aria-pressed",String(btn.dataset.type===type)));
+      panel.innerHTML = [...groups.keys()].sort().reverse().map(key=>{
+        const items=groups.get(key).filter(item=>(type==="all" || item.type===type) &&
+          (month.value==="all" || item.date.startsWith(month.value) || item.period_end?.startsWith(month.value)));
+        if (!items.length) return "";
+        const features=items.filter(i=>i.type==="sunday" || i.type==="paid");
+        const briefs=items.filter(i=>!features.includes(i));
+        const start=parse(key),end=parse(key);
+        end.setDate(start.getDate()+6);
+        const w=market.get(key);
+        const links=[["sector","Sector report"],["cot","COT positioning"]].map(([k,name])=>
+          w?.[k]?'<a href="'+ROOT+esc(w[k].url)+'">'+name+' ↗</a>':"").join("");
+        return '<section class="news-week"><div class="week-title"><h2>'+range.formatRange(start,end)+'</h2>'+links+'</div>'+
+          (features.length?'<div class="editions">'+features.map(feature).join("")+'</div>':"")+
+          (briefs.length?'<ul class="issue-list">'+briefs.map(brief).join("")+'</ul>':"")+'</section>';
+      }).join("") || '<p class="empty">No reports match these filters. Choose All, or another month.</p>';
     }
   }
 
@@ -223,7 +205,7 @@
         var cells = filter === "sector" ? rep("sector", w.sector) :
                     filter === "cot" ? rep("cot", w.cot) : rep("sector", w.sector) + rep("cot", w.cot);
         return '<section class="week' + (filter !== "all" ? " single" : "") + '" id="week-' + w.id + '"><div class="week-when"><h3>' +
-          esc(weekRange(w.date)) + "</h3>" + (w.paid ? '<a class="link" href="' + ROOT + esc(w.paid) + '">Paid report for this week</a>' : "") +
+          esc(weekRange(w.date)) + "</h3>" + (w.paid ? '<a class="link" href="' + ROOT + esc(w.paid) + '">' + (document.documentElement.dataset.access === "premium" ? "Premium Research" : "Preview Premium Research") + '</a>' : "") +
           "</div>" + cells + "</section>";
       }).join("");
     }

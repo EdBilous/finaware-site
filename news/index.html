@@ -16,24 +16,21 @@
 <body class="fw-page" data-section="news" data-view="news">
 <!--fw:chrome--><script src="../assets/js/chrome.js" data-root="../" data-ctx="{&quot;section&quot;: &quot;news&quot;, &quot;crumbs&quot;: [[&quot;Home&quot;, &quot;index.html&quot;], [&quot;Financial News&quot;, null]], &quot;top&quot;: [], &quot;bottom&quot;: [], &quot;subnav&quot;: [], &quot;rule&quot;: null}"></script><!--/fw:chrome--><header class="band"><div class="wrap">
   <h1 class="display">Financial News</h1>
-  <p>What moved markets today, the week recapped on Saturday and researched on Sunday. The weekly report goes deeper into macro, liquidity and risk.</p>
+  <p>Daily briefs, weekend deep dives and Sunday recaps. Explore macroeconomic trends, market regimes and risk scenarios in Premium Research.</p>
 </div></header>
 <main class="wrap page">
   <div class="toolbar">
-    <div class="seg" role="tablist" aria-label="Report type">
-      <button role="tab" data-tab="free" aria-selected="true" aria-controls="news-panel">Free briefs</button>
-      <button role="tab" data-tab="paid" aria-selected="false" aria-controls="news-panel">Paid weekly</button>
-    </div>
     <div class="seg" id="type-filter" role="group" aria-label="Brief type">
       <button data-type="all" aria-pressed="true">All</button>
       <button data-type="daily" aria-pressed="false">Daily</button>
-      <button data-type="saturday" aria-pressed="false">Saturday</button>
+      <button data-type="saturday" aria-pressed="false">Weekend</button>
       <button data-type="sunday" aria-pressed="false">Sunday Weekly</button>
+      <button data-type="paid" aria-pressed="false">Premium</button>
     </div>
     <label class="visually-hidden" for="month">Month</label>
     <select id="month" class="select"><option value="all">All months</option></select>
   </div>
-  <div id="news-panel" role="tabpanel" aria-live="polite"><p class="empty">Loading reports…</p></div>
+  <div id="news-panel" role="region" aria-label="News by week" aria-live="polite"><p class="empty">Loading reports…</p></div>
 </main>
 <script src="../assets/js/site.js" data-root="../"></script></body>
 </html>

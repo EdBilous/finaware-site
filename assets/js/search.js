@@ -42,8 +42,16 @@ export async function buildSearch(root, nav) {
   nav.forEach(([slug, name]) => add(name, "Section", slug + "/index.html"));
   const sections = items.slice();
   for (const n of free.concat(paid)) {
-    const kind = n.type === "paid" ? "Weekly paid report" : n.label + " brief";
-    add(n.headline || n.title, kind, n.url, n.date, n.title, n.summary, "news", n.type === "paid" ? "" : "free");
+    const kind = n.type === "paid" ? (document.documentElement.dataset.access === "premium" ? "Premium Research" : "Premium Research · Preview") : n.label + " brief";
+    add(n.headline || n.title, kind, n.url, n.date, n.title, n.summary, "news", n.type === "paid" ? "paid weekly" : "free");
+    if (n.period_end) {
+      const item = items.at(-1);
+      item.displayDate = shortDate.formatRange(new Date(n.date+"T12:00:00"),new Date(n.period_end+"T12:00:00"));
+      item.coverage = [];
+      for (let d = Date.parse(n.date); d <= Date.parse(n.period_end); d += 86400000) {
+        item.coverage.push(new Date(d).toISOString().slice(0,10));
+      }
+    }
   }
   for (const week of weeks) {
     for (const key of ["sector", "cot"]) {
@@ -79,7 +87,7 @@ export async function buildSearch(root, nav) {
     const phrase = normalize(input);
     if (!phrase) return sections.concat(recent);
     const date = calendarDate(input.trim());
-    if (date) return items.filter(item => item.date && item.date.endsWith(date));
+    if (date) return items.filter(item => item.date?.endsWith(date) || item.coverage?.some(d=>d.endsWith(date)));
     if (phrase === "cot") return items.filter(item => item.kind === "COT report");
     const words = phrase.split(" ");
     const hits = [];

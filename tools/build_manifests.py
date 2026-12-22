@@ -13,6 +13,7 @@ Run it after adding or removing any report. It is safe to run repeatedly.
 To keep a hand-written card summary, set "summary_locked": true on that entry
 in the JSON file; the script will then leave its "summary" alone.
 """
+from datetime import date, timedelta
 import html
 import json
 import os
@@ -168,7 +169,9 @@ def news():
         h = first_h1(b) or f"{kind} Brief"
         mood = (by_class(b, "mood") or [""])[0]
         points = by_class(b, "ttext") or by_class(b, "headline")
-        free.append({"id": f.stem, "title": h, "date": f.stem, "type": FREE_TYPE[kind], "label": kind,
+        issue = date.fromisoformat(f.stem)
+        free.append({"week_id": (issue - timedelta(days=issue.weekday())).isoformat(),
+                     "access": "free", "published_at": f.stem, "id": f.stem, "title": h, "date": f.stem, "type": FREE_TYPE[kind], "label": kind,
                      "headline": trim(mood or (points[0] if points else h), 120),
                      "url": f"news/free/{f.name}", "summary": [trim(p) for p in points[:3]]})
     for f in sorted((SITE / "news/paid").glob("*.html"), reverse=True):
@@ -181,8 +184,22 @@ def news():
         items = [x for x in items if not re.search(
             r"sections|Agent|Research-only|source records|measured series|illustrative analyst|"
             r"not personali[sz]ed|dated URLs", x)]
-        paid.append({"id": f.stem, "title": "Weekly Financial Report", "date": f.stem, "type": "paid",
-                     "label": "Weekly Paid", "headline": trim(first_h1(b), 120),
+        headline = first_h1(b)
+        if headline == "Weekly Financial Markets Report":
+            cover = clean(b.split("</h1>", 1)[-1])
+            if "Headline" in cover[:180]:
+                headline = cover.split("Headline", 1)[1].strip().split(". ", 1)[0]
+            else:
+                lead = re.search(r"</h1>\s*<p>(.*?)</p>(?:\s*<h2>(.*?)</h2>)?", b, re.S)
+                if lead:
+                    headline = clean(lead[2] or lead[1])
+        # The first two editions explicitly cover Monday through Sunday.
+        start = date.fromisoformat(f.stem)
+        span = 6 if f.stem in {"2026-07-06", "2026-07-13"} else 4
+        paid.append({"week_id": f.stem, "access": "premium", "published_at": None,
+                     "period_start": f.stem, "period_end": (start + timedelta(days=span)).isoformat(),
+                     "id": f.stem, "title": "Weekly Financial Report", "date": f.stem, "type": "paid",
+                     "label": "Premium Research", "headline": trim(headline, 120),
                      "url": f"news/paid/{f.name}", "summary": [trim(x) for x in items[:3]]})
     dump("news-free.json", free)
     dump("news-paid.json", paid)
@@ -319,7 +336,7 @@ def company_hubs(comps):
 
 
 # ------------------------------------------------------------------ chrome injection
-def context(rel, comps_by_id, free_ids, paid_ids):
+def context(rel, comps_by_id, free_ids, paid_ids, market_ids):
     """Breadcrumbs and contextual links for one page (rel = posix path from site root)."""
     parts = rel.split("/")
     sec = parts[0] if len(parts) > 1 else "home"
@@ -343,7 +360,7 @@ def context(rel, comps_by_id, free_ids, paid_ids):
             ctx["bottom"].append(["Newer", f"news/{tab}/{ids[i - 1]}.html"])
         if 0 <= i < len(ids) - 1:
             ctx["bottom"].append(["Older", f"news/{tab}/{ids[i + 1]}.html"])
-        if tab == "paid":
+        if tab == "paid" and stem in market_ids:
             ctx["top"].append(["This week in Market Overview", f"market/index.html#week-{stem}"])
     elif sec == "market" and name == "barometer.html":
         crumbs.append(["Market's Barometer", None])
@@ -556,12 +573,13 @@ def main():
     comps_by_id = {c["id"]: c for c in comps}
     free_ids = [e["id"] for e in free]
     paid_ids = [e["id"] for e in paid]
+    market_ids = {w["id"] for w in weeks}
     pages = []
     for p in sorted(SITE.rglob("*.html")):
         rel = p.relative_to(SITE).as_posix()
         if rel.startswith(("tools/", "assets/", "data/")):
             continue
-        inject(p, rel, context(rel, comps_by_id, free_ids, paid_ids), describe(rel, by_url))
+        inject(p, rel, context(rel, comps_by_id, free_ids, paid_ids, market_ids), describe(rel, by_url))
         if rel != "404.html":
             pages.append(rel)
 

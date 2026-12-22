@@ -435,3 +435,13 @@ html[data-fw-doc] svg rect[data-fw-plate] { fill: var(--fw-page) !important; poi
 html[data-fw-doc="weekly"] body:has(fw-issues) > nav {
   position:static; max-width:1070px; margin-inline:auto;
 }
+
+/* Weekly exports with fixed light callouts and SVG canvases. */
+[data-theme="dark"][data-fw-doc="weekly"] {
+  & p.note { background:var(--fw-panel); color:var(--fw-copy); border-left-color:var(--fw-link); }
+  & .chart:has(svg > rect:first-child[fill="#f8fafc"]) {
+    background:var(--fw-panel); border-color:var(--fw-line);
+    & svg > rect:first-child[fill="#f8fafc"] { fill:var(--fw-panel); }
+    & svg text:is([fill="#0f172a"],[fill="#334155"]) { fill:var(--fw-heading); }
+  }
+}

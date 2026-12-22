@@ -22,15 +22,24 @@
   })) : groups[kind];
   const index = overview ? Math.max(0,series.findIndex(w=>w.date===selected)) : series.findIndex(matches);
   const current = series[index];
+  const premium = document.documentElement.dataset.access === "premium";
   const daily = kind === "free";
-  const names = {overview:"Market overview",free:"News", paid:"Paid weekly", sector:"Sector report", cot:"COT positioning"};
+  const names = {overview:"Market overview",free:"News", paid:"Premium Research", sector:"Sector report", cot:"COT positioning"};
   const day = iso => new Date(iso + "T12:00:00Z");
   const shift = (iso,n) => new Date(+day(iso)+n*86400000).toISOString().slice(0,10);
   const offset = iso => (day(iso).getUTCDay()+6)%7;
   const monday = iso => shift(iso,-offset(iso));
   const fmt = (iso,opts={day:"numeric",month:"short",year:"numeric"}) =>
     day(iso).toLocaleDateString("en-GB",{...opts,timeZone:"UTC"});
-  const label = iso => daily ? fmt(iso) : fmt(iso,{day:"numeric",month:"short"})+" – "+fmt(shift(iso,4));
+  const periodEnds = new Map(series.map(item=>[item.date,item.period_end || shift(item.date,4)]));
+  const inMonth = (item,month) => item.date.startsWith(month) ||
+    (!daily && periodEnds.get(item.date).startsWith(month));
+  const range = new Intl.DateTimeFormat("en-GB",{day:"numeric",month:"short",year:"numeric",timeZone:"UTC"});
+  const label = iso => daily ? fmt(iso) : range.formatRange(day(iso),day(periodEnds.get(iso)));
+  if (kind==="paid") {
+    const crumb = document.querySelector('[data-fw="header"]').shadowRoot.querySelector('ol [aria-current=page]');
+    if (crumb) crumb.textContent = label(current.date);
+  }
   const host = document.createElement("fw-issues");
   host.dataset.fw = "issues";
   host.style.cssText = "position:sticky;top:0;z-index:2147482000;order:-9998;width:100%;max-width:none;flex:none;grid-column:1/-1;clear:both";
@@ -66,7 +75,7 @@
       aside{display:none}
       @media(min-width:1880px) and (min-height:720px){
         :host([wide]) nav{display:none}
-        aside{display:block;position:absolute;top:32px;width:280px;max-height:calc(100dvh - 76px);
+        aside{display:block;position:absolute;top:32px;width:280px;max-height:var(--rail-height,calc(100dvh - 76px));
           overflow:auto;scrollbar-width:thin;padding:0 6px}
         .dates{right:calc(50% + 632px)}
         .sections{left:calc(50% + 632px)}
@@ -133,12 +142,14 @@
     const month = container.querySelector("select");
     const list = container.querySelector(".list");
     const grid = container.querySelector(".grid");
-    for (const m of new Set(series.map(i => i.date.slice(0,7)))) {
+    const months = new Set(series.map(i=>i.date.slice(0,7)));
+    if (!daily) for (const end of periodEnds.values()) months.add(end.slice(0,7));
+    for (const m of [...months].sort().reverse()) {
       month.add(new Option(fmt(m+"-01",{month:"long",year:"numeric"}),m));
     }
     month.value = current.date.slice(0,7);
     function draw() {
-      const items = series.filter(i => i.date.startsWith(month.value));
+      const items = series.filter(i => inMonth(i,month.value));
       list.replaceChildren();
       grid.replaceChildren();
       if (daily) {
@@ -156,7 +167,7 @@
       }
       if (sidebar && !daily) {
         make(list,"h3",names[kind]+" by week");
-        for (const item of items) link(list,item,label(item.date)+" · "+item.title);
+        for (const item of items) link(list,item,label(item.date)+" · "+(item.headline || item.title));
         return;
       }
       if (sidebar) {
@@ -185,6 +196,60 @@
     if (location.hash === "#"+h.id) h.scrollIntoView();
   });
   const week = monday(current.date);
+  // Pair distinct editorial products by week, never by publication day.
+  const sunday = free.find(item=>item.week_id===week && item.type==="sunday");
+  const report = paid.find(item=>item.week_id===week);
+  const preview = kind==="paid" && !premium;
+  if (preview || (sunday && report && (current===sunday || current===report))) {
+    const intro = document.createElement("fw-edition");
+    intro.dataset.fw="edition";
+    intro.style.cssText="display:block;width:100%;order:-9997";
+    host.after(intro);
+    const ui=intro.attachShadow({mode:"open"});
+    ui.innerHTML=`
+      <style>
+        :host{font:400 17px/1.6 system-ui,sans-serif;color:var(--fw-copy)}
+        *{box-sizing:border-box}
+        section{max-width:1080px;margin:0 auto;padding:20px clamp(16px,3vw,40px)}
+        nav{display:flex;gap:4px;padding:4px;background:var(--fw-panel);border:1px solid var(--fw-line);border-radius:12px;width:fit-content;max-width:100%}
+        a,button{display:flex;align-items:center;justify-content:center;text-align:center;padding:10px 16px;color:var(--fw-link);text-decoration:none;font:600 15px/1.4 system-ui;border-radius:8px}
+        a:hover{text-decoration:underline}
+        a[aria-current],button{color:var(--fw-page);background:var(--fw-heading)}
+        article{max-width:740px;padding:clamp(22px,4vw,48px) 0}
+        h1,h2{font-family:var(--fw-display);color:var(--fw-heading);line-height:1.2}
+        h1{font-size:clamp(28px,3vw,42px);margin:14px 0 24px}
+        h2{font-size:21px}
+        small{font-weight:600;color:var(--fw-muted)}
+        ul{padding-inline-start:22px}
+        li{margin:.5rem 0}
+        footer{background:var(--fw-panel);padding:22px;border-radius:14px;border:1px solid var(--fw-line);margin-top:32px}
+        footer h2{margin:0}
+        button{cursor:pointer;border:none}
+        @media(max-width:540px){a{font-size:14px;padding:9px}section{padding-bottom:8px}}
+        @media print{nav,footer{display:none}}
+      </style><section></section>`;
+    const section=ui.querySelector("section");
+    if (sunday) {
+      const tabs=make(section,"nav","");
+      tabs.setAttribute("aria-label","Weekly editions");
+      link(tabs,sunday,"Sunday Weekly");
+      link(tabs,report,premium?"Premium Research":"Premium Research · Preview");
+    }
+    if (preview) {
+      const article=make(section,"article","");
+      make(article,"small","Premium Research · "+label(current.date));
+      make(article,"h1",current.headline || current.title);
+      if (current.summary.length) {
+        make(article,"h2","Report preview");
+        const points=make(article,"ul","");
+        current.summary.slice(0,2).forEach(point=>make(points,"li",point));
+      }
+      const gate=make(article,"footer","");
+      make(gate,"h2","Read the full research");
+      make(gate,"p","Explore market regimes, liquidity, risk scenarios and the watchlist. Switch to Premium to try full access in this demo.");
+      make(gate,"button","Try Premium access").onclick=()=>window.fwDemo.setAccess("premium");
+    }
+  }
   const related = [];
   for (const key of ["sector","cot","paid","free"]) {
     if (key===kind) continue;
@@ -192,22 +257,46 @@
       if (monday(item.date)===week) related.push([key,item]);
     }
   }
+  function marketLink(list,k,item) {
+    const snapshot = k==="cot" && item.summary?.[0]?.match(/Tuesday position snapshot: (\d{4}-\d{2}-\d{2})/);
+    const title = k==="cot" ? item.title : names[k]+" · "+item.title;
+    link(list,item,title+(item.badge?" · "+item.badge:"")+(snapshot?" · Data as of "+fmt(snapshot[1]):""));
+  }
+  function barometer(list) {
+    make(list,"a","Market Barometer ↗").href=url("market/barometer.html");
+  }
   function research(list) {
     if (related.length) make(list,"h3","Same week · "+fmt(week));
     let news = false;
     for (const [k,item] of related) {
+      if (k==="paid") {
+        link(list,item,(premium?"Premium Research":"Preview Premium Research")+" · "+item.headline);
+        continue;
+      }
       if (k==="free") {
         if (!news) make(list,"h3","Financial News");
         news = true;
         link(list,item,fmt(item.date,{day:"numeric",month:"short"})+" · "+(item.headline || item.title));
         continue;
       }
-      const snapshot = k==="cot" && item.summary?.[0]?.match(/Tuesday position snapshot: (\d{4}-\d{2}-\d{2})/);
-      link(list,item,(k==="cot" ? item.title : (item.label || names[k])+" · "+(item.headline || item.title))+(snapshot ? " · Data as of "+fmt(snapshot[1]) : ""));
+      marketLink(list,k,item);
     }
   }
   {
     host.setAttribute("wide","");
+    // A preview can be shorter than its sidebars. Stop both above the footer.
+    const bottom = document.querySelector('[data-fw="footer"]');
+    if (bottom) {
+      function fitRails() {
+        if (innerWidth < 1880 || innerHeight < 720) return;
+        const height = Math.min(innerHeight - 76, bottom.getBoundingClientRect().top - host.getBoundingClientRect().top - 48);
+        host.style.setProperty("--rail-height", Math.max(0,height)+"px");
+      }
+      addEventListener("scroll",fitRails,{passive:true});
+      addEventListener("resize",fitRails);
+      new ResizeObserver(fitRails).observe(document.body);
+      fitRails();
+    }
     const dates = make(shadow,"aside","");
     dates.className = "dates";
     const browse = make(dates,"div","");
@@ -225,7 +314,7 @@
       all.className = "list";
       function nearby() {
         all.replaceChildren();
-        const other = series.filter(w=>!w.date.startsWith(month.value));
+        const other = series.filter(w=>!inMonth(w,month.value));
         make(all,"h3","Other weeks");
         for (const w of other) link(all,w,label(w.date));
       }
@@ -236,7 +325,18 @@
     sections.className = "sections";
     const reports = make(sections,"div","");
     reports.className = "list";
-    research(reports);
+    if (daily) {
+      const weekly=make(dates,"div","");
+      weekly.className="list";
+      if (report) {
+        make(weekly,"h3","Research · "+fmt(week));
+        link(weekly,report,premium?"Premium Research":"Premium Research · Preview");
+      }
+      const marketLinks=related.filter(([k])=>k!=="paid");
+      make(reports,"h3","Market Overview");
+      for (const [k,item] of marketLinks) marketLink(reports,k,item);
+      barometer(reports);
+    } else research(reports);
     if (!daily && !overview) {
       const back = make(dates,"a","All market weeks →");
       back.href = url("market/index.html");
@@ -278,9 +378,9 @@
   contents.onclick = () => {
     body.innerHTML = '<div class="list"></div>';
     const list = get(".list");
-    if (daily && headings.length && related.length) {
+    if (daily && headings.length) {
       const jump = make(list,"button","Related reports ↓");
-      jump.onclick = () => list.querySelector("h3:last-of-type").scrollIntoView();
+      jump.onclick = () => list.querySelector("a[href]:not([href^=\"#\"])").scrollIntoView();
     }
     if (!daily) research(list);
     if (headings.length) make(list,"h3","In this report");
@@ -289,7 +389,10 @@
       a.href = "#"+encodeURIComponent(h.id);
       a.onclick = () => dialog.close();
     });
-    if (daily) research(list);
+    if (daily) {
+      research(list);
+      barometer(list);
+    }
     open("Explore this issue");
   };
 })().catch(error=>console.warn("Issue navigation unavailable",error));

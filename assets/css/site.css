@@ -348,12 +348,23 @@ a.rep:hover h4 { text-decoration: underline; text-decoration-color: var(--rep); 
 .link-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
 .link-list li { padding: .8rem 0; border-bottom: 1px solid var(--line); }
 
-.latest-issue { padding:clamp(1rem,2vw,2rem); background:var(--raise); border:1px solid var(--line); border-left:4px solid var(--news); border-radius:12px; margin-bottom:1.75rem; }
-.latest-issue div { color:var(--news); font-weight:600; font-size:.95rem; }
-.latest-issue h2 { font-size:clamp(1.35rem,2vw,1.9rem); max-width:55ch; margin:.65rem 0 1rem; line-height:1.25; }
-.latest-issue h2 a { color:var(--paper); text-decoration:none; }
-.latest-issue h2 a:hover { text-decoration:underline; }
-
 @media (min-width:1880px) and (min-height:720px) {
   body[data-view="market"]:has(fw-issues) .wrap { max-width:1180px; }
 }
+.news-week { margin-bottom:3rem; }
+.week-title { display:flex; flex-wrap:wrap; align-items:center; gap:.6rem 1.4rem; border-bottom:1px solid var(--line); padding-bottom:.8rem; }
+.week-title h2 { margin:0 auto 0 0; font-size:1.35rem; }
+.week-title a { color:var(--fw-link); font-size:.95rem; }
+.editions { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,25rem),1fr)); gap:1rem; margin-block:1rem; }
+.edition { display:flex; flex-direction:column; gap:.85rem; padding:1.4rem; text-decoration:none; border:1px solid var(--line); border-radius:14px; background:var(--fw-panel); color:var(--market); }
+.edition.paid { color:var(--companies); }
+.edition span,.edition b { font-size:.95rem; font-weight:600; }
+.edition strong { font:700 clamp(1.2rem,1.6vw,1.5rem)/1.28 var(--fw-display); color:var(--paper); max-width:52ch; }
+.edition b { margin-top:auto; }
+.edition:hover { border-color:currentColor; }
+.edition:hover b { text-decoration:underline; }
+@media(min-width:981px){
+ .issue-link { grid-template-columns:11rem 12rem 1fr auto; }
+ .issue-list details { margin-left:25rem; }
+}
+@media(max-width:480px){ .issue-link time {font-size:.85rem} .edition {padding:1rem} }

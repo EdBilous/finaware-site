@@ -28,6 +28,27 @@
   var ROOT = me.getAttribute("data-root") || "";
   var ctx = {};
   try { ctx = JSON.parse(me.getAttribute("data-ctx") || "{}"); } catch (e) { ctx = {}; }
+  // Local demo only. Static reports remain accessible in the downloaded HTML.
+  var demoKey = "finaware-demo-access";
+  function accessMode() {
+    try { return localStorage.getItem(demoKey) === "premium" ? "premium" : "free"; }
+    catch (_) { return "free"; }
+  }
+  var access = html.dataset.access = accessMode();
+  function setAccess(value) {
+    try { localStorage.setItem(demoKey, value); }
+    catch (_) { alert("Enable local storage to switch demo access."); return; }
+    location.reload();
+  }
+  function syncAccess() { if (accessMode() !== access) location.reload(); }
+  window.addEventListener("pageshow", syncAccess);
+  window.addEventListener("storage", syncAccess);
+  window.fwDemo = { setAccess: setAccess };
+  if (format === "weekly" && access === "free") {
+    var mask = document.createElement("style");
+    mask.textContent = "html[data-access=free] body > :not([data-fw]){display:none!important}";
+    document.head.appendChild(mask);
+  }
   var NAV = [
     ["news", "Financial News"], ["market", "Market Overview"], ["literacy", "Financial Literacy"],
     ["learn", "Learning Hub"], ["companies", "Company Analysis"], ["about", "About Us"]
@@ -119,12 +140,15 @@
   }).join("");
 
   var crumbs = (ctx.crumbs || []).map(function (c, i, all) {
+    if (c[1] === "news/index.html#paid") c = ["Premium Research", "news/index.html?type=paid"];
+    if (c[1] === "news/index.html#free") c = ["Free briefs", "news/index.html"];
     var last = i === all.length - 1;
     var inner = c[1] && !last ? '<a href="' + href(c[1]) + '">' + esc(c[0]) + "</a>" : '<span aria-current="' + (last ? "page" : "false") + '">' + esc(c[0]) + "</span>";
     return "<li>" + inner + "</li>";
   }).join("");
 
   var links = (ctx.top || []).map(function (l) {
+    if (l[1].startsWith("news/paid/")) l = [access === "premium" ? "Premium Research" : "Preview Premium Research", l[1]];
     return '<a class="ctx" href="' + href(l[1]) + '">' + esc(l[0]) + "</a>";
   }).join("");
 
@@ -195,6 +219,15 @@
       (crumbs ? '<nav aria-label="Breadcrumb"><ol>' + crumbs + "</ol></nav>" : "") + sub +
       (links ? '<div class="ctxs">' + links + "</div>" : "") + "</div></div>" : "");
 
+  if (ctx.section === "news" || ctx.section === "market") {
+    var demoLabel = document.createElement("label");
+    demoLabel.style.cssText = "display:flex;align-items:center;gap:8px;margin-left:auto;font-size:14px;color:var(--muted)";
+    demoLabel.innerHTML = 'Demo access <select style="font:inherit;font-weight:600;background:var(--base);color:var(--text);border:1px solid var(--line);border-radius:8px;padding:7px 10px"><option value="free">Free</option><option value="premium">Premium</option></select>';
+    var demoSelect = demoLabel.querySelector("select");
+    demoSelect.value = access;
+    demoSelect.onchange = function () { setAccess(demoSelect.value); };
+    tsr.querySelector(".crumbs .in").appendChild(demoLabel);
+  }
   var bar = tsr.querySelector(".bar");
   var burger = tsr.querySelector(".burger");
   function setMenu(open) {

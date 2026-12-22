@@ -1,10 +1,15 @@
 [
  {
+  "week_id": "2026-12-14",
+  "access": "premium",
+  "published_at": null,
+  "period_start": "2026-12-14",
+  "period_end": "2026-12-18",
   "id": "2026-12-14",
   "title": "Weekly Financial Report",
   "date": "2026-12-14",
   "type": "paid",
-  "label": "Weekly Paid",
+  "label": "Premium Research",
   "headline": "Technology-led rebound amid abrupt PMI cooling and restrictive rates",
   "url": "news/paid/2026-12-14.html",
   "summary": [
@@ -14,11 +19,16 @@
   ]
  },
  {
+  "week_id": "2026-12-07",
+  "access": "premium",
+  "published_at": null,
+  "period_start": "2026-12-07",
+  "period_end": "2026-12-11",
   "id": "2026-12-07",
   "title": "Weekly Financial Report",
   "date": "2026-12-07",
   "type": "paid",
-  "label": "Weekly Paid",
+  "label": "Premium Research",
   "headline": "Policy Tightening Meets Disinflation and Equity Risk-Off",
   "url": "news/paid/2026-12-07.html",
   "summary": [
@@ -28,11 +38,16 @@
   ]
  },
  {
+  "week_id": "2026-11-30",
+  "access": "premium",
+  "published_at": null,
+  "period_start": "2026-11-30",
+  "period_end": "2026-12-04",
   "id": "2026-11-30",
   "title": "Weekly Financial Report",
   "date": "2026-11-30",
   "type": "paid",
-  "label": "Weekly Paid",
+  "label": "Premium Research",
   "headline": "Expansionary Surveys, Payroll Stall, and Friday AI-Equity Weakness",
   "url": "news/paid/2026-11-30.html",
   "summary": [
@@ -42,11 +57,16 @@
   ]
  },
  {
+  "week_id": "2026-11-23",
+  "access": "premium",
+  "published_at": null,
+  "period_start": "2026-11-23",
+  "period_end": "2026-11-27",
   "id": "2026-11-23",
   "title": "Weekly Financial Report",
   "date": "2026-11-23",
   "type": "paid",
-  "label": "Weekly Paid",
+  "label": "Premium Research",
   "headline": "Broad Equity Rebound Meets High Rates and Sticky Inflation",
   "url": "news/paid/2026-11-23.html",
   "summary": [
@@ -56,11 +76,16 @@
   ]
  },
  {
+  "week_id": "2026-11-16",
+  "access": "premium",
+  "published_at": null,
+  "period_start": "2026-11-16",
+  "period_end": "2026-11-20",
   "id": "2026-11-16",
   "title": "Weekly Financial Report",
   "date": "2026-11-16",
   "type": "paid",
-  "label": "Weekly Paid",
+  "label": "Premium Research",
   "headline": "Inflation Pressure and Broad Equity De-Risking",
   "url": "news/paid/2026-11-16.html",
   "summary": [
@@ -70,11 +95,16 @@
   ]
  },
  {
+  "week_id": "2026-11-09",
+  "access": "premium",
+  "published_at": null,
+  "period_start": "2026-11-09",
+  "period_end": "2026-11-13",
   "id": "2026-11-09",
   "title": "Weekly Financial Report",
   "date": "2026-11-09",
   "type": "paid",
-  "label": "Weekly Paid",
+  "label": "Premium Research",
   "headline": "Equity Recovery Meets Rising Rates and Sticky Inflation",
   "url": "news/paid/2026-11-09.html",
   "summary": [
@@ -84,11 +114,16 @@
   ]
  },
  {
+  "week_id": "2026-11-02",
+  "access": "premium",
+  "published_at": null,
+  "period_start": "2026-11-02",
+  "period_end": "2026-11-06",
   "id": "2026-11-02",
   "title": "Weekly Financial Report",
   "date": "2026-11-02",
   "type": "paid",
-  "label": "Weekly Paid",
+  "label": "Premium Research",
   "headline": "Resilient Labor, Restrictive Yields, Broad Equity Risk-Off",
   "url": "news/paid/2026-11-02.html",
   "summary": [
@@ -98,11 +133,16 @@
   ]
  },
  {
+  "week_id": "2026-10-26",
+  "access": "premium",
+  "published_at": null,
+  "period_start": "2026-10-26",
+  "period_end": "2026-10-30",
   "id": "2026-10-26",
   "title": "Weekly Financial Report",
   "date": "2026-10-26",
   "type": "paid",
-  "label": "Weekly Paid",
+  "label": "Premium Research",
   "headline": "Strong GDP, Sticky Inflation and Technology-Led Risk-Off",
   "url": "news/paid/2026-10-26.html",
   "summary": [
@@ -112,11 +152,16 @@
   ]
  },
  {
+  "week_id": "2026-10-19",
+  "access": "premium",
+  "published_at": null,
+  "period_start": "2026-10-19",
+  "period_end": "2026-10-23",
   "id": "2026-10-19",
   "title": "Weekly Financial Report",
   "date": "2026-10-19",
   "type": "paid",
-  "label": "Weekly Paid",
+  "label": "Premium Research",
   "headline": "Small-Cap Recovery Against Restrictive Yields and Persistent Price Pressure",
   "url": "news/paid/2026-10-19.html",
   "summary": [
@@ -126,11 +171,16 @@
   ]
  },
  {
+  "week_id": "2026-10-12",
+  "access": "premium",
+  "published_at": null,
+  "period_start": "2026-10-12",
+  "period_end": "2026-10-16",
   "id": "2026-10-12",
   "title": "Weekly Financial Report",
   "date": "2026-10-12",
   "type": "paid",
-  "label": "Weekly Paid",
+  "label": "Premium Research",
   "headline": "Inflation Reacceleration Meets Technology-Led Risk-Off",
   "url": "news/paid/2026-10-12.html",
   "summary": [
@@ -140,12 +190,17 @@
   ]
  },
  {
+  "week_id": "2026-10-05",
+  "access": "premium",
+  "published_at": null,
+  "period_start": "2026-10-05",
+  "period_end": "2026-10-09",
   "id": "2026-10-05",
   "title": "Weekly Financial Report",
   "date": "2026-10-05",
   "type": "paid",
-  "label": "Weekly Paid",
-  "headline": "Weekly Financial Markets Report",
+  "label": "Premium Research",
+  "headline": "Large caps advance as services inflation and long rates constrain participation",
   "url": "news/paid/2026-10-05.html",
   "summary": [
    "Large-cap gains masked small-cap weakness in a week of resilient services activity and worsening consumer confidence.",
@@ -154,12 +209,17 @@
   ]
  },
  {
+  "week_id": "2026-09-28",
+  "access": "premium",
+  "published_at": null,
+  "period_start": "2026-09-28",
+  "period_end": "2026-10-02",
   "id": "2026-09-28",
   "title": "Weekly Financial Report",
   "date": "2026-09-28",
   "type": "paid",
-  "label": "Weekly Paid",
-  "headline": "Weekly Financial Markets Report",
+  "label": "Premium Research",
+  "headline": "Labor cooling relieves Fed pressure, but 5%+ long yields keep the rally narrow",
   "url": "news/paid/2026-09-28.html",
   "summary": [
    "Final regime 51/100: selective AI/technology resilience rather than broad risk-on.",
@@ -168,12 +228,17 @@
   ]
  },
  {
+  "week_id": "2026-09-21",
+  "access": "premium",
+  "published_at": null,
+  "period_start": "2026-09-21",
+  "period_end": "2026-09-25",
   "id": "2026-09-21",
   "title": "Weekly Financial Report",
   "date": "2026-09-21",
   "type": "paid",
-  "label": "Weekly Paid",
-  "headline": "Weekly Financial Markets Report",
+  "label": "Premium Research",
+  "headline": "AI-led growth resilience collides with a 5%+ Treasury regime",
   "url": "news/paid/2026-09-21.html",
   "summary": [
    "Final regime 55/100: headline risk-on is concentrated in large-cap/AI leadership.",
@@ -182,12 +247,17 @@
   ]
  },
  {
+  "week_id": "2026-09-14",
+  "access": "premium",
+  "published_at": null,
+  "period_start": "2026-09-14",
+  "period_end": "2026-09-18",
   "id": "2026-09-14",
   "title": "Weekly Financial Report",
   "date": "2026-09-14",
   "type": "paid",
-  "label": "Weekly Paid",
-  "headline": "Weekly Financial Markets Report",
+  "label": "Premium Research",
+  "headline": "Tech holds the index together while post-hike rates expose weak breadth",
   "url": "news/paid/2026-09-14.html",
   "summary": [
    "Final regime: 43/100 - narrow growth resilience with restrictive-rate internals.",
@@ -196,12 +266,17 @@
   ]
  },
  {
+  "week_id": "2026-09-07",
+  "access": "premium",
+  "published_at": null,
+  "period_start": "2026-09-07",
+  "period_end": "2026-09-11",
   "id": "2026-09-07",
   "title": "Weekly Financial Report",
   "date": "2026-09-07",
   "type": "paid",
-  "label": "Weekly Paid",
-  "headline": "Weekly Financial Markets Report",
+  "label": "Premium Research",
+  "headline": "Oil and inflation force a higher-rate reset; Friday relief is not yet a regime reversal",
   "url": "news/paid/2026-09-07.html",
   "summary": [
    "Final regime 45/100: inflation-shock risk-off with Friday relief.",
@@ -210,12 +285,17 @@
   ]
  },
  {
+  "week_id": "2026-08-31",
+  "access": "premium",
+  "published_at": null,
+  "period_start": "2026-08-31",
+  "period_end": "2026-09-04",
   "id": "2026-08-31",
   "title": "Weekly Financial Report",
   "date": "2026-08-31",
   "type": "paid",
-  "label": "Weekly Paid",
-  "headline": "Weekly Financial Markets Report",
+  "label": "Premium Research",
+  "headline": "Growth reaccelerates, but oil and labor strength raise the discount-rate ceiling",
   "url": "news/paid/2026-08-31.html",
   "summary": [
    "Final regime 54/100: resilient risk-on, narrow breadth, hawkish rate pressure.",
@@ -224,12 +304,17 @@
   ]
  },
  {
+  "week_id": "2026-08-24",
+  "access": "premium",
+  "published_at": null,
+  "period_start": "2026-08-24",
+  "period_end": "2026-08-28",
   "id": "2026-08-24",
   "title": "Weekly Financial Report",
   "date": "2026-08-24",
   "type": "paid",
-  "label": "Weekly Paid",
-  "headline": "Weekly Financial Markets Report",
+  "label": "Premium Research",
+  "headline": "AI earnings restored large-cap momentum, but hawkish policy repricing and weak breadth capped conviction",
   "url": "news/paid/2026-08-24.html",
   "summary": [
    "The week ended with a 56/100 final market regime: constructive, but narrow and rate-sensitive.",
@@ -238,12 +323,17 @@
   ]
  },
  {
+  "week_id": "2026-08-17",
+  "access": "premium",
+  "published_at": null,
+  "period_start": "2026-08-17",
+  "period_end": "2026-08-21",
   "id": "2026-08-17",
   "title": "Weekly Financial Report",
   "date": "2026-08-17",
   "type": "paid",
-  "label": "Weekly Paid",
-  "headline": "Weekly Financial Markets Report",
+  "label": "Premium Research",
+  "headline": "Rates and oil squeeze valuation while services resilience prevents a full growth scare",
   "url": "news/paid/2026-08-17.html",
   "summary": [
    "Final Market Regime 46/100 - Risk-Off Rotation / Valuation Reset with Macro Resilience.",
@@ -252,12 +342,17 @@
   ]
  },
  {
+  "week_id": "2026-08-10",
+  "access": "premium",
+  "published_at": null,
+  "period_start": "2026-08-10",
+  "period_end": "2026-08-14",
   "id": "2026-08-10",
   "title": "Weekly Financial Report",
   "date": "2026-08-10",
   "type": "paid",
-  "label": "Weekly Paid",
-  "headline": "Weekly Financial Markets Report",
+  "label": "Premium Research",
+  "headline": "Records hold, but the macro foundation softens.",
   "url": "news/paid/2026-08-10.html",
   "summary": [
    "Final Market Regime 58/100 - Constructive / Narrow Record-High Consolidation with Macro Softening.",
@@ -266,12 +361,17 @@
   ]
  },
  {
+  "week_id": "2026-08-03",
+  "access": "premium",
+  "published_at": null,
+  "period_start": "2026-08-03",
+  "period_end": "2026-08-07",
   "id": "2026-08-03",
   "title": "Weekly Financial Report",
   "date": "2026-08-03",
   "type": "paid",
-  "label": "Weekly Paid",
-  "headline": "Weekly Financial Markets Report",
+  "label": "Premium Research",
+  "headline": "Broadening risk-on rally meets a sharp labor-market warning",
   "url": "news/paid/2026-08-03.html",
   "summary": [
    "Overall Market 65, Macro 52, Liquidity 56, Risk 58, Sentiment 69 and Final Regime 67.",
@@ -280,12 +380,17 @@
   ]
  },
  {
+  "week_id": "2026-07-27",
+  "access": "premium",
+  "published_at": null,
+  "period_start": "2026-07-27",
+  "period_end": "2026-07-31",
   "id": "2026-07-27",
   "title": "Weekly Financial Report",
   "date": "2026-07-27",
   "type": "paid",
-  "label": "Weekly Paid",
-  "headline": "Weekly Financial Markets Report",
+  "label": "Premium Research",
+  "headline": "Microsoft's historic +15.63% single-day rally (the largest one-day dollar gain in stock-market history) and Amazon's…",
   "url": "news/paid/2026-07-27.html",
   "summary": [
    "Overall Market Score 47/100, down from last week's 50 — Macro 48 (down sharply from 58), Liquidity 51 (down from 55), Risk 62 (up from 60),…",
@@ -294,12 +399,17 @@
   ]
  },
  {
+  "week_id": "2026-07-20",
+  "access": "premium",
+  "published_at": null,
+  "period_start": "2026-07-20",
+  "period_end": "2026-07-24",
   "id": "2026-07-20",
   "title": "Weekly Financial Report",
   "date": "2026-07-20",
   "type": "paid",
-  "label": "Weekly Paid",
-  "headline": "Weekly Financial Markets Report",
+  "label": "Premium Research",
+  "headline": "The strongest growth data of the cycle so far — a 57-year-low jobless claims print and an 8-month-high flash Composite…",
   "url": "news/paid/2026-07-20.html",
   "summary": [
    "Overall Market Score 50/100 (flat vs. last week's 50) — Macro 58 (up from 54), Liquidity 55 (down from 57), Risk 60 (down from 65), Sentiment 44…",
@@ -308,12 +418,17 @@
   ]
  },
  {
+  "week_id": "2026-07-13",
+  "access": "premium",
+  "published_at": null,
+  "period_start": "2026-07-13",
+  "period_end": "2026-07-19",
   "id": "2026-07-13",
   "title": "Weekly Financial Report",
   "date": "2026-07-13",
   "type": "paid",
-  "label": "Weekly Paid",
-  "headline": "Weekly Financial Markets Report",
+  "label": "Premium Research",
+  "headline": "Markets absorbed a genuine tug-of-war between record-breaking Q2 bank earnings, a sharp June inflation cooldown, and…",
   "url": "news/paid/2026-07-13.html",
   "summary": [
    "Overall Market Score 50/100 (neutral-to-cautious, down from last week's 53) — Macro 54, Liquidity 57, Risk 65, Sentiment 45.",
@@ -322,12 +437,17 @@
   ]
  },
  {
+  "week_id": "2026-07-06",
+  "access": "premium",
+  "published_at": null,
+  "period_start": "2026-07-06",
+  "period_end": "2026-07-12",
   "id": "2026-07-06",
   "title": "Weekly Financial Report",
   "date": "2026-07-06",
   "type": "paid",
-  "label": "Weekly Paid",
-  "headline": "Weekly Financial Markets Report",
+  "label": "Premium Research",
+  "headline": "Markets are pricing a calm, broad risk-on regime — indices near highs, VIX at 15, historically tight credit spreads —…",
   "url": "news/paid/2026-07-06.html",
   "summary": [
    "Overall Market Score 53/100 (neutral, mixed) — Macro 52, Liquidity 58, Risk 60, Sentiment 50. A statistically neutral read masking a real…",
