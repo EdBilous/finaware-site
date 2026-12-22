@@ -13,6 +13,14 @@
   var sheet = document.querySelector("link[data-fw-doc]");
   var format = sheet && sheet.dataset.fwDoc;
   if (format) html.dataset.fwDoc = format;
+  /* fonts are document-wide, so one <link> serves the shadow roots too */
+  if (!document.querySelector("link[data-fw-fonts]")) {
+    var l = document.createElement("link");
+    l.rel = "stylesheet";
+    l.setAttribute("data-fw-fonts", "");
+    l.href = "https://fonts.googleapis.com/css2?family=Figtree:wght@700&display=swap";
+    document.head && document.head.appendChild(l);
+  }
   /* inside an embed (the Barometer on Market Overview) the parent page already has the header */
   try { if (window.top !== window.self) return; } catch (e) { return; }
   window.__fwChrome = true;
@@ -41,14 +49,6 @@
     document.head.appendChild(sr);
   }
 
-  /* fonts are document-wide, so one <link> serves the shadow roots too */
-  if (!document.querySelector("link[data-fw-fonts]")) {
-    var l = document.createElement("link");
-    l.rel = "stylesheet";
-    l.setAttribute("data-fw-fonts", "");
-    l.href = "https://fonts.googleapis.com/css2?family=Figtree:wght@700&display=swap";
-    document.head && document.head.appendChild(l);
-  }
   function storedTheme() {
     try { return localStorage.getItem(THEME_KEY) === "light" ? "light" : "dark"; }
     catch (e) { return html.dataset.theme === "light" ? "light" : "dark"; }

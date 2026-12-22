@@ -403,3 +403,9 @@ html[data-theme][data-fw-doc="cot"] {
     & :is(.lesson-reading,.slide,.card,.hero,article,section) { overflow-wrap: anywhere; }
   }
 }
+
+/* Captions inside tinted panels must use the panel's own foreground. */
+html[data-theme][data-fw-doc="company"] .metric :is(span,b) { color: var(--fw-copy); }
+html[data-theme][data-fw-doc="lesson"] .series-card { --muted: #c1d9d7; }
+html[data-theme][data-fw-doc="lesson"] .series-card p { font-size: var(--fw-caption) !important; }
+html[data-fw-doc="lesson"] :is(.hero,.lesson-title-card)::after { content: none; }
