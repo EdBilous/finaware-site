@@ -163,11 +163,11 @@ html[data-theme="dark"]:is([data-fw-doc="company"],[data-fw-doc="sector"],[data-
 [data-fw-doc="weekly"] {
   --plot: #f0f4f8; --label: #142137;
   &[data-theme="dark"] { --plot: #102037; --label: #edf4fe; }
-  & svg > rect:first-child[rx]:is(:not([x]),[x="0.00"]) { fill: var(--plot); }
-  & svg > rect:first-child[rx]:is(:not([x]),[x="0.00"]) ~ text {
-    fill: var(--label); stroke: var(--plot); stroke-width: 2px; stroke-linejoin: round; paint-order: stroke;
+  & svg > rect:first-child[rx]:not([data-fw-plate]):is(:not([x]),[x="0.00"]) { fill: var(--plot); }
+  & svg > rect:first-child[rx]:not([data-fw-plate]):is(:not([x]),[x="0.00"]) ~ text {
+    fill: var(--label);
   }
-  & text.onbar { fill: white; stroke: #152341; stroke-width: 2px; paint-order: stroke; }
+
   & .gauge b { width: fit-content; margin-inline: auto; padding: 0 6px; border-radius: 4px; background: #102037; color: white; }
   & .tree-box.weak { background: #87373a; }
   & .tree-box.improve { background: #136541; }
@@ -409,3 +409,24 @@ html[data-theme][data-fw-doc="company"] .metric :is(span,b) { color: var(--fw-co
 html[data-theme][data-fw-doc="lesson"] .series-card { --muted: #c1d9d7; }
 html[data-theme][data-fw-doc="lesson"] .series-card p { font-size: var(--fw-caption) !important; }
 html[data-fw-doc="lesson"] :is(.hero,.lesson-title-card)::after { content: none; }
+
+/* Avoid outlines on small data labels. Preserve the ink of labels which
+   already have enough contrast with their actual chart backgrounds. */
+html[data-fw-doc]:is([data-fw-doc="company"],[data-fw-doc="weekly"],[data-fw-doc="sector"],[data-fw-doc="brief"]) svg text {
+  stroke: none;
+  &:not([font-weight]) { font-weight: 500; }
+}
+html[data-fw-doc] svg text[data-fw-ink="dark"] { fill: #060a10 !important; }
+html[data-fw-doc] svg text[data-fw-ink="black"] { fill: black !important; }
+html[data-fw-doc] svg text[data-fw-ink="light"] { fill: white !important; }
+html[data-fw-doc] svg text[data-fw-ink="plate"] { fill: var(--fw-heading) !important; }
+html[data-fw-doc] svg rect[data-fw-plate] { fill: var(--fw-page) !important; pointer-events: none; }
+
+/* The July sector return chart puts the names under the negative bars. */
+[data-fw-doc="sector"] svg[viewBox="0 0 820 450"] text[x="444.0"] {
+  transform: translateX(-188px);
+}
+/* Separate CEG's final P/E label from the model annotation and marker. */
+[data-fw-doc="company"] svg[aria-labelledby="t19 d19"] text[x="650.0"][y="177.9"] {
+  transform: translate(-16px,-40px);
+}

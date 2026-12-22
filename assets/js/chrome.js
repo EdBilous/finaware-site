@@ -521,8 +521,87 @@
     }
     b.insertBefore(top, b.firstChild);
   }
+  // Imported charts paint rectangles and bars behind the text, independently
+  // of the page theme. Measure in SVG coordinates, so resizing needs no redraw.
+  function chartLabels() {
+    if (!["brief", "weekly", "company", "sector"].includes(format)) return;
+    var charts = document.querySelectorAll("svg:has(text)");
+    if (!charts.length) return;
+    function rgb(value) {
+      return value.match(/[\d.]+/g).map(Number);
+    }
+    function luminance(color) {
+      var linear = color.map(function (v) {
+        v /= 255;
+        return v <= .04045 ? v / 12.92 : Math.pow((v + .055) / 1.055, 2.4);
+      });
+      return .2126 * linear[0] + .7152 * linear[1] + .0722 * linear[2];
+    }
+    function contrast(a, b) { return (Math.max(a,b) + .05) / (Math.min(a,b) + .05); }
+    var updates = [];
+    charts.forEach(function (svg) {
+      svg.querySelectorAll("[data-fw-ink]").forEach(function (t) { t.removeAttribute("data-fw-ink"); });
+      svg.querySelectorAll("[data-fw-plate]").forEach(function (r) { r.remove(); });
+    });
+    charts.forEach(function (svg) {
+      if (!svg.clientWidth) return;
+      var parent = svg;
+      while (parent && getComputedStyle(parent).backgroundColor === "rgba(0, 0, 0, 0)") parent = parent.parentElement;
+      var base = parent ? rgb(getComputedStyle(parent).backgroundColor) : [255,255,255];
+      var shapes = [];
+      function backdrop(point) {
+        var result = base;
+        shapes.forEach(function (shape) {
+          var p = point.matrixTransform(shape.inverse);
+          if (!shape.node.isPointInFill(p)) return;
+          result = shape.color.map(function (v,i) { return shape.alpha*v + (1-shape.alpha)*result[i]; });
+        });
+        return luminance(result);
+      }
+      svg.querySelectorAll("rect,circle,ellipse,polygon,path,text").forEach(function (node) {
+        if (node.closest("defs,clipPath,mask")) return;
+        var style = getComputedStyle(node), matrix = node.getCTM();
+        if (!matrix || !style.fill.startsWith("rgb") || style.display === "none") return;
+        var color = rgb(style.fill), box = node.getBBox();
+        if (node.localName !== "text") {
+          if (box.height >= 8 && box.width >= 8) shapes.push({
+            node: node, inverse: matrix.inverse(), color: color,
+            alpha: Number(style.opacity) * Number(style.fillOpacity) * (color[3] ?? 1)
+          });
+          return;
+        }
+        if (!box.width || !box.height) return;
+        var samples = [];
+        [.12,.5,.88].forEach(function (x) {
+          [.3,.5,.7].forEach(function (y) {
+            samples.push(backdrop(new DOMPoint(box.x + x*box.width, box.y + y*box.height).matrixTransform(matrix)));
+          });
+        });
+        function readable(lum) { return samples.every(function (s) { return contrast(lum,s) >= 4.5; }); }
+        if (readable(luminance(color))) return;
+        var ink = readable(.003) ? "dark" : readable(1) ? "light" : readable(0) ? "black" : "plate";
+        updates.push(function () {
+          node.dataset.fwInk = ink;
+          if (ink !== "plate") return;
+          // A label crossing a bar edge needs one continuous background.
+          var rect = document.createElementNS(svg.namespaceURI, "rect");
+          rect.dataset.fwPlate = "";
+          rect.setAttribute("fill", "none");
+          rect.setAttribute("x",box.x-2); rect.setAttribute("y",box.y);
+          rect.setAttribute("width",box.width+4); rect.setAttribute("height",box.height);
+          rect.setAttribute("rx",2);
+          if (style.transform !== "none") rect.style.transform = style.transform;
+          node.before(rect);
+        });
+      });
+    });
+    updates.forEach(function (update) { update(); });
+  }
+
   function mountFooter() {
     document.body.appendChild(foot);
+    chartLabels();
+    new MutationObserver(chartLabels).observe(html, { attributes: true, attributeFilter: ["data-theme"] });
     onScroll();
   }
   mountHeader();
