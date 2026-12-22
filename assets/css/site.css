@@ -235,7 +235,7 @@ body.fw-page > main { flex: 1 0 auto; }
   font-weight: 700; font-size: 1.25rem; line-height: 1.2; }
 .issue-list { list-style:none; margin:0; padding:0; }
 .issue-list > li { border-bottom:1px solid var(--line); padding:0 1rem .85rem; scroll-margin-top:5rem; }
-.issue-list > li:hover { background:var(--raise); }
+.issue-list > li:target, .issue-list > li:hover { background:var(--raise); }
 .issue-link { display:grid; grid-template-columns:9rem 12rem 1fr auto; gap:1rem; align-items:baseline; text-decoration:none; padding:1rem 0 .35rem; color:var(--paper); }
 .issue-link strong { font-size:1.15rem; line-height:1.45; }
 .issue-link:hover strong { text-decoration:underline; text-underline-offset:.2em; }

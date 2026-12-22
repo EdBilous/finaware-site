@@ -209,7 +209,7 @@ def market():
     out = []
     for wk in sorted(weeks, reverse=True):
         w = weeks[wk]
-        w["paid"] = f"news/index.html#paid-{wk}" if wk in paid else None
+        w["paid"] = f"news/paid/{wk}.html" if wk in paid else None
         out.append(w)
     dump("market-weeks.json", out)
     return out

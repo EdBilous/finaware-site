@@ -116,7 +116,7 @@
       sel.value = state.month;
       render();
       var target = /^paid-/.test(hash) && document.getElementById(hash);
-      if (target) { target.scrollIntoView(); target.querySelector("a").focus(); }
+      if (target) target.scrollIntoView({block:"nearest"});
       else restoreScroll();
     }).catch(function (e) { fail(panel, e); });
 
@@ -130,7 +130,11 @@
     document.querySelectorAll("[data-type]").forEach(function (c) {
       c.addEventListener("click", function () { state.type = c.getAttribute("data-type"); render(); });
     });
-    $("#month").addEventListener("change", function (e) { state.month = e.target.value; render(); });
+    $("#month").addEventListener("change", function (e) {
+      state.month = e.target.value;
+      history.replaceState(null, "", location.pathname + location.search);
+      render();
+    });
 
     function render() {
       setParams({ tab: state.tab === "paid" ? "paid" : "", type: state.tab === "free" ? state.type : "", month: state.month });
