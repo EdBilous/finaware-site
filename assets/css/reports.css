@@ -124,3 +124,75 @@ html[data-fw-doc="brief"][data-theme] {
   & .slide.cover .mood { max-width:68ch; padding-left:1rem; border-left-width:4px; }
   & .slide .grid { gap:1rem; }
 }
+
+@media(max-width:640px){
+  html[data-fw-doc="brief"][data-theme] {
+    & .slide.cover {padding-block:1.4rem}
+    & .slide.cover h1 {font-size:clamp(1.75rem,7.7vw,2.1rem);text-wrap:balance}
+    & .slide.cover :is(.mood,.subtitle,.promise,.sub) {font-size:1.1rem;line-height:1.5;text-wrap:pretty}
+    & .slide.cover .date {font-size:1rem}
+    & .grid:has(.aval) {grid-template-columns:repeat(auto-fit,minmax(min(100%,145px),1fr));gap:10px}
+    & .grid .card:has(.aval) {padding:14px 12px;min-width:0}
+    & .grid .card .aval {font-size:1.2rem;font-variant-numeric:tabular-nums}
+    & .grid .card :is(.aname,.achg) {font-size:.875rem;line-height:1.4}
+  }
+}
+
+
+@media screen {
+  .fw-chart {min-width:0;max-width:100%}
+  .fw-chart > button {display:block;min-height:44px;background:var(--fw-panel);color:var(--fw-link);font:600 15px var(--fw-body);border:1px solid var(--fw-line);border-radius:8px;padding:8px 14px;cursor:pointer;margin-bottom:10px}
+  .fw-chart > div {overflow-x:auto;overscroll-behavior-x:contain}
+  .fw-chart > button[aria-expanded=true] + div svg {max-width:none;min-width:100%;height:auto}
+}
+
+/* Match the edition tabs and keep slide borders inside the reading column. */
+html[data-fw-doc="brief"][data-theme] {
+  & body .slide {
+    width:min(768px,100% - 48px); padding-inline:0; overflow-wrap:anywhere;
+  }
+  & .slide.cover:has(.fw-story) > :is(h1,.mood,.date) {display:none}
+  & .slide.cover .fw-story {display:block}
+  & .slide.cover .fw-story small {
+    display:block; font:700 .8125rem/1.6 var(--fw-body); color:var(--fw-link);
+    letter-spacing:.075em; text-transform:uppercase;
+  }
+  & .slide.cover h1 {font-size:clamp(29px,3vw,42px);line-height:1.2;letter-spacing:-.02em;text-wrap:balance}
+  & .slide.cover .fw-story h1 {margin-top:12px}
+  & .slide .fw-print {display:none}
+  & .slide.cover .fw-story small span {display:inline-block;color:var(--fw-muted);margin-left:12px}
+  & .slide.cover .fw-note {display:block;color:var(--fw-muted);font-size:.92rem;margin-top:16px}
+  & .slide.cover .sub {margin:16px 0 8px}
+  & .slide.cover .promise {margin:0;padding:0;border:0;color:var(--fw-copy)}
+  @media(max-width:640px) {
+    & .slide.cover .fw-story small span {display:block;margin:4px 0 0;text-transform:none;letter-spacing:0;font-size:.92rem}
+  }
+  & .slide .kicker {font-size:.8rem;margin-bottom:10px;letter-spacing:.08em}
+  & .slide .headline {font-size:clamp(24px,3vw,30px);margin-bottom:20px;line-height:1.22;text-wrap:pretty}
+  & .slide .rule {display:none}
+  & .slide .num-wrap {height:auto;padding:1.5rem 0}
+  & .slide .num-wrap .bignum {font-size:clamp(42px,10vw,88px)}
+  & .slide .num-wrap .numctx {margin-top:16px}
+  & .slide .spot-left {width:32%}
+  & .slide .spot-left .ticker {font-size:clamp(32px,5vw,52px)}
+  & .slide .spot-right {padding-left:24px}
+  & .slide :is(.wm-card,.pc-item,.spot-left) {max-width:100%}
+  & .slide .grid:has(.aval) {display:flex;flex-wrap:wrap;gap:12px}
+  & .slide .grid .card:has(.aval) {
+    flex:1 1 21%;width:auto;min-width:0;padding:16px;border-radius:10px;
+    font-variant-numeric:tabular-nums;
+  }
+  & .card .aval {font-size:1.35rem}
+  & .card :is(.aname,.achg) {font-size:.875rem}
+  @media(max-width:816px) {
+    & .slide .spot-left {width:auto}
+    & .slide .spot-right {padding-left:0}
+    & .slide .grid .card:has(.aval) {flex-basis:42%;padding:14px 12px}
+    & .card .aval {font-size:1.15rem}
+  }
+  @media(max-width:540px) {
+    & body .slide {width:calc(100% - 36px);padding-block:24px}
+    & .slide .grid:has(.aval) {gap:8px}
+    & .slide.cover .fw-story small {font-size:.75rem;letter-spacing:.04em}
+  }
+}

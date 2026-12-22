@@ -445,3 +445,191 @@ html[data-fw-doc="weekly"] body:has(fw-issues) > nav {
     & svg text:is([fill="#0f172a"],[fill="#334155"]) { fill:var(--fw-heading); }
   }
 }
+
+/* The shared contents menu includes the weekly export's section links. */
+html[data-fw-doc="weekly"] body:has(fw-issues[data-contents]) > :is(nav,header):has(a[href^="#"]) {
+  display:none;
+}
+@media (max-width:640px) {
+  html[data-fw-doc="native"] nav.tabs {
+    display:grid; grid-template-columns:1fr; gap:0; border:1px solid var(--fw-line);
+    border-radius:10px;overflow:hidden;
+  }
+  html[data-fw-doc="native"] nav.tabs button {
+    text-align:left; padding:10px 14px; min-height:44px; border:0;
+    color:var(--fw-copy); font-size:15px; overflow-wrap:normal;
+  }
+  html[data-fw-doc="native"] nav.tabs button + button { border-top:1px solid var(--fw-line); }
+  html[data-fw-doc="native"] nav.tabs button.active {
+    background:var(--fw-panel); color:var(--fw-link); box-shadow:inset 3px 0 currentColor;
+  }
+  html[data-fw-doc="sector"] body > section aside {
+    font:600 1rem/1.6 var(--fw-body); padding:14px; text-wrap:pretty;
+  }
+  html[data-fw-doc="sector"] body > section :is(header,footer) {
+    font-size:.8rem; letter-spacing:.06em; line-height:1.55;
+  }
+}
+@media(max-width:500px){
+  html[data-fw-doc="native"] .score-hero {flex-direction:column;gap:12px;text-align:center}
+}
+html[data-fw-doc="sector"] .fw-indices {display:flex;flex-wrap:wrap;gap:8px 36px}
+html[data-fw-doc="sector"] .fw-indices span {display:flex;gap:10px;justify-content:space-between;flex:1 0 auto}
+@media(max-width:640px){
+  html[data-fw-doc="sector"] .fw-indices span {flex-basis:100%}
+}
+html[data-fw-doc="sector"] .fw-indices strong {font:inherit;font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}
+
+/* Reserve the same space for weekly navigation in both access modes. */
+html[data-fw-doc="weekly"] body:has(fw-issues) > :is(main,.wrap,.layout) {
+  max-width:816px;margin-inline:auto;padding-inline:24px;
+  @media(max-width:540px) {padding-inline:18px}
+}
+html[data-fw-doc="weekly"][data-theme] body:has(fw-issues) {
+  background:var(--fw-page);
+  & main > :is(article,section)#s1:has(>h2 + h1) {
+    padding-inline:0;box-shadow:none;border:0;
+    & > h2:first-child:has(span[hidden]) > span:first-child {display:none}
+    & > h2:first-child > span[hidden] {display:inline}
+    & > h2:first-child {font:700 .8125rem/1.6 var(--fw-body);text-transform:uppercase;letter-spacing:.08em;color:var(--fw-link);border:0;margin:0;padding:0}
+    & > h1 {font:700 clamp(29px,3vw,42px)/1.2 var(--fw-display);letter-spacing:-.02em;margin:12px 0 24px;text-wrap:balance}
+  }
+}
+html[data-fw-doc="weekly"] body:has(fw-issues[data-contents]) {
+  & > .layout:has(> .side + main) {display:block}
+  & > .layout > .side:has(a[href^="#"]) {display:none}
+  & .grid:has(.heatgrid) {grid-template-columns:1fr}
+  & .heatgrid {grid-template-columns:repeat(auto-fit,minmax(min(100%,100px),1fr))}
+  & .vizcard {min-width:0;overflow-wrap:anywhere}
+}
+@media(max-width:640px) {
+  html[data-fw-doc="weekly"] body main .grid {grid-template-columns:minmax(0,1fr)}
+}
+
+/* Market reports share the reading measure and tab alignment of News. */
+html[data-theme]:is([data-fw-doc="sector"],[data-fw-doc="cot"]) {
+  & body {background:var(--fw-page);--soft:var(--fw-panel)}
+  & body > :is(main,section,.sheet) {
+    box-sizing:border-box;width:min(768px,100% - 48px);max-width:100%;
+    margin:0 auto;padding:0;min-height:0;height:auto;overflow-wrap:anywhere;
+  }
+  & body > :is(section,.sheet), & main > :is(header,.card) {
+    padding:32px 0;margin-block:0;box-shadow:none;border:0;border-bottom:1px solid var(--fw-line);
+    border-radius:0;background:var(--fw-page);color:var(--fw-copy);overflow:visible;
+    font:400 var(--fw-prose)/1.62 var(--fw-body);
+  }
+  & body > .sheet.cover {display:block;text-align:left;min-height:0}
+  & body > :is(section,.sheet) > :is(.pagefoot,footer,.foot:has(span + span),.divider,.line,hr.rule),
+  & body > section:not(:first-of-type) > header {display:none}
+  & body > :is(section,.sheet) > :is(.kicker,header), & main .eyebrow {
+    font:700 .8125rem/1.6 var(--fw-body);text-transform:uppercase;letter-spacing:.075em;
+    color:var(--fw-link);margin:0 0 12px;border:0;padding:0;white-space:normal;
+  }
+  & body > :is(section,.sheet) > :is(h1,h2,.title), & main .card h2 {
+    font:700 clamp(24px,3vw,30px)/1.22 var(--fw-display);color:var(--fw-heading);
+    margin:0 0 16px;letter-spacing:-.015em;text-wrap:pretty;
+  }
+  & body > :is(section:first-of-type,.sheet.cover) h1, & main > header h1 {
+    font:700 clamp(29px,3vw,42px)/1.2 var(--fw-display);color:var(--fw-heading);
+    margin:12px 0 20px;letter-spacing:-.02em;text-wrap:balance;max-width:none;
+  }
+  & .cover :is(.meta,.period,.subtitle) {margin:12px 0 0;color:var(--fw-muted);font:500 1rem/1.55 var(--fw-body)}
+  & body > section .fw-indices {
+    background:var(--fw-panel);color:var(--fw-heading);padding:16px 18px;border-radius:10px;
+    font:600 1rem/1.5 var(--fw-body);margin:20px 0;
+  }
+  & .fw-indices strong {font-family:var(--fw-display);font-size:1.15rem;color:var(--fw-heading)}
+  & main > header :is(.toolbar,.reference) {margin:16px 0 0}
+  & main > header .reference {background:var(--fw-panel);color:var(--fw-copy);font-size:1rem;border-left:3px solid var(--fw-link)}
+  & main > header #print {background:transparent;color:var(--fw-link);font:600 .94rem var(--fw-body);border:1px solid var(--fw-line);min-height:44px}
+  & .fw-source {font-size:1rem;color:var(--fw-muted)}
+  & .fw-source summary {cursor:pointer;color:var(--fw-link);font-weight:600}
+  & .fw-source p {color:var(--fw-muted);font-size:.94rem}
+  & main .takeaways {display:flex;flex-wrap:wrap;gap:12px}
+  & main .takeaways li {flex:1 1 300px;background:var(--fw-panel);color:var(--fw-copy);font-size:1rem}
+  & main .takeaways strong {color:var(--fw-heading)}
+  & main .meta {font-size:.95rem;color:var(--fw-muted)}
+  & main :is(select,button) {min-height:44px;max-width:100%}
+  & body > :is(.sheet,section) table {display:block;max-width:100%;overflow-x:auto;font-size:.94rem}
+  & body > :is(.sheet,section) :is(td,th) {overflow-wrap:normal}
+  @media(max-width:540px) {
+    & body > :is(main,section,.sheet) {width:calc(100% - 36px)}
+    & body > :is(section,.sheet), & main > :is(header,.card) {padding-block:24px}
+  }
+}
+
+html[data-fw-doc="native"][data-theme] body:has(.score-hero) {
+  & header.top h1 {font-size:clamp(28px,3vw,40px);line-height:1.2;text-wrap:balance}
+  & .badge {font-size:.85rem;line-height:1.4;border-radius:7px}
+  & :is(.tabs,.toggle) button, & .filter-row select {min-height:44px;font:600 .94rem var(--fw-body)}
+  & .toggle button.active {background:var(--fw-link);color:var(--fw-page)}
+  & .pill {font-size:.85rem}
+  & .tablewrap :is(th,td) {font-size:.94rem;white-space:nowrap;padding:10px}
+  & .tablewrap th {background:var(--fw-panel)}
+  @media(max-width:640px) {
+    & .wrap {padding:24px 18px}
+    & .toggle {width:100%}
+    & .toggle button {flex:1;padding-inline:6px}
+    & .card {padding:15px}
+  }
+}
+
+html[data-theme][data-fw-doc="sector"] {
+  & .fw-duplicate, & .sheet.cover > hr, & .sheet > h1 + hr {display:none}
+  & .sheet > :is(h1,.title) ~ h2 {font-size:1.24rem;margin:22px 0 10px}
+  & .sheet :is(.subtitle,.lbl,.small,.legend) {font:400 .94rem/1.5 var(--fw-body)}
+  & .sheet :is(.cards > div,.card.metric) {background:var(--fw-panel);border:0;border-radius:10px;padding:14px}
+  & .sheet :is(.cards > div strong,.metric .val) {font:700 1.25rem/1.35 var(--fw-display);font-variant-numeric:tabular-nums}
+  & .sheet .cards:has(> div > strong) {display:grid;gap:10px}
+  & .sheet .cards > div {width:auto;min-width:0}
+  & .sheet .fw-source {margin-top:16px}
+  & .sheet.cover > p {text-align:left!important;margin:14px 0 0!important}
+  & .sheet.cover > .grid4 {margin-top:20px!important}
+  & body > section:not(.sheet) > h1 ~ h2 {font-size:1.24rem;margin:20px 0 10px}
+  & .sheet .cards:has(> div > strong) {grid-template-columns:repeat(2,minmax(0,1fr))}
+  @media(min-width:768px) {
+    & .sheet .cards:has(> div > strong) {grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+  }
+  & .fw-chart button[aria-expanded=true] + div svg {width:var(--chart-width);max-width:none}
+  @media(max-width:640px) {
+    & .sheet :is(.grid3,.grid4):has(> .metric) {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+    & .sheet .metric .lbl {font-size:.82rem}
+  }
+}
+html[data-theme][data-fw-doc="cot"] {
+  & #chart svg text:last-child {paint-order:stroke;stroke:var(--fw-page);stroke-width:4px;stroke-linejoin:round}
+  & .table-scroll {overflow:auto}
+  & .table-scroll :is(td,th):first-child {position:sticky;left:0;background:var(--fw-page);z-index:1;border-right:1px solid var(--fw-line)}
+  & .table-scroll th:first-child {z-index:2}
+}
+html[data-fw-doc="native"][data-theme] body:has(.score-hero) {
+  & .tablewrap table {display:table;overflow:visible}
+  & .tablewrap :is(td,th):first-child {white-space:normal;min-width:220px}
+  & .tablewrap .class-header td {color:var(--fw-link)}
+  & .head-controls {min-width:min(100%,290px)}
+  @media(max-width:700px) {
+    & .head-controls {width:100%}
+    & .toggle button {font-size:.875rem}
+    & .tablewrap {max-height:72dvh}
+    & .tablewrap :is(table,tbody,tr,td) {display:block;width:100%;min-width:0;white-space:normal;overflow-wrap:anywhere}
+    & .tablewrap thead {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+    & .tablewrap .class-header td {background:var(--fw-page);font-weight:700}
+    & .tablewrap tr:not(.class-header) td:first-child {font-weight:600;border:0}
+    & .tablewrap td[data-label]:not(:first-child) {
+      display:grid;grid-template-columns:42% 1fr;gap:4px;padding:4px 10px;border:0;
+      color:var(--fw-copy);text-align:left;justify-items:start;
+    }
+    & .tablewrap td[data-label]:not(:first-child)::before {content:attr(data-label);color:var(--fw-muted)}
+    & .tablewrap td[data-label] :is(.muted,.dot) {grid-column:2}
+    & .tablewrap td[data-label] .dot {display:none}
+    & .tablewrap tr:not(.class-header) {border-bottom:1px solid var(--fw-line);padding-block:4px 12px}
+  }
+}
+html[data-fw-doc="native"][data-theme="dark"] body:has(.score-hero) {
+  --high:#ff9187;--low:#62dfa5;--accent:var(--fw-link);
+}
+html[data-fw-doc="cot"] #chart .fw-duplicate {display:none}
+html[data-theme][data-fw-doc="sector"] body > section .fw-market-title {
+  display:flex;flex-wrap:wrap;gap:4px 14px;
+  & span {color:var(--fw-muted);letter-spacing:.04em}
+}

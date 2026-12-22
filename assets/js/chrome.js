@@ -21,6 +21,20 @@
     l.href = "https://fonts.googleapis.com/css2?family=Figtree:wght@700&display=swap";
     document.head && document.head.appendChild(l);
   }
+  // Sensor rows are regenerated when the horizon or filter changes.
+  // Read labels from the table so the compact layout follows the active report.
+  if (format === "native") document.addEventListener("DOMContentLoaded", function () {
+    var rows = document.getElementById("sensorTbody");
+    if (!rows) return;
+    var labels = Array.from(rows.closest("table").tHead.rows[0].cells, function (cell) { return cell.textContent; });
+    function labelRows() {
+      rows.querySelectorAll("tr:not(.class-header)").forEach(function (row) {
+        Array.from(row.cells).forEach(function (cell, index) { cell.dataset.label = labels[index]; });
+      });
+    }
+    labelRows();
+    new MutationObserver(labelRows).observe(rows, {childList:true});
+  });
   /* inside an embed (the Barometer on Market Overview) the parent page already has the header */
   try { if (window.top !== window.self) return; } catch (e) { return; }
   window.__fwChrome = true;
@@ -139,9 +153,12 @@
     return '<a href="' + href(n[0] + "/index.html") + '" style="--c:' + ACCENT[n[0]] + ';--light-c:' + LIGHT_ACCENT[n[0]] + '"' + (cur ? ' aria-current="page"' : "") + ">" + n[1] + "</a>";
   }).join("");
 
-  var crumbs = (ctx.crumbs || []).map(function (c, i, all) {
+  var isPreview = format === "weekly" && access === "free";
+  var crumbs = (ctx.crumbs || []).filter(function(c) {
+    return c[1] !== "news/index.html#free";
+  }).map(function (c, i, all) {
     if (c[1] === "news/index.html#paid") c = ["Premium Research", "news/index.html?type=paid"];
-    if (c[1] === "news/index.html#free") c = ["Free briefs", "news/index.html"];
+
     var last = i === all.length - 1;
     var inner = c[1] && !last ? '<a href="' + href(c[1]) + '">' + esc(c[0]) + "</a>" : '<span aria-current="' + (last ? "page" : "false") + '">' + esc(c[0]) + "</span>";
     return "<li>" + inner + "</li>";
@@ -165,6 +182,7 @@
     '<path class="moon" d="M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z"/></svg></button>';
 
   tsr.innerHTML = "<style>" + BASE_CSS +
+    "@media(max-width:620px){.bar .row{min-height:62px}}" +
     ".bar{background:var(--base);position:relative;border-bottom:1px solid var(--line)}" +
     ".row{display:flex;align-items:center;gap:.8rem;min-height:74px}" +
     ".logo{display:flex;align-items:center;gap:9px;text-decoration:none;color:var(--text);font:700 24px/1 Figtree,system-ui,sans-serif;letter-spacing:-.02em}" +
@@ -198,6 +216,11 @@
     ".ctxs{display:flex;flex-wrap:wrap;gap:.3rem 1.2rem;margin-left:auto}" +
     ".ctx{color:var(--text);font-weight:700;text-decoration:underline;text-decoration-color:var(--a);text-decoration-thickness:2px;text-underline-offset:.2em}" +
     ".ctx:hover{color:var(--a)}" +
+    (["news","market"].includes(ctx.section) ?
+      ".crumbs .in{gap:10px 24px}.crumbs ol a{text-decoration:none}.crumbs ol a:hover{text-decoration:underline}" +
+      ".ctxs{align-items:center;gap:14px}.ctx{font-weight:550;color:var(--fw-link);text-decoration:none}.ctx:hover{text-decoration:underline}" +
+      "@media(max-width:620px){.crumbs .in{gap:6px;display:grid;grid-template-columns:1fr auto}.crumbs label span{display:none}.crumbs label{grid-column:2;grid-row:1}.crumbs nav{grid-column:1;grid-row:1}.crumbs .ctxs{grid-column:1/-1}.crumbs li:not(:nth-child(2)){display:none}.crumbs ol:has(li:nth-child(2):last-child) li:first-child{display:list-item}.crumbs ol:has(li:nth-child(2):last-child) li:last-child{display:none}.crumbs ol li+li::before{content:'←';margin:0 6px 0 0}.crumbs ol li:last-child::before{content:none}.crumbs .ctxs a{font-size:13px}}" +
+      ".ctxs + label{margin-left:0!important}.ctxs{margin-left:auto}@media(max-width:900px){.crumbs nav{max-width:100%}.ctxs{margin-left:0}.ctxs + label{margin-left:auto!important}}" : "") +
     ".sub{display:inline-flex;border:2px solid var(--line);border-radius:8px;overflow:hidden}" +
     ".sub a{padding:.3rem .8rem;text-decoration:none;color:var(--muted);font-weight:600;font-size:13.5px;border-right:2px solid var(--line)}" +
     ".sub a:last-child{border-right:0}.sub a:hover{color:var(--text)}" +
@@ -222,11 +245,16 @@
   if (ctx.section === "news" || ctx.section === "market") {
     var demoLabel = document.createElement("label");
     demoLabel.style.cssText = "display:flex;align-items:center;gap:8px;margin-left:auto;font-size:14px;color:var(--muted)";
-    demoLabel.innerHTML = 'Demo access <select style="font:inherit;font-weight:600;background:var(--base);color:var(--text);border:1px solid var(--line);border-radius:8px;padding:7px 10px"><option value="free">Free</option><option value="premium">Premium</option></select>';
+    demoLabel.innerHTML = '<span>Demo access</span><select aria-label="Demo access" style="font:inherit;font-weight:600;background:var(--base);color:var(--text);border:1px solid var(--line);border-radius:8px;padding:7px 10px"><option value="free">Free</option><option value="premium">Premium</option></select>';
     var demoSelect = demoLabel.querySelector("select");
     demoSelect.value = access;
     demoSelect.onchange = function () { setAccess(demoSelect.value); };
     tsr.querySelector(".crumbs .in").appendChild(demoLabel);
+  }
+  if (isPreview) {
+    // Let short previews fill the viewport without pushing the footer off-screen.
+    mask.textContent += "html[data-fw-doc][data-theme][data-access=free] body{min-height:100dvh;display:flex;flex-direction:column;background:var(--fw-page);margin:0}"+
+      "body > [data-fw=header],body > [data-fw=footer]{flex:none!important}body > [data-fw=edition]{flex:1 0 auto}";
   }
   var bar = tsr.querySelector(".bar");
   var burger = tsr.querySelector(".burger");
@@ -402,7 +430,7 @@
   foot.style.cssText = "display:block;width:100%;order:9999;position:relative;z-index:2147483000;clear:both";
   var fsr = foot.attachShadow({ mode: "open" });
 
-  var pn = (ctx.bottom || []).map(function (b) {
+  var pn = (isPreview ? [] : ctx.bottom || []).map(function (b) {
     return '<a class="pn" href="' + href(b[1]) + '">' + esc(b[0]) + "</a>";
   }).join("");
 

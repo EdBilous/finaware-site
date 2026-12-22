@@ -190,9 +190,11 @@
     function rep(kind, r) {
       var label = kind === "sector" ? "Sector report" : "COT positioning";
       if (!r) return '<div class="rep ' + kind + ' missing"><span class="what">' + label + "</span><p>Not published this week.</p></div>";
+      const snapshot = kind==="cot" && r.summary?.[0]?.match(/Tuesday position snapshot: (\d{4}-\d{2}-\d{2})/);
+      const summary = snapshot ? "Positions as of " + human(snapshot[1]) + "." : r.summary?.[0];
       return '<a class="rep ' + kind + '" href="' + ROOT + esc(r.url) + '"><span class="what">' + label + "</span>" +
         (r.badge ? ' <span class="note">' + esc(r.badge) + "</span>" : "") + "<h4>" + esc(r.title) + "</h4>" +
-        (r.summary && r.summary[0] ? "<p>" + esc(r.summary[0]) + "</p>" : "") + "</a>";
+        (summary ? "<p>" + esc(summary) + "</p>" : "") + "</a>";
     }
     function draw() {
       setParams({ show: filter });

@@ -348,8 +348,26 @@ a.rep:hover h4 { text-decoration: underline; text-decoration-color: var(--rep); 
 .link-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
 .link-list li { padding: .8rem 0; border-bottom: 1px solid var(--line); }
 
-@media (min-width:1880px) and (min-height:720px) {
-  body[data-view="market"]:has(fw-issues) .wrap { max-width:1180px; }
+body[data-view="market"] {
+  & .wrap {max-width:1056px}
+  & .week-when {display:flex;align-items:baseline;gap:8px 18px;flex-wrap:wrap;grid-column:1/-1}
+  & .week-when a {margin:0 0 0 auto}
+  & .week {grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;scroll-margin-top:70px;padding:24px 0}
+  & .week.single {grid-template-columns:1fr}
+  & .rep {background:var(--fw-panel);border:1px solid var(--line);border-radius:12px;padding:18px}
+  & a.rep:hover {border-color:var(--rep)}
+  & .rep h4 {margin:8px 0;font:700 1.24rem/1.3 var(--fw-display)}
+  & .rep .note {display:block;font-size:.88rem}
+  & .rep.missing {background:transparent;border-style:dashed}
+  & .barometer {margin-bottom:28px}
+  @media(min-width:1520px) and (min-height:720px) {
+    & .wrap {max-width:768px}
+  }
+  @media(max-width:700px) {
+    & .week {grid-template-columns:1fr;gap:12px}
+    & .week-when a {margin-left:0}
+    & .rep {padding:16px}
+  }
 }
 .news-week { margin-bottom:3rem; }
 .week-title { display:flex; flex-wrap:wrap; align-items:center; gap:.6rem 1.4rem; border-bottom:1px solid var(--line); padding-bottom:.8rem; }
@@ -368,3 +386,39 @@ a.rep:hover h4 { text-decoration: underline; text-decoration-color: var(--rep); 
  .issue-list details { margin-left:25rem; }
 }
 @media(max-width:480px){ .issue-link time {font-size:.85rem} .edition {padding:1rem} }
+
+/* Archive controls stay grouped when space is limited. */
+body[data-view="market"] .band { border-bottom:0; background:transparent; }
+body[data-view="market"] .band .wrap { padding-bottom:0; }
+.barometer { margin-bottom:2rem; border:1px solid var(--line); background:var(--fw-panel); }
+.barometer .btn { font-size:.94rem; color:var(--fw-link); background:transparent; border:1px solid var(--line); }
+.barometer .btn:hover { border-color:currentColor; }
+.barometer summary { border-top:1px solid var(--line); }
+.week-title a { text-decoration:none; }
+.week-title a:hover { text-decoration:underline; }
+@media(max-width:640px) {
+  body:is([data-view="news"],[data-view="market"]) .band .wrap { padding-top:1.35rem; }
+  body:is([data-view="news"],[data-view="market"]) .toolbar { gap:12px; margin-bottom:1.3rem; }
+  body:is([data-view="news"],[data-view="market"]) .seg { border:none;gap:6px;overflow:visible; }
+  body:is([data-view="news"],[data-view="market"]) .seg button { padding:6px 11px; border:1px solid var(--line); border-radius:8px; font-size:14px; }
+  body:is([data-view="news"],[data-view="market"]) .seg button[aria-pressed=true] { border-color:var(--accent);box-shadow:none; }
+  body:is([data-view="news"],[data-view="market"]) .page { padding-top:1.35rem; }
+  .week-title h2 { flex-basis:100%; }
+  .week-title a { font-size:.9rem; }
+  .barometer-head { padding:1rem;gap:.45rem; }
+  .barometer .btn { padding:0; border:0; min-height:36px; }
+  .barometer summary { padding:.75rem 1rem; }
+}
+
+@media(max-width:640px){
+  body[data-view="market"] .seg {display:grid;grid-template-columns:1fr 1.1fr auto;width:100%}
+  body[data-view="market"] .seg button {padding-inline:5px}
+  body[data-view="news"] #type-filter {display:grid;grid-template-columns:repeat(6,1fr);width:100%}
+  #type-filter button {grid-column:span 2}
+  #type-filter button:nth-last-child(-n+2){grid-column:span 3}
+  body[data-view="news"] #month {width:100%}
+  body:is([data-view="news"],[data-view="market"]) .seg button {min-height:44px}
+  .edition span {font-size:.875rem}
+  .issue-list summary {padding-block:8px}
+  .issue-list > li {padding-bottom:4px}
+}
